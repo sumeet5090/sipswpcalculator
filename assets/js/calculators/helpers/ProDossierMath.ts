@@ -1,7 +1,5 @@
 export type SampleProfileKey = 'live' | 'pre_retiree_regular' | 'ltcg_harvester' | 'nri_rnor_swp';
-export type CapabilityKey = 'cas_xray' | 'itr_harvest_excel' | 'swp_3bucket_dossier' | 'fee_only_ria';
-export type ShareChannel = 'native_share' | 'whatsapp' | 'copy_summary';
-export type PlanAssumption = 'regular' | 'direct';
+export type ShareChannel = 'whatsapp' | 'copy_summary';
 export type CorpusBucket = 'under_25l' | '25l_75l' | '75l_2cr' | 'above_2cr' | 'unknown';
 
 export interface ProDossierInputParams {
@@ -23,11 +21,11 @@ export interface ProDossierSnapshot {
     unrealizedGainPct: number;
     annualFeeDragInr: number;
     horizonFeeDragInr: number;
+    harvestableBasePerYearInr: number;
     annualTaxSavedInr: number;
     horizonTaxSavedInr: number;
     bucket1CashNeededInr: number;
     bucket1SharePct: number;
-    netLongevityLiftPct: number;
     corpusBucket: CorpusBucket;
 }
 
@@ -48,7 +46,7 @@ export const PRO_DOSSIER_SAMPLES: Record<Exclude<SampleProfileKey, 'live'>, ProD
         annualReturnPct: 10.0,
         isRegularPlan: false,
         unrealizedGainPct: 55,
-        label: 'Sample: ₹50L Built-Up Profit Plan',
+        label: 'Sample: ₹50L Profit Plan',
     },
     nri_rnor_swp: {
         corpus: 20000000,
@@ -62,7 +60,7 @@ export const PRO_DOSSIER_SAMPLES: Record<Exclude<SampleProfileKey, 'live'>, ProD
 };
 
 const REGULAR_VS_DIRECT_DRAG_PCT = 0.85;
-const SECTION_112A_EXEMPTION_INR = 125000;
+export const SECTION_198_EXEMPTION_INR = 125000;
 const EFFECTIVE_LTCG_RATE = 0.13; // 12.5% base + 4% Health & Education Cess
 
 function simulateSwpTotalValue(
@@ -101,7 +99,7 @@ export function computeProDossierSnapshot(params: ProDossierInputParams): ProDos
     const annualReturnPct = Math.max(4, Math.min(20, params.annualReturnPct || 8));
     const unrealizedGainPct = Math.max(5, Math.min(80, params.unrealizedGainPct || 35));
 
-    // 1. Regular vs. Direct Commission Bleed
+    // 1. Regular vs. Direct Fee Gap (~0.85%/yr + lost compounding over horizon)
     const annualFeeDragInr = params.isRegularPlan
         ? Math.round(corpus * (REGULAR_VS_DIRECT_DRAG_PCT / 100))
         : 0;
@@ -118,28 +116,22 @@ export function computeProDossierSnapshot(params: ProDossierInputParams): ProDos
         horizonFeeDragInr = Math.max(0, Math.round(directTotal - regularTotal));
     }
 
-    // 2. Section 112A Tax-Harvesting Alpha (₹1.25L/FY @ 13.0% effective LTCG)
+    // 2. Section 198 (formerly 112A) Annual Exemption Headroom (₹1.25L/yr @ 12.5% + 4% cess = ₹16,250/yr max)
     const gainShare = unrealizedGainPct / 100;
     const annualRealizedBase = monthlyWithdrawal > 0
         ? monthlyWithdrawal * 12 * gainShare
         : corpus * 0.08;
-    const harvestableBasePerYear = Math.min(
-        SECTION_112A_EXEMPTION_INR,
-        Math.max(annualRealizedBase, Math.min(corpus * gainShare, SECTION_112A_EXEMPTION_INR))
+    const harvestableBasePerYearInr = Math.min(
+        SECTION_198_EXEMPTION_INR,
+        Math.max(annualRealizedBase, Math.min(corpus * gainShare, SECTION_198_EXEMPTION_INR))
     );
-    const annualTaxSavedInr = Math.round(harvestableBasePerYear * EFFECTIVE_LTCG_RATE);
+    const annualTaxSavedInr = Math.round(harvestableBasePerYearInr * EFFECTIVE_LTCG_RATE);
     const horizonTaxSavedInr = Math.round(annualTaxSavedInr * years);
 
-    // 3. 36-Month Crash Buffer Rule (Bucket-1 Liquid/Arbitrage)
+    // 3. 36-Month Cash Cushion (Safe Liquid/Arbitrage Reserve)
     const bucket1CashNeededInr = Math.round(monthlyWithdrawal * 36);
     const bucket1SharePct = corpus > 0
         ? Math.min(100, Math.round((bucket1CashNeededInr / corpus) * 1000) / 10)
-        : 0;
-
-    // 4. Total Net Longevity Lift % (strictly relative, safe for sharing)
-    const totalAlphaInr = horizonFeeDragInr + horizonTaxSavedInr;
-    const netLongevityLiftPct = corpus > 0
-        ? Math.round((totalAlphaInr / corpus) * 1000) / 10
         : 0;
 
     return {
@@ -151,35 +143,24 @@ export function computeProDossierSnapshot(params: ProDossierInputParams): ProDos
         unrealizedGainPct,
         annualFeeDragInr,
         horizonFeeDragInr,
+        harvestableBasePerYearInr,
         annualTaxSavedInr,
         horizonTaxSavedInr,
         bucket1CashNeededInr,
         bucket1SharePct,
-        netLongevityLiftPct,
         corpusBucket: getCorpusBucket(corpus),
     };
 }
 
 export function buildAnonymizedShareText(snapshot: ProDossierSnapshot, shareUrl: string): string {
     const feeLine = snapshot.isRegularPlan
-        ? `avoiding extra Regular fund charges (~0.85%/yr) + `
-        : `keeping lower-fee Direct funds + `;
+        ? `switching from Regular to Direct funds avoids ~0.85%/yr in extra fund fees`
+        : `keeping lower-fee Direct funds avoids ~0.85%/yr in extra fund fees`;
 
-    return `Checked my ${snapshot.years}-yr retirement withdrawal plan on sipswpcalculator.com: ${feeLine}using the yearly tax-free profit limit (₹1.25L/yr, 12.5% tax above ₹1.25L) adds ~+${snapshot.netLongevityLiftPct.toFixed(1)}% indicative plan efficiency (3-year cash cushion: ${snapshot.bucket1SharePct.toFixed(1)}% safe cash for bad market years). Indicative check without uploading files: ${shareUrl}`;
-}
+    const formattedAnnualTax = `₹${snapshot.annualTaxSavedInr.toLocaleString('en-IN')}`;
+    const taxLine = snapshot.harvestableBasePerYearInr >= SECTION_198_EXEMPTION_INR
+        ? `using the ₹1.25 Lakh/yr tax-free profit limit saves up to ${formattedAnnualTax}/yr in tax`
+        : `using the ₹1.25 Lakh/yr tax-free profit limit saves ~${formattedAnnualTax}/yr in tax`;
 
-export function detectPotentialPii(note: string): string | null {
-    const trimmed = note.trim();
-    if (!trimmed) return null;
-
-    if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(trimmed)) {
-        return 'Looks like an email address — please remove personal contact info (100% zero-PII feedback).';
-    }
-    if (/(?:\+?\d[\d\s-]{8,14}\d)/.test(trimmed)) {
-        return 'Looks like a phone number — please remove personal contact numbers before submitting.';
-    }
-    if (/\b[A-Z]{5}[0-9]{4}[A-Z]\b/i.test(trimmed)) {
-        return 'Looks like a PAN identifier — please keep feedback completely anonymous.';
-    }
-    return null;
+    return `Checked my ${snapshot.years}-yr retirement withdrawal plan on sipswpcalculator.com: ${feeLine}, ${taxLine}, and a 3-year cash cushion sets aside ${snapshot.bucket1SharePct.toFixed(1)}% of my corpus in safe cash for bad market years. Check yours without uploading files: ${shareUrl}`;
 }

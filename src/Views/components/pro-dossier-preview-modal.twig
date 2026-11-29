@@ -1,4 +1,4 @@
-<!-- Zero-Upload CAS X-Ray & Pro-Dossier Validation Modal -->
+<!-- Zero-Upload Portfolio Fee & Tax Checkup Modal -->
 <dialog id="pro-dossier-preview-modal"
     role="dialog" aria-modal="true"
     class="fixed inset-0 m-auto z-modal rounded-3xl border border-slate-200 bg-white/98 backdrop:bg-slate-900/40 backdrop:backdrop-blur-sm shadow-modal text-slate-800 overflow-hidden max-w-2xl w-full max-h-[92vh]"
@@ -24,13 +24,13 @@
                         </span>
                     </div>
                     <p class="text-caption text-slate-500 font-medium mt-0.5">
-                        Indicative planning for extra fund fees, yearly tax-free profit savings (12.5% above ₹1.25L), and a 3-year cash cushion.
+                        Compare Regular vs Direct fund fees, yearly ₹1.25L tax-free profit savings, and a 3-year cash cushion.
                     </p>
                 </div>
             </div>
             <button type="button" id="close-pro-dossier-modal-btn" onclick="document.getElementById('pro-dossier-preview-modal')?.close()"
                 class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer shrink-0"
-                aria-label="Close Pro Dossier Preview Modal">
+                aria-label="Close Fee Checkup Modal">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -41,10 +41,10 @@
     <!-- Scrollable Modal Body -->
     <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto custom-scrollbar flex-1 text-left">
 
-        <!-- 1. Data Source & Assumption Controls -->
+        <!-- Data Source & Assumption Controls -->
         <div class="p-3 sm:p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/85 space-y-2.5 shadow-flat">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-micro font-extrabold uppercase tracking-wider text-slate-500">1. Pick a Plan to Check (Nothing Uploaded)</span>
+                <span class="text-micro font-extrabold uppercase tracking-wider text-slate-500">Pick a Plan to Check (Nothing Uploaded)</span>
                 <span id="dossier-active-summary" class="text-caption font-financial-mono font-bold text-slate-700 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200/80">
                     Live SWP Plan
                 </span>
@@ -86,13 +86,13 @@
                     </div>
                 </div>
 
-                <!-- Built-up Profit Share -->
+                <!-- Profit Share -->
                 <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white border border-slate-200/80">
                     <div>
-                        <div class="text-caption font-bold text-slate-800">Built-Up Profit %</div>
-                        <div class="text-micro text-slate-500">Gain sitting inside your fund</div>
+                        <div class="text-caption font-bold text-slate-800">Profit %</div>
+                        <div class="text-micro text-slate-500">Share of fund value that is gain</div>
                     </div>
-                    <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 text-micro font-bold" role="group" aria-label="Unrealized Gain Percentage">
+                    <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 text-micro font-bold" role="group" aria-label="Profit Percentage">
                         <button type="button" class="dossier-gain-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer" data-gain-pct="15" aria-pressed="false">15%</button>
                         <button type="button" class="dossier-gain-btn px-2 py-1 rounded-md bg-white text-emerald-800 shadow-flat cursor-pointer" data-gain-pct="35" aria-pressed="true">35%</button>
                         <button type="button" class="dossier-gain-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer" data-gain-pct="55" aria-pressed="false">55%</button>
@@ -101,33 +101,33 @@
             </div>
         </div>
 
-        <!-- 2. Deterministic Diagnostic Output Strip (Free Live Preview) -->
+        <!-- Live Calculation Output Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200/90 shadow-flat">
-                <div class="text-micro font-extrabold uppercase tracking-wider text-amber-900">Extra Fund Fees You Pay</div>
+                <div id="dossier-fee-drag-title" class="text-micro font-extrabold uppercase tracking-wider text-amber-900">Extra Fund Fees (20 Yrs)</div>
                 <div id="dossier-fee-drag-val" class="text-ui-sm sm:text-body font-black font-financial-mono text-slate-900 mt-0.5">₹ --</div>
-                <p id="dossier-fee-drag-sub" class="text-micro text-amber-950/80 mt-0.5 leading-snug">Money lost to higher fund charges...</p>
+                <p id="dossier-fee-drag-sub" class="text-micro text-amber-950/80 mt-0.5 leading-snug">Total 20-year cost of ~0.85%/yr Regular fee (including lost compounding)</p>
             </div>
 
             <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 shadow-flat">
                 <div class="text-micro font-extrabold uppercase tracking-wider text-emerald-900">Tax You Can Save Each Year</div>
                 <div id="dossier-tax-alpha-val" class="text-ui-sm sm:text-body font-black font-financial-mono text-emerald-900 mt-0.5">₹ --</div>
-                <p id="dossier-tax-alpha-sub" class="text-micro text-emerald-950/80 mt-0.5 leading-snug">Yearly Tax-Free Profit Limit (₹1.25L/yr), 12.5% + 4% cess above</p>
+                <p id="dossier-tax-alpha-sub" class="text-micro text-emerald-950/80 mt-0.5 leading-snug">Max ₹16,250/yr saved at 12.5% + 4% cess on ₹1.25 Lakh annual tax-free gains</p>
             </div>
 
             <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200/90 shadow-flat">
                 <div class="text-micro font-extrabold uppercase tracking-wider text-indigo-900">3-Year Cash Cushion</div>
-                <div id="dossier-buffer-val" class="text-ui-sm sm:text-body font-black font-financial-mono text-indigo-950 mt-0.5">-- Months</div>
-                <p id="dossier-buffer-sub" class="text-micro text-indigo-950/80 mt-0.5 leading-snug">Safe cash for bad market years</p>
+                <div id="dossier-buffer-val" class="text-ui-sm sm:text-body font-black font-financial-mono text-indigo-950 mt-0.5">₹ --</div>
+                <p id="dossier-buffer-sub" class="text-micro text-indigo-950/80 mt-0.5 leading-snug">36 months of withdrawals kept safe for bad market years</p>
             </div>
         </div>
 
-        <!-- 3. Privacy-Safe Anonymized Share Card Pod -->
+        <!-- Privacy-Safe Anonymized Share Card -->
         <div class="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/30 border border-emerald-200/90 space-y-2 shadow-flat">
             <div class="flex items-center justify-between gap-2">
                 <div>
                     <h4 class="text-ui-xs font-extrabold text-slate-900">Share Summary Without Rupee Amounts</h4>
-                    <p class="text-micro text-slate-500">Shares percentage savings only—your corpus and withdrawal amounts stay private.</p>
+                    <p class="text-micro text-slate-500">Shares general fee rates and tax limits only—your corpus and withdrawal amounts stay private.</p>
                 </div>
                 <span class="px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200 text-micro font-bold shrink-0">Zero ₹ Amounts</span>
             </div>
@@ -137,25 +137,21 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="dossier-native-share-btn"
-                    class="flex-1 min-w-[120px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer">
-                    Share Summary
-                </button>
                 <button type="button" id="dossier-whatsapp-share-btn"
-                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 font-extrabold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer">
-                    WhatsApp
+                    class="flex-1 min-w-[140px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer">
+                    Share on WhatsApp
                 </button>
                 <button type="button" id="dossier-copy-share-btn"
-                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer">
+                    class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer">
                     Copy Text
                 </button>
             </div>
             <div id="dossier-share-feedback" class="hidden text-micro font-bold text-emerald-800" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- Statutory & Indicative Modeling Disclosure -->
+        <!-- Statutory & General Calculation Modeling Disclosure -->
         <p class="text-micro text-slate-500 leading-relaxed px-1">
-            <strong class="font-bold text-slate-700">Indicative Planning Only:</strong> Estimates illustrative 12.5% long-term capital gains tax (+ 4% cess) above the ₹1.25 lakh yearly exemption limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), and an illustrative ~0.85%/yr Regular-vs-Direct fund fee gap. Educational projection only—not personalized tax or investment advice.
+            <strong class="font-bold text-slate-700">General Calculation Modeling Only:</strong> Illustrates 12.5% long-term equity capital gains tax (+ 4% cess, up to ₹16,250/yr saved on ₹1.25 Lakh annual tax-free gains) under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), and an illustrative ~0.85%/yr Regular-vs-Direct fund fee gap. Educational modeling only—not personal tax or investment advice.
         </p>
     </div>
 </dialog>

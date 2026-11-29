@@ -5,6 +5,7 @@ import {
     PRO_DOSSIER_SAMPLES,
     ProDossierInputParams,
     ProDossierSnapshot,
+    SECTION_198_EXEMPTION_INR,
     SampleProfileKey,
     ShareChannel,
     buildAnonymizedShareText,
@@ -87,7 +88,7 @@ export class ProDossierPreviewController {
             this.recalculateAndRender();
         });
 
-        // Unrealized Gain % chips
+        // Profit % chips
         document.querySelectorAll<HTMLButtonElement>('.dossier-gain-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const val = parseInt(btn.dataset.gainPct || '35', 10);
@@ -100,9 +101,6 @@ export class ProDossierPreviewController {
         });
 
         // Privacy-Safe Share buttons
-        this.dom.getElement('dossier-native-share-btn')?.addEventListener('click', () => {
-            void this.handleShare('native_share');
-        });
         this.dom.getElement('dossier-whatsapp-share-btn')?.addEventListener('click', () => {
             void this.handleShare('whatsapp');
         });
@@ -193,30 +191,38 @@ export class ProDossierPreviewController {
             summaryEl.textContent = params.label;
         }
 
+        const feeTitleEl = this.dom.getElement('dossier-fee-drag-title');
         const feeValEl = this.dom.getElement('dossier-fee-drag-val');
         const feeSubEl = this.dom.getElement('dossier-fee-drag-sub');
+        if (feeTitleEl) {
+            feeTitleEl.textContent = `Extra Fund Fees (${snapshot.years} Yrs)`;
+        }
         if (feeValEl && feeSubEl) {
             if (snapshot.isRegularPlan) {
                 feeValEl.textContent = `-${this.formatter.formatDynamic(snapshot.horizonFeeDragInr)}`;
-                feeSubEl.textContent = `Money lost to higher fund charges (~${this.formatter.formatDynamic(snapshot.annualFeeDragInr)}/yr over ${snapshot.years} yrs)`;
+                feeSubEl.textContent = `Total ${snapshot.years}-year cost of ~0.85%/yr Regular fee (including lost compounding)`;
             } else {
                 feeValEl.textContent = '₹0 Extra Fees';
-                feeSubEl.textContent = 'Direct funds save ~0.85%/yr in higher fund charges';
+                feeSubEl.textContent = `Direct funds avoid ~0.85%/yr Regular charges over ${snapshot.years} yrs`;
             }
         }
 
         const taxValEl = this.dom.getElement('dossier-tax-alpha-val');
         const taxSubEl = this.dom.getElement('dossier-tax-alpha-sub');
         if (taxValEl && taxSubEl) {
-            taxValEl.textContent = `+${this.formatter.formatDynamic(snapshot.horizonTaxSavedInr)}`;
-            taxSubEl.textContent = `~${this.formatter.formatDynamic(snapshot.annualTaxSavedInr)}/yr indicative (12.5% + 4% cess above ₹1.25L/yr limit)`;
+            taxValEl.textContent = `${this.formatter.format(snapshot.annualTaxSavedInr)}/yr`;
+            if (snapshot.harvestableBasePerYearInr >= SECTION_198_EXEMPTION_INR) {
+                taxSubEl.textContent = 'Max tax saved at 12.5% + 4% cess on ₹1.25 Lakh annual tax-free gains';
+            } else {
+                taxSubEl.textContent = `Saved at 12.5% + 4% cess on ${this.formatter.format(snapshot.harvestableBasePerYearInr)} annual tax-free gains (max ₹16,250/yr on ₹1.25 Lakh)`;
+            }
         }
 
         const bufValEl = this.dom.getElement('dossier-buffer-val');
         const bufSubEl = this.dom.getElement('dossier-buffer-sub');
         if (bufValEl && bufSubEl) {
             bufValEl.textContent = `${this.formatter.formatDynamic(snapshot.bucket1CashNeededInr)}`;
-            bufSubEl.textContent = `Safe cash for bad market years (${snapshot.bucket1SharePct.toFixed(1)}% of corpus)`;
+            bufSubEl.textContent = `36 months of withdrawals (${snapshot.bucket1SharePct.toFixed(1)}% of corpus) kept safe for bad market years`;
         }
 
         const shareTextEl = this.dom.getElement('dossier-share-preview-text');
@@ -235,20 +241,6 @@ export class ProDossierPreviewController {
             window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener');
             this.showShareFeedback(feedbackEl, '✓ Opened WhatsApp share with anonymized summary.');
             return;
-        }
-
-        if (channel === 'native_share' && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-            try {
-                await navigator.share({
-                    title: 'Portfolio Fee & Yearly Tax Savings Checkup',
-                    text: shareText,
-                    url: shareUrl,
-                });
-                this.showShareFeedback(feedbackEl, '✓ Shared anonymized summary!');
-                return;
-            } catch {
-                // Fall back to clipboard copy if user dismissed or Web Share unsupported
-            }
         }
 
         try {
