@@ -307,7 +307,7 @@ final class MobileErgonomicDeckTest extends TestCase
     {
         $taxModalTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/tax-waterfall-modal.twig');
         $this->assertStringContainsString('id="tax-statutory-steps-disclosure"', $taxModalTwig);
-        $this->assertStringContainsString('Statutory Deductions (Steps 2–4)', $taxModalTwig);
+        $this->assertStringContainsString('How Tax Is Calculated (Steps 2–4)', $taxModalTwig);
         $this->assertStringContainsString('id="tax-modal-taxable-gains"', $taxModalTwig);
         $this->assertStringContainsString('id="tax-modal-tax-amount"', $taxModalTwig);
     }

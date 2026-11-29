@@ -1,4 +1,4 @@
-<!-- 2026 Section 112A Interactive Tax Waterfall Modal -->
+<!-- Equity Capital Gains Tax Breakdown Modal -->
 <dialog id="tax-waterfall-modal"
     class="rounded-3xl border border-slate-200 bg-white/98 backdrop:bg-slate-900/40 backdrop:backdrop-blur-sm shadow-modal text-slate-800 overflow-hidden"
     aria-labelledby="tax-waterfall-title">
@@ -14,8 +14,8 @@
                     </svg>
                 </span>
                 <div>
-                    <h3 id="tax-waterfall-title" class="text-sm sm:text-base font-extrabold text-slate-900">2026 Capital Gains Tax Waterfall</h3>
-                    <p class="text-caption text-slate-500 font-medium">Section 112A Equity Mutual Fund Tax Arithmetic</p>
+                    <h3 id="tax-waterfall-title" class="text-sm sm:text-base font-extrabold text-slate-900">Your Capital Gains Tax Breakdown</h3>
+                    <p class="text-caption text-slate-500 font-medium">How long-term mutual fund profit is taxed after the ₹1.25L yearly tax-free limit</p>
                 </div>
             </div>
             <button type="button" id="close-tax-waterfall-btn" onclick="document.getElementById('tax-waterfall-modal')?.close()" class="text-slate-400 hover:text-slate-700 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer" aria-label="Close Modal">
@@ -54,8 +54,8 @@
         <details id="tax-statutory-steps-disclosure" class="group/tax rounded-2xl border border-slate-200/90 bg-slate-50/60 overflow-hidden transition-all shadow-flat">
             <summary class="flex items-center justify-between p-3.5 cursor-pointer select-none font-bold text-slate-800 hover:text-slate-900 transition-colors">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs sm:text-sm font-extrabold text-slate-800">Statutory Deductions (Steps 2–4)</span>
-                    <span class="text-micro font-financial-mono font-bold text-tax-emphasis bg-tax-surface border border-tax-border px-1.5 py-0.5 rounded-md">12.5% LTCG</span>
+                    <span class="text-xs sm:text-sm font-extrabold text-slate-800">How Tax Is Calculated (Steps 2–4)</span>
+                    <span class="text-micro font-financial-mono font-bold text-tax-emphasis bg-tax-surface border border-tax-border px-1.5 py-0.5 rounded-md">12.5% Tax Rate</span>
                 </div>
                 <div class="flex items-center gap-1 text-caption font-bold text-emerald-700">
                     <span class="group-open/tax:hidden">Inspect ↓</span>
@@ -66,8 +66,8 @@
                 <!-- Step 2 -->
                 <div class="flex items-center justify-between p-3 rounded-xl bg-growth-surface border border-growth-border shadow-flat">
                     <div>
-                        <div class="font-bold text-growth-emphasis">2. Less: Statutory Annual Exemption</div>
-                        <div class="text-caption text-growth-emphasis">Section 112A tax-free threshold</div>
+                        <div class="font-bold text-growth-emphasis">2. Yearly Tax-Free Profit Limit</div>
+                        <div class="text-caption text-growth-emphasis">First ₹1,25,000 profit each year is tax-free</div>
                     </div>
                     <div class="font-extrabold text-growth-emphasis font-financial-mono">- ₹1,25,000</div>
                 </div>
@@ -76,7 +76,7 @@
                 <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80 shadow-flat">
                     <div>
                         <div class="font-bold text-slate-800">3. Net Taxable Capital Gains</div>
-                        <div class="text-caption text-slate-500">Gains exceeding the ₹1.25L exemption</div>
+                        <div class="text-caption text-slate-500">Profit above the ₹1.25L yearly tax-free limit</div>
                     </div>
                     <div id="tax-modal-taxable-gains" class="font-extrabold text-slate-900 font-financial-mono">₹ --</div>
                 </div>
@@ -84,8 +84,8 @@
                 <!-- Step 4 -->
                 <div class="flex items-center justify-between p-3 rounded-xl bg-payout-surface border border-payout-border shadow-flat">
                     <div>
-                        <div class="font-bold text-payout-emphasis">4. Statutory Tax Payable @ 12.5%</div>
-                        <div class="text-caption text-payout">Section 112A equity mutual fund rate (12.5%)</div>
+                        <div class="font-bold text-payout-emphasis">4. Estimated Tax @ 12.5%</div>
+                        <div class="text-caption text-payout">Long-term equity mutual fund tax rate (12.5%)</div>
                     </div>
                     <div id="tax-modal-tax-amount" class="font-extrabold text-payout font-financial-mono">- ₹ --</div>
                 </div>
@@ -95,30 +95,29 @@
         <!-- Step 5 -->
         <div class="flex items-center justify-between p-4 rounded-2xl bg-tax-surface border border-tax-border shadow-flat">
             <div>
-                <div class="font-extrabold text-tax-emphasis text-xs sm:text-sm">5. Net Take-Home Compounded Wealth</div>
-                <div class="text-caption text-tax">Final post-tax maturity corpus in your bank</div>
+                <div class="font-extrabold text-tax-emphasis text-xs sm:text-sm">5. Net Take-Home Wealth</div>
+                <div class="text-caption text-tax">Estimated amount left after tax</div>
             </div>
             <div id="tax-modal-net-corpus" class="font-black text-tax-emphasis text-sm sm:text-base font-financial-mono">₹ --</div>
         </div>
 
-        <!-- Section 112A Tax-Harvesting Strategy Alpha -->
+        <!-- Yearly Tax-Free Profit Strategy -->
         <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 space-y-2 shadow-flat">
             <div class="flex items-center justify-between">
                 <span class="text-ui-xs font-extrabold text-growth-emphasis flex items-center gap-1.5">
-                    <span>💡</span>
-                    <span>Annual Tax-Harvesting Alpha</span>
+                    <span>Save Tax Every Year</span>
                 </span>
                 <span id="tax-modal-harvest-savings" class="text-ui-xs font-black font-financial-mono text-growth-emphasis">Save ₹ --</span>
             </div>
             <p class="text-caption text-emerald-950 leading-relaxed">
-                By systematically booking and reinvesting up to ₹1,25,000 in capital gains each financial year, your cost basis resets tax-free, cutting cumulative statutory tax to <strong id="tax-modal-harvest-effective" class="font-financial-mono text-growth-emphasis">₹ --</strong> at maturity.
+                By booking and reinvesting up to ₹1,25,000 in profit each financial year, your purchase price resets tax-free—cutting total estimated tax to <strong id="tax-modal-harvest-effective" class="font-financial-mono text-growth-emphasis">₹ --</strong> at the end.
             </p>
         </div>
     </div>
 
     <!-- Statutory Reference Footer -->
     <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 text-caption text-slate-500 flex items-center justify-between shrink-0">
-        <span>Finance (No. 2) Act, 2024 Reference</span>
+        <span>Section 198, Income-tax Act, 2025 (formerly Section 112A)</span>
         <button type="button" id="close-tax-waterfall-footer-btn" onclick="document.getElementById('tax-waterfall-modal')?.close()" class="font-bold text-growth hover:text-growth-emphasis cursor-pointer">Done</button>
     </div>
 </dialog>

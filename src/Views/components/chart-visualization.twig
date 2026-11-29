@@ -213,7 +213,7 @@
                     </div>
                     <span id="subtitle-corpus" class="text-emerald-800 truncate font-bold">{{ initial_kpis and initial_kpis.is_dual_mode ? ('+' ~ initial_kpis.lifetime_gains_compact ~ ' Lifetime Gains') : '' }}</span>
                     <div id="post-tax-statutory-pill" class="hidden text-micro font-bold text-slate-900 bg-white border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">
-                        §112A Net
+                        After Tax
                     </div>
                 </div>
             </div>
@@ -389,14 +389,14 @@
                 </button>
 
                 {% if calculator_type|default('combo') in ['swp', 'combo', 'all'] %}
-                <!-- Direct Portfolio & Fee Checkup Trigger (Always Visible Near Results) -->
+                <!-- Direct Fee & Tax Check Trigger (Single Results-Area Entry Point) -->
                 <button type="button" id="chart-pro-dossier-btn"
                     class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] sm:min-h-0 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-caption font-extrabold shadow-flat transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
                     title="Check extra fund fees, yearly tax savings, and 3-year cash cushion">
                     <svg class="w-3.5 h-3.5 text-amber-100 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
-                    <span>Portfolio &amp; Fee Checkup</span>
+                    <span>Fee &amp; Tax Check</span>
                 </button>
                 {% endif %}
 
@@ -429,7 +429,18 @@
                         <span>Share</span>
                     </button>
 
-                    <!-- Compact Secondary Actions Menu (CSV · Snapshot · §112A Tax · Embed · Reset) -->
+                    {% if supports_tax_waterfall(calculator_type|default('all')) %}
+                    <button type="button" id="open-tax-waterfall-btn"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-violet-50 text-slate-700 hover:text-violet-900 border border-slate-200/90 text-caption font-bold shadow-flat transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                        title="View capital gains tax breakdown and yearly ₹1.25L tax-free limit">
+                        <svg class="w-3.5 h-3.5 text-tax-emphasis shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+                        </svg>
+                        <span>Tax Breakdown</span>
+                    </button>
+                    {% endif %}
+
+                    <!-- Compact Secondary Actions Menu (CSV · Compare · Embed · Reset) -->
                     <details id="chart-more-menu" class="relative group">
                         <summary class="list-none inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200/90 text-caption font-bold shadow-flat transition-all cursor-pointer select-none"
                             aria-label="More chart actions">
@@ -455,26 +466,6 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
                                 </svg>
                                 <span>Snapshot Compare</span>
-                            </button>
-                            {% endif %}
-
-                            {% if supports_tax_waterfall(calculator_type|default('all')) %}
-                            <button type="button" id="open-tax-waterfall-btn"
-                                class="w-full px-2.5 py-1.5 rounded-xl text-left text-ui-xs font-semibold text-slate-700 hover:bg-violet-50 hover:text-violet-900 transition-colors flex items-center gap-2 cursor-pointer">
-                                <svg class="w-3.5 h-3.5 text-tax-emphasis shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
-                                </svg>
-                                <span>§112A Tax Waterfall</span>
-                            </button>
-                            {% endif %}
-
-                            {% if calculator_type|default('combo') in ['swp', 'combo', 'all'] %}
-                            <button type="button" id="menu-pro-dossier-btn"
-                                class="w-full px-2.5 py-1.5 rounded-xl text-left text-ui-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-900 transition-colors flex items-center gap-2 cursor-pointer">
-                                <svg class="w-3.5 h-3.5 text-amber-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                </svg>
-                                <span>Portfolio &amp; Fee Checkup</span>
                             </button>
                             {% endif %}
 
@@ -630,32 +621,6 @@
             </div>
         </footer>
     </div>
-
-    {% if calculator_type|default('combo') in ['swp', 'combo', 'all'] %}
-    <!-- Zero-Upload Portfolio & Fee Checkup Trigger (Results Area) -->
-    <div id="pro-dossier-trigger-card" class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-white via-amber-50/50 to-emerald-50/40 border border-amber-300/75 shadow-flat flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-start gap-2.5 min-w-0">
-            <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-amber-100 text-amber-900 border border-amber-300/80 shrink-0 shadow-flat mt-0.5">
-                <svg class="w-4 h-4 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                </svg>
-            </span>
-            <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="text-ui-xs font-extrabold text-slate-900">Want to check extra fees &amp; yearly tax savings?</span>
-                    <span class="text-micro font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">No File Upload Needed</span>
-                </div>
-                <p class="text-caption text-slate-600 mt-0.5 leading-relaxed">
-                    See money lost to higher fund charges, the ₹1.25L/yr tax-free profit limit (12.5% above ₹1.25L), &amp; a 3-year cash cushion.
-                </p>
-            </div>
-        </div>
-        <button type="button" id="open-pro-dossier-btn"
-            class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap">
-            Portfolio &amp; Fee Checkup →
-        </button>
-    </div>
-    {% endif %}
 
     <!-- Milestones Section -->
     <div id="milestones-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>

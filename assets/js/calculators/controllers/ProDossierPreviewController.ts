@@ -3,32 +3,14 @@ import { CurrencyFormatter } from '../CurrencyHelper.ts';
 import { ModalScrollLockHelper } from '../helpers/ModalScrollLockHelper.ts';
 import {
     PRO_DOSSIER_SAMPLES,
-    CapabilityKey,
-    PlanAssumption,
     ProDossierInputParams,
     ProDossierSnapshot,
     SampleProfileKey,
     ShareChannel,
     buildAnonymizedShareText,
     computeProDossierSnapshot,
-    detectPotentialPii,
 } from '../helpers/ProDossierMath.ts';
 import type { InvestmentInputs, YearResult } from '../../types';
-
-const VOTES_STORAGE_KEY = 'sipswp_demand_votes_v1';
-
-interface DemandBeaconPayload {
-    event_type: 'modal_opened' | 'sample_selected' | 'capability_vote' | 'share_clicked' | 'feedback_submitted';
-    capability_key?: CapabilityKey | 'none';
-    sample_profile?: SampleProfileKey;
-    share_channel?: ShareChannel | 'none';
-    calc_mode: string;
-    landing_path: string;
-    corpus_bucket: string;
-    plan_assumption: PlanAssumption;
-    device_type: 'mobile' | 'desktop' | 'tablet';
-    feedback_note?: string;
-}
 
 export class ProDossierPreviewController {
     private dom: DOMAdapter;
@@ -40,8 +22,6 @@ export class ProDossierPreviewController {
     private isRegularPlan: boolean = true;
     private unrealizedGainPct: number = 35;
     private lastSnapshot: ProDossierSnapshot | null = null;
-    private lastSelectedCapability: CapabilityKey | 'none' = 'none';
-    private votedCapabilities: Set<string> = new Set();
     private cleanupFocusTrap: (() => void) | null = null;
 
     constructor(
@@ -54,7 +34,6 @@ export class ProDossierPreviewController {
         this.formatter = formatter;
         this.getInputs = getInputs;
         this.getLatestResults = getLatestResults;
-        this.loadSavedVotes();
     }
 
     init(): void {
@@ -63,10 +42,7 @@ export class ProDossierPreviewController {
 
         const triggerIds = [
             'chart-pro-dossier-btn',
-            'open-pro-dossier-btn',
-            'menu-pro-dossier-btn',
             'mobile-pro-dossier-btn',
-            'open-home-pro-dossier-btn',
         ];
 
         triggerIds.forEach((id) => {
@@ -94,10 +70,6 @@ export class ProDossierPreviewController {
                 }
                 this.syncControlStates();
                 this.recalculateAndRender();
-                this.sendSignal({
-                    event_type: 'sample_selected',
-                    sample_profile: key,
-                });
             });
         });
 
@@ -127,32 +99,6 @@ export class ProDossierPreviewController {
             });
         });
 
-        // Capability Vote buttons
-        document.querySelectorAll<HTMLButtonElement>('.dossier-vote-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const cap = btn.dataset.capability as CapabilityKey | undefined;
-                if (!cap) return;
-                this.handleCapabilityVote(cap);
-            });
-        });
-
-        // Optional non-PII feedback note
-        const noteInput = this.dom.getElement<HTMLTextAreaElement>('dossier-feedback-note');
-        const piiWarningEl = this.dom.getElement('dossier-pii-warning');
-        noteInput?.addEventListener('input', () => {
-            if (!piiWarningEl) return;
-            const warning = detectPotentialPii(noteInput.value);
-            if (warning) {
-                piiWarningEl.textContent = warning;
-                piiWarningEl.classList.remove('hidden');
-            } else {
-                piiWarningEl.classList.add('hidden');
-            }
-        });
-
-        const submitNoteBtn = this.dom.getElement<HTMLButtonElement>('dossier-submit-note-btn');
-        submitNoteBtn?.addEventListener('click', () => this.handleFeedbackSubmit());
-
         // Privacy-Safe Share buttons
         this.dom.getElement('dossier-native-share-btn')?.addEventListener('click', () => {
             void this.handleShare('native_share');
@@ -172,7 +118,6 @@ export class ProDossierPreviewController {
         });
 
         this.syncControlStates();
-        this.syncVoteButtonStates();
     }
 
     public openModal(triggerEl?: HTMLElement | null): void {
@@ -180,7 +125,6 @@ export class ProDossierPreviewController {
         if (!modal) return;
 
         this.syncControlStates();
-        this.syncVoteButtonStates();
         this.recalculateAndRender();
 
         ModalScrollLockHelper.lock(triggerEl);
@@ -188,11 +132,6 @@ export class ProDossierPreviewController {
             modal.showModal();
         }
         this.cleanupFocusTrap = ModalScrollLockHelper.bindFocusTrap(modal);
-
-        this.sendSignal({
-            event_type: 'modal_opened',
-            sample_profile: this.activeSample,
-        });
     }
 
     private resolveActiveParams(): ProDossierInputParams {
@@ -286,74 +225,11 @@ export class ProDossierPreviewController {
         }
     }
 
-    private handleCapabilityVote(capability: CapabilityKey): void {
-        this.lastSelectedCapability = capability;
-        const alreadyVoted = this.votedCapabilities.has(capability);
-        if (!alreadyVoted) {
-            this.votedCapabilities.add(capability);
-            this.saveVotes();
-            this.sendSignal({
-                event_type: 'capability_vote',
-                capability_key: capability,
-                sample_profile: this.activeSample,
-            });
-        }
-
-        this.syncVoteButtonStates();
-        const statusEl = this.dom.getElement('dossier-vote-status');
-        if (statusEl) {
-            statusEl.textContent = alreadyVoted
-                ? '✓ Already recorded for this browser — thank you for validating!'
-                : '✓ Vote recorded (100% anonymous). This helps prioritize what we build next!';
-            statusEl.classList.remove('hidden');
-        }
-    }
-
-    private handleFeedbackSubmit(): void {
-        const noteInput = this.dom.getElement<HTMLTextAreaElement>('dossier-feedback-note');
-        const piiWarningEl = this.dom.getElement('dossier-pii-warning');
-        const statusEl = this.dom.getElement('dossier-vote-status');
-        if (!noteInput) return;
-
-        const raw = noteInput.value.trim();
-        if (!raw) return;
-
-        const piiIssue = detectPotentialPii(raw);
-        if (piiIssue) {
-            if (piiWarningEl) {
-                piiWarningEl.textContent = piiIssue;
-                piiWarningEl.classList.remove('hidden');
-            }
-            return;
-        }
-
-        this.sendSignal({
-            event_type: 'feedback_submitted',
-            capability_key: this.lastSelectedCapability,
-            sample_profile: this.activeSample,
-            feedback_note: raw.slice(0, 240),
-        });
-
-        noteInput.value = '';
-        if (piiWarningEl) piiWarningEl.classList.add('hidden');
-        if (statusEl) {
-            statusEl.textContent = '✓ Anonymous feedback note logged. Zero personal info was transmitted.';
-            statusEl.classList.remove('hidden');
-        }
-    }
-
     private async handleShare(channel: ShareChannel): Promise<void> {
         const snapshot = this.lastSnapshot ?? computeProDossierSnapshot(this.resolveActiveParams());
         const shareUrl = this.buildShareLink();
         const shareText = buildAnonymizedShareText(snapshot, shareUrl);
         const feedbackEl = this.dom.getElement('dossier-share-feedback');
-
-        this.sendSignal({
-            event_type: 'share_clicked',
-            share_channel: channel,
-            capability_key: this.lastSelectedCapability,
-            sample_profile: this.activeSample,
-        });
 
         if (channel === 'whatsapp') {
             window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener');
@@ -368,7 +244,7 @@ export class ProDossierPreviewController {
                     text: shareText,
                     url: shareUrl,
                 });
-                this.showShareFeedback(feedbackEl, '✓ Shared anonymized insight!');
+                this.showShareFeedback(feedbackEl, '✓ Shared anonymized summary!');
                 return;
             } catch {
                 // Fall back to clipboard copy if user dismissed or Web Share unsupported
@@ -378,7 +254,7 @@ export class ProDossierPreviewController {
         try {
             if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(shareText);
-                this.showShareFeedback(feedbackEl, '✓ Privacy-safe insight copied to clipboard!');
+                this.showShareFeedback(feedbackEl, '✓ Privacy-safe summary copied to clipboard!');
             }
         } catch {
             this.showShareFeedback(feedbackEl, 'Select the text box above to copy your anonymized summary.');
@@ -435,86 +311,5 @@ export class ProDossierPreviewController {
                 ? 'dossier-gain-btn px-2 py-1 rounded-md bg-white text-emerald-800 shadow-flat cursor-pointer'
                 : 'dossier-gain-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer';
         });
-    }
-
-    private syncVoteButtonStates(): void {
-        document.querySelectorAll<HTMLButtonElement>('.dossier-vote-btn').forEach((btn) => {
-            const cap = btn.dataset.capability || '';
-            const voted = this.votedCapabilities.has(cap);
-            const pill = btn.querySelector<HTMLElement>('.dossier-vote-pill');
-            btn.classList.toggle('border-emerald-500', voted);
-            btn.classList.toggle('bg-emerald-50/60', voted);
-            if (pill) {
-                pill.textContent = voted ? '✓ Voted' : 'Vote';
-                pill.className = voted
-                    ? 'dossier-vote-pill text-micro font-extrabold px-2 py-0.5 rounded-full bg-emerald-600 text-white border border-emerald-600'
-                    : 'dossier-vote-pill text-micro font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200';
-            }
-        });
-    }
-
-    private loadSavedVotes(): void {
-        try {
-            if (typeof localStorage === 'undefined') return;
-            const raw = localStorage.getItem(VOTES_STORAGE_KEY);
-            if (!raw) return;
-            const parsed: unknown = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-                parsed.forEach((v) => {
-                    if (typeof v === 'string') this.votedCapabilities.add(v);
-                });
-            }
-        } catch {
-            // Safe ignore
-        }
-    }
-
-    private saveVotes(): void {
-        try {
-            if (typeof localStorage === 'undefined') return;
-            localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(Array.from(this.votedCapabilities)));
-        } catch {
-            // Safe ignore
-        }
-    }
-
-    private sendSignal(partial: Partial<DemandBeaconPayload> & Pick<DemandBeaconPayload, 'event_type'>): void {
-        try {
-            const appEl = this.dom.getElement('calculator-app') || document.querySelector<HTMLElement>('[data-js="calculator-app"]');
-            const calcMode = appEl?.dataset?.mode || 'swp';
-            const landingPath = typeof window !== 'undefined' ? window.location.pathname : '/';
-            const width = typeof window !== 'undefined' ? window.innerWidth : 1280;
-            const deviceType: 'mobile' | 'desktop' | 'tablet' = width < 768 ? 'mobile' : (width < 1024 ? 'tablet' : 'desktop');
-
-            const bodyPayload: DemandBeaconPayload = {
-                event_type: partial.event_type,
-                capability_key: partial.capability_key ?? 'none',
-                sample_profile: partial.sample_profile ?? this.activeSample,
-                share_channel: partial.share_channel ?? 'none',
-                calc_mode: calcMode,
-                landing_path: landingPath,
-                corpus_bucket: this.lastSnapshot?.corpusBucket ?? 'unknown',
-                plan_assumption: this.isRegularPlan ? 'regular' : 'direct',
-                device_type: deviceType,
-                feedback_note: partial.feedback_note,
-            };
-
-            const json = JSON.stringify(bodyPayload);
-            if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-                const blob = new Blob([json], { type: 'application/json' });
-                if (navigator.sendBeacon('/log_demand_signal', blob)) {
-                    return;
-                }
-            }
-
-            fetch('/log_demand_signal', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: json,
-                keepalive: true,
-            }).catch(() => {});
-        } catch {
-            // Never disrupt user interaction on telemetry failure
-        }
     }
 }
