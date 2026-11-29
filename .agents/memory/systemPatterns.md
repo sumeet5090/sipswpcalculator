@@ -115,6 +115,7 @@ This file codifies core invariant patterns to ensure Antigravity and developers 
 - **Table & Excel Multi-Mode Schema (`ModeTableSchema`):** `assets/js/calculators/constants/ModeTableSchema.ts` centralizes desktop/mobile headers, mobile card labels, multiplier denominators, interest polarity styles, and 10-column Excel sheet metadata across core and all 12 specialized modes.
 - **Theme Token SSoT & Zero-Blue Discipline:** `assets/js/calculators/constants/ThemeTokens.ts` imports `content/theme_tokens.json` with `with { type: 'json' }` (compatible across `tsc`, Vite 8, and Node 24 ESM `--experimental-strip-types`), guarded by `ThemeTokenParityTest.php` and zero-blue `DesignTokenAuditTest.php`.
 - **Canonical CLI Migrator & Ephemeral Test Ports:** `bin/migrate` is the sole database migration CLI entrypoint (executed in `.github/workflows/deploy.yml`). `IntegrationTestCase::findAvailablePort()` dynamically binds an ephemeral loopback port (`tcp://127.0.0.1:0`) per integration test class.
+- **Zero-PII Demand Telemetry (`DemandSignalPayload` & `ProDossierMath.ts`):** Validation signals sent to `POST /log_demand_signal` store only whitelisted enums, coarse `corpus_bucket` ranges (never raw ₹ amounts), and `feedback_note` text scrubbed both client-side (`detectPotentialPii`) and server-side (`DemandSignalPayload::sanitizeFeedbackNote` for emails, phones, and PANs), while `InsightRepository` and `TelemetryPruningService` guard `demand_signals` existence for backward-compatible isolated test fixtures.
 
 ---
 

@@ -206,6 +206,16 @@ class CoreServiceProvider implements ServiceProviderInterface
             );
         });
 
+        $container->singleton('middleware.ratelimit.demand', function (Container $c) {
+            return new \Core\Middleware\RateLimitMiddleware(
+                $c->get(\Services\RateLimiter::class),
+                $c->get(ConfigService::class),
+                'log_demand',
+                'sipswp_demand_limits',
+                'Rate limit exceeded'
+            );
+        });
+
         $container->singleton('middleware.ratelimit.admin_auth', function (Container $c) {
             return new \Core\Middleware\RateLimitMiddleware(
                 $c->get(\Services\RateLimiter::class),

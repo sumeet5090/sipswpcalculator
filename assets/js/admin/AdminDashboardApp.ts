@@ -22,6 +22,10 @@ interface AdminChartData {
     durationData: number[];
     ambitionLabels: string[];
     ambitionData: number[];
+    demandCapabilityLabels?: string[];
+    demandCapabilityData?: number[];
+    demandShareLabels?: string[];
+    demandShareData?: number[];
 }
 
 export class AdminDashboardApp {
@@ -334,6 +338,33 @@ export class AdminDashboardApp {
                         label: 'Calculations',
                         data: data.ambitionData || [],
                         backgroundColor: '#0f766e', // Teal 700
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: commonPlugins,
+                    scales: {
+                        x: { beginAtZero: true, grid: { color: 'rgba(226, 232, 240, 0.8)' } },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // 10. Pro-Dossier Capability Votes Bar Chart
+        const demandCapEl = document.getElementById('demandCapabilityChart') as HTMLCanvasElement | null;
+        if (demandCapEl) {
+            new Chart(demandCapEl, {
+                type: 'bar',
+                data: {
+                    labels: data.demandCapabilityLabels || [],
+                    datasets: [{
+                        label: 'Capability Votes',
+                        data: data.demandCapabilityData || [],
+                        backgroundColor: '#d97706', // Amber 600
                         borderRadius: 6
                     }]
                 },

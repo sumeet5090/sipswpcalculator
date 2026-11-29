@@ -47,6 +47,9 @@ class AdminDashboardPresenter
         $referrerDist = $stats['referrerDist'] ?? [];
         $studioTabDist = $stats['studioTabDist'] ?? [];
         $strategyStarterDist = $stats['strategyStarterDist'] ?? [];
+        $demandCapDist = $stats['demandCapabilityDist'] ?? [];
+        $demandShareDist = $stats['demandShareChannelDist'] ?? [];
+        $demandRecentNotes = $stats['demandRecentNotes'] ?? [];
 
         $formatLabel = static function (string $val): string {
             return ucwords(str_replace(['_', '-'], ' ', $val));
@@ -66,6 +69,11 @@ class AdminDashboardPresenter
             'avgIterations'       => number_format((float) ($stats['avgIterations'] ?? 1.0), 1),
             'avgScrollDepth'      => number_format((float) ($stats['avgScrollDepth'] ?? 0), 1),
             'avgDwellTime'        => (int) round((float) ($stats['avgDwellTime'] ?? 0)),
+            'demandModalOpens'    => (int) ($stats['demandModalOpens'] ?? 0),
+            'demandVotesTotal'    => (int) ($stats['demandVotesTotal'] ?? 0),
+            'demandSharesTotal'   => (int) ($stats['demandSharesTotal'] ?? 0),
+            'demandShareRate'     => number_format((float) ($stats['demandShareRate'] ?? 0), 1),
+            'demandRecentNotes'   => is_array($demandRecentNotes) ? $demandRecentNotes : [],
 
             // Chart.js JSON Payloads
             'volumeLabels'       => $this->encodeJson(array_column($dailyVolume, 'day')),
@@ -100,6 +108,10 @@ class AdminDashboardPresenter
 
             'calcTypeLabels'        => $this->encodeJson(array_column($stats['calcTypeBreakdown'] ?? [], 'calc_type')),
             'calcTypeData'          => $this->encodeJson(array_map('intval', array_column($stats['calcTypeBreakdown'] ?? [], 'cnt'))),
+            'demandCapabilityLabels' => $this->encodeJson(array_map($formatLabel, array_column($demandCapDist, 'capability_key'))),
+            'demandCapabilityData'   => $this->encodeJson(array_map('intval', array_column($demandCapDist, 'cnt'))),
+            'demandShareLabels'      => $this->encodeJson(array_map($formatLabel, array_column($demandShareDist, 'share_channel'))),
+            'demandShareData'        => $this->encodeJson(array_map('intval', array_column($demandShareDist, 'cnt'))),
 
             // Structured Chart Payload for Data Island
             'chartPayload' => [
@@ -125,6 +137,10 @@ class AdminDashboardPresenter
                 'studioTabData'         => array_map('intval', array_column($studioTabDist, 'cnt')),
                 'strategyStarterLabels' => array_map($formatLabel, array_column($strategyStarterDist, 'preset')),
                 'strategyStarterData'   => array_map('intval', array_column($strategyStarterDist, 'cnt')),
+                'demandCapabilityLabels' => array_map($formatLabel, array_column($demandCapDist, 'capability_key')),
+                'demandCapabilityData'   => array_map('intval', array_column($demandCapDist, 'cnt')),
+                'demandShareLabels'      => array_map($formatLabel, array_column($demandShareDist, 'share_channel')),
+                'demandShareData'        => array_map('intval', array_column($demandShareDist, 'cnt')),
             ],
         ];
     }

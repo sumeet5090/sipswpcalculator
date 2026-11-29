@@ -1,0 +1,256 @@
+<!-- Zero-Upload CAS X-Ray & Pro-Dossier Validation Modal -->
+<dialog id="pro-dossier-preview-modal"
+    role="dialog" aria-modal="true"
+    class="fixed inset-0 m-auto z-modal rounded-3xl border border-slate-200 bg-white/98 backdrop:bg-slate-900/40 backdrop:backdrop-blur-sm shadow-modal text-slate-800 overflow-hidden max-w-2xl w-full max-h-[92vh]"
+    aria-labelledby="pro-dossier-modal-title">
+
+    <!-- Modal Header (Drag handle for mobile bottom-sheet feel) -->
+    <div class="modal-drag-handle px-5 sm:px-6 pt-3 pb-4 border-b border-slate-100 bg-slate-50/90 shrink-0 select-none">
+        <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-2 sm:hidden" aria-hidden="true"></div>
+        <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-left min-w-0">
+                <span class="flex items-center justify-center w-9 h-9 rounded-2xl bg-amber-100/90 text-amber-900 border border-amber-300/80 shadow-flat shrink-0">
+                    <svg class="w-4 h-4 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                </span>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <h3 id="pro-dossier-modal-title" class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900 tracking-tight">
+                            Portfolio X-Ray &amp; Pro Dossier Preview
+                        </h3>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-micro font-extrabold">
+                            Zero-Upload Browser Preview
+                        </span>
+                    </div>
+                    <p class="text-caption text-slate-500 font-medium mt-0.5">
+                        Test fee bleed, §112A tax-harvest alpha, and 3-bucket crash safety without uploading any PDF.
+                    </p>
+                </div>
+            </div>
+            <button type="button" id="close-pro-dossier-modal-btn" onclick="document.getElementById('pro-dossier-preview-modal')?.close()"
+                class="text-slate-400 hover:text-slate-700 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer shrink-0"
+                aria-label="Close Pro Dossier Preview Modal">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scrollable Modal Body -->
+    <div class="p-5 sm:p-6 space-y-5 overflow-y-auto custom-scrollbar flex-1 text-left">
+
+        <!-- 1. Data Source & Assumption Controls -->
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 border border-slate-200/85 space-y-3 shadow-flat">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-micro font-extrabold uppercase tracking-wider text-slate-500">1. Choose Portfolio Source (Zero Upload)</span>
+                <span id="dossier-active-summary" class="text-caption font-financial-mono font-bold text-slate-700 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200/80">
+                    Live SWP Plan
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Portfolio Source Presets">
+                <button type="button" class="dossier-sample-btn px-2.5 py-2 rounded-xl text-left border-2 border-emerald-600 bg-white text-slate-900 shadow-flat transition-all cursor-pointer"
+                    data-sample-profile="live" aria-pressed="true">
+                    <span class="text-ui-xs font-extrabold block">My Live Plan</span>
+                    <span class="text-micro text-slate-500 block">Active sliders</span>
+                </button>
+                <button type="button" class="dossier-sample-btn px-2.5 py-2 rounded-xl text-left border border-slate-200/90 bg-white/80 hover:bg-white text-slate-700 transition-all cursor-pointer"
+                    data-sample-profile="pre_retiree_regular" aria-pressed="false">
+                    <span class="text-ui-xs font-bold block">₹75L Regular MF</span>
+                    <span class="text-micro text-slate-500 block">Pre-retiree sample</span>
+                </button>
+                <button type="button" class="dossier-sample-btn px-2.5 py-2 rounded-xl text-left border border-slate-200/90 bg-white/80 hover:bg-white text-slate-700 transition-all cursor-pointer"
+                    data-sample-profile="ltcg_harvester" aria-pressed="false">
+                    <span class="text-ui-xs font-bold block">₹50L Harvester</span>
+                    <span class="text-micro text-slate-500 block">High LTCG sample</span>
+                </button>
+                <button type="button" class="dossier-sample-btn px-2.5 py-2 rounded-xl text-left border border-slate-200/90 bg-white/80 hover:bg-white text-slate-700 transition-all cursor-pointer"
+                    data-sample-profile="nri_rnor_swp" aria-pressed="false">
+                    <span class="text-ui-xs font-bold block">₹2 Cr NRI SWP</span>
+                    <span class="text-micro text-slate-500 block">Return-to-India</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <!-- Plan Type Assumption -->
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80">
+                    <div>
+                        <div class="text-caption font-bold text-slate-800">Current Fund Plan</div>
+                        <div class="text-micro text-slate-500">Models ~0.85% Regular trail gap</div>
+                    </div>
+                    <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 text-micro font-bold" role="group" aria-label="Fund Plan Type">
+                        <button type="button" id="dossier-plan-regular" class="px-2 py-1 rounded-md bg-white text-amber-900 shadow-flat cursor-pointer" aria-pressed="true">Regular</button>
+                        <button type="button" id="dossier-plan-direct" class="px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer" aria-pressed="false">Direct</button>
+                    </div>
+                </div>
+
+                <!-- Unrealized Gain Share -->
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200/80">
+                    <div>
+                        <div class="text-caption font-bold text-slate-800">Unrealized Gain %</div>
+                        <div class="text-micro text-slate-500">Embedded profit in corpus</div>
+                    </div>
+                    <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 text-micro font-bold" role="group" aria-label="Unrealized Gain Percentage">
+                        <button type="button" class="dossier-gain-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer" data-gain-pct="15" aria-pressed="false">15%</button>
+                        <button type="button" class="dossier-gain-btn px-2 py-1 rounded-md bg-white text-emerald-800 shadow-flat cursor-pointer" data-gain-pct="35" aria-pressed="true">35%</button>
+                        <button type="button" class="dossier-gain-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer" data-gain-pct="55" aria-pressed="false">55%</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Deterministic Diagnostic Output Strip (Free Live Preview) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/90 shadow-flat">
+                <div class="text-micro font-extrabold uppercase tracking-wider text-amber-900">Fee &amp; Commission Drag</div>
+                <div id="dossier-fee-drag-val" class="text-ui-sm sm:text-body font-black font-financial-mono text-slate-900 mt-1">₹ --</div>
+                <p id="dossier-fee-drag-sub" class="text-micro text-amber-950/80 mt-0.5 leading-snug">Calculating Regular vs. Direct gap...</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 shadow-flat">
+                <div class="text-micro font-extrabold uppercase tracking-wider text-emerald-900">§112A Harvest Alpha</div>
+                <div id="dossier-tax-alpha-val" class="text-ui-sm sm:text-body font-black font-financial-mono text-emerald-900 mt-1">₹ --</div>
+                <p id="dossier-tax-alpha-sub" class="text-micro text-emerald-950/80 mt-0.5 leading-snug">Annual ₹1.25L tax-free reset value</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/90 shadow-flat">
+                <div class="text-micro font-extrabold uppercase tracking-wider text-indigo-900">36-Mo Crash Shield</div>
+                <div id="dossier-buffer-val" class="text-ui-sm sm:text-body font-black font-financial-mono text-indigo-950 mt-1">-- Months</div>
+                <p id="dossier-buffer-sub" class="text-micro text-indigo-950/80 mt-0.5 leading-snug">Cash/Debt buffer vs. SWP drawdown</p>
+            </div>
+        </div>
+
+        <!-- 3. Gated Pro-Dossier Blurred Preview + Zero-PII Capability Voting -->
+        <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-3.5 shadow-flat">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h4 class="text-ui-xs sm:text-ui-sm font-extrabold text-slate-900">
+                        2. What Should We Build Next in the Pro Dossier?
+                    </h4>
+                    <p class="text-micro text-slate-500 mt-0.5">
+                        Vote 1-click below (100% anonymous, zero account or email needed). Core calculators remain free forever.
+                    </p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300/80 text-micro font-extrabold">
+                    Prototype Preview
+                </span>
+            </div>
+
+            <!-- Blurred Deliverable Preview Strip -->
+            <div class="relative rounded-2xl bg-white border border-slate-200/90 p-3 overflow-hidden">
+                <div class="grid grid-cols-3 gap-2 text-micro font-financial-mono text-slate-500 blur-[2px] select-none pointer-events-none" aria-hidden="true">
+                    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-800">FIFO Lot #14</div>
+                        <div>Units: 1,420.5 • &gt;12M</div>
+                        <div class="text-emerald-700 font-bold">Switch ₹1.24L Free</div>
+                    </div>
+                    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-800">Regular→Direct</div>
+                        <div>ARN Trail: 1.08% p.a.</div>
+                        <div class="text-amber-700 font-bold">Reclaim +₹14.2L</div>
+                    </div>
+                    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-800">Bucket-1 Cash</div>
+                        <div>36-Mo Liquid Shield</div>
+                        <div class="text-indigo-700 font-bold">Safe Thru 2046</div>
+                    </div>
+                </div>
+                <div class="mt-2 flex items-center justify-between text-caption text-slate-600 border-t border-slate-100 pt-2">
+                    <span class="font-semibold">Included in full CAS X-Ray &amp; CA-ready `.xlsx` pack</span>
+                    <span class="font-bold text-emerald-800">Zero-upload browser engine</span>
+                </div>
+            </div>
+
+            <!-- 4 Capability Vote Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Request Pro Capability">
+                <button type="button" class="dossier-vote-btn p-3 rounded-2xl bg-white hover:bg-emerald-50/70 border border-slate-200/90 hover:border-emerald-500 text-left transition-all shadow-flat cursor-pointer group"
+                    data-capability="cas_xray">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-ui-xs font-extrabold text-slate-900 group-hover:text-emerald-900">Zero-Upload CAS PDF X-Ray</span>
+                        <span class="dossier-vote-pill text-micro font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Vote</span>
+                    </div>
+                    <p class="text-micro text-slate-500 mt-1">Parse CAMS/KFintech CAS locally to find Regular fee drag &amp; true XIRR.</p>
+                </button>
+
+                <button type="button" class="dossier-vote-btn p-3 rounded-2xl bg-white hover:bg-emerald-50/70 border border-slate-200/90 hover:border-emerald-500 text-left transition-all shadow-flat cursor-pointer group"
+                    data-capability="itr_harvest_excel">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-ui-xs font-extrabold text-slate-900 group-hover:text-emerald-900">CA-Ready §112A Tax Excel Pack</span>
+                        <span class="dossier-vote-pill text-micro font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Vote</span>
+                    </div>
+                    <p class="text-micro text-slate-500 mt-1">Exact FIFO capital gains &amp; March 31 ₹1.25L tax-free harvest sheet.</p>
+                </button>
+
+                <button type="button" class="dossier-vote-btn p-3 rounded-2xl bg-white hover:bg-amber-50/70 border border-slate-200/90 hover:border-amber-500 text-left transition-all shadow-flat cursor-pointer group"
+                    data-capability="swp_3bucket_dossier">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-ui-xs font-extrabold text-slate-900 group-hover:text-amber-900">3-Bucket SWP Crash Dossier</span>
+                        <span class="dossier-vote-pill text-micro font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Vote</span>
+                    </div>
+                    <p class="text-micro text-slate-500 mt-1">Inflation-proof Cash + Bond + Equity drawdown schedule for retirees.</p>
+                </button>
+
+                <button type="button" class="dossier-vote-btn p-3 rounded-2xl bg-white hover:bg-indigo-50/70 border border-slate-200/90 hover:border-indigo-500 text-left transition-all shadow-flat cursor-pointer group"
+                    data-capability="fee_only_ria">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-ui-xs font-extrabold text-slate-900 group-hover:text-indigo-900">Vetted SEBI Fee-Only RIA Audit</span>
+                        <span class="dossier-vote-pill text-micro font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Vote</span>
+                    </div>
+                    <p class="text-micro text-slate-500 mt-1">Zero-commission 1-on-1 retirement check for ₹50L+ &amp; NRI portfolios.</p>
+                </button>
+            </div>
+
+            <div id="dossier-vote-status" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-caption font-bold text-emerald-900" role="status" aria-live="polite"></div>
+
+            <!-- Optional Zero-PII Feedback Note -->
+            <div class="space-y-1.5 pt-1">
+                <label for="dossier-feedback-note" class="block text-caption font-bold text-slate-700">
+                    Optional: What specific CAS or SWP detail do you need? <span class="font-normal text-slate-500">(Zero PII — do not enter email, phone, or PAN)</span>
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <textarea id="dossier-feedback-note" rows="2" maxlength="240"
+                        placeholder="e.g., Show exact switch dates for Regular-to-Direct without exit load..."
+                        class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-flat"></textarea>
+                    <button type="button" id="dossier-submit-note-btn"
+                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer shrink-0 self-end sm:self-stretch">
+                        Send Note
+                    </button>
+                </div>
+                <p id="dossier-pii-warning" class="hidden text-micro font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg"></p>
+            </div>
+        </div>
+
+        <!-- 4. Privacy-Safe Anonymized Share Card Pod -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/30 border border-emerald-200/90 space-y-3 shadow-flat">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h4 class="text-ui-xs font-extrabold text-slate-900">3. Share Privacy-Safe Insight (Zero ₹ Amounts)</h4>
+                    <p class="text-micro text-slate-500">Shares percentage fee drag &amp; tax-alpha efficiency without revealing your corpus.</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200 text-micro font-bold">Safe for WhatsApp</span>
+            </div>
+
+            <div id="dossier-share-preview-text" class="p-3 rounded-xl bg-white border border-slate-200/90 text-caption text-slate-700 font-medium leading-relaxed select-all">
+                --
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="dossier-native-share-btn"
+                    class="flex-1 min-w-[120px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer">
+                    Share Insight
+                </button>
+                <button type="button" id="dossier-whatsapp-share-btn"
+                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 font-extrabold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer">
+                    WhatsApp
+                </button>
+                <button type="button" id="dossier-copy-share-btn"
+                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat transition-all active:scale-95 cursor-pointer">
+                    Copy Text
+                </button>
+            </div>
+            <div id="dossier-share-feedback" class="hidden text-micro font-bold text-emerald-800" role="status" aria-live="polite"></div>
+        </div>
+    </div>
+</dialog>

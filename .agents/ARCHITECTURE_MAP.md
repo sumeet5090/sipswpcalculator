@@ -51,6 +51,7 @@ This document is the authoritative coordinate map and architectural cheat-sheet 
 | **3-Mode Segmented Selector** | `components/calculator-form.twig` | `controllers/TabController.ts` | Instant toggle between Dual (SIP + SWP), SIP Only, and SWP Only with automatic phase staging and zero reload |
 | **Strategy Starter & Guided Wizard** | `strategy-starter.twig` | `controllers/StrategyBlueprintController.ts`<br/>`controllers/WealthQuizController.ts` | 1-click popular goal presets (₹1 Cr, FIRE, Education, Senior SWP) and modal 3-step wealth questionnaire |
 | **Embed Calculator Modal** | `embed-modal.twig` | Frontend `<dialog>` / `copyEmbedCodeBtn` | 1-click responsive iframe generator for external financial bloggers and advisors with attribution backlink |
+| **Pro-Dossier & CAS X-Ray Preview** | `pro-dossier-preview-modal.twig`<br/>`chart-visualization.twig` (SWP trigger)<br/>`calculator-form.twig` (Home bridge) | `subsystems/EngagementSubsystem.ts`<br/>`controllers/ProDossierPreviewController.ts`<br/>`helpers/ProDossierMath.ts` | Zero-upload CAS X-Ray & Pro-Dossier preview (Regular vs. Direct fee bleed, §112A tax alpha, 36-mo crash buffer), 1-click zero-PII capability voting, and privacy-safe anonymized share card |
 
 ---
 
@@ -68,6 +69,7 @@ This document is the authoritative coordinate map and architectural cheat-sheet 
 | Component | Route / Path | Action / Class | Database / Storage Layer | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | **Live Telemetry API** | `POST /log_insight` | `Controllers\LogInsightApiAction` | `Core\AnonymizedInsightLogger`<br/>`Core\InsightRepository`<br/>`database/insights.sqlite` | Privacy-safe calculation telemetry logging without PII |
+| **Demand Validation API** | `POST /log_demand_signal` | `Controllers\LogDemandSignalApiAction` | `Core\AnonymizedDemandLogger`<br/>`Core\DemandSignalPayload`<br/>`demand_signals` SQLite table | Zero-PII Pro-Dossier capability voting, share channel tracking, and regex-scrubbed feedback notes |
 | **Admin Dashboard** | `GET /admin_insights`<br/>`POST /admin_insights` | `Controllers\ShowAdminDashboardAction`<br/>`Controllers\ProcessAdminLoginAction`<br/>`Controllers\ProcessAdminLogoutAction` | `src/Views/admin/dashboard.twig`<br/>`Core\AdminDashboardPresenter`<br/>`Core\AdminAuthService` | Operational telemetry dashboard with session auth & rate-limiting |
 | **Database Migrations** | CLI (`php bin/migrate`) / `.github/workflows/deploy.yml` | `Core\DatabaseMigrator` | `database/migrations/` | Canonical SQLite schema initialization & migrations |
 | **IndexNow Submission CLI** | `bin/indexnow` | Standalone CLI | `ade10b6f29714f90b6e4666dc36468b3.txt`<br/>`url.txt` | Submits published/updated site URLs to IndexNow (Bing/Yandex) |
