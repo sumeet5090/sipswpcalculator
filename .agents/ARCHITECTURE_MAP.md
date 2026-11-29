@@ -28,6 +28,7 @@ Authoritative route, subsystem, and file-location index for `sipswpcalculator`.
 | `/epf-calculator` | `Controllers\RenderGuideAction` | `calculators/calculator-guide.twig`<br/>`forms/epf-fields.twig` | `Core\Strategies\EpfStrategy`<br/>`drivers/EpfDriver.ts` | `engines/EpfEngine.ts`<br/>`Core\Math\EpfEngine.php` | `epf_*` |
 | `/ltcg-tax-calculator` | `Controllers\RenderGuideAction` | `calculators/calculator-guide.twig`<br/>`forms/tax-harvest-fields.twig` | `Core\Strategies\TaxHarvestStrategy`<br/>`drivers/TaxHarvestDriver.ts` | `engines/TaxHarvestEngine.ts`<br/>`Core\Math\TaxHarvestEngine.php` | `tax_*` |
 | `/income-tax-calculator` | `Controllers\RenderGuideAction` | `calculators/calculator-guide.twig`<br/>`forms/income-tax-fields.twig` | `Core\Strategies\IncomeTaxStrategy`<br/>`drivers/IncomeTaxDriver.ts` | `engines/IncomeTaxEngine.ts`<br/>`Core\Math\IncomeTaxEngine.php` | `it_*` |
+| `/portfolio-checkup` | `Controllers\RenderPortfolioCheckupAction` | `pages/portfolio-checkup.twig`<br/>`layouts/base.twig` | `controllers/PortfolioCheckupController.ts`<br/>`controllers/CheckupExcelExporter.ts` | `engines/CasParserEngine.ts`<br/>`engines/XirrEngine.ts`<br/>`engines/TaxHarvestLotEngine.ts`<br/>`engines/ThreeBucketEngine.ts` | Browser-only state (`sipswp_checkup_seed_v1`) |
 | `/embed/{slug}` | `Controllers\RenderEmbedAction` | `calculators/embed.twig` | `CalculatorApp.ts` | `MathEngine.ts` | Embedded config |
 
 ---
@@ -51,7 +52,7 @@ Authoritative route, subsystem, and file-location index for `sipswpcalculator`.
 | **3-Mode Segmented Selector** | `components/calculator-form.twig` | `controllers/TabController.ts` | Instant toggle between Dual (SIP + SWP), SIP Only, and SWP Only with automatic phase staging and zero reload |
 | **Strategy Starter & Guided Wizard** | `strategy-starter.twig` | `controllers/StrategyBlueprintController.ts`<br/>`controllers/WealthQuizController.ts` | 1-click popular goal presets (₹1 Cr, FIRE, Education, Senior SWP) and modal 3-step wealth questionnaire |
 | **Embed Calculator Modal** | `embed-modal.twig` | Frontend `<dialog>` / `copyEmbedCodeBtn` | 1-click responsive iframe generator for external financial bloggers and advisors with attribution backlink |
-| **Fee & Tax Check (Pro-Dossier)** | `pro-dossier-preview-modal.twig`<br/>`chart-visualization.twig`<br/>`layouts/base.twig` | `subsystems/EngagementSubsystem.ts`<br/>`controllers/ProDossierPreviewController.ts`<br/>`helpers/ProDossierMath.ts` | Zero-upload Regular vs. Direct fee gap, yearly LTCG tax-free profit headroom (Section 198, Income-tax Act, 2025), 3-year cash cushion, and privacy-safe share summary |
+| **Fee & Tax Check (Portfolio Checkup)** | `pro-dossier-preview-modal.twig`<br/>`pages/portfolio-checkup.twig`<br/>`chart-visualization.twig`<br/>`layouts/base.twig` | `subsystems/EngagementSubsystem.ts`<br/>`controllers/ProDossierPreviewController.ts`<br/>`controllers/PortfolioCheckupController.ts`<br/>`controllers/CheckupExcelExporter.ts` | Free 4-tool browser checkup: private CAMS/KFintech CAS PDF parser (`pdfjs-dist`), Oldest-Shares-First ₹1.25L Tax Excel `.xlsx` pack, 3-Year Crash Cushion simulator, and SEBI Fee-Only Advisor readiness/vetting scorecard |
 
 ---
 

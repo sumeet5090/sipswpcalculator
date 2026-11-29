@@ -1,0 +1,650 @@
+import { CurrencyFormatter } from '../CurrencyHelper.ts';
+import { CasParserEngine, type CsvHoldingRow } from '../engines/CasParserEngine.ts';
+import type { AssetCategory, ParsedFundScheme, PlanKind, PortfolioFeeSummary } from '../engines/CheckupTypes.ts';
+import { TaxHarvestLotEngine, type TaxHarvestPlanResult } from '../engines/TaxHarvestLotEngine.ts';
+import { ThreeBucketEngine, type CrashScenario, type ThreeBucketPlanResult } from '../engines/ThreeBucketEngine.ts';
+import { XirrEngine } from '../engines/XirrEngine.ts';
+import { CheckupExcelExporter } from './CheckupExcelExporter.ts';
+
+type CheckupTab = 'cas' | 'tax' | 'buckets' | 'advisor';
+
+interface CalculatorSeedState {
+    corpus?: number;
+    monthlyWithdrawal?: number;
+    years?: number;
+    inflationPct?: number;
+    isRegularPlan?: boolean;
+    unrealizedGainPct?: number;
+}
+
+const CHECKUP_SEED_STORAGE_KEY = 'sipswp_checkup_seed_v1';
+
+/**
+ * Interactive controller for the dedicated /portfolio-checkup workspace page.
+ * Runs all 4 free tools (Private CAS PDF X-Ray, Tax Excel Pack, 3-Year Crash Safety Plan,
+ * and Vetted SEBI Fee-Only Advisor Check) 100% locally inside the user's browser.
+ */
+export class PortfolioCheckupController {
+    private formatter = new CurrencyFormatter('en-IN', 'INR', '₹');
+    private schemes: ParsedFundScheme[] = [];
+    private includeTwoFySplit: boolean = false;
+    private includeCess: boolean = true;
+    private crashScenario: CrashScenario = 'year1_crash';
+
+    private summary!: PortfolioFeeSummary;
+    private taxPlan!: TaxHarvestPlanResult;
+    private threeBucket!: ThreeBucketPlanResult;
+
+    private lastPdfBuffer: ArrayBuffer | null = null;
+    private advisorCheckedSignals: Set<string> = new Set();
+
+    init(): void {
+        const root = document.getElementById('portfolio-checkup-app');
+        if (!root) return;
+
+        this.loadInitialPortfolio();
+        this.bindTabs();
+        this.bindCasUploadAndEntry();
+        this.bindTaxControls();
+        this.bindThreeBucketControls();
+        this.bindAdvisorChecklist();
+        this.recomputeAllAndRender();
+
+        const hash = window.location.hash.replace('#', '');
+        const queryTab = new URLSearchParams(window.location.search).get('tab');
+        const initialTab = (queryTab || hash) as CheckupTab;
+        if (initialTab === 'cas' || initialTab === 'tax' || initialTab === 'buckets' || initialTab === 'advisor') {
+            this.switchTab(initialTab);
+        }
+    }
+
+    private loadInitialPortfolio(): void {
+        try {
+            const rawSeed = sessionStorage.getItem(CHECKUP_SEED_STORAGE_KEY);
+            if (rawSeed) {
+                const parsed = JSON.parse(rawSeed) as CalculatorSeedState;
+                if (parsed.corpus && parsed.corpus > 50000) {
+                    const gainShare = Math.max(0.1, Math.min(0.75, (parsed.unrealizedGainPct ?? 35) / 100));
+                    const totalCorpus = Math.round(parsed.corpus);
+                    const totalCost = Math.round(totalCorpus * (1 - gainShare));
+                    const equityShare = 0.72;
+                    const debtShare = 0.28;
+                    const eqDate = new Date(Date.now() - 780 * 86400000).toISOString().slice(0, 10);
+                    const debtDate = new Date(Date.now() - 410 * 86400000).toISOString().slice(0, 10);
+
+                    const plan: PlanKind = parsed.isRegularPlan === false ? 'direct' : 'regular';
+                    this.schemes = CasParserEngine.fromManualRows([
+                        {
+                            fundName: `Your Planned Equity Fund (${plan === 'regular' ? 'Regular' : 'Direct'} Plan)`,
+                            plan,
+                            category: 'equity',
+                            investedCost: Math.round(totalCost * equityShare),
+                            currentValue: Math.round(totalCorpus * equityShare),
+                            purchaseDate: eqDate,
+                        },
+                        {
+                            fundName: 'Debt / Arbitrage Cushion Fund - Direct Growth',
+                            plan: 'direct',
+                            category: 'debt',
+                            investedCost: Math.round(totalCost * debtShare),
+                            currentValue: Math.round(totalCorpus * debtShare),
+                            purchaseDate: debtDate,
+                        },
+                    ]);
+
+                    this.seedBucketInputs(
+                        totalCorpus,
+                        parsed.monthlyWithdrawal || Math.round((totalCorpus * 0.065) / 12),
+                        parsed.years || 20,
+                        parsed.inflationPct ?? 6
+                    );
+                    this.setStatusBanner('Loaded your active calculator plan privately in browser.', 'success');
+                    return;
+                }
+            }
+        } catch {
+            // Fall through to default sample
+        }
+
+        this.schemes = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
+        this.seedBucketInputs(7500000, 48750, 20, 6);
+    }
+
+    private seedBucketInputs(corpus: number, monthly: number, years: number, inflation: number): void {
+        const setVal = (id: string, val: number) => {
+            const el = document.getElementById(id) as HTMLInputElement | null;
+            if (el) el.value = String(Math.round(val));
+        };
+        setVal('bucket-corpus-input', corpus);
+        setVal('bucket-withdrawal-input', monthly);
+        setVal('bucket-years-input', years);
+        setVal('bucket-inflation-input', inflation);
+    }
+
+    private bindTabs(): void {
+        document.querySelectorAll<HTMLButtonElement>('[data-checkup-tab]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.checkupTab as CheckupTab | undefined;
+                if (tab) this.switchTab(tab);
+            });
+        });
+    }
+
+    private switchTab(tab: CheckupTab): void {
+        document.querySelectorAll<HTMLButtonElement>('[data-checkup-tab]').forEach((btn) => {
+            const isActive = btn.dataset.checkupTab === tab;
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            btn.className = isActive
+                ? 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all'
+                : 'px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all';
+        });
+
+        (['cas', 'tax', 'buckets', 'advisor'] as CheckupTab[]).forEach((panelKey) => {
+            const panel = document.getElementById(`checkup-panel-${panelKey}`);
+            if (panel) {
+                panel.classList.toggle('hidden', panelKey !== tab);
+            }
+        });
+    }
+
+    private bindCasUploadAndEntry(): void {
+        const fileInput = document.getElementById('cas-pdf-file-input') as HTMLInputElement | null;
+        const dropZone = document.getElementById('cas-drop-zone');
+        const passwordForm = document.getElementById('cas-password-row');
+        const passwordInput = document.getElementById('cas-pdf-password') as HTMLInputElement | null;
+        const unlockBtn = document.getElementById('cas-unlock-pdf-btn');
+
+        const handlePdfFile = async (file: File) => {
+            if (!file.name.toLowerCase().endsWith('.pdf') && !file.name.toLowerCase().endsWith('.csv')) {
+                this.setStatusBanner('Please select a CAMS / KFintech PDF statement or a .csv holdings export.', 'error');
+                return;
+            }
+            if (file.name.toLowerCase().endsWith('.csv')) {
+                const text = await file.text();
+                const parsedCsv = CasParserEngine.parseCsvHoldings(text);
+                if (parsedCsv.length === 0) {
+                    this.setStatusBanner('Could not find valid fund rows in CSV. Expected columns: Fund Name, Plan, Category, Invested, Current Value.', 'error');
+                    return;
+                }
+                this.schemes = parsedCsv;
+                this.syncBucketCorpusFromPortfolio();
+                this.recomputeAllAndRender();
+                this.setStatusBanner(`Loaded ${parsedCsv.length} funds from CSV locally in browser.`, 'success');
+                return;
+            }
+
+            const buffer = await file.arrayBuffer();
+            this.lastPdfBuffer = buffer;
+            await this.tryParsePdf(buffer, passwordInput?.value || undefined, passwordForm);
+        };
+
+        fileInput?.addEventListener('change', () => {
+            const f = fileInput.files?.[0];
+            if (f) void handlePdfFile(f);
+        });
+
+        dropZone?.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-emerald-500', 'bg-emerald-50/60');
+        });
+        dropZone?.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-emerald-500', 'bg-emerald-50/60');
+        });
+        dropZone?.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-emerald-500', 'bg-emerald-50/60');
+            const f = e.dataTransfer?.files?.[0];
+            if (f) void handlePdfFile(f);
+        });
+
+        unlockBtn?.addEventListener('click', () => {
+            if (this.lastPdfBuffer) {
+                void this.tryParsePdf(this.lastPdfBuffer, passwordInput?.value || undefined, passwordForm);
+            }
+        });
+
+        // Quick sample presets
+        document.querySelectorAll<HTMLButtonElement>('[data-checkup-sample]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.checkupSample as 'pre_retiree_regular' | 'ltcg_harvester' | 'nri_rnor_swp';
+                this.schemes = CasParserEngine.buildSamplePortfolio(key);
+                this.syncBucketCorpusFromPortfolio();
+                this.recomputeAllAndRender();
+                this.setStatusBanner('Loaded sample mutual fund portfolio locally.', 'success');
+            });
+        });
+
+        // Add custom fund form
+        const addBtn = document.getElementById('manual-add-fund-btn');
+        addBtn?.addEventListener('click', () => {
+            const nameEl = document.getElementById('manual-fund-name') as HTMLInputElement | null;
+            const planEl = document.getElementById('manual-fund-plan') as HTMLSelectElement | null;
+            const catEl = document.getElementById('manual-fund-cat') as HTMLSelectElement | null;
+            const costEl = document.getElementById('manual-fund-cost') as HTMLInputElement | null;
+            const valEl = document.getElementById('manual-fund-value') as HTMLInputElement | null;
+            const dateEl = document.getElementById('manual-fund-date') as HTMLInputElement | null;
+
+            const fundName = (nameEl?.value || '').trim() || `Mutual Fund #${this.schemes.length + 1}`;
+            const investedCost = Math.max(1000, parseFloat(costEl?.value || '0') || 100000);
+            const currentValue = Math.max(1000, parseFloat(valEl?.value || '0') || 140000);
+            const row: CsvHoldingRow = {
+                fundName,
+                plan: (planEl?.value as PlanKind) || 'regular',
+                category: (catEl?.value as AssetCategory) || 'equity',
+                investedCost,
+                currentValue,
+                purchaseDate: dateEl?.value || new Date(Date.now() - 550 * 86400000).toISOString().slice(0, 10),
+            };
+
+            const created = CasParserEngine.fromManualRows([row]);
+            this.schemes = [...this.schemes, ...created];
+            this.syncBucketCorpusFromPortfolio();
+            this.recomputeAllAndRender();
+            if (nameEl) nameEl.value = '';
+            this.setStatusBanner(`Added "${fundName}" to your private browser checkup.`, 'success');
+        });
+
+        // Paste CSV quick import
+        document.getElementById('import-csv-text-btn')?.addEventListener('click', () => {
+            const textarea = document.getElementById('csv-paste-input') as HTMLTextAreaElement | null;
+            const text = textarea?.value.trim() || '';
+            if (!text) return;
+            const parsed = CasParserEngine.parseCsvHoldings(text);
+            if (parsed.length === 0) {
+                this.setStatusBanner('No valid CSV lines found. Format: Fund Name, Regular/Direct, Equity/Debt, Invested, Current Value, YYYY-MM-DD', 'error');
+                return;
+            }
+            this.schemes = parsed;
+            this.syncBucketCorpusFromPortfolio();
+            this.recomputeAllAndRender();
+            this.setStatusBanner(`Imported ${parsed.length} fund rows from pasted text.`, 'success');
+        });
+
+        // Remove scheme delegation
+        document.getElementById('checkup-schemes-tbody')?.addEventListener('click', (e) => {
+            const target = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-remove-scheme]');
+            if (!target) return;
+            const id = target.dataset.removeScheme;
+            this.schemes = this.schemes.filter((s) => s.id !== id);
+            if (this.schemes.length === 0) {
+                this.schemes = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
+            }
+            this.syncBucketCorpusFromPortfolio();
+            this.recomputeAllAndRender();
+        });
+    }
+
+    private async tryParsePdf(
+        buffer: ArrayBuffer,
+        password: string | undefined,
+        passwordRow: HTMLElement | null
+    ): Promise<void> {
+        this.setStatusBanner('Reading your PDF privately inside this browser tab (nothing uploaded)...', 'info');
+        const result = await CasParserEngine.parseCasPdfBuffer(buffer, password, (page, total) => {
+            this.setStatusBanner(`Scanning CAS page ${page} of ${total} locally...`, 'info');
+        });
+
+        if (result.status === 'needs_password' || result.status === 'wrong_password') {
+            passwordRow?.classList.remove('hidden');
+            this.setStatusBanner(result.errorMessage || 'PDF password required.', 'error');
+            return;
+        }
+
+        if (result.status !== 'ok') {
+            this.setStatusBanner(result.errorMessage || 'Unable to read this PDF.', 'error');
+            return;
+        }
+
+        passwordRow?.classList.add('hidden');
+        this.schemes = result.schemes;
+        this.syncBucketCorpusFromPortfolio();
+        this.recomputeAllAndRender();
+        this.setStatusBanner(`Successfully parsed ${result.schemes.length} mutual fund schemes from ${result.pageCount} pages completely offline in your browser.`, 'success');
+    }
+
+    private bindTaxControls(): void {
+        const splitToggle = document.getElementById('tax-two-fy-toggle') as HTMLInputElement | null;
+        const cessToggle = document.getElementById('tax-cess-toggle') as HTMLInputElement | null;
+
+        splitToggle?.addEventListener('change', () => {
+            this.includeTwoFySplit = splitToggle.checked;
+            this.recomputeAllAndRender();
+        });
+
+        cessToggle?.addEventListener('change', () => {
+            this.includeCess = cessToggle.checked;
+            this.recomputeAllAndRender();
+        });
+
+        document.getElementById('download-tax-excel-btn')?.addEventListener('click', () => {
+            void this.triggerExcelDownload('download-tax-excel-btn');
+        });
+        document.getElementById('download-bucket-excel-btn')?.addEventListener('click', () => {
+            void this.triggerExcelDownload('download-bucket-excel-btn');
+        });
+    }
+
+    private async triggerExcelDownload(btnId: string): Promise<void> {
+        const btn = document.getElementById(btnId) as HTMLButtonElement | null;
+        const origText = btn?.textContent || '';
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Building .xlsx pack...';
+        }
+        try {
+            await CheckupExcelExporter.downloadWorkbook({
+                summary: this.summary,
+                schemes: this.schemes,
+                taxPlan: this.taxPlan,
+                threeBucket: this.threeBucket,
+            });
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = origText;
+            }
+        }
+    }
+
+    private bindThreeBucketControls(): void {
+        ['bucket-corpus-input', 'bucket-withdrawal-input', 'bucket-years-input', 'bucket-inflation-input'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('input', () => {
+                this.recomputeAllAndRender();
+            });
+        });
+
+        document.querySelectorAll<HTMLButtonElement>('[data-crash-scenario]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                this.crashScenario = (btn.dataset.crashScenario as CrashScenario) || 'year1_crash';
+                document.querySelectorAll<HTMLButtonElement>('[data-crash-scenario]').forEach((b) => {
+                    const active = b === btn;
+                    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    b.className = active
+                        ? 'px-3 py-1.5 rounded-xl bg-amber-600 text-white font-extrabold text-caption shadow-flat cursor-pointer transition-all'
+                        : 'px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer transition-all';
+                });
+                this.recomputeAllAndRender();
+            });
+        });
+
+        document.getElementById('sync-corpus-to-buckets-btn')?.addEventListener('click', () => {
+            this.syncBucketCorpusFromPortfolio();
+            this.recomputeAllAndRender();
+        });
+    }
+
+    private syncBucketCorpusFromPortfolio(): void {
+        const total = this.schemes.reduce((acc, s) => acc + s.currentValue, 0);
+        const corpusInput = document.getElementById('bucket-corpus-input') as HTMLInputElement | null;
+        if (corpusInput && total > 10000) {
+            corpusInput.value = String(Math.round(total));
+        }
+    }
+
+    private bindAdvisorChecklist(): void {
+        document.querySelectorAll<HTMLInputElement>('[data-advisor-signal]').forEach((checkbox) => {
+            checkbox.addEventListener('change', () => {
+                const key = checkbox.dataset.advisorSignal || '';
+                if (checkbox.checked) {
+                    this.advisorCheckedSignals.add(key);
+                } else {
+                    this.advisorCheckedSignals.delete(key);
+                }
+                this.renderAdvisorVerdict();
+            });
+        });
+
+        this.renderAdvisorVerdict();
+    }
+
+    private renderAdvisorVerdict(): void {
+        const verdictEl = document.getElementById('advisor-readiness-verdict');
+        if (!verdictEl) return;
+
+        const score = this.advisorCheckedSignals.size;
+        if (score === 0) {
+            verdictEl.textContent = 'DIY Friendly: Your current setup looks straightforward. Our free calculators and Checkup tools cover your core fee, tax, and cash cushion needs.';
+            verdictEl.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-ui-xs font-bold text-emerald-900';
+        } else if (score === 1) {
+            verdictEl.textContent = 'Mostly DIY — Optional Second Opinion: One specialized factor flagged. Use the 7-point checklist below if you ever interview a flat-fee SEBI RIA.';
+            verdictEl.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-ui-xs font-bold text-amber-900';
+        } else {
+            verdictEl.textContent = `One-Time Fee-Only Checkup Recommended (${score} complexity factors checked): A flat-fee SEBI Registered Investment Adviser (no commissions) can pay for themselves cleanly.`;
+            verdictEl.className = 'p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-ui-xs font-bold text-indigo-950';
+        }
+    }
+
+    private recomputeAllAndRender(): void {
+        this.summary = CasParserEngine.summarizePortfolio(this.schemes);
+        this.taxPlan = TaxHarvestLotEngine.buildHarvestPlan(this.schemes, this.includeTwoFySplit, this.includeCess);
+
+        const readNum = (id: string, fallback: number): number => {
+            const el = document.getElementById(id) as HTMLInputElement | null;
+            const parsed = parseFloat(el?.value || '');
+            return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+        };
+
+        this.threeBucket = ThreeBucketEngine.simulate({
+            corpusInr: readNum('bucket-corpus-input', Math.max(500000, this.summary.totalCorpusInr || 7500000)),
+            monthlyWithdrawalInr: readNum('bucket-withdrawal-input', 45000),
+            years: readNum('bucket-years-input', 20),
+            inflationPct: readNum('bucket-inflation-input', 6),
+            crashScenario: this.crashScenario,
+        });
+
+        this.renderSummaryCards();
+        this.renderSchemesTable();
+        this.renderTaxPanel();
+        this.renderThreeBucketPanel();
+    }
+
+    private renderSummaryCards(): void {
+        const setTxt = (id: string, val: string) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        };
+
+        setTxt('checkup-total-corpus', this.formatter.formatDynamic(this.summary.totalCorpusInr));
+        setTxt('checkup-total-profit', `Built-up profit: ${this.formatter.formatDynamic(this.summary.totalProfitInr)}`);
+
+        setTxt('checkup-extra-fee', this.summary.annualExtraFeeInr > 0 ? `-${this.formatter.formatDynamic(this.summary.annualExtraFeeInr)}/yr` : '₹0/yr');
+        setTxt(
+            'checkup-extra-fee-sub',
+            this.summary.annualExtraFeeInr > 0
+                ? `10Y compounded impact: ${this.formatter.formatDynamic(this.summary.tenYearFeeImpactInr)}`
+                : 'All tracked funds are Direct plans'
+        );
+
+        setTxt('checkup-tax-saved', `+${this.formatter.formatDynamic(this.taxPlan.indicativeTaxSavedInr)}`);
+        setTxt(
+            'checkup-tax-saved-sub',
+            `On ${this.formatter.formatDynamic(this.taxPlan.recommendedHarvestedGainInr)} tax-free reset (${this.taxPlan.effectiveTaxRatePct.toFixed(1)}% rate above ₹1.25L)`
+        );
+
+        setTxt('checkup-xirr-val', XirrEngine.formatPct(this.summary.portfolioXirrPct));
+        setTxt('checkup-cushion-val', `${this.threeBucket.monthsSafeCashCushion.toFixed(0)} Months`);
+    }
+
+    private renderSchemesTable(): void {
+        const tbody = document.getElementById('checkup-schemes-tbody');
+        if (!tbody) return;
+        tbody.replaceChildren();
+
+        this.schemes.forEach((s) => {
+            const tr = document.createElement('tr');
+            tr.className = 'border-b border-slate-100 hover:bg-slate-50/70 transition-colors';
+
+            const profit = s.currentValue - s.investedCost;
+            const tdName = document.createElement('td');
+            tdName.className = 'py-2.5 px-3 text-ui-xs font-bold text-slate-900 min-w-[200px]';
+            tdName.textContent = s.fundName;
+            const subFolio = document.createElement('div');
+            subFolio.className = 'text-micro font-normal text-slate-500';
+            subFolio.textContent = `${s.folio} • ${s.category.toUpperCase()}`;
+            tdName.appendChild(subFolio);
+
+            const tdPlan = document.createElement('td');
+            tdPlan.className = 'py-2.5 px-3 whitespace-nowrap';
+            const badge = document.createElement('span');
+            badge.className = s.plan === 'regular'
+                ? 'inline-flex px-2 py-0.5 rounded-full text-micro font-extrabold bg-amber-50 text-amber-900 border border-amber-200'
+                : 'inline-flex px-2 py-0.5 rounded-full text-micro font-extrabold bg-emerald-50 text-emerald-900 border border-emerald-200';
+            badge.textContent = s.plan === 'regular' ? 'Regular (Higher Fee)' : 'Direct';
+            tdPlan.appendChild(badge);
+
+            const tdValue = document.createElement('td');
+            tdValue.className = 'py-2.5 px-3 text-right text-ui-xs font-financial-mono font-bold text-slate-900 whitespace-nowrap';
+            tdValue.textContent = this.formatter.formatDynamic(s.currentValue);
+            const tdProfit = document.createElement('div');
+            tdProfit.className = `text-micro ${profit >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+            tdProfit.textContent = `${profit >= 0 ? '+' : ''}${this.formatter.formatDynamic(profit)} gain`;
+            tdValue.appendChild(tdProfit);
+
+            const tdXirr = document.createElement('td');
+            tdXirr.className = 'py-2.5 px-3 text-right text-ui-xs font-financial-mono font-bold text-slate-800 whitespace-nowrap';
+            tdXirr.textContent = XirrEngine.formatPct(s.xirrPct);
+
+            const tdFee = document.createElement('td');
+            tdFee.className = `py-2.5 px-3 text-right text-ui-xs font-financial-mono font-extrabold whitespace-nowrap ${s.annualExtraFeeInr > 0 ? 'text-amber-900' : 'text-emerald-800'}`;
+            tdFee.textContent = s.annualExtraFeeInr > 0
+                ? `-${this.formatter.formatDynamic(s.annualExtraFeeInr)}/yr`
+                : '₹0/yr';
+
+            const tdAction = document.createElement('td');
+            tdAction.className = 'py-2.5 px-3 text-right';
+            const rmBtn = document.createElement('button');
+            rmBtn.type = 'button';
+            rmBtn.dataset.removeScheme = s.id;
+            rmBtn.className = 'text-micro font-bold text-slate-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 cursor-pointer';
+            rmBtn.textContent = 'Remove';
+            tdAction.appendChild(rmBtn);
+
+            tr.append(tdName, tdPlan, tdValue, tdXirr, tdFee, tdAction);
+            tbody.appendChild(tr);
+        });
+    }
+
+    private renderTaxPanel(): void {
+        const setTxt = (id: string, val: string) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        };
+
+        setTxt('tax-embedded-ltcg', this.formatter.formatDynamic(this.taxPlan.totalEmbeddedLtcgInr));
+        setTxt('tax-harvest-amount', this.formatter.formatDynamic(this.taxPlan.recommendedSwitchAmountInr));
+        setTxt('tax-harvest-gain', this.formatter.formatDynamic(this.taxPlan.recommendedHarvestedGainInr));
+        setTxt('tax-harvest-saved', this.formatter.formatDynamic(this.taxPlan.indicativeTaxSavedInr));
+
+        const tbody = document.getElementById('tax-recommendations-tbody');
+        if (!tbody) return;
+        tbody.replaceChildren();
+
+        if (this.taxPlan.recommendations.length === 0) {
+            const tr = document.createElement('tr');
+            const td = document.createElement('td');
+            td.colSpan = 6;
+            td.className = 'py-4 px-3 text-center text-ui-xs text-slate-500';
+            td.textContent = 'No qualifying equity holdings held > 12 months with positive profit right now.';
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+        }
+
+        this.taxPlan.recommendations.forEach((rec) => {
+            const tr = document.createElement('tr');
+            tr.className = 'border-b border-slate-100 hover:bg-emerald-50/30';
+
+            const tdFund = document.createElement('td');
+            tdFund.className = 'py-2 px-3 text-ui-xs font-bold text-slate-900';
+            tdFund.textContent = rec.fundName;
+            const tdNote = document.createElement('div');
+            tdNote.className = 'text-micro text-slate-500 font-normal';
+            tdNote.textContent = `Bought ${rec.purchaseDate} (${rec.holdingDays} days)${rec.nearExitLoadRisk ? ' • Check exit load' : ''}`;
+            tdFund.appendChild(tdNote);
+
+            const tdUnits = document.createElement('td');
+            tdUnits.className = 'py-2 px-3 text-right text-ui-xs font-financial-mono text-slate-700';
+            tdUnits.textContent = `${rec.switchUnits.toFixed(2)} units`;
+
+            const tdSwitch = document.createElement('td');
+            tdSwitch.className = 'py-2 px-3 text-right text-ui-xs font-financial-mono font-bold text-slate-900';
+            tdSwitch.textContent = this.formatter.formatDynamic(rec.switchAmountInr);
+
+            const tdGain = document.createElement('td');
+            tdGain.className = 'py-2 px-3 text-right text-ui-xs font-financial-mono font-bold text-emerald-800';
+            tdGain.textContent = `+${this.formatter.formatDynamic(rec.harvestedGainInr)}`;
+
+            const tdSaved = document.createElement('td');
+            tdSaved.className = 'py-2 px-3 text-right text-ui-xs font-financial-mono font-extrabold text-emerald-900';
+            tdSaved.textContent = this.formatter.formatDynamic(rec.taxSavedInr);
+
+            tr.append(tdFund, tdUnits, tdSwitch, tdGain, tdSaved);
+            tbody.appendChild(tr);
+        });
+    }
+
+    private renderThreeBucketPanel(): void {
+        const b = this.threeBucket;
+        const setTxt = (id: string, val: string) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        };
+
+        setTxt('bucket1-amount', this.formatter.formatDynamic(b.bucket1InitialInr));
+        setTxt('bucket1-share', `${b.bucket1SharePct.toFixed(1)}% of corpus`);
+        setTxt('bucket2-amount', this.formatter.formatDynamic(b.bucket2InitialInr));
+        setTxt('bucket2-share', `${b.bucket2SharePct.toFixed(1)}% of corpus`);
+        setTxt('bucket3-amount', this.formatter.formatDynamic(b.bucket3InitialInr));
+        setTxt('bucket3-share', `${b.bucket3SharePct.toFixed(1)}% of corpus`);
+
+        setTxt(
+            'bucket-crash-verdict',
+            b.equitySoldDuringCrashInr === 0
+                ? `Crash Shield Held: Equity sold at loss during downturn = ₹0 (${b.survivedYears} yrs payouts covered, ending corpus ${this.formatter.formatDynamic(b.endingPortfolioInr)})`
+                : `Warning: Payouts dipped into Equity during crash (${this.formatter.formatDynamic(b.equitySoldDuringCrashInr)}). Consider lowering monthly withdrawal slightly.`
+        );
+
+        const tbody = document.getElementById('bucket-schedule-tbody');
+        if (!tbody) return;
+        tbody.replaceChildren();
+
+        b.schedule.forEach((row) => {
+            const tr = document.createElement('tr');
+            tr.className = row.equityReturnAppliedPct < 0
+                ? 'border-b border-amber-200 bg-amber-50/70'
+                : 'border-b border-slate-100 hover:bg-slate-50/70';
+
+            const makeCell = (txt: string, cls: string) => {
+                const td = document.createElement('td');
+                td.className = cls;
+                td.textContent = txt;
+                return td;
+            };
+
+            tr.append(
+                makeCell(`Yr ${row.year}`, 'py-2 px-3 text-ui-xs font-bold text-slate-900 whitespace-nowrap'),
+                makeCell(this.formatter.formatDynamic(row.annualWithdrawalInr), 'py-2 px-3 text-right text-ui-xs font-financial-mono text-slate-800 whitespace-nowrap'),
+                makeCell(this.formatter.formatDynamic(row.bucket1EndInr), 'py-2 px-3 text-right text-ui-xs font-financial-mono font-bold text-amber-900 whitespace-nowrap'),
+                makeCell(this.formatter.formatDynamic(row.bucket2EndInr), 'py-2 px-3 text-right text-ui-xs font-financial-mono font-bold text-indigo-900 whitespace-nowrap'),
+                makeCell(this.formatter.formatDynamic(row.bucket3EndInr), 'py-2 px-3 text-right text-ui-xs font-financial-mono font-bold text-emerald-800 whitespace-nowrap'),
+                makeCell(`${row.equityReturnAppliedPct.toFixed(1)}%`, `py-2 px-3 text-right text-ui-xs font-financial-mono font-bold whitespace-nowrap ${row.equityReturnAppliedPct < 0 ? 'text-rose-700' : 'text-emerald-700'}`),
+                makeCell(row.actionNote, 'py-2 px-3 text-micro text-slate-600')
+            );
+            tbody.appendChild(tr);
+        });
+    }
+
+    private setStatusBanner(message: string, kind: 'success' | 'error' | 'info'): void {
+        const el = document.getElementById('cas-parse-status');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove('hidden');
+        if (kind === 'error') {
+            el.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 text-ui-xs font-bold text-rose-800';
+        } else if (kind === 'info') {
+            el.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-ui-xs font-bold text-amber-900';
+        } else {
+            el.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-ui-xs font-bold text-emerald-900';
+        }
+    }
+}

@@ -44,6 +44,9 @@ export class ProDossierPreviewController {
         const triggerIds = [
             'chart-pro-dossier-btn',
             'mobile-pro-dossier-btn',
+            'open-pro-dossier-btn',
+            'menu-pro-dossier-btn',
+            'open-home-pro-dossier-btn',
         ];
 
         triggerIds.forEach((id) => {
@@ -106,6 +109,26 @@ export class ProDossierPreviewController {
         });
         this.dom.getElement('dossier-copy-share-btn')?.addEventListener('click', () => {
             void this.handleShare('copy_summary');
+        });
+
+        // Seed active calculator/sample state before jumping to full /portfolio-checkup tools
+        document.querySelectorAll<HTMLAnchorElement>('[data-checkup-seed-link]').forEach((link) => {
+            link.addEventListener('click', () => {
+                try {
+                    const active = this.resolveActiveParams();
+                    const inputs = this.getInputs();
+                    sessionStorage.setItem('sipswp_checkup_seed_v1', JSON.stringify({
+                        corpus: active.corpus,
+                        monthlyWithdrawal: active.monthlyWithdrawal,
+                        years: active.years,
+                        inflationPct: inputs.swp_stepup ?? inputs.inflation ?? 6,
+                        isRegularPlan: active.isRegularPlan,
+                        unrealizedGainPct: active.unrealizedGainPct,
+                    }));
+                } catch {
+                    // Safe ignore when sessionStorage disabled
+                }
+            });
         });
 
         modal.addEventListener('close', () => {

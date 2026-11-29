@@ -159,7 +159,8 @@ Header unset Server
 </IfModule>
 
 # Set Cache-Control headers & CORS for static assets (ensures Microsoft Clarity, CDNs, and external tools can fetch CSS/fonts for replays)
-<FilesMatch "\.(css|js|woff|woff2|ttf|otf|eot|svg|png|jpg|jpeg|gif|webp|ico)$">
+AddType application/javascript .mjs
+<FilesMatch "\.(css|js|mjs|woff|woff2|ttf|otf|eot|svg|png|jpg|jpeg|gif|webp|ico)$">
   Header set Access-Control-Allow-Origin "*"
 </FilesMatch>
 
@@ -170,7 +171,7 @@ Header unset Server
 
 # Compiled Vite bundles in /dist/ are content-hashed and immutable
 <If "%{REQUEST_URI} =~ m#^/dist/#">
-  <FilesMatch "\.(css|js)$">
+  <FilesMatch "\.(css|js|mjs)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </If>
@@ -193,7 +194,7 @@ Header set X-Content-Type-Options "nosniff"
 Header set X-Frame-Options "SAMEORIGIN"
 Header set X-XSS-Protection "1; mode=block"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
-Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' http://localhost:5173 http://127.0.0.1:5173 https://cdn.jsdelivr.net https://analytics.ahrefs.com https://www.googletagmanager.com https://js-de.sentry-cdn.com https://js.sentry-cdn.com https://www.clarity.ms https://scripts.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' http://localhost:5173 http://127.0.0.1:5173 https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' http://localhost:5173 http://127.0.0.1:5173 ws://localhost:5173 ws://127.0.0.1:5173 https://analytics.ahrefs.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://www.clarity.ms https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self';"
+Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' http://localhost:5173 http://127.0.0.1:5173 https://cdn.jsdelivr.net https://analytics.ahrefs.com https://www.googletagmanager.com https://js-de.sentry-cdn.com https://js.sentry-cdn.com https://www.clarity.ms https://scripts.clarity.ms https://*.clarity.ms; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' http://localhost:5173 http://127.0.0.1:5173 https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' http://localhost:5173 http://127.0.0.1:5173 ws://localhost:5173 ws://127.0.0.1:5173 https://analytics.ahrefs.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://www.clarity.ms https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self';"
 Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 # HSTS: Force HTTPS for 1 year, include subdomains, allow preload list
 Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
@@ -201,7 +202,7 @@ Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; prelo
 # Allow external iframes specifically for /embed/ routes (Backlink & Partner Engine)
 <If "%{REQUEST_URI} =~ m#^/embed/#">
   Header unset X-Frame-Options
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' http://localhost:5173 http://127.0.0.1:5173 https://cdn.jsdelivr.net https://analytics.ahrefs.com https://www.googletagmanager.com https://js-de.sentry-cdn.com https://js.sentry-cdn.com https://www.clarity.ms https://scripts.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' http://localhost:5173 http://127.0.0.1:5173 https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' http://localhost:5173 http://127.0.0.1:5173 ws://localhost:5173 ws://127.0.0.1:5173 https://analytics.ahrefs.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://www.clarity.ms https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'self'; frame-ancestors *;"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' http://localhost:5173 http://127.0.0.1:5173 https://cdn.jsdelivr.net https://analytics.ahrefs.com https://www.googletagmanager.com https://js-de.sentry-cdn.com https://js.sentry-cdn.com https://www.clarity.ms https://scripts.clarity.ms https://*.clarity.ms; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' http://localhost:5173 http://127.0.0.1:5173 https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' http://localhost:5173 http://127.0.0.1:5173 ws://localhost:5173 ws://127.0.0.1:5173 https://analytics.ahrefs.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://www.clarity.ms https://*.clarity.ms https://c.bing.com; base-uri 'self'; form-action 'self'; frame-ancestors *;"
 </If>
 
 # ============================================================

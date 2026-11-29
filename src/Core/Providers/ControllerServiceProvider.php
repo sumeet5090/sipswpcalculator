@@ -17,6 +17,7 @@ use Controllers\RenderFaqAction;
 use Controllers\RenderGlossaryAction;
 use Controllers\RenderGuideAction;
 use Controllers\RenderHomeAction;
+use Controllers\RenderPortfolioCheckupAction;
 use Controllers\RenderPrivacyAction;
 use Controllers\RenderTermsAction;
 use Controllers\ShowAdminDashboardAction;
@@ -264,6 +265,14 @@ class ControllerServiceProvider implements ServiceProviderInterface
         $container->singleton(RenderGlossaryAction::class, function (Container $c) {
             return new RenderGlossaryAction(
                 $c->get(GlossaryRepository::class),
+                $c->get(SchemaHelper::class),
+                $c->get(ViewRenderer::class),
+                $c->get(MetaManager::class)
+            );
+        });
+
+        $container->singleton(RenderPortfolioCheckupAction::class, function (Container $c) {
+            return new RenderPortfolioCheckupAction(
                 $c->get(SchemaHelper::class),
                 $c->get(ViewRenderer::class),
                 $c->get(MetaManager::class)

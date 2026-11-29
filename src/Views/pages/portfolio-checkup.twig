@@ -1,0 +1,454 @@
+{% extends 'layouts/base.twig' %}
+
+{% set active_page = 'portfolio_checkup' %}
+
+{% block head %}
+    <script type="application/ld+json">{{ breadcrumbs|raw }}</script>
+    <script type="application/ld+json">{{ faq_schema|raw }}</script>
+{% endblock %}
+
+{% block content %}
+
+{% include 'components/theme-glow-blobs.twig' %}
+
+{% set hero = {
+    'badge': '100% Free • Private Browser Engine',
+    'title_prefix': 'Portfolio &amp; ',
+    'title_highlight': 'Fee Checkup',
+    'description': 'Read CAMS or KFintech statements privately on your device, spot extra Regular fund charges, build an Oldest-Shares-First tax Excel pack, and plan a 3-year cash cushion for market downturns.'
+} %}
+{% include 'components/page-hero.twig' %}
+
+<div id="portfolio-checkup-app" class="max-w-7xl mx-auto px-4 pb-16 space-y-5 relative">
+
+    <!-- Top Live KPI Strip -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-4 rounded-2xl bg-white/95 border border-slate-200/90 shadow-flat">
+            <div class="text-micro font-extrabold uppercase tracking-wider text-slate-500">Portfolio Tracked</div>
+            <div id="checkup-total-corpus" class="text-heading-sm font-black font-financial-mono text-slate-900 mt-1">₹ --</div>
+            <p id="checkup-total-profit" class="text-caption text-emerald-800 font-semibold mt-0.5">Built-up profit: ₹ --</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50/75 border border-amber-200/90 shadow-flat">
+            <div class="text-micro font-extrabold uppercase tracking-wider text-amber-900">Extra Fund Fees You Pay</div>
+            <div id="checkup-extra-fee" class="text-heading-sm font-black font-financial-mono text-amber-950 mt-1">₹ --/yr</div>
+            <p id="checkup-extra-fee-sub" class="text-caption text-amber-900/90 font-medium mt-0.5">Money lost to higher fund charges</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-emerald-50/75 border border-emerald-200/90 shadow-flat">
+            <div class="text-micro font-extrabold uppercase tracking-wider text-emerald-900">Tax You Can Save Each Year</div>
+            <div id="checkup-tax-saved" class="text-heading-sm font-black font-financial-mono text-emerald-900 mt-1">+₹ --</div>
+            <p id="checkup-tax-saved-sub" class="text-caption text-emerald-900/90 font-medium mt-0.5">Yearly tax-free profit limit (₹1.25L/yr)</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-indigo-50/75 border border-indigo-200/90 shadow-flat">
+            <div class="text-micro font-extrabold uppercase tracking-wider text-indigo-900">Growth Rate &amp; Cash Cushion</div>
+            <div class="flex items-baseline gap-2 mt-1">
+                <span id="checkup-xirr-val" class="text-heading-sm font-black font-financial-mono text-indigo-950">--%</span>
+                <span class="text-caption text-slate-500 font-semibold">XIRR</span>
+                <span class="text-slate-300">•</span>
+                <span id="checkup-cushion-val" class="text-ui-sm font-extrabold font-financial-mono text-indigo-900">-- Months</span>
+            </div>
+            <p class="text-caption text-indigo-900/80 font-medium mt-0.5">Actual yearly growth &amp; safe cash reserve</p>
+        </div>
+    </div>
+
+    <!-- 4-Tool Workspace Tab Bar -->
+    <nav class="flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white/95 border border-slate-200/90 shadow-flat" role="tablist" aria-label="Portfolio Checkup Tools">
+        <button type="button" id="checkup-tab-cas" role="tab" aria-selected="true" data-checkup-tab="cas"
+            class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
+            1. Fund Fee &amp; Growth Checkup
+        </button>
+        <button type="button" id="checkup-tab-tax" role="tab" aria-selected="false" data-checkup-tab="tax"
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
+            2. CA-Ready Yearly Tax Excel Pack
+        </button>
+        <button type="button" id="checkup-tab-buckets" role="tab" aria-selected="false" data-checkup-tab="buckets"
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
+            3. 3-Year Cash Cushion Plan
+        </button>
+        <button type="button" id="checkup-tab-advisor" role="tab" aria-selected="false" data-checkup-tab="advisor"
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
+            4. SEBI Fee-Only Advisor Check
+        </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TOOL 1: PRIVATE CAS PDF X-RAY & MANUAL / CSV HOLDINGS CHECKUP         -->
+    <!-- ===================================================================== -->
+    <section id="checkup-panel-cas" class="space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Left: Zero-Upload PDF Dropzone + Password + Samples -->
+            <div class="lg:col-span-5 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-4">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">1. Load Mutual Fund Statement</h2>
+                        <p class="text-caption text-slate-600 mt-0.5">Zero server upload — PDF decryption runs strictly inside your browser tab.</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-micro font-extrabold shrink-0">Free Forever</span>
+                </div>
+
+                <label id="cas-drop-zone" for="cas-pdf-file-input"
+                    class="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/75 hover:border-emerald-500 hover:bg-emerald-50/40 text-center cursor-pointer transition-all">
+                    <svg class="w-8 h-8 text-emerald-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    <span class="text-ui-xs font-extrabold text-slate-900">Select CAMS / KFintech CAS PDF or CSV</span>
+                    <span class="text-micro text-slate-500 mt-1">Works offline with password-protected statements (never leaves device)</span>
+                    <input id="cas-pdf-file-input" type="file" accept=".pdf,.csv" class="sr-only">
+                </label>
+
+                <!-- Conditional PDF Password Unlock Bar -->
+                <div id="cas-password-row" class="hidden p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+                    <label for="cas-pdf-password" class="block text-caption font-bold text-amber-950">Statement Password (kept strictly in browser RAM)</label>
+                    <div class="flex gap-2">
+                        <input id="cas-pdf-password" type="password" placeholder="Usually your PAN or PAN+DOB"
+                            class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-body md:text-ui-xs">
+                        <button type="button" id="cas-unlock-pdf-btn"
+                            class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer shrink-0">
+                            Unlock Locally
+                        </button>
+                    </div>
+                </div>
+
+                <div id="cas-parse-status" class="hidden" role="status" aria-live="polite"></div>
+
+                <!-- Sample Portfolio Switcher -->
+                <div class="space-y-1.5 pt-1 border-t border-slate-100">
+                    <div class="text-micro font-extrabold uppercase tracking-wider text-slate-500">Or Load a Sample Indian Portfolio</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" data-checkup-sample="pre_retiree_regular"
+                            class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-800 border border-slate-200 text-caption font-bold cursor-pointer">
+                            ₹75L Regular Plan Mix
+                        </button>
+                        <button type="button" data-checkup-sample="ltcg_harvester"
+                            class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-800 border border-slate-200 text-caption font-bold cursor-pointer">
+                            ₹50L Direct Profit Plan
+                        </button>
+                        <button type="button" data-checkup-sample="nri_rnor_swp"
+                            class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-800 border border-slate-200 text-caption font-bold cursor-pointer">
+                            ₹2 Cr NRI SWP Sample
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manual / CSV Quick Entry -->
+                <details class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/85">
+                    <summary class="text-ui-xs font-extrabold text-slate-800 cursor-pointer select-none">
+                        + Add Funds Manually or Paste CSV
+                    </summary>
+                    <div class="mt-3 space-y-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input id="manual-fund-name" type="text" placeholder="Fund name (e.g., Flexi Cap)"
+                                class="sm:col-span-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                            <select id="manual-fund-plan" aria-label="Plan Type"
+                                class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                                <option value="regular">Regular (Higher Fee)</option>
+                                <option value="direct">Direct (Low Fee)</option>
+                            </select>
+                            <select id="manual-fund-cat" aria-label="Category"
+                                class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                                <option value="equity">Equity</option>
+                                <option value="hybrid">Hybrid</option>
+                                <option value="debt">Debt / Liquid</option>
+                            </select>
+                            <input id="manual-fund-cost" type="number" min="1000" value="500000" placeholder="Invested ₹"
+                                class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                            <input id="manual-fund-value" type="number" min="1000" value="720000" placeholder="Current ₹"
+                                class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                            <input id="manual-fund-date" type="date" aria-label="Purchase Date"
+                                class="sm:col-span-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                        </div>
+                        <button type="button" id="manual-add-fund-btn"
+                            class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer">
+                            Add Fund Holding
+                        </button>
+
+                        <div class="pt-2 border-t border-slate-200 space-y-1.5">
+                            <label for="csv-paste-input" class="block text-micro font-bold text-slate-600">Or paste CSV lines (Fund, Regular/Direct, Equity/Debt, Cost, Value, YYYY-MM-DD)</label>
+                            <textarea id="csv-paste-input" rows="2" placeholder="HDFC Mid-Cap, Regular, Equity, 400000, 620000, 2022-04-10"
+                                class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs"></textarea>
+                            <button type="button" id="import-csv-text-btn"
+                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-caption font-bold cursor-pointer">
+                                Import Pasted Rows
+                            </button>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Right: Scheme-by-Scheme Fee & XIRR Table -->
+            <div class="lg:col-span-7 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card flex flex-col justify-between gap-3">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Mutual Fund Fee &amp; Actual Yearly Growth Table</h3>
+                            <p class="text-caption text-slate-500">Spots Regular-plan trail commissions (~0.85% equity / ~0.65% hybrid / ~0.45% debt) vs Direct funds.</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto custom-scrollbar mt-2">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 bg-slate-50/90 text-micro font-extrabold uppercase tracking-wider text-slate-500">
+                                    <th class="py-2 px-3">Mutual Fund</th>
+                                    <th class="py-2 px-3">Plan</th>
+                                    <th class="py-2 px-3 text-right">Current Value</th>
+                                    <th class="py-2 px-3 text-right">Yearly Growth</th>
+                                    <th class="py-2 px-3 text-right">Extra Fee/Yr</th>
+                                    <th class="py-2 px-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="checkup-schemes-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <p class="text-micro text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
+                    <strong class="font-bold text-slate-700">Note:</strong> Extra fund fee estimates compare illustrative Regular vs Direct expense gaps. When a fund shows Regular, switching only lots held &gt;12 months inside the ₹1.25L yearly tax-free limit avoids unnecessary tax and exit loads.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TOOL 2: CA-READY YEARLY TAX EXCEL PACK (OLDEST SHARES FIRST / FIFO)   -->
+    <!-- ===================================================================== -->
+    <section id="checkup-panel-tax" class="hidden space-y-4">
+        <div class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div>
+                    <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">CA-Ready Yearly Tax Excel Pack (.xlsx)</h2>
+                    <p class="text-caption text-slate-600 mt-0.5">Sells Oldest Shares First (FIFO) to book up to ₹1.25 lakh equity profit tax-free every financial year.</p>
+                </div>
+                <button type="button" id="download-tax-excel-btn"
+                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer shrink-0 whitespace-nowrap">
+                    Download Multi-Sheet Excel (.xlsx)
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/85">
+                <label class="inline-flex items-center gap-2 text-ui-xs font-bold text-slate-800 cursor-pointer">
+                    <input id="tax-two-fy-toggle" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                    <span>Include March 31 + April 1 Two-Year Split (up to ₹2.50L tax-free)</span>
+                </label>
+                <label class="inline-flex items-center gap-2 text-ui-xs font-bold text-slate-800 cursor-pointer">
+                    <input id="tax-cess-toggle" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                    <span>Include 4% Health &amp; Education Cess (13.0% total above ₹1.25L)</span>
+                </label>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="text-micro font-bold uppercase text-slate-500">Built-Up Long-Term Profit</div>
+                    <div id="tax-embedded-ltcg" class="text-ui-sm sm:text-body font-black font-financial-mono text-slate-900 mt-0.5">₹ --</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="text-micro font-bold uppercase text-slate-500">Safe Switch Amount</div>
+                    <div id="tax-harvest-amount" class="text-ui-sm sm:text-body font-black font-financial-mono text-slate-900 mt-0.5">₹ --</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200">
+                    <div class="text-micro font-bold uppercase text-emerald-900">Tax-Free Profit Booked</div>
+                    <div id="tax-harvest-gain" class="text-ui-sm sm:text-body font-black font-financial-mono text-emerald-900 mt-0.5">₹ --</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200">
+                    <div class="text-micro font-bold uppercase text-emerald-900">Indicative Tax Saved</div>
+                    <div id="tax-harvest-saved" class="text-ui-sm sm:text-body font-black font-financial-mono text-emerald-900 mt-0.5">₹ --</div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto custom-scrollbar">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 bg-slate-50/90 text-micro font-extrabold uppercase tracking-wider text-slate-500">
+                            <th class="py-2 px-3">Mutual Fund &amp; Oldest Purchase Lot</th>
+                            <th class="py-2 px-3 text-right">Units to Switch</th>
+                            <th class="py-2 px-3 text-right">Switch Value</th>
+                            <th class="py-2 px-3 text-right">Tax-Free Profit</th>
+                            <th class="py-2 px-3 text-right">Tax Saved</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tax-recommendations-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TOOL 3: 3-YEAR MARKET CRASH SAFETY PLAN (3-BUCKET PLANNER)            -->
+    <!-- ===================================================================== -->
+    <section id="checkup-panel-buckets" class="hidden space-y-4">
+        <div class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div>
+                    <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">3-Year Market Crash Safety Plan</h2>
+                    <p class="text-caption text-slate-600 mt-0.5">Splits your savings into safe cash (Years 1–3), stability debt (Years 4–7), and equity growth (Year 8+).</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="sync-corpus-to-buckets-btn"
+                        class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-caption shadow-flat cursor-pointer">
+                        Sync Total From Funds Above
+                    </button>
+                    <button type="button" id="download-bucket-excel-btn"
+                        class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-caption shadow-flat cursor-pointer">
+                        Download Excel Schedule
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <label class="block space-y-1">
+                    <span class="text-caption font-bold text-slate-700">Retirement Corpus (₹)</span>
+                    <input id="bucket-corpus-input" type="number" min="100000" value="7500000"
+                        class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono font-bold">
+                </label>
+                <label class="block space-y-1">
+                    <span class="text-caption font-bold text-slate-700">Monthly Income (₹)</span>
+                    <input id="bucket-withdrawal-input" type="number" min="1000" value="48750"
+                        class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono font-bold">
+                </label>
+                <label class="block space-y-1">
+                    <span class="text-caption font-bold text-slate-700">Years Needed</span>
+                    <input id="bucket-years-input" type="number" min="5" max="40" value="20"
+                        class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono font-bold">
+                </label>
+                <label class="block space-y-1">
+                    <span class="text-caption font-bold text-slate-700">Yearly Inflation (%)</span>
+                    <input id="bucket-inflation-input" type="number" min="0" max="12" step="0.5" value="6"
+                        class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono font-bold">
+                </label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-caption font-bold text-slate-700 mr-1">Market Crash Stress Check:</span>
+                <button type="button" data-crash-scenario="year1_crash" aria-pressed="true"
+                    class="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-extrabold text-caption shadow-flat cursor-pointer transition-all">
+                    -35% Market Drop in Year 1
+                </button>
+                <button type="button" data-crash-scenario="year3_crash" aria-pressed="false"
+                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer transition-all">
+                    -35% Market Drop in Year 3
+                </button>
+                <button type="button" data-crash-scenario="none" aria-pressed="false"
+                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer transition-all">
+                    Normal Steady Returns
+                </button>
+            </div>
+
+            <!-- 3-Bucket Visual Allocation Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 shadow-flat">
+                    <div class="text-micro font-extrabold uppercase tracking-wider text-amber-900">Bucket 1: 3-Year Cash Cushion</div>
+                    <div id="bucket1-amount" class="text-ui-sm sm:text-body font-black font-financial-mono text-amber-950 mt-0.5">₹ --</div>
+                    <div id="bucket1-share" class="text-caption font-bold text-amber-900">--% of corpus</div>
+                    <p class="text-micro text-amber-950/80 mt-1">Liquid / Arbitrage fund — covers bad market years</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 shadow-flat">
+                    <div class="text-micro font-extrabold uppercase tracking-wider text-indigo-900">Bucket 2: Stability Bridge (Yrs 4–7)</div>
+                    <div id="bucket2-amount" class="text-ui-sm sm:text-body font-black font-financial-mono text-indigo-950 mt-0.5">₹ --</div>
+                    <div id="bucket2-share" class="text-caption font-bold text-indigo-900">--% of corpus</div>
+                    <p class="text-micro text-indigo-950/80 mt-1">Short-duration / Hybrid debt to refill cash</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 shadow-flat">
+                    <div class="text-micro font-extrabold uppercase tracking-wider text-emerald-900">Bucket 3: Equity Growth (Yr 8+)</div>
+                    <div id="bucket3-amount" class="text-ui-sm sm:text-body font-black font-financial-mono text-emerald-900 mt-0.5">₹ --</div>
+                    <div id="bucket3-share" class="text-caption font-bold text-emerald-800">--% of corpus</div>
+                    <p class="text-micro text-emerald-950/80 mt-1">Beats long-term inflation untouched during crashes</p>
+                </div>
+            </div>
+
+            <div id="bucket-crash-verdict" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-ui-xs font-bold text-emerald-900" role="status">
+                --
+            </div>
+
+            <div class="overflow-x-auto max-h-96 overflow-y-auto custom-scrollbar">
+                <table class="w-full text-left border-collapse">
+                    <thead class="sticky top-0 bg-slate-50 border-b border-slate-200">
+                        <tr class="text-micro font-extrabold uppercase tracking-wider text-slate-500">
+                            <th class="py-2 px-3">Year</th>
+                            <th class="py-2 px-3 text-right">Withdrawal</th>
+                            <th class="py-2 px-3 text-right">Cash Cushion</th>
+                            <th class="py-2 px-3 text-right">Debt Bridge</th>
+                            <th class="py-2 px-3 text-right">Equity Bucket</th>
+                            <th class="py-2 px-3 text-right">Equity Return</th>
+                            <th class="py-2 px-3">What Happens</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bucket-schedule-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TOOL 4: VETTED SEBI FEE-ONLY ADVISOR READINESS & SCORECARD            -->
+    <!-- ===================================================================== -->
+    <section id="checkup-panel-advisor" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-6 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3">
+                <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Do You Even Need an Advisor?</h2>
+                <p class="text-caption text-slate-600">Tick what applies to you to see whether our free DIY tools are enough or if a one-time flat-fee advisor makes sense.</p>
+
+                <div class="space-y-2">
+                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                        <input type="checkbox" data-advisor-signal="corpus_50l" class="mt-0.5 rounded border-slate-300 text-indigo-600">
+                        <span class="text-ui-xs font-semibold text-slate-800">My retirement / mutual fund portfolio is ₹50 lakh or higher</span>
+                    </label>
+                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                        <input type="checkbox" data-advisor-signal="nri_tax" class="mt-0.5 rounded border-slate-300 text-indigo-600">
+                        <span class="text-ui-xs font-semibold text-slate-800">I have NRI / NRE / NRO accounts, RNOR transition, or cross-border assets</span>
+                    </label>
+                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                        <input type="checkbox" data-advisor-signal="regular_switch" class="mt-0.5 rounded border-slate-300 text-indigo-600">
+                        <span class="text-ui-xs font-semibold text-slate-800">I hold multiple old Regular funds / ULIPs and want a tax-safe cleanup map</span>
+                    </label>
+                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                        <input type="checkbox" data-advisor-signal="family_estate" class="mt-0.5 rounded border-slate-300 text-indigo-600">
+                        <span class="text-ui-xs font-semibold text-slate-800">I need coordinated family income, health insurance, &amp; retirement goals</span>
+                    </label>
+                </div>
+
+                <div id="advisor-readiness-verdict" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-ui-xs font-bold text-emerald-900">
+                    --
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">7-Point Fee-Only Vetting Scorecard</h3>
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 text-micro font-extrabold">Zero Commission Standard</span>
+                </div>
+                <ol class="space-y-2 text-caption text-slate-700 list-decimal pl-4">
+                    <li><strong class="text-slate-900">SEBI RIA License:</strong> Ask for their active <code class="font-financial-mono">INA000...</code> number (not just an AMFI ARN distributor code).</li>
+                    <li><strong class="text-slate-900">Direct Mutual Funds Only:</strong> A true fee-only adviser must invest exclusively in Direct plans so they earn ₹0 hidden trail commission.</li>
+                    <li><strong class="text-slate-900">Clear Flat Fee:</strong> Prefer a written fixed annual fee (typically ₹15,000–₹35,000) rather than percentage-of-assets AUM fees.</li>
+                    <li><strong class="text-slate-900">No Product Pushing:</strong> Zero pressure to buy endowment plans, ULIPs, NFOs, orPMS lock-ins.</li>
+                    <li><strong class="text-slate-900">Execution Stays in Your Control:</strong> You execute trades on MFCentral / AMC apps in your own name.</li>
+                    <li><strong class="text-slate-900">Written Fiduciary Scope:</strong> Get deliverables (cashflow plan, insurance audit, tax switch calendar) documented before paying.</li>
+                    <li><strong class="text-slate-900">Verify Independently:</strong> Cross-check credentials directly on official public registries below.</li>
+                </ol>
+
+                <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+                    <a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&amp;intmId=13" target="_blank" rel="noopener noreferrer"
+                        class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-ui-xs shadow-flat transition-all">
+                        Official SEBI RIA Registry ↗
+                    </a>
+                    <a href="https://www.feeonlyindia.com/" target="_blank" rel="noopener noreferrer"
+                        class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-indigo-900 border border-indigo-200 font-extrabold text-ui-xs shadow-flat transition-all">
+                        Fee-Only India Directory ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indicative Disclaimer Banner -->
+    <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/85 text-caption text-slate-600 leading-relaxed">
+        <strong class="text-slate-900">Indicative Planning &amp; Privacy Guarantee:</strong>
+        Everything on this page runs 100% inside your browser using JavaScript; no mutual fund PDFs, CSVs, or rupee balances are sent to or stored on any server. Long-term equity tax estimates follow the 12.5% rate (+ 4% cess) above the ₹1.25 lakh/FY tax-free limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A). Educational planning model only — not personalized tax or investment advice.
+    </div>
+
+</div>
+
+{% endblock %}

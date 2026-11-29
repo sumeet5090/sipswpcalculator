@@ -116,4 +116,12 @@ document.addEventListener('DOMContentLoaded', () => {
     app.init();
     hydrateDynamicAmounts();
     initReadingProgress();
+
+    if (document.getElementById('portfolio-checkup-app')) {
+        void import('../../assets/js/calculators/controllers/PortfolioCheckupController').then(
+            ({ PortfolioCheckupController }) => {
+                new PortfolioCheckupController().init();
+            }
+        );
+    }
 });
