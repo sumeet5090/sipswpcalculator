@@ -173,7 +173,8 @@ jobs:
             fi
           done
 
-          curl -fsS "${BASE_URL}/sitemap.xml" | grep -q "<urlset"
+          sitemap_xml=$(curl -fsS "${BASE_URL}/sitemap.xml")
+          grep -q "<urlset" <<< "$sitemap_xml"
           echo "GET /sitemap.xml -> 200 (<urlset> verified)"
 
           csv_code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST -d "mode=sip&sip=10000&years=10&rate=12&stepup=0&lumpsum=0" "${BASE_URL}/download-csv")
