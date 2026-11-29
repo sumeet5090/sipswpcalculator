@@ -83,10 +83,9 @@ This file codifies core invariant patterns to ensure Antigravity and developers 
 
 ---
 
-## 5. Architectural Planning, Zero-Guesswork & Implementation Protocol
-- **Multi-Angle & Minute-Detail Planning:** All features, bugfixes, and refactors require generating a deeply technical `implementation_plan.md` artifact before writing code. The plan must evaluate performance & Core Web Vitals, software engineering standards (SOLID, DRY, POLA), security, accessibility, SEO & schemas, and SSR-client parity down to exact CSS tokens, DOM IDs, and mathematical formulas.
-- **Zero-Guesswork & Human Admin Clarification:** Never extrapolate, assume, or guess on the fly. If any ambiguity or trade-off arises at the planning stage, immediately pause and approach the human admin for complete clarification. During actual code execution, there must be ZERO ambiguity.
-- **Deep Technical Rigor:** Implementation plans must be exhaustive, detailing precise file paths, line numbers, function signatures, data contracts, failure modes, and deterministic CLI verification steps (`composer check-all`, localized tests, curl verifications).
+## 5. Proportional Planning & Zero-Guesswork Protocol
+- **Tiered Planning:** Small copy, plain-language, CSS, or single-file bug fixes run directly after clarifying any ambiguity. New features and multi-file/architectural refactors require a focused `implementation_plan.md` opening with a **Direct Utility Check** (3-second plain language, surface-first access, zero unrequested SaaS bloat), exact file paths, contracts, and verification commands.
+- **Zero-Guesswork & Human Admin Clarification:** Never extrapolate, assume, or guess on the fly. If any ambiguity or trade-off arises, immediately pause and approach the human admin for clarification before coding.
 
 ---
 
