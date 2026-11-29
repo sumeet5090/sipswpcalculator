@@ -48,7 +48,7 @@ export const PRO_DOSSIER_SAMPLES: Record<Exclude<SampleProfileKey, 'live'>, ProD
         annualReturnPct: 10.0,
         isRegularPlan: false,
         unrealizedGainPct: 55,
-        label: 'Sample: ₹50L High-Gain Harvester',
+        label: 'Sample: ₹50L Built-Up Profit Plan',
     },
     nri_rnor_swp: {
         corpus: 20000000,
@@ -162,10 +162,10 @@ export function computeProDossierSnapshot(params: ProDossierInputParams): ProDos
 
 export function buildAnonymizedShareText(snapshot: ProDossierSnapshot, shareUrl: string): string {
     const feeLine = snapshot.isRegularPlan
-        ? `switching Regular→Direct MFs (~0.85% ER gap) + `
-        : `keeping Direct MFs + `;
+        ? `avoiding extra Regular fund charges (~0.85%/yr) + `
+        : `keeping lower-fee Direct funds + `;
 
-    return `Checked my ${snapshot.years}-yr SWP retirement plan on sipswpcalculator.com: ${feeLine}using the ₹1.25L/yr §112A LTCG tax-free reset (12.5% above ₹1.25L) adds ~+${snapshot.netLongevityLiftPct.toFixed(1)}% extra indicative efficiency (Bucket-1 cash shield: ${snapshot.bucket1SharePct.toFixed(1)}%). Zero-upload browser check: ${shareUrl}`;
+    return `Checked my ${snapshot.years}-yr retirement withdrawal plan on sipswpcalculator.com: ${feeLine}using the yearly tax-free profit limit (₹1.25L/yr, 12.5% tax above ₹1.25L) adds ~+${snapshot.netLongevityLiftPct.toFixed(1)}% indicative plan efficiency (3-year cash cushion: ${snapshot.bucket1SharePct.toFixed(1)}% safe cash for bad market years). Indicative check without uploading files: ${shareUrl}`;
 }
 
 export function detectPotentialPii(note: string): string | null {

@@ -62,6 +62,7 @@ export class ProDossierPreviewController {
         if (!modal) return;
 
         const triggerIds = [
+            'chart-pro-dossier-btn',
             'open-pro-dossier-btn',
             'menu-pro-dossier-btn',
             'mobile-pro-dossier-btn',
@@ -258,10 +259,10 @@ export class ProDossierPreviewController {
         if (feeValEl && feeSubEl) {
             if (snapshot.isRegularPlan) {
                 feeValEl.textContent = `-${this.formatter.formatDynamic(snapshot.horizonFeeDragInr)}`;
-                feeSubEl.textContent = `~${this.formatter.formatDynamic(snapshot.annualFeeDragInr)}/yr trail drag over ${snapshot.years}Y`;
+                feeSubEl.textContent = `Money lost to higher fund charges (~${this.formatter.formatDynamic(snapshot.annualFeeDragInr)}/yr over ${snapshot.years} yrs)`;
             } else {
-                feeValEl.textContent = '₹0 Trail Drag';
-                feeSubEl.textContent = 'Direct plan saves ~0.85% p.a. compounding';
+                feeValEl.textContent = '₹0 Extra Fees';
+                feeSubEl.textContent = 'Direct funds save ~0.85%/yr in higher fund charges';
             }
         }
 
@@ -269,14 +270,14 @@ export class ProDossierPreviewController {
         const taxSubEl = this.dom.getElement('dossier-tax-alpha-sub');
         if (taxValEl && taxSubEl) {
             taxValEl.textContent = `+${this.formatter.formatDynamic(snapshot.horizonTaxSavedInr)}`;
-            taxSubEl.textContent = `~${this.formatter.formatDynamic(snapshot.annualTaxSavedInr)}/yr indicative (12.5% + 4% cess above ₹1.25L)`;
+            taxSubEl.textContent = `~${this.formatter.formatDynamic(snapshot.annualTaxSavedInr)}/yr indicative (12.5% + 4% cess above ₹1.25L/yr limit)`;
         }
 
         const bufValEl = this.dom.getElement('dossier-buffer-val');
         const bufSubEl = this.dom.getElement('dossier-buffer-sub');
         if (bufValEl && bufSubEl) {
             bufValEl.textContent = `${this.formatter.formatDynamic(snapshot.bucket1CashNeededInr)}`;
-            bufSubEl.textContent = `36-mo cash buffer (${snapshot.bucket1SharePct.toFixed(1)}% of corpus)`;
+            bufSubEl.textContent = `Safe cash for bad market years (${snapshot.bucket1SharePct.toFixed(1)}% of corpus)`;
         }
 
         const shareTextEl = this.dom.getElement('dossier-share-preview-text');
@@ -363,7 +364,7 @@ export class ProDossierPreviewController {
         if (channel === 'native_share' && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
             try {
                 await navigator.share({
-                    title: 'SWP Fee Bleed & §112A Tax Alpha Check',
+                    title: 'Portfolio Fee & Yearly Tax Savings Checkup',
                     text: shareText,
                     url: shareUrl,
                 });
