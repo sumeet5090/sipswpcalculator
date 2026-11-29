@@ -37,7 +37,11 @@ Adhere to the following protocols for all development, architectural planning, d
 * **Strategic Optimization:** Maintain strict SEO friendliness. Use semantic HTML, descriptive page titles, accurate meta tags, and structured schemas. Page `<title>` tags must strictly remain between **10 and 65 characters** (enforced by `tests/Integration/SeoMetadataValidatorTest.php`).
 * **Zero Self-Served Ratings:** Self-served `AggregateRating` schemas are strictly forbidden to comply with Google Search Central guidelines and protect rich snippet eligibility.
 * **Mandatory Schemas:** Every calculator route outputs `SoftwareApplication`, `FAQPage`, `BreadcrumbList`, and `HowTo` via `SchemaFactory.php` and `HomeSchemaBuilder.php`.
-* **Localization:** Content must be tailored for the **Indian audience**. Use Indian numbering conventions (Lakhs, Crores, e.g. `₹1,00,000`, `₹1.50 Lakh`, `₹2.50 Crore`) and terminology standard in the Indian mutual fund industry (SIP, SWP, Step-up, Lumpsum, CAGR, SWR, LTCG Section 112A).
+* **Localization:** Content must be tailored for the **Indian audience**. Use Indian numbering conventions (Lakhs, Crores, e.g. `₹1,00,000`, `₹1.50 Lakh`, `₹2.50 Crore`) and standard Indian investment concepts (SIP, SWP, Step-up, Lumpsum) explained in clear, everyday words.
+* **Product Taste & Plain-Language Governance (Hard Rules):**
+  - **3-Second Plain-Language Test:** Every primary button, tab, card title, and interactive control must be immediately understandable by a normal person in 3 seconds without looking up finance or tax jargon. Statutory citations and industry acronyms (`§112A`, `FIFO`, `XIRR`, `SWR`, `ARN/RIA`) belong only in small secondary tooltips/footers or below-the-fold educational guides—never on primary UI buttons or summary card headers.
+  - **Surface-First Discoverability (No Buried Utility):** Do not hide useful user actions inside a generic `More` menu or layered modals. If a toolbar feels crowded, remove low-value clutter rather than burying core tools behind extra clicks.
+  - **Zero Unrequested SaaS/Growth Tropes:** Never introduce blurred teaser previews, `Vote` polls, feedback textareas, upsell cards, or promotional badges unless the human admin explicitly requests a demand-validation experiment. Always deliver the direct, working answer first.
 * **Authenticity:** Ensure content is professional and avoids sounding "AI-generated." It should be precise, clear, and authoritative.
 
 ---
@@ -59,6 +63,7 @@ Every development task must follow this exact sequential 5-stage lifecycle:
                                      ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
 │ Stage 2: Planning & Zero-Guesswork Protocol                             │
+│ • Run Direct Utility Check (challenge bloat/jargon/modals upfront)      │
 │ • Draft technical implementation_plan.md artifact                       │
 │ • If trade-offs or ambiguities arise: PAUSE & ASK HUMAN ADMIN           │
 │ • Wait for explicit user approval before touching code                  │
@@ -86,7 +91,7 @@ Every development task must follow this exact sequential 5-stage lifecycle:
 
 #### Detailed Stage Rules:
 * **Stage 1 (Context Anchoring - Zero-Exploration Protocol):** Before performing broad directory searches or greps across the repository, ALWAYS consult `.agents/ARCHITECTURE_MAP.md` to identify exact route, controller, Twig template, and TypeScript engine paths. Check `.agents/memory/activeContext.md` and `.agents/memory/systemPatterns.md` for current project state and architectural invariants.
-* **Stage 2 (Planning & Zero-Guesswork Protocol):** Always start by generating an exhaustive `implementation_plan.md` artifact detailing the architecture, files touched, minute technical specifications, and rationale. Wait for explicit user approval before executing any code changes.
+* **Stage 2 (Planning & Zero-Guesswork Protocol):** Always start by running a **Direct Utility Check** (challenging extra modals, buried menus, SaaS tropes, and jargon in favor of the simplest plain-language utility), then generate an exhaustive `implementation_plan.md` artifact detailing the architecture, files touched, minute technical specifications, and rationale. Wait for explicit user approval before executing any code changes.
   - *Zero-Guesswork Mandate:* If any question, confusion, trade-off, or architectural fork in the road arises, the agent MUST immediately pause and approach the human admin for full clarification. Never guess, extrapolate, or assume requirements on the fly.
 * **Stage 3 (Implementation Protocol):** Follow the approved `implementation_plan.md` precisely. Do not rewrite architectures or introduce unapproved patterns. Strictly respect the "Trace the Data Flow" protocol: trace parameters back to their origins (`routes.php`, `InvestmentInputs`) before modifying routing or rendering.
 * **Stage 4 (Tiered Verification):**
@@ -112,6 +117,7 @@ Every development task must follow this exact sequential 5-stage lifecycle:
 ---
 
 ### 7. Architectural Planning & Pre-Implementation Discussions
+* **Direct Utility & Anti-Overengineering Check (First Section of Every Plan):** Every `implementation_plan.md` MUST open with a brief *"Simplest Direct Version vs. Proposed UI"* check before specifying files or schemas. Explicitly verify: (1) Can a regular user understand every visible label in 3 seconds? (2) Can they reach the feature directly without digging in a `More` menu or extra modal? (3) Are we avoiding unrequested polls, blurred teasers, or premature abstractions? Challenge over-engineered ideas upfront rather than implementing them blindly.
 * **Multi-Angle & Minute-Detail Planning:** Prior to implementing any feature, refactor, or architectural change, create a deeply technical, comprehensive `implementation_plan.md`. The plan must be evaluated from every conceivable angle: performance & Core Web Vitals (INP, CLS, LCP), software engineering industry standards (SOLID, DRY, POLA, immutability, type safety), security, accessibility (WAI-ARIA, keyboard navigation), SEO & schema implications, SSR-client hydration parity, memory leaks, and DOM budget. Every minute detail (e.g., exact CSS token classes, DOM IDs, event handler signatures, data structures, math formulas) must be planned out upfront.
 * **Deep Technical Rigor:** The `implementation_plan.md` artifact must never contain hand-waving or superficial summaries. It must be written with high technical density: specifying exact file paths, line ranges, function and type signatures, state transition flows, concrete fallback strategies, failure modes, and deterministic CLI verification commands (`composer check-all`, localized unit tests, `curl` payloads, bundle analyzers).
 * **Edge Cases & Friction Identification:** Proactively identify and present all potential edge cases, UX friction points, and technical limitations (e.g., SEO cannibalization, DOM bloat, schema conflicts, mobile viewport constraints) *before* writing code.
