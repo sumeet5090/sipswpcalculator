@@ -131,6 +131,7 @@ export class SliderManager {
 
         // Initial visual sync
         const initialVal = parseFloat(input.value) || 0;
+        input.size = Math.min(Math.max(input.value.length, 4), 10);
         if (initialVal > defaultSliderMax) {
             const elasticMax = computeElasticMax(initialVal, defaultSliderMax);
             range.max = String(elasticMax);
@@ -151,9 +152,21 @@ export class SliderManager {
             const min = parseFloat(range.min) || 0;
             const max = parseFloat(range.max) || 100;
             const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
-            tooltip.style.left = `clamp(32px, ${pct.toFixed(2)}%, calc(100% - 32px))`;
             tooltip.textContent = formatSliderTooltipText(this.formatter, inputId, val);
             tooltip.classList.add('is-active');
+
+            const parentWidth = range.parentElement?.clientWidth || range.clientWidth || 0;
+            const tipWidth = tooltip.offsetWidth || 64;
+            if (parentWidth > 0) {
+                const halfTip = Math.ceil(tipWidth / 2) + 4;
+                const clampedCenter = Math.min(
+                    Math.max((pct / 100) * parentWidth, halfTip),
+                    Math.max(halfTip, parentWidth - halfTip)
+                );
+                tooltip.style.left = `${clampedCenter.toFixed(1)}px`;
+            } else {
+                tooltip.style.left = `clamp(48px, ${pct.toFixed(2)}%, calc(100% - 48px))`;
+            }
         };
 
         const hideTooltip = () => {
@@ -188,6 +201,7 @@ export class SliderManager {
             this.isInternalSyncing = true;
             try {
                 input.value = range.value;
+                input.size = Math.min(Math.max(input.value.length, 4), 10);
                 const numericVal = parseFloat(range.value) || 0;
                 updateSliderAria(this.formatter, range, range.value);
                 this._refreshPairVisuals(inputId, range, numericVal);
@@ -278,6 +292,7 @@ export class SliderManager {
 
         // Text Input Sync with Elastic Autoscaling
         input.addEventListener('input', () => {
+            input.size = Math.min(Math.max(input.value.length, 4), 10);
             if (this.isInternalSyncing) return;
             this.isInternalSyncing = true;
             let validated: number;
@@ -327,6 +342,7 @@ export class SliderManager {
             const rawVal = IndianNumberParser.parse(input.value);
             const validated = this.validator.validate(inputId, isNaN(rawVal) ? range.value : rawVal);
             input.value = String(validated);
+            input.size = Math.min(Math.max(input.value.length, 4), 10);
             
             const elasticMax = computeElasticMax(validated, defaultSliderMax);
             range.max = String(elasticMax);
@@ -414,6 +430,7 @@ export class SliderManager {
         range.setAttribute('aria-valuemax', String(elasticMax));
 
         input.value = String(val);
+        input.size = Math.min(Math.max(input.value.length, 4), 10);
         range.value = String(val);
         updateSliderAria(this.formatter, range, val);
         this._refreshPairVisuals(fieldId, range, val);

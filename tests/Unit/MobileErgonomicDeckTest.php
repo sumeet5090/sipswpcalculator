@@ -263,10 +263,12 @@ final class MobileErgonomicDeckTest extends TestCase
         $this->assertStringContainsString('.slider-floating-tooltip', $this->inputCss);
         $this->assertStringContainsString('rgba(255, 255, 255, 0.98)', $this->inputCss);
         $this->assertStringContainsString('rgba(16, 185, 129, 0.6)', $this->inputCss);
+        $this->assertStringContainsString('max-width: calc(100% - 8px);', $this->inputCss);
 
         $sliderCode = (string) file_get_contents(__DIR__ . '/../../assets/js/calculators/SliderManager.ts');
         $this->assertStringContainsString('.slider-floating-tooltip.is-active', $sliderCode);
-        $this->assertStringContainsString('clamp(32px', $sliderCode);
+        $this->assertStringContainsString('tooltip.offsetWidth', $sliderCode);
+        $this->assertStringContainsString('parentWidth - halfTip', $sliderCode);
         $this->assertStringContainsString('hideTooltip', $sliderCode);
     }
 
