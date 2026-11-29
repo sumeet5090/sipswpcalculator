@@ -54,6 +54,32 @@ assert.equal(singleFyPlan.indicativeTaxSavedInr, 16250, '13.0% effective tax sav
 const splitFyPlan = TaxHarvestLotEngine.buildHarvestPlan(parsedSchemes, true, true);
 assert.equal(splitFyPlan.recommendedHarvestedGainInr, 210000, 'Two-FY split should harvest full ₹2,10,000 LTCG under ₹2.50L cap');
 
+const partialBookedPlan = TaxHarvestLotEngine.buildHarvestPlan(parsedSchemes, false, true, 50000);
+assert.equal(partialBookedPlan.recommendedHarvestedGainInr, 75000, 'Already booked ₹50k gains must leave ₹75k exemption room');
+
+// Inline toggle Regular -> Direct
+const switchedScheme = CasParserEngine.toggleSchemePlan(parsedSchemes[0], 'direct');
+assert.equal(switchedScheme.annualExtraFeeInr, 0, 'Toggling plan to Direct must zero out extra annual fee');
+
+// Partial-period CAS with Opening Unit Balance + wrapped multi-line scheme header
+const wrappedCasText = `
+Folio No: 771122/01
+Mirae Asset Large & Midcap Fund - Direct Plan - Growth
+(ISIN: INF769K01AX2) (Advisor: Direct)
+Opening Unit Balance: 1,000.000
+15-Jan-2026 Dividend Payout 500.00
+05-Feb-2026 Purchase 50000.00 500.000 100.00 1500.000
+Closing Unit Balance: 1,500.000 Total Cost Value: 130000.00
+NAV on 25-Nov-2026: INR 120.00 Valuation on 25-Nov-2026: INR 180000.00
+`;
+const wrappedParsed = CasParserEngine.parseCasText(wrappedCasText, '2026-11-29');
+assert.equal(wrappedParsed.length, 1);
+assert.ok(wrappedParsed[0].fundName.includes('Mirae Asset'), 'Wrapped scheme name line lookback must succeed');
+assert.equal(wrappedParsed[0].lots.length, 2, 'Opening Unit Balance must generate prior-period lot alongside Feb 2026 lot');
+
+const wrappedTaxPlan = TaxHarvestLotEngine.buildHarvestPlan(wrappedParsed, false, true, 0);
+assert.ok(wrappedTaxPlan.upcomingLongTermLots.length === 1, 'Feb 2026 lot (~297 days) must appear in upcomingLongTermLots');
+
 // 4. ThreeBucketEngine Crash Safety Check (-35% Year-1 Market Drop)
 const safeCrashPlan = ThreeBucketEngine.simulate({
     corpusInr: 7500000,
@@ -64,6 +90,7 @@ const safeCrashPlan = ThreeBucketEngine.simulate({
 });
 assert.equal(safeCrashPlan.equitySoldDuringCrashInr, 0, '3-Year Cash Cushion must prevent selling equity at loss in Year 1 crash');
 assert.equal(safeCrashPlan.survivedYears, 20, 'Classic 4.0% SWR plan must survive all 20 years even after -35% Year-1 crash');
+assert.ok(safeCrashPlan.unbufferedEquityEndInr >= 0, 'Must compute unbuffered equity baseline cleanly');
 
 const aggressiveCrashPlan = ThreeBucketEngine.simulate({
     corpusInr: 7500000,

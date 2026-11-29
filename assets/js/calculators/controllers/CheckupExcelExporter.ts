@@ -33,21 +33,23 @@ export class CheckupExcelExporter {
             [],
             ['Tax-Free Profit Limit Analysis (Section 198, Income-tax Act, 2025 / formerly §112A)'],
             ['Built-Up Long-Term Equity Gains (>12M)', params.taxPlan.totalEmbeddedLtcgInr],
+            ['Tax-Free Profit Already Booked This FY', params.taxPlan.alreadyBookedLtcgInr],
             ['Yearly Tax-Free Profit Limit Used', params.taxPlan.recommendedHarvestedGainInr],
             ['Indicative Tax Saved via Profit Reset (12.5% + Cess)', params.taxPlan.indicativeTaxSavedInr],
             [],
             ['3-Year Market Crash Safety Plan'],
-            ['Bucket 1: 3-Year Safe Cash Cushion', params.threeBucket.bucket1InitialInr],
+            ['Bucket 1: Safe Cash Cushion', params.threeBucket.bucket1InitialInr],
             ['Bucket 2: Years 4-7 Stability Bridge', params.threeBucket.bucket2InitialInr],
             ['Bucket 3: Year 8+ Equity Growth Engine', params.threeBucket.bucket3InitialInr],
             ['Years Portfolio Sustained', params.threeBucket.survivedYears],
+            ['Extra Wealth Preserved vs. 100% Equity During Crash', params.threeBucket.crashProtectionGainInr],
             [],
             ['Disclosure: Indicative planning model only—not personalized tax or investment advice. Verify with your CA before transacting.'],
         ];
 
         const wsSummary = XLSX.utils.aoa_to_sheet(summaryAoA);
         wsSummary['!cols'] = [{ wch: 52 }, { wch: 24 }];
-        const summaryMoneyRows = [6, 7, 8, 9, 10, 11, 15, 16, 17, 20, 21, 22];
+        const summaryMoneyRows = [6, 7, 8, 9, 10, 11, 15, 16, 17, 18, 21, 22, 23, 25];
         summaryMoneyRows.forEach((rowIdx) => {
             const cell = wsSummary[`B${rowIdx}`];
             if (cell && typeof cell.v === 'number') cell.z = currFmt;

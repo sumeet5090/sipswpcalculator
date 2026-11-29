@@ -183,7 +183,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
                         <div>
                             <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Mutual Fund Fee &amp; Actual Yearly Growth Table</h3>
-                            <p class="text-caption text-slate-500">Spots Regular-plan trail commissions (~0.85% equity / ~0.65% hybrid / ~0.45% debt) vs Direct funds.</p>
+                            <p class="text-caption text-slate-500">Click any fund&apos;s <strong class="text-slate-700">Regular / Direct</strong> badge to test switching it and see fees drop instantly.</p>
                         </div>
                     </div>
 
@@ -227,16 +227,25 @@
                 </button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-4 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/85">
-                <label class="inline-flex items-center gap-2 text-ui-xs font-bold text-slate-800 cursor-pointer">
-                    <input id="tax-two-fy-toggle" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                    <span>Include March 31 + April 1 Two-Year Split (up to ₹2.50L tax-free)</span>
-                </label>
-                <label class="inline-flex items-center gap-2 text-ui-xs font-bold text-slate-800 cursor-pointer">
-                    <input id="tax-cess-toggle" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                    <span>Include 4% Health &amp; Education Cess (13.0% total above ₹1.25L)</span>
+            <div class="flex flex-wrap items-center justify-between gap-4 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/85">
+                <div class="flex flex-wrap items-center gap-4">
+                    <label class="inline-flex items-center gap-2 text-ui-xs font-bold text-slate-800 cursor-pointer">
+                        <input id="tax-two-fy-toggle" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                        <span>Include March 31 + April 1 Two-Year Split (up to ₹2.50L tax-free)</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 text-ui-xs font-bold text-slate-800 cursor-pointer">
+                        <input id="tax-cess-toggle" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                        <span>Include 4% Health &amp; Education Cess (13.0% total above ₹1.25L)</span>
+                    </label>
+                </div>
+                <label class="inline-flex items-center gap-2 text-caption font-bold text-slate-700">
+                    <span>Tax-Free Profit Already Booked This FY (₹):</span>
+                    <input id="tax-already-booked-input" type="number" min="0" max="250000" step="5000" value="0"
+                        class="w-28 px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono font-bold">
                 </label>
             </div>
+
+            <div id="tax-upcoming-banner" class="hidden p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-ui-xs font-semibold text-indigo-950" role="status"></div>
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
@@ -320,20 +329,52 @@
                 </label>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="text-caption font-bold text-slate-700 mr-1">Market Crash Stress Check:</span>
-                <button type="button" data-crash-scenario="year1_crash" aria-pressed="true"
-                    class="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-extrabold text-caption shadow-flat cursor-pointer transition-all">
-                    -35% Market Drop in Year 1
-                </button>
-                <button type="button" data-crash-scenario="year3_crash" aria-pressed="false"
-                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer transition-all">
-                    -35% Market Drop in Year 3
-                </button>
-                <button type="button" data-crash-scenario="none" aria-pressed="false"
-                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer transition-all">
-                    Normal Steady Returns
-                </button>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-caption font-bold text-slate-700 mr-1">Market Crash Stress Check:</span>
+                    <button type="button" data-crash-scenario="year1_crash" aria-pressed="true"
+                        class="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-extrabold text-caption shadow-flat cursor-pointer transition-all">
+                        -35% Market Drop in Year 1
+                    </button>
+                    <button type="button" data-crash-scenario="year3_crash" aria-pressed="false"
+                        class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer transition-all">
+                        -35% Market Drop in Year 3
+                    </button>
+                    <button type="button" data-crash-scenario="none" aria-pressed="false"
+                        class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer transition-all">
+                        Normal Steady Returns
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <span class="text-caption font-bold text-slate-700 mr-0.5">Cash Cushion:</span>
+                    <button type="button" data-cushion-years="2" aria-pressed="false"
+                        class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer">
+                        2 Yrs
+                    </button>
+                    <button type="button" data-cushion-years="3" aria-pressed="true"
+                        class="px-2.5 py-1 rounded-xl bg-emerald-600 text-white font-extrabold text-caption shadow-flat cursor-pointer">
+                        3 Yrs
+                    </button>
+                    <button type="button" data-cushion-years="4" aria-pressed="false"
+                        class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer">
+                        4 Yrs
+                    </button>
+                </div>
+            </div>
+
+            <!-- Visual Proportional Allocation Bar -->
+            <div class="space-y-1">
+                <div class="h-3 w-full rounded-full overflow-hidden flex bg-slate-100 border border-slate-200/80" aria-hidden="true">
+                    <div id="bucket1-bar" class="bg-amber-500 h-full transition-all duration-300" style="width: 20%"></div>
+                    <div id="bucket2-bar" class="bg-indigo-500 h-full transition-all duration-300" style="width: 25%"></div>
+                    <div id="bucket3-bar" class="bg-emerald-600 h-full transition-all duration-300" style="width: 55%"></div>
+                </div>
+                <div class="flex flex-wrap justify-between text-micro font-bold text-slate-500">
+                    <span>Amber: Safe Cash Cushion</span>
+                    <span>Indigo: Debt Bridge</span>
+                    <span>Emerald: Equity Growth</span>
+                </div>
             </div>
 
             <!-- 3-Bucket Visual Allocation Strip -->

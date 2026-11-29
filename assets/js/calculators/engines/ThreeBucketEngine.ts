@@ -37,6 +37,8 @@ export interface ThreeBucketPlanResult {
     survivedYears: number;
     totalWithdrawnInr: number;
     endingPortfolioInr: number;
+    unbufferedEquityEndInr: number;
+    crashProtectionGainInr: number;
     equitySoldDuringCrashInr: number;
     depletedAtYear: number | null;
     schedule: ThreeBucketScheduleRow[];
@@ -91,6 +93,7 @@ export class ThreeBucketEngine {
         let survivedYears = 0;
         let depletedAtYear: number | null = null;
         let equitySoldDuringCrashInr = 0;
+        let unbufferedEquity = corpus;
 
         for (let y = 1; y <= years; y++) {
             const need = annualWithdrawals[y - 1];
@@ -123,6 +126,9 @@ export class ThreeBucketEngine {
                     equityReturn = 0.18;
                 }
             }
+
+            // Counterfactual: 100% unbuffered equity selling shares directly through the crash
+            unbufferedEquity = Math.max(0, (unbufferedEquity - need) * (1 + equityReturn));
 
             // 1. Draw living cash primarily from Bucket 1 (Safe Cash Cushion)
             let paid = 0;
@@ -205,6 +211,9 @@ export class ThreeBucketEngine {
             ? Math.min(60, Math.round((initialB1 / monthlyBase) * 10) / 10)
             : b1Years * 12;
 
+        const endingPortfolioInr = Math.round(bucket1 + bucket2 + bucket3);
+        const unbufferedEquityEndInr = Math.round(unbufferedEquity);
+
         return {
             corpusInr: Math.round(corpus),
             initialMonthlyWithdrawalInr: Math.round(monthlyBase),
@@ -217,7 +226,9 @@ export class ThreeBucketEngine {
             monthsSafeCashCushion,
             survivedYears,
             totalWithdrawnInr: Math.round(totalWithdrawnInr),
-            endingPortfolioInr: Math.round(bucket1 + bucket2 + bucket3),
+            endingPortfolioInr,
+            unbufferedEquityEndInr,
+            crashProtectionGainInr: endingPortfolioInr - unbufferedEquityEndInr,
             equitySoldDuringCrashInr: Math.round(equitySoldDuringCrashInr),
             depletedAtYear,
             schedule,

@@ -13,9 +13,18 @@ export interface HarvestRecommendation {
     nearExitLoadRisk: boolean;
 }
 
+export interface UpcomingLongTermLot {
+    fundName: string;
+    purchaseDate: string;
+    holdingDays: number;
+    daysRemainingToLtcg: number;
+    currentGainInr: number;
+}
+
 export interface TaxHarvestPlanResult {
     annualExemptionLimitInr: number;
     twoFySplitLimitInr: number;
+    alreadyBookedLtcgInr: number;
     effectiveTaxRatePct: number;
     totalLongTermUnitsValueInr: number;
     totalEmbeddedLtcgInr: number;
@@ -28,6 +37,7 @@ export interface TaxHarvestPlanResult {
     remainingExemptionRoomInr: number;
     allLots: HoldingLot[];
     recommendations: HarvestRecommendation[];
+    upcomingLongTermLots: UpcomingLongTermLot[];
 }
 
 /**
@@ -43,14 +53,16 @@ export class TaxHarvestLotEngine {
     public static buildHarvestPlan(
         schemes: ReadonlyArray<ParsedFundScheme>,
         includeTwoFySplit: boolean = false,
-        includeCess: boolean = true
+        includeCess: boolean = true,
+        alreadyBookedLtcgInr: number = 0
     ): TaxHarvestPlanResult {
         const effectiveRate = includeCess
             ? TaxHarvestLotEngine.BASE_LTCG_RATE * TaxHarvestLotEngine.CESS_MULTIPLIER
             : TaxHarvestLotEngine.BASE_LTCG_RATE;
-        const limit = includeTwoFySplit
+        const baseLimit = includeTwoFySplit
             ? TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT * 2
             : TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT;
+        const safeBooked = Math.max(0, Math.min(baseLimit, Math.round(alreadyBookedLtcgInr || 0)));
 
         // Flatten all non-empty lots sorted by purchaseDate ascending (Oldest Shares First / FIFO)
         const allLots: HoldingLot[] = [];
@@ -87,6 +99,7 @@ export class TaxHarvestLotEngine {
         let totalLongTermUnitsValueInr = 0;
         let totalEmbeddedLtcgInr = 0;
         let totalShortTermGainInr = 0;
+        const upcomingLongTermLots: UpcomingLongTermLot[] = [];
 
         for (const lot of allLots) {
             if (lot.isLongTerm && lot.category !== 'debt') {
@@ -96,11 +109,20 @@ export class TaxHarvestLotEngine {
                 }
             } else if (lot.gainInr > 0) {
                 totalShortTermGainInr += lot.gainInr;
+                if (lot.category !== 'debt' && lot.holdingDays >= 240 && lot.holdingDays <= 365) {
+                    upcomingLongTermLots.push({
+                        fundName: lot.fundName,
+                        purchaseDate: lot.purchaseDate,
+                        holdingDays: lot.holdingDays,
+                        daysRemainingToLtcg: 366 - lot.holdingDays,
+                        currentGainInr: lot.gainInr,
+                    });
+                }
             }
         }
 
-        // Greedy Oldest-Shares-First harvest up to annual / split tax-free limit
-        let remainingRoom = limit;
+        // Greedy Oldest-Shares-First harvest up to remaining annual / split tax-free limit
+        let remainingRoom = Math.max(0, baseLimit - safeBooked);
         const recommendations: HarvestRecommendation[] = [];
         let recommendedSwitchAmountInr = 0;
         let recommendedHarvestedGainInr = 0;
@@ -148,6 +170,7 @@ export class TaxHarvestLotEngine {
         return {
             annualExemptionLimitInr: TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT,
             twoFySplitLimitInr: TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT * 2,
+            alreadyBookedLtcgInr: safeBooked,
             effectiveTaxRatePct: Math.round(effectiveRate * 1000) / 10,
             totalLongTermUnitsValueInr: Math.round(totalLongTermUnitsValueInr),
             totalEmbeddedLtcgInr: Math.round(totalEmbeddedLtcgInr),
@@ -160,6 +183,7 @@ export class TaxHarvestLotEngine {
             remainingExemptionRoomInr: Math.round(remainingRoom),
             allLots,
             recommendations,
+            upcomingLongTermLots,
         };
     }
 }

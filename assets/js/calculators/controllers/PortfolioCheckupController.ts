@@ -29,7 +29,9 @@ export class PortfolioCheckupController {
     private schemes: ParsedFundScheme[] = [];
     private includeTwoFySplit: boolean = false;
     private includeCess: boolean = true;
+    private alreadyBookedLtcgInr: number = 0;
     private crashScenario: CrashScenario = 'year1_crash';
+    private bucket1Years: number = 3;
 
     private summary!: PortfolioFeeSummary;
     private taxPlan!: TaxHarvestPlanResult;
@@ -145,9 +147,17 @@ export class PortfolioCheckupController {
                 panel.classList.toggle('hidden', panelKey !== tab);
             }
         });
+
+        if (typeof window !== 'undefined' && window.history?.replaceState) {
+            window.history.replaceState(null, '', `#${tab}`);
+        }
     }
 
     private bindCasUploadAndEntry(): void {
+        const manualDateInput = document.getElementById('manual-fund-date') as HTMLInputElement | null;
+        if (manualDateInput && !manualDateInput.value) {
+            manualDateInput.value = new Date(Date.now() - 550 * 86400000).toISOString().slice(0, 10);
+        }
         const fileInput = document.getElementById('cas-pdf-file-input') as HTMLInputElement | null;
         const dropZone = document.getElementById('cas-drop-zone');
         const passwordForm = document.getElementById('cas-password-row');
@@ -260,9 +270,22 @@ export class PortfolioCheckupController {
             this.setStatusBanner(`Imported ${parsed.length} fund rows from pasted text.`, 'success');
         });
 
-        // Remove scheme delegation
+        // Toggle Regular/Direct plan inline or remove scheme delegation
         document.getElementById('checkup-schemes-tbody')?.addEventListener('click', (e) => {
-            const target = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-remove-scheme]');
+            const targetEl = e.target as HTMLElement;
+            const toggleBtn = targetEl.closest<HTMLButtonElement>('[data-toggle-plan]');
+            if (toggleBtn) {
+                const id = toggleBtn.dataset.togglePlan;
+                this.schemes = this.schemes.map((s) => (
+                    s.id === id
+                        ? CasParserEngine.toggleSchemePlan(s, s.plan === 'regular' ? 'direct' : 'regular')
+                        : s
+                ));
+                this.recomputeAllAndRender();
+                return;
+            }
+
+            const target = targetEl.closest<HTMLButtonElement>('[data-remove-scheme]');
             if (!target) return;
             const id = target.dataset.removeScheme;
             this.schemes = this.schemes.filter((s) => s.id !== id);
@@ -305,6 +328,7 @@ export class PortfolioCheckupController {
     private bindTaxControls(): void {
         const splitToggle = document.getElementById('tax-two-fy-toggle') as HTMLInputElement | null;
         const cessToggle = document.getElementById('tax-cess-toggle') as HTMLInputElement | null;
+        const alreadyBookedInput = document.getElementById('tax-already-booked-input') as HTMLInputElement | null;
 
         splitToggle?.addEventListener('change', () => {
             this.includeTwoFySplit = splitToggle.checked;
@@ -313,6 +337,12 @@ export class PortfolioCheckupController {
 
         cessToggle?.addEventListener('change', () => {
             this.includeCess = cessToggle.checked;
+            this.recomputeAllAndRender();
+        });
+
+        alreadyBookedInput?.addEventListener('input', () => {
+            const parsed = parseFloat(alreadyBookedInput.value || '0');
+            this.alreadyBookedLtcgInr = Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
             this.recomputeAllAndRender();
         });
 
@@ -367,6 +397,22 @@ export class PortfolioCheckupController {
             });
         });
 
+        document.querySelectorAll<HTMLButtonElement>('[data-cushion-years]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const yrs = parseInt(btn.dataset.cushionYears || '3', 10);
+                if (!Number.isFinite(yrs)) return;
+                this.bucket1Years = yrs;
+                document.querySelectorAll<HTMLButtonElement>('[data-cushion-years]').forEach((b) => {
+                    const active = b === btn;
+                    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    b.className = active
+                        ? 'px-2.5 py-1 rounded-xl bg-emerald-600 text-white font-extrabold text-caption shadow-flat cursor-pointer'
+                        : 'px-2.5 py-1 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-caption shadow-flat cursor-pointer';
+                });
+                this.recomputeAllAndRender();
+            });
+        });
+
         document.getElementById('sync-corpus-to-buckets-btn')?.addEventListener('click', () => {
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
@@ -416,7 +462,12 @@ export class PortfolioCheckupController {
 
     private recomputeAllAndRender(): void {
         this.summary = CasParserEngine.summarizePortfolio(this.schemes);
-        this.taxPlan = TaxHarvestLotEngine.buildHarvestPlan(this.schemes, this.includeTwoFySplit, this.includeCess);
+        this.taxPlan = TaxHarvestLotEngine.buildHarvestPlan(
+            this.schemes,
+            this.includeTwoFySplit,
+            this.includeCess,
+            this.alreadyBookedLtcgInr
+        );
 
         const readNum = (id: string, fallback: number): number => {
             const el = document.getElementById(id) as HTMLInputElement | null;
@@ -429,6 +480,7 @@ export class PortfolioCheckupController {
             monthlyWithdrawalInr: readNum('bucket-withdrawal-input', 45000),
             years: readNum('bucket-years-input', 20),
             inflationPct: readNum('bucket-inflation-input', 6),
+            bucket1Years: this.bucket1Years,
             crashScenario: this.crashScenario,
         });
 
@@ -485,11 +537,14 @@ export class PortfolioCheckupController {
 
             const tdPlan = document.createElement('td');
             tdPlan.className = 'py-2.5 px-3 whitespace-nowrap';
-            const badge = document.createElement('span');
+            const badge = document.createElement('button');
+            badge.type = 'button';
+            badge.dataset.togglePlan = s.id;
+            badge.title = 'Click to switch between Regular and Direct fee assumptions';
             badge.className = s.plan === 'regular'
-                ? 'inline-flex px-2 py-0.5 rounded-full text-micro font-extrabold bg-amber-50 text-amber-900 border border-amber-200'
-                : 'inline-flex px-2 py-0.5 rounded-full text-micro font-extrabold bg-emerald-50 text-emerald-900 border border-emerald-200';
-            badge.textContent = s.plan === 'regular' ? 'Regular (Higher Fee)' : 'Direct';
+                ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-micro font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 cursor-pointer transition-colors'
+                : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-micro font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300/80 cursor-pointer transition-colors';
+            badge.textContent = s.plan === 'regular' ? 'Regular (Higher Fee) ⇄' : 'Direct ⇄';
             tdPlan.appendChild(badge);
 
             const tdValue = document.createElement('td');
@@ -534,6 +589,17 @@ export class PortfolioCheckupController {
         setTxt('tax-harvest-amount', this.formatter.formatDynamic(this.taxPlan.recommendedSwitchAmountInr));
         setTxt('tax-harvest-gain', this.formatter.formatDynamic(this.taxPlan.recommendedHarvestedGainInr));
         setTxt('tax-harvest-saved', this.formatter.formatDynamic(this.taxPlan.indicativeTaxSavedInr));
+
+        const upcomingEl = document.getElementById('tax-upcoming-banner');
+        if (upcomingEl) {
+            if (this.taxPlan.upcomingLongTermLots.length > 0) {
+                const nextLot = this.taxPlan.upcomingLongTermLots[0];
+                upcomingEl.textContent = `Heads up: "${nextLot.fundName}" has a lot only ${nextLot.daysRemainingToLtcg} days away from crossing 12 months (+${this.formatter.formatDynamic(nextLot.currentGainInr)} profit becomes eligible for the ₹1.25L tax-free limit).`;
+                upcomingEl.classList.remove('hidden');
+            } else {
+                upcomingEl.classList.add('hidden');
+            }
+        }
 
         const tbody = document.getElementById('tax-recommendations-tbody');
         if (!tbody) return;
@@ -597,11 +663,22 @@ export class PortfolioCheckupController {
         setTxt('bucket3-amount', this.formatter.formatDynamic(b.bucket3InitialInr));
         setTxt('bucket3-share', `${b.bucket3SharePct.toFixed(1)}% of corpus`);
 
+        const b1Bar = document.getElementById('bucket1-bar');
+        const b2Bar = document.getElementById('bucket2-bar');
+        const b3Bar = document.getElementById('bucket3-bar');
+        if (b1Bar) b1Bar.style.width = `${b.bucket1SharePct}%`;
+        if (b2Bar) b2Bar.style.width = `${b.bucket2SharePct}%`;
+        if (b3Bar) b3Bar.style.width = `${Math.max(0, 100 - b.bucket1SharePct - b.bucket2SharePct)}%`;
+
+        const comparisonSuffix = this.crashScenario !== 'none'
+            ? ` | vs. 100% Unbuffered Equity End: ${this.formatter.formatDynamic(b.unbufferedEquityEndInr)} (${b.crashProtectionGainInr >= 0 ? '+' : ''}${this.formatter.formatDynamic(b.crashProtectionGainInr)} cushion difference)`
+            : '';
+
         setTxt(
             'bucket-crash-verdict',
             b.equitySoldDuringCrashInr === 0
-                ? `Crash Shield Held: Equity sold at loss during downturn = ₹0 (${b.survivedYears} yrs payouts covered, ending corpus ${this.formatter.formatDynamic(b.endingPortfolioInr)})`
-                : `Warning: Payouts dipped into Equity during crash (${this.formatter.formatDynamic(b.equitySoldDuringCrashInr)}). Consider lowering monthly withdrawal slightly.`
+                ? `Crash Shield Held: Equity sold at loss during downturn = ₹0 (${b.survivedYears} yrs covered, end balance ${this.formatter.formatDynamic(b.endingPortfolioInr)}${comparisonSuffix})`
+                : `Warning: Payouts dipped into Equity during crash (${this.formatter.formatDynamic(b.equitySoldDuringCrashInr)}). Lower monthly withdrawal slightly or raise Cash Cushion.${comparisonSuffix}`
         );
 
         const tbody = document.getElementById('bucket-schedule-tbody');

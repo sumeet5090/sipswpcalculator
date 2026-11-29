@@ -61,6 +61,7 @@ interface InternalSchemeBlock {
     plan: PlanKind;
     category: AssetCategory;
     transactions: CasTransaction[];
+    openingUnits: number | null;
     closingUnits: number | null;
     currentNav: number | null;
     currentValue: number | null;
@@ -222,10 +223,11 @@ function buildFifoLotsForScheme(
 }
 
 function finalizeScheme(block: InternalSchemeBlock, index: number, asOfDateIso: string): ParsedFundScheme | null {
+    const openingUnits = block.openingUnits !== null && block.openingUnits > 0.0001 ? block.openingUnits : 0;
     const netTxUnits = block.transactions.reduce((acc, tx) => acc + tx.units, 0);
     const closingUnits = block.closingUnits !== null && block.closingUnits >= 0
         ? block.closingUnits
-        : Math.max(0, netTxUnits);
+        : Math.max(0, openingUnits + netTxUnits);
 
     let lastBuyNav = 100;
     for (let i = block.transactions.length - 1; i >= 0; i--) {
@@ -247,9 +249,34 @@ function finalizeScheme(block: InternalSchemeBlock, index: number, asOfDateIso: 
         return null;
     }
 
+    // Seed partial-period CAS statements with Opening Unit Balance lot so FIFO redemptions stay balanced
+    const transactionsForFifo = [...block.transactions];
+    if (openingUnits > 0.0001) {
+        const sortedTxDates = transactionsForFifo.map((t) => t.date).sort();
+        const anchorDateMs = sortedTxDates.length > 0
+            ? new Date(sortedTxDates[0]).getTime() - 400 * MS_PER_DAY
+            : new Date(asOfDateIso).getTime() - 450 * MS_PER_DAY;
+        const openingDateIso = new Date(anchorDateMs).toISOString().slice(0, 10);
+        const periodBuysCost = transactionsForFifo
+            .filter((t) => t.type === 'buy')
+            .reduce((sum, t) => sum + Math.abs(t.amountInr), 0);
+        const inferredOpeningCost = block.investedCost !== null && block.investedCost > periodBuysCost
+            ? block.investedCost - periodBuysCost
+            : openingUnits * (transactionsForFifo[0]?.nav || currentNav);
+        const openingNav = Math.max(1, inferredOpeningCost / openingUnits);
+        transactionsForFifo.unshift({
+            date: openingDateIso,
+            description: 'Opening Balance (Prior Period Units)',
+            amountInr: -Math.abs(Math.round(openingUnits * openingNav)),
+            units: openingUnits,
+            nav: openingNav,
+            type: 'buy',
+        });
+    }
+
     const schemeId = `cas-${index + 1}`;
-    const lots = block.transactions.length > 0
-        ? buildFifoLotsForScheme(schemeId, block.fundName, block.folio, block.category, block.transactions, currentNav, asOfDateIso)
+    const lots = transactionsForFifo.length > 0
+        ? buildFifoLotsForScheme(schemeId, block.fundName, block.folio, block.category, transactionsForFifo, currentNav, asOfDateIso)
         : [{
             id: `${schemeId}-lot-1`,
             fundName: block.fundName,
@@ -272,7 +299,7 @@ function finalizeScheme(block: InternalSchemeBlock, index: number, asOfDateIso: 
         ? Math.round(block.investedCost)
         : Math.max(1, Math.round(lotsCost));
 
-    const xirrPct = XirrEngine.calculateForScheme(block.transactions, currentValue, asOfDateIso);
+    const xirrPct = XirrEngine.calculateForScheme(transactionsForFifo, currentValue, asOfDateIso);
     const regularErGapPct = block.plan === 'regular' ? REGULAR_ER_GAP_BY_CATEGORY[block.category] : 0;
     const annualExtraFeeInr = block.plan === 'regular' ? Math.round(currentValue * (regularErGapPct / 100)) : 0;
     const horizonExtraFeeInr = CasParserEngine.computeCompoundedFeeDrag(currentValue, regularErGapPct, 10, 11);
@@ -293,7 +320,7 @@ function finalizeScheme(block: InternalSchemeBlock, index: number, asOfDateIso: 
         annualExtraFeeInr,
         horizonExtraFeeInr,
         lots,
-        transactions: block.transactions,
+        transactions: transactionsForFifo,
     };
 }
 
@@ -303,6 +330,17 @@ function finalizeScheme(block: InternalSchemeBlock, index: number, asOfDateIso: 
  * as well as CSV / pasted portfolio holdings. Zero bytes leave the user's device.
  */
 export class CasParserEngine {
+    public static toggleSchemePlan(scheme: ParsedFundScheme, nextPlan: PlanKind): ParsedFundScheme {
+        const erGap = nextPlan === 'regular' ? REGULAR_ER_GAP_BY_CATEGORY[scheme.category] : 0;
+        return {
+            ...scheme,
+            plan: nextPlan,
+            regularErGapPct: erGap,
+            annualExtraFeeInr: nextPlan === 'regular' ? Math.round(scheme.currentValue * (erGap / 100)) : 0,
+            horizonExtraFeeInr: CasParserEngine.computeCompoundedFeeDrag(scheme.currentValue, erGap, 10, 11),
+        };
+    }
+
     public static computeCompoundedFeeDrag(
         corpusInr: number,
         erGapPct: number,
@@ -439,9 +477,22 @@ export class CasParserEngine {
             if (hasSchemeMarker) {
                 flushCurrent();
                 const isin = isinMatch ? isinMatch[1].toUpperCase() : '';
-                const cleanName = line
+                let rawHeader = line;
+                const strippedSelf = rawHeader
                     .replace(/ISIN\s*:?\s*INF[A-Z0-9]{9}.*$/i, '')
                     .replace(/\(Advisor:[^)]+\)/gi, '')
+                    .replace(/\(Registrar:[^)]+\)/gi, '')
+                    .replace(/^[A-Z0-9]{2,8}\s*-\s*/, '')
+                    .replace(/[()]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                if (strippedSelf.length < 6 && i > 0 && !/^Folio\s*(?:No)?\s*:/i.test(lines[i - 1])) {
+                    rawHeader = `${lines[i - 1]} ${line}`;
+                }
+                const cleanName = rawHeader
+                    .replace(/ISIN\s*:?\s*INF[A-Z0-9]{9}.*$/i, '')
+                    .replace(/\(Advisor:[^)]+\)/gi, '')
+                    .replace(/\(Registrar:[^)]+\)/gi, '')
                     .replace(/^[A-Z0-9]{2,8}\s*-\s*/, '')
                     .replace(/\s+/g, ' ')
                     .trim();
@@ -450,9 +501,10 @@ export class CasParserEngine {
                     folio: currentFolio || 'Folio N/A',
                     fundName: cleanName || (isin ? `Scheme ${isin}` : 'Mutual Fund Scheme'),
                     isin,
-                    plan: detectPlanKind(line),
-                    category: detectAssetCategory(cleanName || line),
+                    plan: detectPlanKind(rawHeader),
+                    category: detectAssetCategory(cleanName || rawHeader),
                     transactions: [],
+                    openingUnits: null,
                     closingUnits: null,
                     currentNav: null,
                     currentValue: null,
@@ -466,6 +518,13 @@ export class CasParserEngine {
             // Update Advisor / Plan clue if line mentions ARN or Direct/Regular
             if (/Advisor\s*:\s*(?:ARN|Direct)/i.test(line)) {
                 current.plan = detectPlanKind(line);
+            }
+
+            // Opening Unit Balance (important for financial-year / partial-period CAS)
+            const openingUnitsMatch = /Opening\s+Unit\s+Balance\s*:?\s*([\d,]+\.\d+|[\d,]+)/i.exec(line);
+            if (openingUnitsMatch) {
+                const units = parseIndianNumberToken(openingUnitsMatch[1]);
+                if (Number.isFinite(units)) current.openingUnits = units;
             }
 
             // Closing Unit Balance
@@ -496,15 +555,15 @@ export class CasParserEngine {
                 if (Number.isFinite(val)) current.currentValue = val;
             }
 
-            // Transaction rows: DD-MMM-YYYY Description Amount Units NAV [Unit Balance]
-            const txDateMatch = /^(\d{1,2}[-/][A-Za-z]{3}[-/]\d{4})\s+(.+)$/.exec(line);
+            // Transaction rows: DD-MMM-YYYY or DD/MM/YYYY Description Amount Units NAV [Unit Balance]
+            const txDateMatch = /^(\d{1,2}[-/][A-Za-z0-9]{2,3}[-/]\d{4})\s+(.+)$/.exec(line);
             if (txDateMatch) {
                 const isoDate = parseIndianCasDate(txDateMatch[1]);
                 if (!isoDate) continue;
 
                 const rest = txDateMatch[2];
-                // Skip pure tax/fee bookkeeping entries that carry no investment units
-                if (/^(?:\*{2,}\s*)?(?:Stamp\s+Duty|STT\s+Paid|Securities\s+Transaction\s+Tax|Address\s+Updated|KYC)/i.test(rest)) {
+                // Skip pure tax/fee bookkeeping & non-reinvested IDCW cash payouts
+                if (/^(?:\*{2,}\s*)?(?:Stamp\s+Duty|STT\s+Paid|Securities\s+Transaction\s+Tax|Address\s+Updated|KYC|(?:Dividend|IDCW)\s+Payout)/i.test(rest)) {
                     continue;
                 }
 
