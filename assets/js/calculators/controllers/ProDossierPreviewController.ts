@@ -269,7 +269,7 @@ export class ProDossierPreviewController {
         const taxSubEl = this.dom.getElement('dossier-tax-alpha-sub');
         if (taxValEl && taxSubEl) {
             taxValEl.textContent = `+${this.formatter.formatDynamic(snapshot.horizonTaxSavedInr)}`;
-            taxSubEl.textContent = `~${this.formatter.formatDynamic(snapshot.annualTaxSavedInr)}/yr saved via ₹1.25L §112A reset`;
+            taxSubEl.textContent = `~${this.formatter.formatDynamic(snapshot.annualTaxSavedInr)}/yr indicative (12.5% + 4% cess above ₹1.25L)`;
         }
 
         const bufValEl = this.dom.getElement('dossier-buffer-val');
@@ -391,8 +391,14 @@ export class ProDossierPreviewController {
     }
 
     private buildShareLink(): string {
-        if (typeof window === 'undefined') return 'https://sipswpcalculator.com/swp-calculator';
-        return `${window.location.origin}/swp-calculator?ref=xray_share`;
+        const canonicalBase = 'https://sipswpcalculator.com';
+        if (typeof window === 'undefined') {
+            return `${canonicalBase}/swp-calculator?ref=xray_share`;
+        }
+        const host = window.location.hostname.toLowerCase();
+        const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '::1' || host.endsWith('.local');
+        const baseOrigin = isLocal ? canonicalBase : window.location.origin;
+        return `${baseOrigin}/swp-calculator?ref=xray_share`;
     }
 
     private syncControlStates(): void {

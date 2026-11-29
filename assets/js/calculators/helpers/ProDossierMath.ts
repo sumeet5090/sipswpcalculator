@@ -165,7 +165,7 @@ export function buildAnonymizedShareText(snapshot: ProDossierSnapshot, shareUrl:
         ? `switching Regular→Direct MFs (~0.85% ER gap) + `
         : `keeping Direct MFs + `;
 
-    return `Checked my ${snapshot.years}-yr SWP retirement plan on sipswpcalculator.com: ${feeLine}using the ₹1.25L/yr §112A LTCG tax-free reset adds ~+${snapshot.netLongevityLiftPct.toFixed(1)}% extra post-tax corpus efficiency (Bucket-1 cash shield: ${snapshot.bucket1SharePct.toFixed(1)}%). Zero-upload browser check: ${shareUrl}`;
+    return `Checked my ${snapshot.years}-yr SWP retirement plan on sipswpcalculator.com: ${feeLine}using the ₹1.25L/yr §112A LTCG tax-free reset (12.5% above ₹1.25L) adds ~+${snapshot.netLongevityLiftPct.toFixed(1)}% extra indicative efficiency (Bucket-1 cash shield: ${snapshot.bucket1SharePct.toFixed(1)}%). Zero-upload browser check: ${shareUrl}`;
 }
 
 export function detectPotentialPii(note: string): string | null {
