@@ -469,17 +469,18 @@ export class PortfolioCheckupController {
             this.alreadyBookedLtcgInr
         );
 
-        const readNum = (id: string, fallback: number): number => {
+        const readNum = (id: string, fallback: number, allowZero: boolean = false): number => {
             const el = document.getElementById(id) as HTMLInputElement | null;
             const parsed = parseFloat(el?.value || '');
-            return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+            if (!Number.isFinite(parsed)) return fallback;
+            return allowZero ? (parsed >= 0 ? parsed : fallback) : (parsed > 0 ? parsed : fallback);
         };
 
         this.threeBucket = ThreeBucketEngine.simulate({
             corpusInr: readNum('bucket-corpus-input', Math.max(500000, this.summary.totalCorpusInr || 7500000)),
-            monthlyWithdrawalInr: readNum('bucket-withdrawal-input', 45000),
+            monthlyWithdrawalInr: readNum('bucket-withdrawal-input', 48750),
             years: readNum('bucket-years-input', 20),
-            inflationPct: readNum('bucket-inflation-input', 6),
+            inflationPct: readNum('bucket-inflation-input', 6, true),
             bucket1Years: this.bucket1Years,
             crashScenario: this.crashScenario,
         });
@@ -510,7 +511,7 @@ export class PortfolioCheckupController {
         setTxt('checkup-tax-saved', `+${this.formatter.formatDynamic(this.taxPlan.indicativeTaxSavedInr)}`);
         setTxt(
             'checkup-tax-saved-sub',
-            `On ${this.formatter.formatDynamic(this.taxPlan.recommendedHarvestedGainInr)} tax-free reset (${this.taxPlan.effectiveTaxRatePct.toFixed(1)}% rate above ₹1.25L)`
+            `On ${this.formatter.formatDynamic(this.taxPlan.recommendedHarvestedGainInr)} profit reset (${this.includeCess ? '12.5% + 4% cess / 13.0% total' : '12.5% base rate, no cess'} above ₹1.25L/yr)`
         );
 
         setTxt('checkup-xirr-val', XirrEngine.formatPct(this.summary.portfolioXirrPct));
@@ -656,8 +657,13 @@ export class PortfolioCheckupController {
             if (el) el.textContent = val;
         };
 
+        setTxt('bucket1-title', `Bucket 1: ${this.bucket1Years}-Year Cash Cushion`);
         setTxt('bucket1-amount', this.formatter.formatDynamic(b.bucket1InitialInr));
         setTxt('bucket1-share', `${b.bucket1SharePct.toFixed(1)}% of corpus`);
+        setTxt(
+            'bucket1-sub',
+            `${Math.round(b.monthsSafeCashCushion)} months × ${this.formatter.formatDynamic(b.initialMonthlyWithdrawalInr)}/mo kept safe in Liquid / Arbitrage funds`
+        );
         setTxt('bucket2-amount', this.formatter.formatDynamic(b.bucket2InitialInr));
         setTxt('bucket2-share', `${b.bucket2SharePct.toFixed(1)}% of corpus`);
         setTxt('bucket3-amount', this.formatter.formatDynamic(b.bucket3InitialInr));

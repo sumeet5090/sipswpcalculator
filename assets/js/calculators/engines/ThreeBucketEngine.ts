@@ -64,16 +64,13 @@ export class ThreeBucketEngine {
         const b3BaseRate = Math.max(5, Math.min(18, input.bucket3ReturnPct ?? 11.0)) / 100;
         const crash = input.crashScenario ?? 'year1_crash';
 
-        // Target sizes using PV of future inflation-adjusted withdrawals
         const annualWithdrawals: number[] = [];
         for (let y = 1; y <= years; y++) {
             annualWithdrawals.push(monthlyBase * 12 * Math.pow(1 + inflation, y - 1));
         }
 
-        let targetB1 = 0;
-        for (let i = 0; i < Math.min(b1Years, years); i++) {
-            targetB1 += annualWithdrawals[i] / Math.pow(1 + b1Rate, i);
-        }
+        // Cash Cushion is directly N years (e.g., 36 months) of monthly payout so liquid reserve matches payout × months
+        const targetB1 = monthlyBase * 12 * b1Years;
 
         let targetB2 = 0;
         for (let i = b1Years; i < Math.min(b1Years + b2Years, years); i++) {

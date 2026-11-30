@@ -235,9 +235,9 @@ export class ProDossierPreviewController {
         if (taxValEl && taxSubEl) {
             taxValEl.textContent = `${this.formatter.format(snapshot.annualTaxSavedInr)}/yr`;
             if (snapshot.harvestableBasePerYearInr >= SECTION_198_EXEMPTION_INR) {
-                taxSubEl.textContent = 'Max tax saved at 12.5% + 4% cess on ₹1.25 Lakh annual tax-free gains';
+                taxSubEl.textContent = 'Max tax saved at 12.5% + 4% cess (13.0% total) on ₹1.25L/yr tax-free limit';
             } else {
-                taxSubEl.textContent = `Saved at 12.5% + 4% cess on ${this.formatter.format(snapshot.harvestableBasePerYearInr)} annual tax-free gains (max ₹16,250/yr on ₹1.25 Lakh)`;
+                taxSubEl.textContent = `Saved at 12.5% + 4% cess (13.0% total) on ${this.formatter.format(snapshot.harvestableBasePerYearInr)}/yr tax-free gains (max ₹16,250/yr)`;
             }
         }
 

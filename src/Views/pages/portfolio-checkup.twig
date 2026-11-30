@@ -13,7 +13,7 @@
 
 {% set hero = {
     'badge': '100% Free • Private Browser Engine',
-    'title_prefix': 'Portfolio &amp; ',
+    'title_prefix': 'Portfolio & ',
     'title_highlight': 'Fee Checkup',
     'description': 'Read CAMS or KFintech statements privately on your device, spot extra Regular fund charges, build an Oldest-Shares-First tax Excel pack, and plan a 3-year cash cushion for market downturns.'
 } %}
@@ -42,14 +42,14 @@
         </div>
 
         <div class="p-4 rounded-2xl bg-indigo-50/75 border border-indigo-200/90 shadow-flat">
-            <div class="text-micro font-extrabold uppercase tracking-wider text-indigo-900">Growth Rate &amp; Cash Cushion</div>
+            <div class="text-micro font-extrabold uppercase tracking-wider text-indigo-900">Actual Yearly Growth &amp; Cash Cushion</div>
             <div class="flex items-baseline gap-2 mt-1">
                 <span id="checkup-xirr-val" class="text-heading-sm font-black font-financial-mono text-indigo-950">--%</span>
-                <span class="text-caption text-slate-500 font-semibold">XIRR</span>
+                <span class="text-caption text-slate-500 font-semibold">Yearly Growth</span>
                 <span class="text-slate-300">•</span>
                 <span id="checkup-cushion-val" class="text-ui-sm font-extrabold font-financial-mono text-indigo-900">-- Months</span>
             </div>
-            <p class="text-caption text-indigo-900/80 font-medium mt-0.5">Actual yearly growth &amp; safe cash reserve</p>
+            <p class="text-caption text-indigo-900/80 font-medium mt-0.5">Actual yearly growth rate &amp; safe cash reserve</p>
         </div>
     </div>
 
@@ -219,7 +219,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                 <div>
                     <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">CA-Ready Yearly Tax Excel Pack (.xlsx)</h2>
-                    <p class="text-caption text-slate-600 mt-0.5">Sells Oldest Shares First (FIFO) to book up to ₹1.25 lakh equity profit tax-free every financial year.</p>
+                    <p class="text-caption text-slate-600 mt-0.5">Uses Oldest Shares First to book up to ₹1.25L/yr equity profit under the Tax-Free Limit every financial year.</p>
                 </div>
                 <button type="button" id="download-tax-excel-btn"
                     class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer shrink-0 whitespace-nowrap">
@@ -235,7 +235,7 @@
                     </label>
                     <label class="inline-flex items-center gap-2 text-ui-xs font-bold text-slate-800 cursor-pointer">
                         <input id="tax-cess-toggle" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                        <span>Include 4% Health &amp; Education Cess (13.0% total above ₹1.25L)</span>
+                        <span>Include 4% Health &amp; Education Cess (12.5% + 4% cess = 13.0% total above ₹1.25L/yr Tax-Free Limit)</span>
                     </label>
                 </div>
                 <label class="inline-flex items-center gap-2 text-caption font-bold text-slate-700">
@@ -380,10 +380,10 @@
             <!-- 3-Bucket Visual Allocation Strip -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 shadow-flat">
-                    <div class="text-micro font-extrabold uppercase tracking-wider text-amber-900">Bucket 1: 3-Year Cash Cushion</div>
+                    <div id="bucket1-title" class="text-micro font-extrabold uppercase tracking-wider text-amber-900">Bucket 1: 3-Year Cash Cushion</div>
                     <div id="bucket1-amount" class="text-ui-sm sm:text-body font-black font-financial-mono text-amber-950 mt-0.5">₹ --</div>
                     <div id="bucket1-share" class="text-caption font-bold text-amber-900">--% of corpus</div>
-                    <p class="text-micro text-amber-950/80 mt-1">Liquid / Arbitrage fund — covers bad market years</p>
+                    <p id="bucket1-sub" class="text-micro text-amber-950/80 mt-1">36 months × monthly payout kept safe in Liquid / Arbitrage funds</p>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 shadow-flat">
                     <div class="text-micro font-extrabold uppercase tracking-wider text-indigo-900">Bucket 2: Stability Bridge (Yrs 4–7)</div>
@@ -464,7 +464,7 @@
                     <li><strong class="text-slate-900">SEBI RIA License:</strong> Ask for their active <code class="font-financial-mono">INA000...</code> number (not just an AMFI ARN distributor code).</li>
                     <li><strong class="text-slate-900">Direct Mutual Funds Only:</strong> A true fee-only adviser must invest exclusively in Direct plans so they earn ₹0 hidden trail commission.</li>
                     <li><strong class="text-slate-900">Clear Flat Fee:</strong> Prefer a written fixed annual fee (typically ₹15,000–₹35,000) rather than percentage-of-assets AUM fees.</li>
-                    <li><strong class="text-slate-900">No Product Pushing:</strong> Zero pressure to buy endowment plans, ULIPs, NFOs, orPMS lock-ins.</li>
+                    <li><strong class="text-slate-900">No Product Pushing:</strong> Zero pressure to buy endowment plans, ULIPs, NFOs, or PMS lock-ins.</li>
                     <li><strong class="text-slate-900">Execution Stays in Your Control:</strong> You execute trades on MFCentral / AMC apps in your own name.</li>
                     <li><strong class="text-slate-900">Written Fiduciary Scope:</strong> Get deliverables (cashflow plan, insurance audit, tax switch calendar) documented before paying.</li>
                     <li><strong class="text-slate-900">Verify Independently:</strong> Cross-check credentials directly on official public registries below.</li>
@@ -487,7 +487,7 @@
     <!-- Indicative Disclaimer Banner -->
     <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/85 text-caption text-slate-600 leading-relaxed">
         <strong class="text-slate-900">Indicative Planning &amp; Privacy Guarantee:</strong>
-        Everything on this page runs 100% inside your browser using JavaScript; no mutual fund PDFs, CSVs, or rupee balances are sent to or stored on any server. Long-term equity tax estimates follow the 12.5% rate (+ 4% cess) above the ₹1.25 lakh/FY tax-free limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A). Educational planning model only — not personalized tax or investment advice.
+        Everything on this page runs 100% inside your browser using JavaScript; no mutual fund PDFs, CSVs, or rupee balances are sent to or stored on any server. Long-term equity tax estimates follow the 12.5% + 4% cess (13.0% total) rate above the ₹1.25L/yr Tax-Free Limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A). Educational planning model only — not personalized tax or investment advice.
     </div>
 
 </div>

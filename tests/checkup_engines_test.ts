@@ -88,6 +88,8 @@ const safeCrashPlan = ThreeBucketEngine.simulate({
     inflationPct: 6,
     crashScenario: 'year1_crash',
 });
+assert.equal(safeCrashPlan.bucket1InitialInr, 900000, '3-Year Cash Cushion must equal ₹25,000 × 36 = ₹9,00,000 exact');
+assert.equal(safeCrashPlan.monthsSafeCashCushion, 36, 'Months of safe cash cushion must equal 36 exact');
 assert.equal(safeCrashPlan.equitySoldDuringCrashInr, 0, '3-Year Cash Cushion must prevent selling equity at loss in Year 1 crash');
 assert.equal(safeCrashPlan.survivedYears, 20, 'Classic 4.0% SWR plan must survive all 20 years even after -35% Year-1 crash');
 assert.ok(safeCrashPlan.unbufferedEquityEndInr >= 0, 'Must compute unbuffered equity baseline cleanly');
