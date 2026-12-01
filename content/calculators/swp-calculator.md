@@ -360,6 +360,8 @@ Under modern Indian tax laws, dividends paid by mutual funds (IDCW option) are a
 <li><a href="/resource/retirement/swp-retirement-planning" class="text-emerald-700 hover:underline font-semibold">SWP Retirement Planning Guide</a> — Advanced strategies for bucket portfolios and withdrawal timing</li>
 <li><a href="/resource/retirement/retirement-planning-4-percent-swp-rule" class="text-emerald-700 hover:underline font-semibold">The 4% Rule Explained</a> — In-depth analysis of safe withdrawal rates for Indian retirees</li>
 <li><a href="/resource/comparison/swp-vs-fixed-deposit" class="text-emerald-700 hover:underline font-semibold">SWP vs Fixed Deposit</a> — Detailed post-tax cash-flow comparison for senior citizens</li>
+<li><a href="/portfolio-checkup#buckets" class="text-emerald-700 hover:underline font-semibold">Portfolio &amp; Fee Checkup Studio</a> — Parse CAMS/KFintech CAS PDFs offline, stress-test a 3-Year Cash Cushion, and compare FD vs. SWP post-tax returns</li>
+<li><a href="/for-advisors" class="text-emerald-700 hover:underline font-semibold">Tools for SEBI RIAs, CAs &amp; MFDs</a> — Free offline multi-PAN March 31 tax-harvest Excel sheets, white-label PDFs, and embed widgets</li>
 <li><a href="/" class="text-emerald-700 hover:underline font-semibold">Dual SIP &amp; SWP Planner</a> — Simulate your complete financial accumulation and withdrawal journey together</li>
 </ul>
 </div>

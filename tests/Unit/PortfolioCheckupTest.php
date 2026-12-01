@@ -53,7 +53,11 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('id="swp-end-corpus"', $html);
         $this->assertStringContainsString('Official SEBI RIA Registry', $html);
         $this->assertStringContainsString('BreadcrumbList', $html);
+        $this->assertStringContainsString('SoftwareApplication', $html);
+        $this->assertStringContainsString('WebPage', $html);
+        $this->assertStringContainsString('HowTo', $html);
         $this->assertStringContainsString('FAQPage', $html);
+        $this->assertStringContainsString('Checkup Studio Questions &amp; Methodology', $html);
     }
 
     public function testStudioDirectHandoffOfflineSupportAndLightModeCompliance(): void
@@ -109,7 +113,14 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('/portfolio-checkup#buckets', $html);
         $this->assertStringContainsString('/portfolio-checkup#advisor', $html);
         $this->assertStringContainsString('BreadcrumbList', $html);
+        $this->assertStringContainsString('SoftwareApplication', $html);
+        $this->assertStringContainsString('BusinessAudience', $html);
+        $this->assertStringContainsString('WebPage', $html);
+        $this->assertStringContainsString('HowTo', $html);
         $this->assertStringContainsString('FAQPage', $html);
+        $this->assertStringContainsString('DPDP Act 2023', $html);
+        $this->assertStringContainsString('Exact computation standards inside Checkup Studio', $html);
+        $this->assertStringContainsString('Free SEBI RIA, CA &amp; MFD Tools', $html);
 
         $advisorsTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pages/for-advisors.twig');
         $headerTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/layouts/header.twig');
@@ -120,5 +131,9 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-gray-\d+/', $advisorsTwig);
         $this->assertStringContainsString('/for-advisors', $headerTwig);
         $this->assertStringContainsString('/for-advisors', $footerTwig);
+
+        $llmsTxt = (string) file_get_contents(__DIR__ . '/../../llms.txt');
+        $this->assertStringContainsString('/for-advisors', $llmsTxt);
+        $this->assertStringContainsString('/portfolio-checkup', $llmsTxt);
     }
 }

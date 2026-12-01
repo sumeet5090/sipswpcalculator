@@ -101,6 +101,13 @@ const spouseSchemes = CasParserEngine.assignOwnerLabel(parsedSchemes, 'Spouse', 
 const householdPlan = TaxHarvestLotEngine.buildHarvestPlan([...selfSchemes, ...spouseSchemes], false, true, 0);
 assert.equal(householdPlan.ownerBreakdown.length, 2, 'Household plan must track 2 distinct family members');
 assert.equal(householdPlan.recommendedHarvestedGainInr, 250000, 'Two PAN holders must unlock ₹2,50,000 combined annual tax-free limit');
+assert.equal(householdPlan.indicativeTaxSavedInr, 32500, 'Combined 13.0% future cost-basis tax shelter across ₹2,50,000 must equal ₹32,500');
+assert.equal(
+    householdPlan.taxWithoutHarvestInr,
+    22100,
+    'Multi-PAN pre-harvest liability must deduct each PAN holder ₹1.25L exemption separately ((₹2.1L - ₹1.25L) × 2 × 13% = ₹22,100)'
+);
+assert.equal(householdPlan.taxAfterHarvestInr, 0, 'Post-harvest remaining gains per PAN (₹85k) sit completely inside future ₹1.25L exemption');
 
 // 6. Bank FD vs. Equity SWP Post-Tax Comparison (30% Slab)
 const fdVsSwp = FdVsSwpEngine.compare({

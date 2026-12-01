@@ -39,12 +39,14 @@
 - [LTCG Tax & Harvesting Calculator](https://sipswpcalculator.com/ltcg-tax-calculator): Section 112A mutual fund LTCG tax (12.5% + 4% cess), ₹1.25L/FY tax harvesting & March-April split alpha
 - [Income Tax & HRA Calculator](https://sipswpcalculator.com/income-tax-calculator): FY 2025-26 Old vs New Tax Regime comparison with ₹12L Section 87A rebate and Section 10(13A) HRA exemption
 - [Post-Retirement Calculator](https://sipswpcalculator.com/post-retirement-calculator): Multi-stream retirement drawdown planner: Gratuity, NPS 60% lump sum, guaranteed pension, and 3-bucket SWP longevity
+- [Portfolio & Fee Checkup Studio](https://sipswpcalculator.com/portfolio-checkup): Free 100% browser-only CAMS/KFintech CAS PDF parser, Multi-PAN March 31 Section 198 (112A) tax-harvest Excel pack, 3-Year Crash Cushion & FD vs. SWP comparator
+- [For Advisors, SEBI RIAs & CAs](https://sipswpcalculator.com/for-advisors): DPDP-safe offline practice hub featuring CAS-to-Excel conversion, white-label SEBI INA/ARN client PDFs, and responsive website embeds
 
 ## Core Features & Mechanics
-- All financial calculations execute client-side in the browser with zero latency and zero server roundtrips
+- All financial calculations execute client-side in the browser with zero latency and zero server roundtrips (Works With Wi-Fi Off privacy for CAS PDFs)
 - Full Indian Rupee (₹) localization with Lakh and Crore formatting conventions
 - Annual Step-Up Compounding: 0% to 50% annual top-up on monthly SIP investments
 - Month-by-month financial simulation parity between PHP and TypeScript engines
-- Post-tax capital gains estimation incorporating Indian Budget 2024 Section 112A rules (12.5% LTCG on equity gains exceeding ₹1.25 Lakh)
+- Post-tax capital gains estimation incorporating Section 198 of the Income-tax Act, 2025 (formerly Section 112A: 12.5% + 4% cess above ₹1.25 Lakh/yr per PAN)
 - Inflation-adjusted real corpus and real purchasing power projections
-- Free instant CSV data export and branded PDF projection report downloads
+- Free instant CSV, 6-sheet CA Excel (.xlsx), branded white-label PDF proposal, and WordPress/Webflow embed snippets

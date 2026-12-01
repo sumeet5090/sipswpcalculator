@@ -46,15 +46,17 @@
         "og_desc": "Explore expert financial guides on SIP compounding, SWP retirement withdrawals, mutual fund taxation in India, and wealth creation strategies."
     },
     "portfolio_checkup": {
-        "title": "Portfolio & Fee Checkup — Free Mutual Fund X-Ray",
-        "meta_desc": "Free browser-only mutual fund fee checkup, Oldest-Shares-First tax Excel pack (12.5% above ₹1.25L), 3-year cash cushion planner, and SEBI fee-only advisor guide.",
-        "og_title": "Portfolio & Fee Checkup — Free Mutual Fund X-Ray",
-        "og_desc": "Free browser-only mutual fund fee checkup, Oldest-Shares-First tax Excel pack (12.5% above ₹1.25L), 3-year cash cushion planner, and SEBI fee-only advisor guide."
+        "title": "Portfolio & Fee Checkup — CAS to Excel & Tax Pack",
+        "meta_desc": "Offline CAMS & KFintech CAS PDF parser, multi-PAN Sec 198 (112A) LTCG tax harvest Excel, Regular vs Direct fees, FD vs SWP tax & 3-year cash cushion.",
+        "keywords": "portfolio and fee checkup, cams cas pdf to excel free offline, kfintech cas parser browser, section 112a section 198 tax harvesting excel, multi pan huf capital gains calculator, regular vs direct mutual fund commission loss, 3 bucket crash cushion swp, fd vs swp tax comparison",
+        "og_title": "Portfolio & Fee Checkup — CAS to Excel & Tax Pack",
+        "og_desc": "Offline CAMS & KFintech CAS PDF parser, multi-PAN Sec 198 (112A) LTCG tax harvest Excel, Regular vs Direct fees, FD vs SWP tax & 3-year cash cushion."
     },
     "for_advisors": {
-        "title": "Tools for SEBI RIAs, CAs & MFDs — Free Checkup Studio",
-        "meta_desc": "Free browser-only CAS PDF parser, multi-PAN March 31 tax-harvest Excel pack, white-label client PDFs with saved practice profile, and embed widgets for Indian advisors.",
-        "og_title": "Tools for SEBI RIAs, CAs & MFDs — Free Checkup Studio",
-        "og_desc": "Free browser-only CAS PDF parser, multi-PAN March 31 tax-harvest Excel pack, white-label client PDFs with saved practice profile, and embed widgets for Indian advisors."
+        "title": "Free SEBI RIA, CA & MFD Tools — CAS to Excel & PDFs",
+        "meta_desc": "Offline CAMS/KFintech CAS PDF to Excel, multi-PAN Sec 198 (112A) tax harvest sheet, FD vs SWP tax compare, branded client PDFs & embeds for CAs & SEBI RIAs.",
+        "keywords": "sebi ria client report tool free, cams cas pdf to excel free ca, section 112a section 198 march 31 tax harvesting sheet, multi pan huf ltcg exemption excel, mfd white label mutual fund calculator embed, regular vs direct trail fee audit, dpdp compliant offline cas analyzer, fd vs swp 30 percent slab",
+        "og_title": "Free SEBI RIA, CA & MFD Tools — CAS to Excel & PDFs",
+        "og_desc": "Offline CAMS/KFintech CAS PDF to Excel, multi-PAN Sec 198 (112A) tax harvest sheet, FD vs SWP tax compare, branded client PDFs & embeds for CAs & SEBI RIAs."
     }
 }

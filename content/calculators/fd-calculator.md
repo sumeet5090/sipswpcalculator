@@ -199,6 +199,7 @@ Explore alternatives and complementary investment options alongside fixed deposi
 * [PPF Calculator](/ppf-calculator) — Compare FD returns against tax-free Public Provident Fund compounding with Section 80C deductions
 * [Compound Interest Calculator](/compound-interest-calculator) — Model different compounding frequencies and understand why quarterly FD compounding differs from monthly or annual
 * [SWP Calculator](/swp-calculator) — Compare FD periodic interest payouts against mutual fund SWP monthly withdrawals for superior post-tax retirement income
+* [Bank FD vs. SWP Tax Studio](/portfolio-checkup#buckets) — Run an offline 30%-slab FD tax drag vs. Equity SWP comparison and export a 6-sheet Excel model (see also [SEBI RIA & CA Practice Tools](/for-advisors))
 * [Inflation Calculator](/inflation-calculator) — Check whether your FD interest rate beats CPI inflation to determine if you're earning a positive real return
 * [CAGR Calculator](/cagr-calculator) — Calculate the annualized growth rate of your FD and compare it against equity mutual fund long-term CAGR
 * [SIP & SWP Combined Planner](/) — Plan a diversified strategy combining safe FD allocations with growth-oriented SIP mutual fund investments

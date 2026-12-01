@@ -68,6 +68,9 @@ export class PortfolioCheckupController {
         const initialTab = (queryTab || hash) as CheckupTab;
         if (initialTab === 'cas' || initialTab === 'tax' || initialTab === 'buckets' || initialTab === 'advisor') {
             this.switchTab(initialTab);
+            if (initialTab !== 'cas') {
+                document.getElementById(`checkup-panel-${initialTab}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
     }
 
@@ -164,6 +167,12 @@ export class PortfolioCheckupController {
         }
     }
 
+    private getOwnerAndMergeFlags(): { ownerLabel: string; mergeExisting: boolean } {
+        const ownerLabel = (document.getElementById('cas-owner-select') as HTMLSelectElement | null)?.value || 'Self';
+        const mergeExisting = (document.getElementById('cas-merge-toggle') as HTMLInputElement | null)?.checked ?? false;
+        return { ownerLabel, mergeExisting };
+    }
+
     private bindCasUploadAndEntry(): void {
         const manualDateInput = document.getElementById('manual-fund-date') as HTMLInputElement | null;
         if (manualDateInput && !manualDateInput.value) {
@@ -176,8 +185,7 @@ export class PortfolioCheckupController {
         const unlockBtn = document.getElementById('cas-unlock-pdf-btn');
 
         const handlePdfFile = async (file: File) => {
-            const ownerLabel = (document.getElementById('cas-owner-select') as HTMLSelectElement | null)?.value || 'Self';
-            const mergeExisting = (document.getElementById('cas-merge-toggle') as HTMLInputElement | null)?.checked ?? false;
+            const { ownerLabel, mergeExisting } = this.getOwnerAndMergeFlags();
 
             if (!file.name.toLowerCase().endsWith('.pdf') && !file.name.toLowerCase().endsWith('.csv')) {
                 this.setStatusBanner('Please select a CAMS / KFintech PDF statement or a .csv holdings export.', 'error');
@@ -215,7 +223,10 @@ export class PortfolioCheckupController {
 
         fileInput?.addEventListener('change', () => {
             const f = fileInput.files?.[0];
-            if (f) void handlePdfFile(f);
+            if (f) {
+                void handlePdfFile(f);
+                fileInput.value = '';
+            }
         });
 
         dropZone?.addEventListener('dragover', (e) => {
@@ -254,6 +265,7 @@ export class PortfolioCheckupController {
         // Add custom fund form
         const addBtn = document.getElementById('manual-add-fund-btn');
         addBtn?.addEventListener('click', () => {
+            const { ownerLabel } = this.getOwnerAndMergeFlags();
             const nameEl = document.getElementById('manual-fund-name') as HTMLInputElement | null;
             const planEl = document.getElementById('manual-fund-plan') as HTMLSelectElement | null;
             const catEl = document.getElementById('manual-fund-cat') as HTMLSelectElement | null;
@@ -273,28 +285,37 @@ export class PortfolioCheckupController {
                 purchaseDate: dateEl?.value || new Date(Date.now() - 550 * 86400000).toISOString().slice(0, 10),
             };
 
-            const created = CasParserEngine.fromManualRows([row]);
+            const created = CasParserEngine.assignOwnerLabel(
+                CasParserEngine.fromManualRows([row]),
+                ownerLabel,
+                `manual-${Date.now()}`
+            );
             this.schemes = [...this.schemes, ...created];
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
             if (nameEl) nameEl.value = '';
-            this.setStatusBanner(`Added "${fundName}" to your private browser checkup.`, 'success');
+            this.setStatusBanner(`Added "${fundName}" for ${ownerLabel} to your private browser checkup.`, 'success');
         });
 
         // Paste CSV quick import
         document.getElementById('import-csv-text-btn')?.addEventListener('click', () => {
+            const { ownerLabel, mergeExisting } = this.getOwnerAndMergeFlags();
             const textarea = document.getElementById('csv-paste-input') as HTMLTextAreaElement | null;
             const text = textarea?.value.trim() || '';
             if (!text) return;
-            const parsed = CasParserEngine.parseCsvHoldings(text);
+            const parsed = CasParserEngine.assignOwnerLabel(
+                CasParserEngine.parseCsvHoldings(text),
+                ownerLabel,
+                `paste-${Date.now()}`
+            );
             if (parsed.length === 0) {
                 this.setStatusBanner('No valid CSV lines found. Format: Fund Name, Regular/Direct, Equity/Debt, Invested, Current Value, YYYY-MM-DD', 'error');
                 return;
             }
-            this.schemes = parsed;
+            this.schemes = mergeExisting ? [...this.schemes, ...parsed] : parsed;
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
-            this.setStatusBanner(`Imported ${parsed.length} fund rows from pasted text.`, 'success');
+            this.setStatusBanner(`Imported ${parsed.length} fund rows for ${ownerLabel} (${this.schemes.length} total).`, 'success');
         });
 
         // Toggle Regular/Direct plan inline or remove scheme delegation
@@ -396,6 +417,7 @@ export class PortfolioCheckupController {
                 schemes: this.schemes,
                 taxPlan: this.taxPlan,
                 threeBucket: this.threeBucket,
+                fdVsSwp: this.fdVsSwp,
             });
         } finally {
             if (btn) {
@@ -679,7 +701,7 @@ export class PortfolioCheckupController {
                 : '₹0/yr';
 
             const tdAction = document.createElement('td');
-            tdAction.className = 'py-2.5 px-3 text-right';
+            tdAction.className = 'studio-no-print py-2.5 px-3 text-right';
             const rmBtn = document.createElement('button');
             rmBtn.type = 'button';
             rmBtn.dataset.removeScheme = s.id;
@@ -733,7 +755,7 @@ export class PortfolioCheckupController {
         if (this.taxPlan.recommendations.length === 0) {
             const tr = document.createElement('tr');
             const td = document.createElement('td');
-            td.colSpan = 6;
+            td.colSpan = 5;
             td.className = 'py-4 px-3 text-center text-ui-xs text-slate-500';
             td.textContent = 'No qualifying equity holdings held > 12 months with positive profit right now.';
             tr.appendChild(td);
@@ -750,7 +772,8 @@ export class PortfolioCheckupController {
             tdFund.textContent = rec.fundName;
             const tdNote = document.createElement('div');
             tdNote.className = 'text-micro text-slate-500 font-normal';
-            tdNote.textContent = `Bought ${rec.purchaseDate} (${rec.holdingDays} days)${rec.nearExitLoadRisk ? ' • Check exit load' : ''}`;
+            const ownerTag = rec.ownerLabel && rec.ownerLabel !== 'Primary Holder' ? `${rec.ownerLabel} • ` : '';
+            tdNote.textContent = `${ownerTag}Bought ${rec.purchaseDate} (${rec.holdingDays} days)${rec.nearExitLoadRisk ? ' • Check exit load' : ''}`;
             tdFund.appendChild(tdNote);
 
             const tdUnits = document.createElement('td');

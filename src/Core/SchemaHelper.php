@@ -136,11 +136,18 @@ class SchemaHelper
     }
 
     /**
-     * Generates SoftwareApplication Schema.org JSON-LD for calculators.
+     * Generates SoftwareApplication Schema.org JSON-LD for calculators and financial apps.
+     *
+     * @param array<string, mixed> $extra Optional Schema.org properties (featureList, audience, inLanguage, etc.)
      */
-    public function getSoftwareApplication(string $name, string $description, string $url, string $category = "FinanceApplication"): string
-    {
-        $schema = [
+    public function getSoftwareApplication(
+        string $name,
+        string $description,
+        string $url,
+        string $category = "FinanceApplication",
+        array $extra = []
+    ): string {
+        $schema = array_merge([
             "@context" => "https://schema.org",
             "@type" => "SoftwareApplication",
             "name" => $name,
@@ -148,13 +155,47 @@ class SchemaHelper
             "url" => $url,
             "applicationCategory" => $category,
             "operatingSystem" => "Web",
+            "isAccessibleForFree" => true,
+            "inLanguage" => "en-IN",
             "offers" => [
                 "@type" => "Offer",
                 "price" => "0",
-                "priceCurrency" => "INR"
+                "priceCurrency" => "INR",
+                "availability" => "https://schema.org/InStock"
             ]
-        ];
+        ], $extra);
 
         return json_encode($schema, self::JSON_FLAGS | JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * Generates HowTo Schema.org JSON-LD.
+     *
+     * @param array<int, array{name: string, text: string, url?: string}> $steps
+     */
+    public function getHowTo(string $name, string $description, array $steps): string
+    {
+        $howToSteps = [];
+        foreach ($steps as $index => $step) {
+            $item = [
+                "@type" => "HowToStep",
+                "position" => $index + 1,
+                "name" => $step['name'],
+                "text" => $step['text'],
+            ];
+            if (isset($step['url'])) {
+                $item["url"] = $step['url'];
+            }
+            $howToSteps[] = $item;
+        }
+
+        return json_encode([
+            "@context" => "https://schema.org",
+            "@type" => "HowTo",
+            "name" => $name,
+            "description" => $description,
+            "totalTime" => "PT3M",
+            "step" => $howToSteps,
+        ], self::JSON_FLAGS | JSON_THROW_ON_ERROR);
     }
 }

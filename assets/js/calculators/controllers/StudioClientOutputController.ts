@@ -209,6 +209,7 @@ export class StudioClientOutputController {
             const clientName = read('studio-client-name', 'Valued Investor');
             const swpYears = (document.getElementById('bucket-years-input') as HTMLInputElement | null)?.value || '20';
             const inflationPct = (document.getElementById('bucket-inflation-input') as HTMLInputElement | null)?.value || '6';
+            const swpRatePct = (document.getElementById('swp-rate-input') as HTMLInputElement | null)?.value || '10.5';
 
             const formData = new FormData();
             formData.append('calculator_type', 'swp');
@@ -228,10 +229,10 @@ export class StudioClientOutputController {
             formData.append('swp_withdrawal', String(plan.initialMonthlyWithdrawalInr));
             formData.append('swp_years', swpYears);
             formData.append('swp_stepup', inflationPct);
-            formData.append('swp_rate', '8.5');
+            formData.append('swp_rate', swpRatePct);
             formData.append('sip', '0');
             formData.append('years', '0');
-            formData.append('rate', '8.5');
+            formData.append('rate', swpRatePct);
             formData.append('stepup', '0');
             formData.append('inflation', inflationPct);
             formData.append('currency_symbol', '₹');
@@ -269,7 +270,17 @@ export class StudioClientOutputController {
 
     private async copyScenarioLink(): Promise<void> {
         const plan = this.getThreeBucketPlan();
-        const url = `https://sipswpcalculator.com/swp-calculator?corpus=${plan.corpusInr}&swp_withdrawal=${plan.initialMonthlyWithdrawalInr}`;
+        const swpYears = (document.getElementById('bucket-years-input') as HTMLInputElement | null)?.value || '20';
+        const inflationPct = (document.getElementById('bucket-inflation-input') as HTMLInputElement | null)?.value || '6';
+        const swpRatePct = (document.getElementById('swp-rate-input') as HTMLInputElement | null)?.value || '10.5';
+        const query = new URLSearchParams({
+            corpus: String(plan.corpusInr),
+            swp_withdrawal: String(plan.initialMonthlyWithdrawalInr),
+            swp_years: swpYears,
+            swp_stepup: inflationPct,
+            swp_rate: swpRatePct,
+        });
+        const url = `https://sipswpcalculator.com/swp-calculator?${query.toString()}`;
         try {
             if (navigator.clipboard?.writeText) {
                 await navigator.clipboard.writeText(url);

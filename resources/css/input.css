@@ -907,6 +907,7 @@
   nav,
   details,
   .studio-no-print,
+  #checkup-panel-advisor,
   #mobile-sticky-mini-hud,
   #floating-discovery-hud,
   #mobile-scroll-top-fab {
@@ -931,5 +932,13 @@
   #checkup-panel-buckets {
     display: block !important;
     page-break-inside: avoid;
+  }
+
+  #checkup-panel-cas > .grid {
+    display: block !important;
+  }
+
+  #checkup-schemes-card {
+    width: 100% !important;
   }
 }

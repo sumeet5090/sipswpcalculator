@@ -87,6 +87,7 @@ export class TaxHarvestLotEngine {
                 const gain = Math.round(scheme.currentValue - scheme.investedCost);
                 allLots.push({
                     id: `${scheme.id}-synth`,
+                    ownerLabel: scheme.ownerLabel || 'Primary Holder',
                     fundName: scheme.fundName,
                     folio: scheme.folio,
                     category: scheme.category,
@@ -131,8 +132,10 @@ export class TaxHarvestLotEngine {
             }
         }
 
-        // Group exemption room per distinct family member / PAN holder (each gets ₹1.25L/yr)
+        // Group exemption room and embedded LTCG per distinct family member / PAN holder (each gets ₹1.25L/yr)
         const ownerRooms = new Map<string, number>();
+        const ownerLimitMap = new Map<string, number>();
+        const ownerEmbeddedMap = new Map<string, number>();
         const ownerStats = new Map<string, OwnerTaxBreakdown>();
         let firstOwnerAssigned = false;
 
@@ -140,8 +143,13 @@ export class TaxHarvestLotEngine {
             const owner = (lot.ownerLabel || 'Primary Holder').trim() || 'Primary Holder';
             if (!ownerRooms.has(owner)) {
                 const startRoom = !firstOwnerAssigned ? Math.max(0, baseLimit - safeBooked) : baseLimit;
+                const singleFyOwnerLimit = !firstOwnerAssigned
+                    ? Math.max(0, TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT - safeBooked)
+                    : TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT;
                 firstOwnerAssigned = true;
                 ownerRooms.set(owner, startRoom);
+                ownerLimitMap.set(owner, singleFyOwnerLimit);
+                ownerEmbeddedMap.set(owner, 0);
                 ownerStats.set(owner, {
                     ownerLabel: owner,
                     limitInr: startRoom,
@@ -149,6 +157,9 @@ export class TaxHarvestLotEngine {
                     switchAmountInr: 0,
                     taxSavedInr: 0,
                 });
+            }
+            if (lot.isLongTerm && lot.category !== 'debt' && lot.gainInr > 0) {
+                ownerEmbeddedMap.set(owner, (ownerEmbeddedMap.get(owner) ?? 0) + lot.gainInr);
             }
         }
 
@@ -202,13 +213,26 @@ export class TaxHarvestLotEngine {
         });
         const ownerBreakdown = Array.from(ownerStats.values());
 
-        const taxWithoutHarvestInr = Math.round(
-            Math.max(0, totalEmbeddedLtcgInr - TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT) * effectiveRate
-        );
-        const postHarvestRemainingGain = Math.max(0, totalEmbeddedLtcgInr - recommendedHarvestedGainInr);
-        const taxAfterHarvestInr = Math.round(
-            Math.max(0, postHarvestRemainingGain - TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT) * effectiveRate
-        );
+        let taxWithoutHarvestInr = 0;
+        let taxAfterHarvestInr = 0;
+        if (ownerStats.size > 0) {
+            ownerStats.forEach((stat, owner) => {
+                const embedded = ownerEmbeddedMap.get(owner) ?? 0;
+                const ownerAnnualLimit = ownerLimitMap.get(owner) ?? TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT;
+                taxWithoutHarvestInr += Math.round(Math.max(0, embedded - ownerAnnualLimit) * effectiveRate);
+                taxAfterHarvestInr += Math.round(
+                    Math.max(0, Math.max(0, embedded - stat.harvestedGainInr) - ownerAnnualLimit) * effectiveRate
+                );
+            });
+        } else {
+            taxWithoutHarvestInr = Math.round(
+                Math.max(0, totalEmbeddedLtcgInr - TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT) * effectiveRate
+            );
+            const postHarvestRemainingGain = Math.max(0, totalEmbeddedLtcgInr - recommendedHarvestedGainInr);
+            taxAfterHarvestInr = Math.round(
+                Math.max(0, postHarvestRemainingGain - TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT) * effectiveRate
+            );
+        }
         const indicativeTaxSavedInr = Math.round(recommendedHarvestedGainInr * effectiveRate);
 
         return {

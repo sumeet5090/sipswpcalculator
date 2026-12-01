@@ -46,5 +46,7 @@ up to ₹1,25,000 in LTCG profit     into the same or target fund        permane
 ### Coordinating Tax Harvesting with SWP & Retirement
 
 Once you transition from accumulation to retirement payouts:
+- Note that under the **Income-tax Act, 2025** (effective April 1, 2026), long-term equity capital gains rules sit under **Section 198** (formerly Section 112A of the 1961 Act).
+- Want to extract exact FIFO purchase lots straight from your **CAMS or KFintech CAS PDF** without uploading files? Use our free offline [Portfolio & Fee Checkup Studio](/portfolio-checkup#tax) or browse the [CA, SEBI RIA & MFD Practice Toolkit](/for-advisors) for multi-PAN March 31 Excel workbooks.
 - Pair systematic LTCG harvesting with our [SWP Pension Calculator](/swp-calculator) so monthly redemptions stay within low effective tax brackets.
 - Combine equity SWP drawdowns with tax-exempt [EPF & VPF Corpus](/epf-calculator) and [Gratuity Proceeds](/gratuity-calculator) inside the [Post-Retirement Asset Allocation Studio](/post-retirement-calculator).

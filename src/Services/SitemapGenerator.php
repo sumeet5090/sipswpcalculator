@@ -137,7 +137,11 @@ class SitemapGenerator implements SitemapGeneratorInterface
                 'loc' => $baseUrl . $path,
                 'lastmod' => $lastmod,
                 'changefreq' => $changefreq,
-                'priority' => $priority
+                'priority' => $priority,
+                'image' => [
+                    'loc' => $baseUrl . '/assets/og-image-main.jpg',
+                    'title' => ucwords(str_replace(['-', '/'], [' ', ''], $path)) . ' — SIP & SWP Calculator',
+                ],
             ];
         }
 

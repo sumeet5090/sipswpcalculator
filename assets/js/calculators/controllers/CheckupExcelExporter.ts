@@ -1,3 +1,4 @@
+import type { FdVsSwpResult } from '../engines/FdVsSwpEngine.ts';
 import type { ParsedFundScheme, PortfolioFeeSummary } from '../engines/CheckupTypes.ts';
 import type { TaxHarvestPlanResult } from '../engines/TaxHarvestLotEngine.ts';
 import type { ThreeBucketPlanResult } from '../engines/ThreeBucketEngine.ts';
@@ -11,6 +12,7 @@ export class CheckupExcelExporter {
         schemes: ReadonlyArray<ParsedFundScheme>;
         taxPlan: TaxHarvestPlanResult;
         threeBucket: ThreeBucketPlanResult;
+        fdVsSwp?: FdVsSwpResult;
     }): Promise<void> {
         const XLSX = await import('xlsx');
         const wb = XLSX.utils.book_new();
@@ -43,21 +45,41 @@ export class CheckupExcelExporter {
             ['Bucket 3: Year 8+ Equity Growth Engine', params.threeBucket.bucket3InitialInr],
             ['Years Portfolio Sustained', params.threeBucket.survivedYears],
             ['Extra Wealth Preserved vs. 100% Equity During Crash', params.threeBucket.crashProtectionGainInr],
-            [],
-            ['Disclosure: Indicative planning model only—not personalized tax or investment advice. Verify with your CA before transacting.'],
         ];
 
+        if (params.taxPlan.ownerBreakdown.length > 1) {
+            summaryAoA.push([]);
+            summaryAoA.push(['Multi-PAN Household Exemption Allocation', 'Tax-Free Profit Used (₹)']);
+            params.taxPlan.ownerBreakdown.forEach((o) => {
+                summaryAoA.push([`${o.ownerLabel} (Limit: ₹${o.limitInr.toLocaleString('en-IN')})`, o.harvestedGainInr]);
+            });
+        }
+
+        if (params.fdVsSwp) {
+            summaryAoA.push([]);
+            summaryAoA.push([`Bank FD (${params.fdVsSwp.taxSlabPct}% Slab) vs. Equity SWP Post-Tax`, 'Amount (₹)']);
+            summaryAoA.push(['Bank FD Ending Balance', params.fdVsSwp.fdEndingCorpusInr]);
+            summaryAoA.push(['Equity SWP Ending Balance', params.fdVsSwp.swpEndingCorpusInr]);
+            summaryAoA.push(['Total Tax Saved via Equity SWP', Math.max(0, params.fdVsSwp.taxSavedWithSwpInr)]);
+        }
+
+        summaryAoA.push([]);
+        summaryAoA.push(['Disclosure: Indicative planning model only—not personalized tax or investment advice. Verify with your CA before transacting.']);
+
         const wsSummary = XLSX.utils.aoa_to_sheet(summaryAoA);
-        wsSummary['!cols'] = [{ wch: 52 }, { wch: 24 }];
-        const summaryMoneyRows = [6, 7, 8, 9, 10, 11, 15, 16, 17, 18, 21, 22, 23, 25];
-        summaryMoneyRows.forEach((rowIdx) => {
-            const cell = wsSummary[`B${rowIdx}`];
-            if (cell && typeof cell.v === 'number') cell.z = currFmt;
-        });
+        wsSummary['!cols'] = [{ wch: 56 }, { wch: 24 }];
+        for (let r = 6; r <= summaryAoA.length; r++) {
+            const cell = wsSummary[`B${r}`];
+            const label = String(summaryAoA[r - 1]?.[0] ?? '');
+            if (cell && typeof cell.v === 'number' && label !== 'Years Portfolio Sustained') {
+                cell.z = currFmt;
+            }
+        }
         XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
 
         // Sheet 2: Scheme Fee & Growth Check
         const schemeHeaders = [
+            'Family Member / PAN',
             'Mutual Fund Scheme',
             'Folio',
             'Plan Type',
@@ -69,6 +91,7 @@ export class CheckupExcelExporter {
             '10Y Compounded Fee Drag (₹)',
         ];
         const schemeRows = params.schemes.map((s) => [
+            s.ownerLabel || 'Primary Holder',
             s.fundName,
             s.folio,
             s.plan === 'regular' ? 'Regular (Higher Fee)' : 'Direct (Low Fee)',
@@ -81,11 +104,11 @@ export class CheckupExcelExporter {
         ]);
         const wsSchemes = XLSX.utils.aoa_to_sheet([schemeHeaders, ...schemeRows]);
         wsSchemes['!cols'] = [
-            { wch: 42 }, { wch: 16 }, { wch: 20 }, { wch: 12 },
+            { wch: 18 }, { wch: 40 }, { wch: 16 }, { wch: 20 }, { wch: 12 },
             { wch: 18 }, { wch: 18 }, { wch: 22 }, { wch: 22 }, { wch: 24 },
         ];
         for (let r = 2; r <= schemeRows.length + 1; r++) {
-            ['E', 'F', 'H', 'I'].forEach((col) => {
+            ['F', 'G', 'I', 'J'].forEach((col) => {
                 const c = wsSchemes[`${col}${r}`];
                 if (c && typeof c.v === 'number') c.z = currFmt;
             });
@@ -132,6 +155,7 @@ export class CheckupExcelExporter {
 
         // Sheet 4: All FIFO Lots Ledger
         const lotHeaders = [
+            'Family Member / PAN',
             'Fund Name',
             'Purchase Date',
             'Category',
@@ -143,6 +167,7 @@ export class CheckupExcelExporter {
             'Profit / Loss (₹)',
         ];
         const lotRows = params.taxPlan.allLots.map((l) => [
+            l.ownerLabel || 'Primary Holder',
             l.fundName,
             l.purchaseDate,
             l.category.toUpperCase(),
@@ -155,11 +180,11 @@ export class CheckupExcelExporter {
         ]);
         const wsLots = XLSX.utils.aoa_to_sheet([lotHeaders, ...lotRows]);
         wsLots['!cols'] = [
-            { wch: 38 }, { wch: 14 }, { wch: 12 }, { wch: 12 },
+            { wch: 18 }, { wch: 36 }, { wch: 14 }, { wch: 12 }, { wch: 12 },
             { wch: 20 }, { wch: 14 }, { wch: 16 }, { wch: 18 }, { wch: 16 },
         ];
         for (let r = 2; r <= lotRows.length + 1; r++) {
-            ['G', 'H', 'I'].forEach((col) => {
+            ['H', 'I', 'J'].forEach((col) => {
                 const c = wsLots[`${col}${r}`];
                 if (c && typeof c.v === 'number') c.z = currFmt;
             });
@@ -199,6 +224,37 @@ export class CheckupExcelExporter {
             });
         }
         XLSX.utils.book_append_sheet(wb, wsBucket, '3-Year Crash Safety Plan');
+
+        // Sheet 6: Bank FD vs. Equity SWP Post-Tax Comparison
+        if (params.fdVsSwp) {
+            const fdHeaders = [
+                'Year',
+                'Annual Withdrawal (₹)',
+                `Bank FD Balance After ${params.fdVsSwp.taxSlabPct}% Slab Tax (₹)`,
+                'Bank FD Annual Tax (₹)',
+                'Equity SWP Balance After LTCG (₹)',
+                'Equity SWP Annual LTCG Tax (₹)',
+            ];
+            const fdRows = params.fdVsSwp.schedule.map((row) => [
+                row.year,
+                row.annualWithdrawalInr,
+                row.fdEndInr,
+                row.fdAnnualTaxInr,
+                row.swpEndInr,
+                row.swpAnnualTaxInr,
+            ]);
+            const wsFdSwp = XLSX.utils.aoa_to_sheet([fdHeaders, ...fdRows]);
+            wsFdSwp['!cols'] = [
+                { wch: 8 }, { wch: 22 }, { wch: 32 }, { wch: 22 }, { wch: 30 }, { wch: 28 },
+            ];
+            for (let r = 2; r <= fdRows.length + 1; r++) {
+                ['B', 'C', 'D', 'E', 'F'].forEach((col) => {
+                    const c = wsFdSwp[`${col}${r}`];
+                    if (c && typeof c.v === 'number') c.z = currFmt;
+                });
+            }
+            XLSX.utils.book_append_sheet(wb, wsFdSwp, 'FD vs SWP Post-Tax');
+        }
 
         const dateStr = new Date().toISOString().slice(0, 10);
         XLSX.writeFile(wb, `Portfolio_Fee_Tax_Checkup_${dateStr}.xlsx`);

@@ -4,6 +4,9 @@
 
 {% block head %}
     <script type="application/ld+json">{{ breadcrumbs|raw }}</script>
+    <script type="application/ld+json">{{ webpage_schema|raw }}</script>
+    <script type="application/ld+json">{{ software_schema|raw }}</script>
+    <script type="application/ld+json">{{ howto_schema|raw }}</script>
     <script type="application/ld+json">{{ faq_schema|raw }}</script>
 {% endblock %}
 
@@ -154,7 +157,7 @@
     </section>
 
     <!-- 3 Practitioner Workflows -->
-    <section aria-label="Advisor Client Workflows" class="p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 shadow-flat space-y-4">
+    <section id="workflow-steps" aria-label="Advisor Client Workflows" class="p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 shadow-flat space-y-4">
         <div>
             <p class="text-micro font-extrabold uppercase tracking-wider text-slate-600">Practical Practice Workflows</p>
             <h2 class="text-heading-sm font-black text-slate-900 mt-0.5">How Indian advisors &amp; CAs use Checkup Studio each week</h2>
@@ -171,7 +174,7 @@
                 <div class="text-micro font-extrabold text-amber-800">02 &bull; FEB&ndash;MAR TAX SPRINT</div>
                 <h3 class="text-ui-sm font-extrabold text-slate-900">Household &#8377;1.25L Reset Before March 31</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">
-                    Merge Self + Spouse + HUF CAS files, download the 4-sheet Excel pack sorted by member PAN and Oldest-Shares-First lots, and confirm tax-free booking limits cleanly with the client&rsquo;s CA.
+                    Merge Self + Spouse + HUF CAS files, download the 6-sheet Excel pack sorted by member PAN and Oldest-Shares-First lots, and confirm tax-free booking limits cleanly with the client&rsquo;s CA.
                 </p>
             </div>
             <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-flat space-y-1.5">
@@ -184,6 +187,86 @@
         </div>
     </section>
 
+    <!-- Statutory & Technical Spec Matrix for CAs & Compliance Teams -->
+    <section aria-label="Technical and Tax Methodology" class="p-5 sm:p-6 rounded-2xl bg-white/95 border border-slate-200/90 shadow-subtle space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+                <p class="text-micro font-extrabold uppercase tracking-wider text-indigo-800">CA Peer-Review &amp; SEBI Compliance Specs</p>
+                <h2 class="text-heading-sm font-black text-slate-900 mt-0.5">Exact computation standards inside Checkup Studio</h2>
+            </div>
+            <a href="/ltcg-tax-calculator" class="text-caption font-bold text-indigo-800 hover:underline">
+                Open Standalone LTCG &amp; 2018 Grandfathering Calculator &rarr;
+            </a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-caption">
+                <thead>
+                    <tr class="border-b border-slate-200 bg-slate-50/90 text-micro font-extrabold uppercase tracking-wider text-slate-600">
+                        <th class="py-2.5 px-3">Audit Area</th>
+                        <th class="py-2.5 px-3">Statutory / Technical Rule Applied</th>
+                        <th class="py-2.5 px-3">Export &amp; Control Output</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">CAS PDF &amp; DPDP Act 2023</td>
+                        <td class="py-2.5 px-3">CAMS, KFintech &amp; MFCentral PDF decryption via client-side WASM/JS; zero bytes leave device RAM</td>
+                        <td class="py-2.5 px-3 font-semibold text-emerald-800">Works With Wi-Fi Off &amp; Air-Gapped Laptops</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">Equity LTCG Harvesting</td>
+                        <td class="py-2.5 px-3">Section 198 of Income-tax Act, 2025 (formerly Section 112A): 12.5% + 4% cess (13.0%) above &#8377;1,25,000/yr</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-800">March 31 + April 1 Two-FY Split (&#8377;2.50L/PAN)</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">Unit Ordering &amp; Family PANs</td>
+                        <td class="py-2.5 px-3">Oldest-Shares-First (FIFO) queue across Self, Spouse, Parent &amp; HUF PANs + &lt;380-day exit-load flag</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-800">6-Sheet CA Workbook (.xlsx) with PAN Column</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">Bank FD vs. Equity SWP</td>
+                        <td class="py-2.5 px-3">FD interest taxed annually at 10/20/30% slab + 4% cess vs. SWP taxing only gain portion above &#8377;1.25L/yr</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-800">Year-by-Year Tax Drag &amp; Corpus Diff (Sheet 6)</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">Practice White-Labeling</td>
+                        <td class="py-2.5 px-3">Firm Name, SEBI INA / AMFI ARN, Contact &amp; Logo stored strictly in browser localStorage</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-800">Branded Client PDFs + Clean Responsive Iframe</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Companion CA & SEBI Practitioner Calculators -->
+    <section aria-label="Companion Calculators for CAs and Advisors" class="p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 shadow-flat space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <p class="text-micro font-extrabold uppercase tracking-wider text-emerald-700">Client Planning Suite</p>
+                <h2 class="text-heading-sm font-black text-slate-900 mt-0.5">Companion calculators CAs &amp; advisors open in client meetings</h2>
+            </div>
+            <a href="/" class="text-caption font-bold text-emerald-800 hover:underline">All SIP + SWP Dual Plans &rarr;</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <a href="/ltcg-tax-calculator" class="p-3.5 rounded-xl bg-white hover:border-emerald-400 border border-slate-200 shadow-flat transition-all space-y-1">
+                <div class="text-ui-xs font-extrabold text-slate-900">LTCG Tax &amp; 2018 Grandfathering</div>
+                <p class="text-micro text-slate-600">Section 198 / 112A harvest savings &amp; March&ndash;April splits.</p>
+            </a>
+            <a href="/income-tax-calculator" class="p-3.5 rounded-xl bg-white hover:border-emerald-400 border border-slate-200 shadow-flat transition-all space-y-1">
+                <div class="text-ui-xs font-extrabold text-slate-900">Income Tax &amp; HRA (Old vs New)</div>
+                <p class="text-micro text-slate-600">FY 2025&ndash;26 slabs, &#8377;12L Section 87A rebate &amp; Section 10(13A).</p>
+            </a>
+            <a href="/fd-calculator" class="p-3.5 rounded-xl bg-white hover:border-indigo-400 border border-slate-200 shadow-flat transition-all space-y-1">
+                <div class="text-ui-xs font-extrabold text-slate-900">FD Interest &amp; Section 194A TDS</div>
+                <p class="text-micro text-slate-600">RBI quarterly compounding &amp; senior citizen post-tax yield.</p>
+            </a>
+            <a href="/post-retirement-calculator" class="p-3.5 rounded-xl bg-white hover:border-amber-400 border border-slate-200 shadow-flat transition-all space-y-1">
+                <div class="text-ui-xs font-extrabold text-slate-900">Post-Retirement Multi-Stream SWP</div>
+                <p class="text-micro text-slate-600">Combine Gratuity Sec 10(10), NPS 60% lump sum &amp; SWP buckets.</p>
+            </a>
+        </div>
+    </section>
+
     <!-- Visible FAQs matching JSON-LD FAQPage Schema -->
     <section aria-label="Frequently Asked Questions for Advisors and CAs" class="p-5 sm:p-6 rounded-2xl bg-white/95 border border-slate-200/90 shadow-subtle space-y-4">
         <div>
@@ -192,27 +275,39 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                <h3 class="text-ui-xs font-extrabold text-slate-900">Can SEBI RIAs and CAs parse client CAS PDFs without uploading client data?</h3>
+                <h3 class="text-ui-xs font-extrabold text-slate-900">Can SEBI RIAs and CAs parse client CAS PDFs without uploading client data under DPDP Act 2023?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">
-                    Yes. Client CAMS and KFintech CAS PDFs are decrypted and parsed strictly in local browser memory using WebAssembly/JavaScript. No PDFs, PAN numbers, or folio values ever leave your device&mdash;you can even disconnect Wi-Fi after loading Checkup Studio.
+                    Yes. Client CAMS, KFintech, and MFCentral CAS PDFs are decrypted and parsed strictly in local browser memory using WebAssembly/JavaScript. No PDFs, PAN numbers, or folio values ever leave your laptop&mdash;you can disconnect Wi-Fi after loading Checkup Studio.
                 </p>
             </article>
             <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                <h3 class="text-ui-xs font-extrabold text-slate-900">How does Multi-PAN Household Tax Harvesting help before March 31?</h3>
+                <h3 class="text-ui-xs font-extrabold text-slate-900">How does Multi-PAN Household Tax Harvesting work for March 31 filings?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">
-                    Inside Checkup Studio, you can upload or merge statements tagged as Self, Spouse, Parent, and HUF. Each distinct PAN holder receives their own &#8377;1,25,000 annual equity tax-free limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), exported into one CA-ready Excel workbook.
+                    Inside Checkup Studio, CAs and advisors can merge statements tagged as Self, Spouse, Parent, and HUF. Each distinct PAN holder receives their own &#8377;1,25,000 annual equity tax-free LTCG exemption under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), exported cleanly into one multi-sheet Excel workbook.
                 </p>
             </article>
             <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                <h3 class="text-ui-xs font-extrabold text-slate-900">How does the White-Label Practice Profile stay saved across PDFs?</h3>
+                <h3 class="text-ui-xs font-extrabold text-slate-900">Does the workbook track Oldest Shares First (FIFO), exit loads, and 13.0% effective LTCG tax?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">
-                    Your Advisor Name, Firm Name, SEBI RIA INA or AMFI ARN registration number, contact line, and practice logo are saved locally in browser localStorage and automatically pre-fill both Checkup Studio print briefs and downloadable calculator proposal PDFs.
+                    Yes. Sheet 3 and Sheet 4 apply First-In, First-Out unit queues across purchases and redemptions, flag equity lots held under 380 days for exit-load review, allow March 31 + April 1 two-FY splits up to &#8377;2,50,000 per PAN, and model 12.5% plus 4% Health &amp; Education Cess (13.0% total).
                 </p>
             </article>
             <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                <h3 class="text-ui-xs font-extrabold text-slate-900">Are these advisor tools and website calculator embeds free to use?</h3>
+                <h3 class="text-ui-xs font-extrabold text-slate-900">How does Bank FD vs. Equity SWP compare for 30% slab retiree clients?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">
-                    Yes. Checkup Studio, Excel exports, branded client PDF proposals, and responsive calculator iframes are currently free with zero sign-up required.
+                    The comparator inside Bucket Studio taxes Bank FD interest every year at your selected income slab (10%, 20%, or 30% plus 4% cess) while modeling Equity SWP withdrawals on proportional capital gains above &#8377;1,25,000/yr at 13.0%, highlighting total tax saved and ending corpus difference.
+                </p>
+            </article>
+            <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+                <h3 class="text-ui-xs font-extrabold text-slate-900">How does the White-Label Practice Profile stay saved across PDFs and calculator embeds?</h3>
+                <p class="text-caption text-slate-700 leading-relaxed">
+                    Your Advisor Name, Firm Name, SEBI RIA INA or AMFI ARN number, contact line, and practice logo stay in browser localStorage and automatically pre-fill offline Checkup Brief printouts and downloadable SWP Proposal PDFs.
+                </p>
+            </article>
+            <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+                <h3 class="text-ui-xs font-extrabold text-slate-900">Are these CAS Excel, tax harvesting, and website embed tools free for CAs and SEBI RIAs?</h3>
+                <p class="text-caption text-slate-700 leading-relaxed">
+                    Yes. All Checkup Studio modules, 6-sheet CA Excel exports, white-label client PDFs, and responsive WordPress/Webflow calculator iframes are currently free with zero account registration.
                 </p>
             </article>
         </div>

@@ -286,6 +286,22 @@ export const COMMAND_ITEMS: CommandItem[] = [
         icon: '🌴'
     },
     {
+        id: 'studio-portfolio-checkup',
+        title: 'Portfolio & Fee Checkup Studio',
+        description: 'Offline CAMS/KFintech CAS PDF to Excel, Multi-PAN ₹1.25L tax-harvest pack, 3-Year Crash Cushion & FD vs SWP.',
+        category: 'Tax & Rules',
+        url: '/portfolio-checkup',
+        icon: '🔎'
+    },
+    {
+        id: 'hub-for-advisors',
+        title: 'For Advisors, SEBI RIAs & CAs',
+        description: 'Zero-upload CAS analyzer, March 31 tax Excel sheet, white-label client PDFs & website embed widgets.',
+        category: 'Guide',
+        url: '/for-advisors',
+        icon: '💼'
+    },
+    {
         id: 'guide-cagr-xirr',
         title: 'CAGR vs XIRR Explained',
         description: 'Understand the difference between point-to-point and periodic cashflow returns.',
