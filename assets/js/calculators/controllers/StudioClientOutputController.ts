@@ -1,6 +1,7 @@
 import type { AdvisorProfile } from './PdfExportController.ts';
 import type { ThreeBucketPlanResult } from '../engines/ThreeBucketEngine.ts';
 import { CurrencyFormatter } from '../CurrencyHelper.ts';
+import { AnalyticsService } from '../AnalyticsLogger.ts';
 
 const ADVISOR_PROFILE_STORAGE_KEY = 'advisor_profile_v1';
 
@@ -178,6 +179,7 @@ export class StudioClientOutputController {
     private bindClientDeliverables(): void {
         document.getElementById('studio-print-pdf-btn')?.addEventListener('click', () => {
             this.syncPreviews();
+            AnalyticsService.sendFunnelEvent('checkup_print_brief');
             window.print();
         });
 
@@ -257,6 +259,7 @@ export class StudioClientOutputController {
             link.click();
             link.remove();
             window.URL.revokeObjectURL(url);
+            AnalyticsService.sendFunnelEvent('checkup_client_pdf');
             this.setOutputStatus('✓ Downloaded Branded SWP Proposal PDF!', false);
         } catch {
             this.setOutputStatus('Could not reach PDF server — use the Offline Checkup Brief button above.', true);
@@ -312,6 +315,7 @@ export class StudioClientOutputController {
             codeBox.select();
             try {
                 await navigator.clipboard.writeText(codeBox.value);
+                AnalyticsService.sendFunnelEvent('checkup_embed_copy');
                 this.setOutputStatus('✓ Embed iframe code copied to clipboard!', false);
             } catch {
                 this.setOutputStatus('Select the embed code box above to copy.', false);

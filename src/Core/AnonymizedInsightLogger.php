@@ -15,6 +15,21 @@ use Services\TelemetryPruningServiceInterface;
  */
 class AnonymizedInsightLogger
 {
+    /**
+     * Whitelisted zero-PII funnel event identifiers for Checkup Studio & /for-advisors.
+     */
+    public const FUNNEL_EVENTS = [
+        'for_advisors_visit',
+        'checkup_open',
+        'checkup_sample_load',
+        'checkup_cas_parse',
+        'checkup_csv_load',
+        'checkup_tax_excel',
+        'checkup_client_pdf',
+        'checkup_print_brief',
+        'checkup_embed_copy',
+    ];
+
     private PDO $pdo;
     private TelemetryPruningServiceInterface $pruningService;
 
@@ -22,6 +37,61 @@ class AnonymizedInsightLogger
     {
         $this->pdo = $pdo;
         $this->pruningService = $pruningService ?? new TelemetryPruningService($pdo);
+    }
+
+    public static function isValidFunnelEvent(string $eventName): bool
+    {
+        return in_array($eventName, self::FUNNEL_EVENTS, true);
+    }
+
+    /**
+     * Logs a strictly anonymous Checkup Studio or advisor funnel milestone without PII.
+     *
+     * @param array<string, mixed> $meta
+     */
+    public function logFunnelEvent(string $eventName, array $meta = [], ?Http\Request $request = null): void
+    {
+        if (!self::isValidFunnelEvent($eventName)) {
+            return;
+        }
+
+        try {
+            $referrer = $this->extractReferrer($request);
+            $rawLanding = isset($meta['landing_path']) && is_string($meta['landing_path'])
+                ? trim($meta['landing_path'])
+                : '/';
+            $landingPath = $this->resolveLandingPath($rawLanding !== '' ? $rawLanding : '/', $request);
+
+            $rawRefCat = isset($meta['referrer_category']) && is_string($meta['referrer_category'])
+                ? mb_substr(trim($meta['referrer_category']), 0, 64, 'UTF-8')
+                : 'direct';
+            $referrerCategory = $this->resolveReferrerCategory(
+                $rawRefCat !== '' ? $rawRefCat : 'direct',
+                $referrer
+            );
+
+            $rawDevice = isset($meta['device_type']) && is_string($meta['device_type'])
+                ? strtolower(trim($meta['device_type']))
+                : 'desktop';
+            $deviceType = $rawDevice === 'mobile' ? 'mobile' : 'desktop';
+
+            $stmt = $this->pdo->prepare("
+                INSERT INTO studio_funnel_events
+                (event_name, landing_path, referrer_category, device_type)
+                VALUES (:event_name, :landing_path, :referrer_category, :device_type)
+            ");
+
+            $stmt->execute([
+                ':event_name' => $eventName,
+                ':landing_path' => $landingPath,
+                ':referrer_category' => $referrerCategory,
+                ':device_type' => $deviceType,
+            ]);
+
+            $this->pruningService->opportunisticPrune(500);
+        } catch (\Throwable $e) {
+            error_log("AnonymizedInsightLogger Funnel Error: " . $e->getMessage());
+        }
     }
 
     /**
@@ -35,29 +105,11 @@ class AnonymizedInsightLogger
         try {
             $rawCountryCode = $request ? $request->server('HTTP_CF_IPCOUNTRY') : null;
             $countryCode = is_string($rawCountryCode) ? mb_substr(trim($rawCountryCode), 0, 10, 'UTF-8') : null;
-            $rawReferrer = $request ? $request->server('HTTP_REFERER') : null;
-            $referrer = is_string($rawReferrer) ? mb_substr($rawReferrer, 0, 512, 'UTF-8') : null;
+            $referrer = $this->extractReferrer($request);
             $currency = $payload->currency ?? ($request ? (string) $request->get('currency', 'INR') : 'INR');
 
-            $landingPath = ($payload->landingPath !== '/' || !$request)
-                ? $payload->landingPath
-                : (is_string($request->server('REQUEST_URI')) ? mb_substr($request->server('REQUEST_URI'), 0, 128, 'UTF-8') : '/');
-
-            $referrerCategory = $payload->referrerCategory;
-            if ($referrerCategory === 'direct' && $referrer !== null) {
-                $refLower = strtolower($referrer);
-                if (str_contains($refLower, 'google.')) {
-                    $referrerCategory = 'google_organic';
-                } elseif (str_contains($refLower, 'bing.')) {
-                    $referrerCategory = 'bing_organic';
-                } elseif (str_contains($refLower, 'duckduckgo.')) {
-                    $referrerCategory = 'duckduckgo_organic';
-                } elseif (str_contains($refLower, 'perplexity.ai') || str_contains($refLower, 'chatgpt.com') || str_contains($refLower, 'claude.ai')) {
-                    $referrerCategory = 'ai_search';
-                } elseif (str_contains($refLower, 'linkedin.com') || str_contains($refLower, 't.co') || str_contains($refLower, 'twitter.com') || str_contains($refLower, 'x.com') || str_contains($refLower, 'reddit.com')) {
-                    $referrerCategory = 'social';
-                }
-            }
+            $landingPath = $this->resolveLandingPath($payload->landingPath, $request);
+            $referrerCategory = $this->resolveReferrerCategory($payload->referrerCategory, $referrer);
 
             $stmt = $this->pdo->prepare("
                 INSERT INTO user_calculations 
@@ -143,5 +195,64 @@ class AnonymizedInsightLogger
             // Silently fail to ensure user experience is never impacted by logging errors
             error_log("AnonymizedInsightLogger Error: " . $e->getMessage());
         }
+    }
+
+    private function extractReferrer(?Http\Request $request): ?string
+    {
+        $rawReferrer = $request ? $request->server('HTTP_REFERER') : null;
+        return is_string($rawReferrer) ? mb_substr($rawReferrer, 0, 512, 'UTF-8') : null;
+    }
+
+    private function resolveLandingPath(string $providedPath, ?Http\Request $request): string
+    {
+        if ($providedPath !== '/' || !$request) {
+            return mb_substr($providedPath, 0, 128, 'UTF-8');
+        }
+
+        $uri = $request->server('REQUEST_URI');
+        if (!is_string($uri) || $uri === '') {
+            return '/';
+        }
+
+        $parsedPath = parse_url($uri, PHP_URL_PATH);
+        $cleanPath = is_string($parsedPath) && $parsedPath !== '' ? $parsedPath : $uri;
+
+        return mb_substr($cleanPath, 0, 128, 'UTF-8');
+    }
+
+    private function resolveReferrerCategory(string $initialCategory, ?string $referrer): string
+    {
+        if ($initialCategory !== 'direct' || $referrer === null) {
+            return $initialCategory;
+        }
+
+        $refLower = strtolower($referrer);
+        if (str_contains($refLower, 'google.')) {
+            return 'google_organic';
+        }
+        if (str_contains($refLower, 'bing.')) {
+            return 'bing_organic';
+        }
+        if (str_contains($refLower, 'duckduckgo.')) {
+            return 'duckduckgo_organic';
+        }
+        if (
+            str_contains($refLower, 'perplexity.ai')
+            || str_contains($refLower, 'chatgpt.com')
+            || str_contains($refLower, 'claude.ai')
+        ) {
+            return 'ai_search';
+        }
+        if (
+            str_contains($refLower, 'linkedin.com')
+            || str_contains($refLower, 't.co')
+            || str_contains($refLower, 'twitter.com')
+            || str_contains($refLower, 'x.com')
+            || str_contains($refLower, 'reddit.com')
+        ) {
+            return 'social';
+        }
+
+        return $initialCategory;
     }
 }

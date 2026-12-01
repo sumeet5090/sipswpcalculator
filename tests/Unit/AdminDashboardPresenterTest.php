@@ -55,6 +55,10 @@ class AdminDashboardPresenterTest extends TestCase
         $this->assertSame('[]', $viewData['strategyStarterData']);
         $this->assertSame('[]', $viewData['calcTypeLabels']);
         $this->assertSame('[]', $viewData['calcTypeData']);
+        $this->assertSame('0.0', $viewData['exportConversionRate']);
+        $this->assertSame('0 / 0 PDFs with custom branding', $viewData['b2bRatioText']);
+        $this->assertSame('[0,0,0,0,0,0,0,0]', $viewData['studioFunnelData']);
+        $this->assertSame('[0,0,0,0,0]', $viewData['exportFunnelData']);
     }
 
     public function testFormatForViewWithPopulatedStats(): void
@@ -112,6 +116,26 @@ class AdminDashboardPresenterTest extends TestCase
                 ['calc_type' => 'SIP', 'cnt' => '80'],
                 ['calc_type' => 'Compound Interest', 'cnt' => '30'],
             ],
+            'tableViewedCount'    => 113,
+            'totalSIP'            => 150,
+            'b2bCount'            => 3,
+            'totalPdfDownloads'   => 25,
+            'totalExcelDownloads' => 10,
+            'totalCsvDownloads'   => 5,
+            'totalExports'        => 40,
+            'exportConversionRate' => 26.7,
+            'inflationCount'      => 68,
+            'studioFunnel'        => [
+                'for_advisors_visit' => 22,
+                'checkup_open' => 18,
+                'checkup_sample_load' => 9,
+                'checkup_cas_parse' => 6,
+                'checkup_csv_load' => 3,
+                'checkup_tax_excel' => 5,
+                'checkup_client_pdf' => 4,
+                'checkup_print_brief' => 2,
+                'checkup_embed_copy' => 7,
+            ],
         ];
 
         $viewData = $this->presenter->formatForView($stats);
@@ -144,6 +168,11 @@ class AdminDashboardPresenterTest extends TestCase
         $this->assertSame('[70,50]', $viewData['strategyStarterData']);
         $this->assertStringContainsString('Compound Interest', $viewData['calcTypeLabels']);
         $this->assertSame('[80,30]', $viewData['calcTypeData']);
+        $this->assertSame('3 / 25 PDFs with custom branding', $viewData['b2bRatioText']);
+        $this->assertSame('40 / 150 PDF · XLSX · CSV', $viewData['exportRatioText']);
+        $this->assertSame('26.7', $viewData['exportConversionRate']);
+        $this->assertSame('[22,18,9,6,3,5,6,7]', $viewData['studioFunnelData']);
+        $this->assertSame('[25,3,10,5,7]', $viewData['exportFunnelData']);
     }
 
     public function testJsonEncodingEscapesScriptBreakouts(): void

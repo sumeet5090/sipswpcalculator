@@ -2,6 +2,7 @@ import type { FdVsSwpResult } from '../engines/FdVsSwpEngine.ts';
 import type { ParsedFundScheme, PortfolioFeeSummary } from '../engines/CheckupTypes.ts';
 import type { TaxHarvestPlanResult } from '../engines/TaxHarvestLotEngine.ts';
 import type { ThreeBucketPlanResult } from '../engines/ThreeBucketEngine.ts';
+import { AnalyticsService } from '../AnalyticsLogger.ts';
 
 /**
  * Lazy-loaded SheetJS (.xlsx) workbook generator for the 4 free Portfolio Checkup tools.
@@ -259,5 +260,6 @@ export class CheckupExcelExporter {
 
         const dateStr = new Date().toISOString().slice(0, 10);
         XLSX.writeFile(wb, `Portfolio_Fee_Tax_Checkup_${dateStr}.xlsx`);
+        AnalyticsService.sendFunnelEvent('checkup_tax_excel');
     }
 }

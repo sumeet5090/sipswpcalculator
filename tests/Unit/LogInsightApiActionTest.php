@@ -81,6 +81,17 @@ class LogInsightApiActionTest extends TestCase
             )
         ");
 
+        $this->pdo->exec("
+            CREATE TABLE studio_funnel_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_name TEXT NOT NULL,
+                landing_path TEXT DEFAULT '/',
+                referrer_category TEXT DEFAULT 'direct',
+                device_type TEXT DEFAULT 'desktop',
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+
         $this->logger = new AnonymizedInsightLogger($this->pdo);
     }
 
@@ -135,5 +146,46 @@ class LogInsightApiActionTest extends TestCase
         $stmt = $this->pdo->query("SELECT COUNT(*) FROM user_calculations");
         $this->assertInstanceOf(\PDOStatement::class, $stmt);
         $this->assertSame(1, (int) $stmt->fetchColumn());
+    }
+
+    public function testInvalidFunnelEventReturns400(): void
+    {
+        $action = new LogInsightApiAction($this->logger);
+        $body = json_encode(['funnel_event' => 'arbitrary_unlisted_event']);
+        $request = new Request([], [], ['REQUEST_METHOD' => 'POST'], [], (string) $body);
+
+        $response = $action($request);
+
+        $this->assertSame(400, $response->getStatusCode());
+    }
+
+    public function testValidFunnelEventPersistsToFunnelTableOnly(): void
+    {
+        $action = new LogInsightApiAction($this->logger);
+        $body = json_encode([
+            'funnel_event' => 'checkup_cas_parse',
+            'landing_path' => '/portfolio-checkup',
+            'referrer_category' => 'google_organic',
+            'device_type' => 'mobile',
+        ]);
+        $request = new Request([], [], ['REQUEST_METHOD' => 'POST'], [], (string) $body);
+
+        $response = $action($request);
+
+        $this->assertSame(204, $response->getStatusCode());
+
+        $calcCount = $this->pdo->query("SELECT COUNT(*) FROM user_calculations");
+        $this->assertInstanceOf(\PDOStatement::class, $calcCount);
+        $this->assertSame(0, (int) $calcCount->fetchColumn());
+
+        $funnelStmt = $this->pdo->query("SELECT event_name, landing_path, referrer_category, device_type FROM studio_funnel_events");
+        $this->assertInstanceOf(\PDOStatement::class, $funnelStmt);
+        $row = $funnelStmt->fetch();
+        $this->assertSame([
+            'event_name' => 'checkup_cas_parse',
+            'landing_path' => '/portfolio-checkup',
+            'referrer_category' => 'google_organic',
+            'device_type' => 'mobile',
+        ], $row);
     }
 }

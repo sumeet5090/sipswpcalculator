@@ -30,9 +30,21 @@ class TelemetryPruningService implements TelemetryPruningServiceInterface
     {
         $deleted = 0;
         try {
+            $cutoff = "-{$this->retentionDays} days";
             $stmt = $this->pdo->prepare("DELETE FROM user_calculations WHERE created_at < datetime('now', :retention)");
-            $stmt->execute([':retention' => "-{$this->retentionDays} days"]);
+            $stmt->execute([':retention' => $cutoff]);
             $deleted += $stmt->rowCount();
+
+            $hasFunnelTable = $this->pdo->query(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'studio_funnel_events'"
+            );
+            if ($hasFunnelTable !== false && $hasFunnelTable->fetchColumn() !== false) {
+                $funnelStmt = $this->pdo->prepare(
+                    "DELETE FROM studio_funnel_events WHERE created_at < datetime('now', :retention)"
+                );
+                $funnelStmt->execute([':retention' => $cutoff]);
+                $deleted += $funnelStmt->rowCount();
+            }
 
             return $deleted;
         } catch (\Throwable $e) {

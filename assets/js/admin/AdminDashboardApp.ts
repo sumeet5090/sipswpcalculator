@@ -7,10 +7,14 @@ interface AdminChartData {
     volumeData: number[];
     referrerLabels: string[];
     referrerData: number[];
-    studioTabLabels: string[];
-    studioTabData: number[];
-    strategyStarterLabels: string[];
-    strategyStarterData: number[];
+    studioTabLabels?: string[];
+    studioTabData?: number[];
+    strategyStarterLabels?: string[];
+    strategyStarterData?: number[];
+    studioFunnelLabels?: string[];
+    studioFunnelData?: number[];
+    exportFunnelLabels?: string[];
+    exportFunnelData?: number[];
     deviceLabels: string[];
     deviceData: number[];
     goalModeLabels: string[];
@@ -111,43 +115,44 @@ export class AdminDashboardApp {
             });
         }
 
-        // 3. Interactive Studio Modules Bar Chart
-        const studioTabEl = document.getElementById('studioTabChart') as HTMLCanvasElement | null;
-        if (studioTabEl) {
-            new Chart(studioTabEl, {
+        // 3. Checkup Studio & Advisor Funnel (Horizontal Bar)
+        const studioFunnelEl = document.getElementById('studioFunnelChart') as HTMLCanvasElement | null;
+        if (studioFunnelEl) {
+            new Chart(studioFunnelEl, {
                 type: 'bar',
                 data: {
-                    labels: data.studioTabLabels || [],
+                    labels: data.studioFunnelLabels || [],
                     datasets: [{
-                        label: 'Views',
-                        data: data.studioTabData || [],
+                        label: 'Events',
+                        data: data.studioFunnelData || [],
                         backgroundColor: '#0d9488', // Teal 600
                         borderRadius: 6
                     }]
                 },
                 options: {
+                    indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: commonPlugins,
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(226, 232, 240, 0.8)' } },
-                        x: { grid: { display: false } }
+                        x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: 'rgba(226, 232, 240, 0.8)' } },
+                        y: { grid: { display: false } }
                     }
                 }
             });
         }
 
-        // 4. Strategy Starter Presets Bar Chart
-        const strategyStarterEl = document.getElementById('strategyStarterChart') as HTMLCanvasElement | null;
-        if (strategyStarterEl) {
-            new Chart(strategyStarterEl, {
+        // 4. Calculator Export Funnel Bar Chart
+        const exportFunnelEl = document.getElementById('exportFunnelChart') as HTMLCanvasElement | null;
+        if (exportFunnelEl) {
+            new Chart(exportFunnelEl, {
                 type: 'bar',
                 data: {
-                    labels: data.strategyStarterLabels || [],
+                    labels: data.exportFunnelLabels || [],
                     datasets: [{
-                        label: 'Preset Clicks',
-                        data: data.strategyStarterData || [],
-                        backgroundColor: '#6366f1', // Indigo 500
+                        label: 'Deliverables / Copies',
+                        data: data.exportFunnelData || [],
+                        backgroundColor: ['#059669', '#d97706', '#0d9488', '#4f46e5', '#6366f1'],
                         borderRadius: 6
                     }]
                 },
@@ -156,7 +161,7 @@ export class AdminDashboardApp {
                     maintainAspectRatio: false,
                     plugins: commonPlugins,
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(226, 232, 240, 0.8)' } },
+                        y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: 'rgba(226, 232, 240, 0.8)' } },
                         x: { grid: { display: false } }
                     }
                 }

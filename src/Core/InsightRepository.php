@@ -92,10 +92,11 @@ class InsightRepository
         $volume = $this->getVolumeSeries($unit, $cteStart, $interval);
         $distributions = $this->getDistributionMetrics($whereClause, $params, $scalars);
         $engagement = $this->getEngagementMetrics($whereClause, $params, $scalars);
+        $studioFunnel = $this->getStudioFunnelMetrics($whereClause, $params);
 
         return array_merge($overview, [
             'dailyVolume' => $volume,
-        ], $distributions, $engagement);
+        ], $distributions, $engagement, $studioFunnel);
     }
 
     /**
@@ -124,7 +125,9 @@ class InsightRepository
                 COALESCE(SUM(CASE WHEN inflation_enabled = 1 THEN 1 ELSE 0 END), 0) AS inflation_count,
                 COALESCE(AVG(CASE WHEN interaction_count > 0 THEN interaction_count END), 1) AS avg_iterations,
                 COALESCE(AVG(CASE WHEN scroll_depth_pct > 0 THEN scroll_depth_pct END), 0) AS avg_scroll_depth,
-                COALESCE(AVG(CASE WHEN dwell_time_seconds > 0 THEN dwell_time_seconds END), 0) AS avg_dwell_time
+                COALESCE(AVG(CASE WHEN dwell_time_seconds > 0 THEN dwell_time_seconds END), 0) AS avg_dwell_time,
+                COALESCE(SUM(CASE WHEN exit_action = 'excel_download' THEN 1 ELSE 0 END), 0) AS total_excel_downloads,
+                COALESCE(SUM(CASE WHEN csv_exported = 1 OR exit_action = 'csv_download' THEN 1 ELSE 0 END), 0) AS total_csv_downloads
             FROM user_calculations {$whereClause}
         ";
         $stmt = $this->pdo->prepare($sql);
@@ -143,7 +146,11 @@ class InsightRepository
         $totalInRange = (int) ($scalars['total_in_range'] ?? 0);
         $avgStepUp = (float) ($scalars['avg_step_up'] ?? 0);
         $totalPdfDownloads = (int) ($scalars['total_pdf_downloads'] ?? 0);
+        $totalExcelDownloads = (int) ($scalars['total_excel_downloads'] ?? 0);
+        $totalCsvDownloads = (int) ($scalars['total_csv_downloads'] ?? 0);
+        $totalExports = $totalPdfDownloads + $totalExcelDownloads + $totalCsvDownloads;
         $conversionRate = $totalInRange > 0 ? round(($totalPdfDownloads / $totalInRange) * 100, 1) : 0.0;
+        $exportConversionRate = $totalInRange > 0 ? round(($totalExports / $totalInRange) * 100, 1) : 0.0;
 
         // Total all-time calculations
         $allTimeStmt = $this->pdo->query("SELECT COUNT(*) FROM user_calculations");
@@ -177,7 +184,11 @@ class InsightRepository
             'totalAllTime' => $totalAllTime,
             'calcTypeBreakdown' => $calcTypeBreakdown,
             'totalPdfDownloads' => $totalPdfDownloads,
+            'totalExcelDownloads' => $totalExcelDownloads,
+            'totalCsvDownloads' => $totalCsvDownloads,
+            'totalExports' => $totalExports,
             'conversionRate' => $conversionRate,
+            'exportConversionRate' => $exportConversionRate,
             'topReferrers' => $topReferrers,
         ];
     }
@@ -398,11 +409,19 @@ class InsightRepository
         $stmt->execute($params);
         $referrerDist = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $stmt = $this->pdo->prepare("SELECT COALESCE(active_studio_tab, 'city_benchmark') AS tab, COUNT(*) AS cnt FROM user_calculations {$whereClause} GROUP BY tab ORDER BY cnt DESC");
+        $stmt = $this->pdo->prepare(
+            "SELECT active_studio_tab AS tab, COUNT(*) AS cnt FROM user_calculations {$whereClause} "
+            . "AND active_studio_tab IS NOT NULL AND active_studio_tab != '' AND active_studio_tab != 'none' "
+            . "GROUP BY tab ORDER BY cnt DESC"
+        );
         $stmt->execute($params);
         $studioTabDist = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $stmt = $this->pdo->prepare("SELECT COALESCE(strategy_starter_used, 'none') AS preset, COUNT(*) AS cnt FROM user_calculations {$whereClause} GROUP BY preset ORDER BY cnt DESC");
+        $stmt = $this->pdo->prepare(
+            "SELECT strategy_starter_used AS preset, COUNT(*) AS cnt FROM user_calculations {$whereClause} "
+            . "AND strategy_starter_used IS NOT NULL AND strategy_starter_used != '' AND strategy_starter_used != 'none' "
+            . "GROUP BY preset ORDER BY cnt DESC"
+        );
         $stmt->execute($params);
         $strategyStarterDist = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -411,10 +430,13 @@ class InsightRepository
             'deviceDist' => $deviceDist,
             'goalModeDist' => $goalModeDist,
             'tableViewEngagement' => $tableViewEngagement,
+            'tableViewedCount' => $tableViewedCount,
             'avgFinalCorpus' => $avgFinalCorpus,
             'avgWealthMultiplier' => $avgWealthMultiplier,
             'b2bAdvisorRate' => $b2bAdvisorRate,
+            'b2bCount' => $b2bCount,
             'inflationRate' => $inflationRate,
+            'inflationCount' => $inflationCount,
             'avgIterations' => $avgIterations,
             'referrerDist' => $referrerDist,
             'studioTabDist' => $studioTabDist,
@@ -422,6 +444,50 @@ class InsightRepository
             'avgScrollDepth' => $avgScrollDepth,
             'avgDwellTime' => $avgDwellTime,
         ];
+    }
+
+    /**
+     * Query anonymous milestone counts for /for-advisors and /portfolio-checkup.
+     * Degrades cleanly to zeroes if the studio_funnel_events migration has not yet run.
+     *
+     * @param array<int|string, mixed> $params
+     * @return array<string, array<string, int>>
+     */
+    private function getStudioFunnelMetrics(string $whereClause, array $params): array
+    {
+        $counts = [
+            'for_advisors_visit' => 0,
+            'checkup_open' => 0,
+            'checkup_sample_load' => 0,
+            'checkup_cas_parse' => 0,
+            'checkup_csv_load' => 0,
+            'checkup_tax_excel' => 0,
+            'checkup_client_pdf' => 0,
+            'checkup_print_brief' => 0,
+            'checkup_embed_copy' => 0,
+        ];
+
+        $tableExists = $this->pdo->query(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'studio_funnel_events'"
+        );
+        if ($tableExists === false || $tableExists->fetchColumn() === false) {
+            return ['studioFunnel' => $counts];
+        }
+
+        $stmt = $this->pdo->prepare(
+            "SELECT event_name, COUNT(*) AS cnt FROM studio_funnel_events {$whereClause} GROUP BY event_name"
+        );
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        foreach ($rows as $row) {
+            $event = (string) ($row['event_name'] ?? '');
+            if (array_key_exists($event, $counts)) {
+                $counts[$event] = (int) ($row['cnt'] ?? 0);
+            }
+        }
+
+        return ['studioFunnel' => $counts];
     }
 
     /**

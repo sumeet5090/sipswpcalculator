@@ -41,4 +41,32 @@ class TelemetryPruningServiceTest extends TestCase
         $remaining = (int) $countStmt->fetchColumn();
         $this->assertSame(1, $remaining);
     }
+
+    public function testPrunesExpiredStudioFunnelEventsWhenTableExists(): void
+    {
+        $this->pdo->exec("
+            CREATE TABLE studio_funnel_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_name TEXT NOT NULL,
+                created_at TEXT
+            )
+        ");
+
+        $this->pdo->exec("INSERT INTO user_calculations (created_at) VALUES (datetime('now', '-200 days'))");
+        $this->pdo->exec(
+            "INSERT INTO studio_funnel_events (event_name, created_at) VALUES ('checkup_open', datetime('now', '-210 days'))"
+        );
+        $this->pdo->exec(
+            "INSERT INTO studio_funnel_events (event_name, created_at) VALUES ('checkup_cas_parse', datetime('now', '-2 days'))"
+        );
+
+        $service = new TelemetryPruningService($this->pdo, 180);
+        $pruned = $service->pruneExpiredRecords();
+
+        $this->assertSame(2, $pruned);
+
+        $funnelStmt = $this->pdo->query("SELECT COUNT(*) FROM studio_funnel_events");
+        $this->assertInstanceOf(\PDOStatement::class, $funnelStmt);
+        $this->assertSame(1, (int) $funnelStmt->fetchColumn());
+    }
 }

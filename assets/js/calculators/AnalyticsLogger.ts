@@ -38,6 +38,17 @@ export interface ExtraSignals {
     viewport_bucket?: string;
 }
 
+export type StudioFunnelEvent =
+    | 'for_advisors_visit'
+    | 'checkup_open'
+    | 'checkup_sample_load'
+    | 'checkup_cas_parse'
+    | 'checkup_csv_load'
+    | 'checkup_tax_excel'
+    | 'checkup_client_pdf'
+    | 'checkup_print_brief'
+    | 'checkup_embed_copy';
+
 export interface AnalyticsTransport {
     send(payload: Record<string, unknown>): void;
 }
@@ -85,7 +96,7 @@ export class AnalyticsService {
     private accumulatedDwellSeconds: number = 0;
     private maxScrollDepthPct: number = 0;
     private quickAnswerObserved: number = 0;
-    private activeStudioTab: string = 'city_benchmark';
+    private activeStudioTab: string = 'none';
     private strategyStarterUsed: string = 'none';
     private guidedWizardCompleted: number = 0;
     private stressTestScenario: string = 'none';
@@ -288,7 +299,7 @@ export class AnalyticsService {
         }
     }
 
-    private resolveReferrerCategory(): string {
+    public static resolveReferrerCategoryFromDocument(): string {
         if (typeof document === 'undefined' || !document.referrer) return 'direct';
         const ref = document.referrer.toLowerCase();
         if (ref.includes('google.')) return 'google_organic';
@@ -298,6 +309,35 @@ export class AnalyticsService {
         if (ref.includes('linkedin.com') || ref.includes('t.co') || ref.includes('twitter.com') || ref.includes('x.com') || ref.includes('reddit.com')) return 'social';
         if (typeof window !== 'undefined' && ref.includes(window.location.hostname)) return 'internal_hub';
         return 'other_referral';
+    }
+
+    /**
+     * Fires a strictly zero-PII funnel event beacon for /for-advisors and /portfolio-checkup.
+     * Silently skips when offline or running outside a browser document context.
+     */
+    public static sendFunnelEvent(
+        eventName: StudioFunnelEvent,
+        transport: AnalyticsTransport = new BeaconFetchTransport()
+    ): void {
+        try {
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+                return;
+            }
+            const landingPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+            const deviceType = typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop';
+            transport.send({
+                funnel_event: eventName,
+                landing_path: landingPath,
+                referrer_category: AnalyticsService.resolveReferrerCategoryFromDocument(),
+                device_type: deviceType,
+            });
+        } catch {
+            // Never disrupt client workspace UX
+        }
+    }
+
+    private resolveReferrerCategory(): string {
+        return AnalyticsService.resolveReferrerCategoryFromDocument();
     }
 
     private resolveViewportBucket(): string {

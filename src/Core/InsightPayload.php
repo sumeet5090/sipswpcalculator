@@ -46,7 +46,7 @@ readonly class InsightPayload
         public string $faqItemExpanded = 'none',
         public string $glossaryTermClicked = 'none',
         public string $hudShortcutClicked = 'none',
-        public string $activeStudioTab = 'city_benchmark',
+        public string $activeStudioTab = 'none',
         public string $strategyStarterUsed = 'none',
         public int $guidedWizardCompleted = 0,
         public string $stressTestScenario = 'none',
@@ -111,7 +111,7 @@ readonly class InsightPayload
         $faqItemExpanded = self::toStringOrNull($data, 'faq_item_expanded', 64) ?? 'none';
         $glossaryTermClicked = self::toStringOrNull($data, 'glossary_term_clicked', 64) ?? 'none';
         $hudShortcutClicked = self::toStringOrNull($data, 'hud_shortcut_clicked', 64) ?? 'none';
-        $activeStudioTab = self::toStringOrNull($data, 'active_studio_tab', 64) ?? 'city_benchmark';
+        $activeStudioTab = self::toStringOrNull($data, 'active_studio_tab', 64) ?? 'none';
         $strategyStarterUsed = self::toStringOrNull($data, 'strategy_starter_used', 64) ?? 'none';
         $stressTestScenario = self::toStringOrNull($data, 'stress_test_scenario', 64) ?? 'none';
         $cityBenchmarkCity = self::toStringOrNull($data, 'city_benchmark_city', 64) ?? 'none';

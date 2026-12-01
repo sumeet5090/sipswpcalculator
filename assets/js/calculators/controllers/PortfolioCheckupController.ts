@@ -7,6 +7,7 @@ import { FdVsSwpEngine, type FdVsSwpResult } from '../engines/FdVsSwpEngine.ts';
 import { XirrEngine } from '../engines/XirrEngine.ts';
 import { CheckupExcelExporter } from './CheckupExcelExporter.ts';
 import { StudioClientOutputController } from './StudioClientOutputController.ts';
+import { AnalyticsService } from '../AnalyticsLogger.ts';
 
 type CheckupTab = 'cas' | 'tax' | 'buckets' | 'advisor';
 
@@ -53,6 +54,7 @@ export class PortfolioCheckupController {
         const root = document.getElementById('portfolio-checkup-app');
         if (!root) return;
 
+        AnalyticsService.sendFunnelEvent('checkup_open');
         this.loadInitialPortfolio();
         this.bindTabs();
         this.bindCasUploadAndEntry();
@@ -205,6 +207,7 @@ export class PortfolioCheckupController {
                 this.schemes = mergeExisting ? [...this.schemes, ...parsedCsv] : parsedCsv;
                 this.syncBucketCorpusFromPortfolio();
                 this.recomputeAllAndRender();
+                AnalyticsService.sendFunnelEvent('checkup_csv_load');
                 this.setStatusBanner(`Loaded ${parsedCsv.length} funds for ${ownerLabel} (${this.schemes.length} total) locally in browser.`, 'success');
                 return;
             }
@@ -258,6 +261,7 @@ export class PortfolioCheckupController {
                 this.schemes = CasParserEngine.buildSamplePortfolio(key);
                 this.syncBucketCorpusFromPortfolio();
                 this.recomputeAllAndRender();
+                AnalyticsService.sendFunnelEvent('checkup_sample_load');
                 this.setStatusBanner('Loaded sample mutual fund portfolio locally.', 'success');
             });
         });
@@ -294,6 +298,7 @@ export class PortfolioCheckupController {
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
             if (nameEl) nameEl.value = '';
+            AnalyticsService.sendFunnelEvent('checkup_csv_load');
             this.setStatusBanner(`Added "${fundName}" for ${ownerLabel} to your private browser checkup.`, 'success');
         });
 
@@ -315,6 +320,7 @@ export class PortfolioCheckupController {
             this.schemes = mergeExisting ? [...this.schemes, ...parsed] : parsed;
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
+            AnalyticsService.sendFunnelEvent('checkup_csv_load');
             this.setStatusBanner(`Imported ${parsed.length} fund rows for ${ownerLabel} (${this.schemes.length} total).`, 'success');
         });
 
@@ -372,6 +378,7 @@ export class PortfolioCheckupController {
         this.schemes = mergeExisting ? [...this.schemes, ...result.schemes] : result.schemes;
         this.syncBucketCorpusFromPortfolio();
         this.recomputeAllAndRender();
+        AnalyticsService.sendFunnelEvent('checkup_cas_parse');
         this.setStatusBanner(`Parsed ${result.schemes.length} schemes for ${ownerLabel} from ${result.pageCount} pages offline (${this.schemes.length} total tracked).`, 'success');
     }
 

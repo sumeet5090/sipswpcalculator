@@ -35,13 +35,13 @@
     {% include 'admin/components/stat_card.twig' with {
         title: 'Avg Step-Up',
         value: avgStepUpPct ~ '%',
-        subtitle: 'Of all SIPs with step-up > 0'
+        subtitle: stepUpRatioText
     } %}
     
     {% include 'admin/components/stat_card.twig' with {
         title: 'Table View Depth',
         value: tableViewEngagement ~ '%',
-        subtitle: 'Users inspecting breakdown table'
+        subtitle: tableViewRatioText
     } %}
     
     {% include 'admin/components/stat_card.twig' with {
@@ -56,13 +56,13 @@
     {% include 'admin/components/stat_card.twig' with {
         title: 'B2B Advisor Rate',
         value: b2bAdvisorRate ~ '%',
-        subtitle: 'PDF reports with custom branding'
+        subtitle: b2bRatioText
     } %}
     
     {% include 'admin/components/stat_card.twig' with {
         title: 'Inflation Adjusted',
         value: inflationRate ~ '%',
-        subtitle: 'Calculations with inflation toggle'
+        subtitle: inflationRatioText
     } %}
     
     {% include 'admin/components/stat_card.twig' with {
@@ -72,9 +72,9 @@
     } %}
 
     {% include 'admin/components/stat_card.twig' with {
-        title: 'Avg Scroll Depth',
-        value: avgScrollDepth ~ '%',
-        subtitle: 'Editorial content reading depth'
+        title: 'Export Conversion',
+        value: exportConversionRate ~ '%',
+        subtitle: exportRatioText
     } %}
 
     {% include 'admin/components/stat_card.twig' with {
@@ -99,15 +99,15 @@
     } %}
 
     {% include 'admin/components/chart_card.twig' with {
-        title: 'Interactive Studio Modules',
-        description: 'User engagement across City FIRE, Amortization Table, Roadmap, and Stress-Test.',
-        canvas_id: 'studioTabChart'
+        title: 'Checkup Studio & Advisor Funnel',
+        description: 'Zero-PII conversion stages across /for-advisors and /portfolio-checkup (browser-only CAS parsing & exports).',
+        canvas_id: 'studioFunnelChart'
     } %}
 
     {% include 'admin/components/chart_card.twig' with {
-        title: '1-Click Strategy Blueprints',
-        description: 'Adoption rate of preset financial goals (First ₹1 Cr, FIRE, Education).',
-        canvas_id: 'strategyStarterChart'
+        title: 'Calculator Export Funnel',
+        description: 'Deliverable conversions across PDF proposals, Branded B2B PDFs, Excel (.xlsx), CSV, and embed copies.',
+        canvas_id: 'exportFunnelChart'
     } %}
 
     {% include 'admin/components/chart_card.twig' with {

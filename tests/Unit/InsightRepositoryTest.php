@@ -113,6 +113,8 @@ class InsightRepositoryTest extends TestCase
         $this->assertArrayHasKey('strategyStarterDist', $data);
         $this->assertArrayHasKey('avgScrollDepth', $data);
         $this->assertArrayHasKey('avgDwellTime', $data);
+        $this->assertArrayHasKey('studioFunnel', $data);
+        $this->assertSame(0, $data['studioFunnel']['checkup_open']);
     }
 
     public function testGetWeeklyCalculationCountReturnsCountOrFloor(): void
@@ -173,9 +175,67 @@ class InsightRepositoryTest extends TestCase
         $this->assertSame(15000.0, $data['avgSwpWithdrawal']); // (10000 + 20000) / 2
         $this->assertSame(66.7, $data['tableViewEngagement']);
         $this->assertSame(50.0, $data['b2bAdvisorRate']); // 1 / 2
+        $this->assertSame(1, $data['b2bCount']);
+        $this->assertSame(2, $data['tableViewedCount']);
+        $this->assertSame(1, $data['inflationCount']);
         $this->assertSame(33.3, $data['inflationRate']); // 1 / 3
+        $this->assertSame(2, $data['totalExports']); // 2 PDFs
+        $this->assertSame(66.7, $data['exportConversionRate']); // 2 / 3
         $this->assertSame(4.0, $data['avgIterations']); // (5 + 3 + 4) / 3
         $this->assertSame(73.3, $data['avgScrollDepth']); // (80 + 50 + 90) / 3
         $this->assertSame(120.0, $data['avgDwellTime']); // (120 + 60 + 180) / 3
+    }
+
+    public function testStudioFunnelMetricsAndExcludesNonePlaceholders(): void
+    {
+        $this->pdo->exec("
+            CREATE TABLE studio_funnel_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_name TEXT NOT NULL,
+                landing_path TEXT DEFAULT '/',
+                referrer_category TEXT DEFAULT 'direct',
+                device_type TEXT DEFAULT 'desktop',
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+
+        $this->pdo->exec("
+            INSERT INTO user_calculations (
+                calc_type, amount, duration, pdf_downloaded, exit_action, csv_exported,
+                active_studio_tab, strategy_starter_used, created_at
+            ) VALUES
+            ('SIP', 10000, 10, 0, 'excel_download', 0, 'none', 'none', datetime('now', '-1 hour')),
+            ('SWP', 5000000, 20, 1, 'csv_download', 1, 'milestone_roadmap', 'first_crore', datetime('now', '-2 hours'))
+        ");
+
+        $this->pdo->exec("
+            INSERT INTO studio_funnel_events (event_name, created_at) VALUES
+            ('for_advisors_visit', datetime('now', '-1 hour')),
+            ('checkup_open', datetime('now', '-1 hour')),
+            ('checkup_cas_parse', datetime('now', '-1 hour')),
+            ('checkup_tax_excel', datetime('now', '-1 hour'))
+        ");
+
+        $range = [
+            'label' => '24 Hours',
+            'interval' => '-1 day',
+            'unit' => 'hour',
+            'cte_start' => '-23 hours',
+        ];
+
+        $data = $this->repository->getDashboardData($range);
+
+        $this->assertSame(1, $data['totalPdfDownloads']);
+        $this->assertSame(1, $data['totalExcelDownloads']);
+        $this->assertSame(1, $data['totalCsvDownloads']);
+        $this->assertSame(3, $data['totalExports']);
+        $this->assertSame(150.0, $data['exportConversionRate']);
+        $this->assertSame([['tab' => 'milestone_roadmap', 'cnt' => 1]], $data['studioTabDist']);
+        $this->assertSame([['preset' => 'first_crore', 'cnt' => 1]], $data['strategyStarterDist']);
+        $this->assertSame(1, $data['studioFunnel']['for_advisors_visit']);
+        $this->assertSame(1, $data['studioFunnel']['checkup_open']);
+        $this->assertSame(1, $data['studioFunnel']['checkup_cas_parse']);
+        $this->assertSame(1, $data['studioFunnel']['checkup_tax_excel']);
+        $this->assertSame(0, $data['studioFunnel']['checkup_sample_load']);
     }
 }

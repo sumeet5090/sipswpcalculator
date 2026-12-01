@@ -38,7 +38,22 @@ class LogInsightApiAction
 
         $data = $request->getParsedBody();
 
-        if (empty($data) || !isset($data['calc_type'], $data['amount'], $data['duration'])) {
+        if (empty($data)) {
+            return new Response('Invalid payload', 400);
+        }
+
+        if (isset($data['funnel_event'])) {
+            $funnelEvent = is_string($data['funnel_event']) ? trim($data['funnel_event']) : '';
+            if (!AnonymizedInsightLogger::isValidFunnelEvent($funnelEvent)) {
+                return new Response('Invalid funnel event', 400);
+            }
+
+            $this->insightLogger->logFunnelEvent($funnelEvent, $data, $request);
+
+            return new Response('', 204);
+        }
+
+        if (!isset($data['calc_type'], $data['amount'], $data['duration'])) {
             return new Response('Invalid payload', 400);
         }
 

@@ -7,6 +7,7 @@
 import { CalculatorApp } from '../../assets/js/calculators/CalculatorApp';
 import { CurrencyFormatter } from '../../assets/js/calculators/CurrencyHelper';
 import { SidebarController } from '../../assets/js/calculators/controllers/SidebarController';
+import { AnalyticsService } from '../../assets/js/calculators/AnalyticsLogger';
 import { WebHapticEngine } from '../../assets/js/calculators/helpers/WebHapticEngine';
 
 /**
@@ -118,6 +119,22 @@ document.addEventListener('DOMContentLoaded', () => {
     app.init();
     hydrateDynamicAmounts();
     initReadingProgress();
+
+    if (document.getElementById('for-advisors-page')) {
+        try {
+            const flag = 'funnel_for_advisors_visited';
+            if (!sessionStorage.getItem(flag)) {
+                sessionStorage.setItem(flag, '1');
+                AnalyticsService.sendFunnelEvent('for_advisors_visit');
+            }
+        } catch {
+            AnalyticsService.sendFunnelEvent('for_advisors_visit');
+        }
+    }
+
+    document.getElementById('copyEmbedCodeBtn')?.addEventListener('click', () => {
+        AnalyticsService.sendFunnelEvent('checkup_embed_copy');
+    });
 
     if (document.getElementById('portfolio-checkup-app')) {
         void import('../../assets/js/calculators/controllers/PortfolioCheckupController').then(
