@@ -1,119 +1,157 @@
-<footer class="mt-16 text-ui-sm text-slate-700 bg-slate-100/90 border-t border-slate-200/90 relative overflow-hidden p-6 sm:p-10 {% if is_calculator_route %}pb-24 sm:pb-10{% else %}pb-8 sm:pb-10{% endif %}">
-    <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-500"></div>
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-8 mb-8">
-        <!-- Cluster 1: Core Financial Engines (Tier 1) -->
-        <div>
-            <h3 class="font-heading font-bold text-xs uppercase tracking-wider mb-3 text-slate-900 flex items-center gap-1.5">
-                <span>Core Calculators</span>
-            </h3>
-            <ul class="space-y-2 text-ui-xs">
-                <li><a href="/" class="text-slate-700 hover:text-emerald-700 hover:underline">SIP + SWP Dual</a></li>
-                <li><a href="/sip-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">SIP Calculator</a></li>
-                <li><a href="/swp-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">SWP Calculator</a></li>
-                <li><a href="/lumpsum-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Lumpsum Calculator</a></li>
-                <li><a href="/target-corpus-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Target Corpus</a></li>
-                <li><a href="/sip-step-up-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Step-Up SIP</a></li>
-                <li><a href="/retirement-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Retirement FIRE</a></li>
-            </ul>
+<footer class="mt-16 text-ui-sm text-slate-600 bg-white/95 border-t border-slate-200/85 relative overflow-hidden {% if is_calculator_route %}pb-24 sm:pb-10{% else %}pb-10{% endif %}">
+    <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 space-y-8">
+        <!-- Brand Header & Free Studio Action Strip -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-7 border-b border-slate-200/80">
+            <div class="space-y-2 max-w-xl">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="/" class="inline-flex items-center gap-2 group">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-7 h-7 rounded-lg shadow-flat shrink-0" role="img" aria-hidden="true">
+                            <rect width="24" height="24" rx="6" fill="url(#logo-grad-footer)" />
+                            <defs>
+                                <linearGradient id="logo-grad-footer" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#059669" />
+                                    <stop offset="100%" stop-color="#0d9488" />
+                                </linearGradient>
+                            </defs>
+                            <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 13l5-5 3.5 3.5 7.5-7.5" />
+                            <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 4h5v5" />
+                        </svg>
+                        <span class="font-heading text-ui-base font-extrabold tracking-tight text-slate-900">SIP &amp; SWP <span class="text-emerald-700 font-bold">Calculator</span></span>
+                    </a>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/90 text-micro font-extrabold text-emerald-900">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span>Works With Wi-Fi Off</span>
+                    </span>
+                </div>
+                <p class="text-caption text-slate-600 leading-relaxed">
+                    Zero-latency financial calculators, offline CAMS/KFintech CAS PDF analysis, Multi-PAN tax harvesting sheets, and white-label client PDFs built for Indian investors, CAs &amp; SEBI RIAs.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="/portfolio-checkup"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-caption font-extrabold shadow-flat transition-all">
+                    Open Checkup Studio &rarr;
+                </a>
+                <a href="/for-advisors"
+                    class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300/90 text-caption font-extrabold shadow-flat transition-all">
+                    For SEBI RIAs &amp; CAs &rarr;
+                </a>
+            </div>
         </div>
 
-        <!-- Cluster 2: Monthly SIP Milestones -->
-        <div>
-            <h3 class="font-heading font-bold text-xs uppercase tracking-wider mb-3 text-slate-900">Monthly SIPs</h3>
-            <ul class="space-y-2 text-ui-xs">
-                <li><a href="/sip-5000-per-month" class="text-slate-700 hover:text-emerald-700 hover:underline">₹5,000 / month</a></li>
-                <li><a href="/sip-10000-per-month" class="text-slate-700 hover:text-emerald-700 hover:underline">₹10,000 / month</a></li>
-                <li><a href="/sip-15000-per-month" class="text-slate-700 hover:text-emerald-700 hover:underline">₹15,000 / month</a></li>
-                <li><a href="/sip-20000-per-month" class="text-slate-700 hover:text-emerald-700 hover:underline">₹20,000 / month</a></li>
-                <li><a href="/sip-25000-per-month" class="text-slate-700 hover:text-emerald-700 hover:underline">₹25,000 / month</a></li>
-                <li><a href="/sip-50000-per-month" class="text-slate-700 hover:text-emerald-700 hover:underline">₹50,000 / month</a></li>
-                <li><a href="/sip-1-lakh-per-month" class="text-slate-700 hover:text-emerald-700 hover:underline">₹1 Lakh / month</a></li>
-            </ul>
+        <!-- Balanced 5-Column Directory -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8">
+            <!-- Column 1: Core Planners -->
+            <div>
+                <h3 class="font-heading font-extrabold text-micro uppercase tracking-wider mb-3 text-slate-900">Core Planners</h3>
+                <ul class="space-y-2 text-caption">
+                    <li><a href="/" class="text-slate-600 hover:text-emerald-700 transition-colors">SIP + SWP Dual</a></li>
+                    <li><a href="/sip-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">SIP Calculator</a></li>
+                    <li><a href="/swp-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">SWP Calculator</a></li>
+                    <li><a href="/lumpsum-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Lumpsum Calculator</a></li>
+                    <li><a href="/target-corpus-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Target Corpus</a></li>
+                    <li><a href="/sip-step-up-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Step-Up SIP</a></li>
+                    <li><a href="/retirement-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Retirement FIRE</a></li>
+                    <li><a href="/post-retirement-calculator" class="text-slate-700 hover:text-emerald-700 font-semibold transition-colors">Post-Retirement Planner</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 2: SIP Tiers & Goals -->
+            <div>
+                <h3 class="font-heading font-extrabold text-micro uppercase tracking-wider mb-3 text-slate-900">SIP Plans &amp; Goals</h3>
+                <ul class="space-y-2 text-caption">
+                    <li><a href="/sip-5000-per-month" class="text-slate-600 hover:text-emerald-700 transition-colors">₹5,000 / month</a></li>
+                    <li><a href="/sip-10000-per-month" class="text-slate-600 hover:text-emerald-700 transition-colors">₹10,000 / month</a></li>
+                    <li><a href="/sip-15000-per-month" class="text-slate-600 hover:text-emerald-700 transition-colors">₹15,000 / month</a></li>
+                    <li><a href="/sip-20000-per-month" class="text-slate-600 hover:text-emerald-700 transition-colors">₹20,000 / month</a></li>
+                    <li><a href="/sip-25000-per-month" class="text-slate-600 hover:text-emerald-700 transition-colors">₹25,000 / month</a></li>
+                    <li><a href="/sip-50000-per-month" class="text-slate-600 hover:text-emerald-700 transition-colors">₹50,000 / month</a></li>
+                    <li><a href="/sip-1-lakh-per-month" class="text-slate-600 hover:text-emerald-700 transition-colors">₹1 Lakh / month</a></li>
+                    <li><a href="/my-first-crore-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">1 Crore SIP Goal</a></li>
+                    <li><a href="/2-crore-sip-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">2 Crore SIP Plan</a></li>
+                    <li><a href="/3-crore-sip-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">3 Crore SIP Plan</a></li>
+                    <li><a href="/reach-5-crore-via-sip" class="text-slate-600 hover:text-emerald-700 transition-colors">5 Crore SIP Plan</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: SWP & Tax Tools -->
+            <div>
+                <h3 class="font-heading font-extrabold text-micro uppercase tracking-wider mb-3 text-slate-900">SWP &amp; Tax Engines</h3>
+                <ul class="space-y-2 text-caption">
+                    <li><a href="/25-lakh-swp-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">25 Lakh SWP</a></li>
+                    <li><a href="/50-lakh-swp-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">50 Lakh SWP</a></li>
+                    <li><a href="/75-lakh-swp-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">75 Lakh SWP</a></li>
+                    <li><a href="/1-crore-swp-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">1 Crore SWP</a></li>
+                    <li><a href="/2-crore-swp-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">2 Crore SWP</a></li>
+                    <li><a href="/swp-vs-annuity" class="text-slate-700 hover:text-emerald-700 font-semibold transition-colors">SWP vs Life Annuity</a></li>
+                    <li><a href="/ltcg-tax-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">LTCG Tax Harvesting</a></li>
+                    <li><a href="/income-tax-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Income Tax &amp; HRA</a></li>
+                    <li><a href="/epf-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">EPF &amp; VPF Calculator</a></li>
+                    <li><a href="/nps-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">NPS Calculator</a></li>
+                    <li><a href="/gratuity-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Gratuity Calculator</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Utilities & Guides -->
+            <div>
+                <h3 class="font-heading font-extrabold text-micro uppercase tracking-wider mb-3 text-slate-900">Utilities &amp; Guides</h3>
+                <ul class="space-y-2 text-caption">
+                    <li><a href="/compound-interest-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Compound Interest</a></li>
+                    <li><a href="/cagr-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">CAGR Calculator</a></li>
+                    <li><a href="/inflation-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Inflation &amp; CPI</a></li>
+                    <li><a href="/emi-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Loan EMI</a></li>
+                    <li><a href="/ppf-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">PPF Sovereign</a></li>
+                    <li><a href="/fd-calculator" class="text-slate-600 hover:text-emerald-700 transition-colors">Fixed Deposit</a></li>
+                    <li><a href="/resources" class="text-slate-700 hover:text-emerald-700 font-semibold transition-colors">All Research Guides &rarr;</a></li>
+                    <li><a href="/resource/growth/sip-for-beginners" class="text-slate-600 hover:text-emerald-700 transition-colors">SIP for Beginners</a></li>
+                    <li><a href="/resource/retirement/swp-retirement-planning" class="text-slate-600 hover:text-emerald-700 transition-colors">SWP Retirement</a></li>
+                    <li><a href="/resource/retirement/retirement-planning-4-percent-swp-rule" class="text-slate-600 hover:text-emerald-700 transition-colors">4% SWP Rule</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Studio, Advisors & Legal -->
+            <div>
+                <h3 class="font-heading font-extrabold text-micro uppercase tracking-wider mb-3 text-slate-900">Studio &amp; Governance</h3>
+                <ul class="space-y-2 text-caption">
+                    <li><a href="/portfolio-checkup" class="text-emerald-800 hover:text-emerald-900 font-extrabold transition-colors">Checkup Studio (CAS &rarr; Excel)</a></li>
+                    <li><a href="/portfolio-checkup#tax" class="text-slate-700 hover:text-emerald-700 font-semibold transition-colors">Multi-PAN Tax Sheet (&#8377;1.25L)</a></li>
+                    <li><a href="/portfolio-checkup#advisor" class="text-slate-700 hover:text-emerald-700 font-semibold transition-colors">Branded Client PDFs &amp; Embeds</a></li>
+                    <li><a href="/for-advisors" class="text-amber-900 hover:text-amber-950 font-extrabold transition-colors">For SEBI RIAs &amp; CAs</a></li>
+                    <li><a href="/glossary" class="text-slate-600 hover:text-emerald-700 transition-colors">Financial Glossary</a></li>
+                    <li><a href="/faq" class="text-slate-600 hover:text-emerald-700 transition-colors">FAQ</a></li>
+                    <li><a href="/about" class="text-slate-600 hover:text-emerald-700 transition-colors">About Me</a></li>
+                    <li><a href="/privacy" class="text-slate-600 hover:text-emerald-700 transition-colors">Privacy Policy</a></li>
+                    <li><a href="/terms" class="text-slate-600 hover:text-emerald-700 transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
         </div>
 
-        <!-- Cluster 3: Wealth Goals & Target Corpus -->
-        <div>
-            <h3 class="font-heading font-bold text-xs uppercase tracking-wider mb-3 text-slate-900">Wealth Goals</h3>
-            <ul class="space-y-2 text-ui-xs">
-                <li><a href="/my-first-crore-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">1 Crore SIP Goal</a></li>
-                <li><a href="/2-crore-sip-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">2 Crore SIP Plan</a></li>
-                <li><a href="/3-crore-sip-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">3 Crore SIP Plan</a></li>
-                <li><a href="/reach-5-crore-via-sip" class="text-slate-700 hover:text-emerald-700 hover:underline">5 Crore SIP Plan</a></li>
-            </ul>
-        </div>
-
-        <!-- Cluster 4: SWP Retirement Tiers & Comparisons -->
-        <div>
-            <h3 class="font-heading font-bold text-xs uppercase tracking-wider mb-3 text-slate-900">SWP Pensions</h3>
-            <ul class="space-y-2 text-ui-xs">
-                <li><a href="/25-lakh-swp-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">25 Lakh SWP</a></li>
-                <li><a href="/50-lakh-swp-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">50 Lakh SWP</a></li>
-                <li><a href="/75-lakh-swp-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">75 Lakh SWP</a></li>
-                <li><a href="/1-crore-swp-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">1 Crore SWP</a></li>
-                <li><a href="/2-crore-swp-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">2 Crore SWP</a></li>
-                <li><a href="/swp-vs-annuity" class="text-slate-700 hover:text-emerald-700 hover:underline font-semibold">SWP vs Life Annuity</a></li>
-            </ul>
-        </div>
-
-        <!-- Cluster 5: Financial Utilities -->
-        <div>
-            <h3 class="font-heading font-bold text-xs uppercase tracking-wider mb-3 text-slate-900">Utilities &amp; Tools</h3>
-            <ul class="space-y-2 text-ui-xs">
-                <li><a href="/compound-interest-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Compound Interest</a></li>
-                <li><a href="/cagr-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">CAGR Calculator</a></li>
-                <li><a href="/inflation-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Inflation &amp; CPI</a></li>
-                <li><a href="/emi-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Loan EMI</a></li>
-                <li><a href="/ppf-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">PPF Sovereign</a></li>
-                <li><a href="/fd-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Fixed Deposit</a></li>
-                <li><a href="/gratuity-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Gratuity Calculator</a></li>
-                <li><a href="/epf-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">EPF &amp; VPF Calculator</a></li>
-                <li><a href="/ltcg-tax-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">LTCG Tax Harvesting</a></li>
-                <li><a href="/income-tax-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">Income Tax &amp; HRA</a></li>
-                <li><a href="/nps-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline">NPS Calculator</a></li>
-                <li><a href="/post-retirement-calculator" class="text-slate-700 hover:text-emerald-700 hover:underline font-semibold">Post-Retirement Planner</a></li>
-            </ul>
-        </div>
-
-        <!-- Cluster 6: Guides, Legal & Support -->
-        <div>
-            <h3 class="font-heading font-bold text-xs uppercase tracking-wider mb-3 text-slate-900">Guides &amp; About</h3>
-            <ul class="space-y-2 text-ui-xs">
-                <li><a href="/portfolio-checkup" class="text-emerald-800 hover:text-emerald-900 hover:underline font-extrabold">Checkup Studio (CAS &rarr; Excel)</a></li>
-                <li><a href="/portfolio-checkup#tax" class="text-slate-700 hover:text-emerald-700 hover:underline font-semibold">Multi-PAN Tax Sheet (&#8377;1.25L)</a></li>
-                <li><a href="/portfolio-checkup#advisor" class="text-slate-700 hover:text-emerald-700 hover:underline font-semibold">Branded Client PDFs &amp; Embeds</a></li>
-                <li><a href="/for-advisors" class="text-amber-900 hover:text-amber-950 hover:underline font-extrabold">For SEBI RIAs &amp; CAs</a></li>
-                <li><a href="/resources" class="text-slate-700 hover:text-emerald-700 hover:underline font-semibold">All Guides &rarr;</a></li>
-                <li><a href="/resource/growth/sip-for-beginners" class="text-slate-700 hover:text-emerald-700 hover:underline">SIP for Beginners</a></li>
-                <li><a href="/resource/retirement/swp-retirement-planning" class="text-slate-700 hover:text-emerald-700 hover:underline">SWP Retirement</a></li>
-                <li><a href="/resource/retirement/retirement-planning-4-percent-swp-rule" class="text-slate-700 hover:text-emerald-700 hover:underline">4% SWP Rule</a></li>
-                <li><a href="/glossary" class="text-slate-700 hover:text-emerald-700 hover:underline">Financial Glossary</a></li>
-                <li><a href="/faq" class="text-slate-700 hover:text-emerald-700 hover:underline">FAQ</a></li>
-                <li><a href="/about" class="text-slate-700 hover:text-emerald-700 hover:underline">About Me</a></li>
-                <li><a href="/privacy" class="text-slate-700 hover:text-emerald-700 hover:underline">Privacy Policy</a></li>
-                <li><a href="/terms" class="text-slate-700 hover:text-emerald-700 hover:underline">Terms of Service</a></li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="border-t border-slate-200/90 pt-6">
-        <div class="bg-white border border-slate-200/85 p-4 sm:p-5 rounded-2xl mb-6 text-caption text-slate-600 space-y-2 shadow-flat">
+        <!-- Statutory Notice -->
+        <div class="bg-slate-50/90 border border-slate-200/80 px-4 py-3.5 rounded-2xl text-micro text-slate-600 space-y-1.5">
             <div class="flex items-center gap-2 font-bold text-slate-800">
-                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
                 </svg>
                 <span>Statutory Compliance &amp; Regulatory Modeling Notice</span>
             </div>
             <p class="leading-relaxed">
-                Calculations provided by this engine are mathematical simulations for educational and retirement planning awareness based on SEBI asset categorization benchmarks and Finance (No. 2) Act, 2024 LTCG rules. It does not constitute financial, tax, or investment advice. Mutual fund investments are subject to market risks; please read all scheme-related documents carefully before investing. See our <a href="/privacy" class="text-growth underline font-semibold hover:text-growth-emphasis">Privacy Policy</a> and <a href="/terms" class="text-growth underline font-semibold hover:text-growth-emphasis">Terms of Service</a>.
+                Calculations provided by this engine are mathematical simulations for educational planning based on SEBI asset categorization benchmarks and Section 198 of the Income-tax Act, 2025 (formerly Section 112A; 12.5% + 4% cess above ₹1,25,000/yr). Not personalized financial, tax, or investment advice. Mutual fund investments are subject to market risks; read all scheme documents carefully. See our <a href="/privacy" class="text-emerald-800 underline font-semibold hover:text-emerald-900">Privacy Policy</a> and <a href="/terms" class="text-emerald-800 underline font-semibold hover:text-emerald-900">Terms of Service</a>.
             </p>
         </div>
 
-        <div class="text-center space-y-1.5 pb-2">
-            <p class="text-caption text-slate-500 font-medium">Verified for Accuracy: {{ "now"|date("F Y") }}</p>
-            <p class="text-caption text-slate-600 font-semibold">
-                &copy; {{ "now"|date("Y") }} SIP/SWP Calculator. All rights reserved.
-            </p>
-            <p class="text-caption text-slate-500">Built with care for Indian investors • <span class="text-growth font-bold">No tracking • No ads • Free forever</span></p>
+        <!-- Bottom Bar -->
+        <div class="pt-2 border-t border-slate-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-caption text-slate-500">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+                <span class="font-semibold text-slate-700">&copy; {{ "now"|date("Y") }} SIP &amp; SWP Calculator. All rights reserved.</span>
+                <span class="hidden sm:inline text-slate-300">&bull;</span>
+                <span>Verified {{ "now"|date("F Y") }}</span>
+            </div>
+            <div class="font-medium text-center sm:text-right">
+                Built for Indian investors &bull; <span class="text-emerald-800 font-bold">Zero uploads &bull; No ads &bull; Free forever</span>
+            </div>
         </div>
     </div>
 </footer>
