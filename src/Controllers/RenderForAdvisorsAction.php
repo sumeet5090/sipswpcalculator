@@ -34,6 +34,7 @@ class RenderForAdvisorsAction
     {
         $pageConfig = $this->metaManager->getMeta('for_advisors');
         $canonical = (string) ($pageConfig['canonical'] ?? 'https://sipswpcalculator.com/for-advisors');
+        $pageConfig['canonical'] = $canonical;
         $description = (string) ($pageConfig['meta_desc'] ?? '');
 
         $breadcrumbs = $this->schemaHelper->getBreadcrumbs([
@@ -108,6 +109,6 @@ class RenderForAdvisorsAction
             'faq_schema' => $faqSchema,
             'page_config' => $pageConfig,
             'active_page' => 'for_advisors',
-        ]));
+        ], $request));
     }
 }

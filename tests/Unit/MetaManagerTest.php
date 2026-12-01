@@ -82,4 +82,17 @@ class MetaManagerTest extends TestCase
             unlink($tempFile);
         }
     }
+
+    public function testStaticPagesInjectDefaultCanonical(): void
+    {
+        $metaManager = new MetaManager($this->siteConfig);
+
+        $checkup = $metaManager->getMeta('portfolio_checkup');
+        $advisors = $metaManager->getMeta('for_advisors');
+        $resources = $metaManager->getMeta('resources');
+
+        $this->assertSame('https://sipswpcalculator.com/portfolio-checkup', $checkup['canonical']);
+        $this->assertSame('https://sipswpcalculator.com/for-advisors', $advisors['canonical']);
+        $this->assertSame('https://sipswpcalculator.com/resources', $resources['canonical']);
+    }
 }

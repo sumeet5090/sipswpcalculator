@@ -71,16 +71,19 @@ class MetaManager
 
         if (isset($pageMap[$key])) {
             $meta = $pageMap[$key];
-            if ($key === 'home' && !isset($meta['canonical'])) {
-                $meta['canonical'] = $this->siteConfig->getUrl('/');
+            if (!isset($meta['canonical'])) {
+                $path = $key === 'home' ? '/' : '/' . str_replace('_', '-', $key);
+                $meta['canonical'] = $this->siteConfig->getUrl($path);
             }
             return $meta;
         }
 
         if (isset($pageMap[$pageKey])) {
             $meta = $pageMap[$pageKey];
-            if ($pageKey === 'home' && !isset($meta['canonical'])) {
-                $meta['canonical'] = $this->siteConfig->getUrl('/');
+            if (!isset($meta['canonical'])) {
+                $cleanKey = trim($pageKey, '/');
+                $path = $cleanKey === 'home' ? '/' : '/' . str_replace('_', '-', $cleanKey);
+                $meta['canonical'] = $this->siteConfig->getUrl($path);
             }
             return $meta;
         }

@@ -34,6 +34,7 @@ class RenderPortfolioCheckupAction
     {
         $pageConfig = $this->metaManager->getMeta('portfolio_checkup');
         $canonical = (string) ($pageConfig['canonical'] ?? 'https://sipswpcalculator.com/portfolio-checkup');
+        $pageConfig['canonical'] = $canonical;
         $description = (string) ($pageConfig['meta_desc'] ?? '');
 
         $breadcrumbs = $this->schemaHelper->getBreadcrumbs([
@@ -106,6 +107,6 @@ class RenderPortfolioCheckupAction
             'faq_schema' => $faqSchema,
             'page_config' => $pageConfig,
             'active_page' => 'portfolio_checkup',
-        ]));
+        ], $request));
     }
 }

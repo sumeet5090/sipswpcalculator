@@ -296,5 +296,20 @@ class SeoMetadataValidatorTest extends IntegrationTestCase
                 "Calculator page '$path' is missing HowTo schema."
             );
         }
+
+        // 8. Forbidden self-served AggregateRating & single <main> landmark check
+        $this->assertStringNotContainsString(
+            'AggregateRating',
+            $html,
+            "SEO Rule Violation: Self-served AggregateRating schema is forbidden on page '$path'."
+        );
+
+        $mains = $xpath->query('//main');
+        $this->assertInstanceOf(\DOMNodeList::class, $mains);
+        $this->assertLessThanOrEqual(
+            1,
+            $mains->length,
+            "HTML Landmark Violation: Page '$path' must not contain nested/multiple <main> landmarks."
+        );
     }
 }
