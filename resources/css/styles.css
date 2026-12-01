@@ -29,14 +29,18 @@
         background-attachment: scroll;
         font-family: var(--font-sans, 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif);
         color: var(--color-principal-emphasis, #0f172a);
-        line-height: 1.75;
+        line-height: 1.6;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
 
     h1, h2, h3, h4, h5, h6 {
-        font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+        font-family: var(--font-heading, 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif);
         font-weight: 800;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
     }
 
     /* Hide native number input spinners */
@@ -352,7 +356,7 @@
 
     .pro-tip strong {
         font-weight: 700;
-        font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+        font-family: var(--font-heading, 'Inter', sans-serif);
     }
 
     /* ── Immersive Article Reading Interface (Zero-Specificity + .not-prose Guard) ── */

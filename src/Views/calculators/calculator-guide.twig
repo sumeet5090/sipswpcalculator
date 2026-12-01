@@ -102,11 +102,11 @@
             {% endif %}
         </div>
 
-        <h1 class="fluid-h1 font-black pb-1.5 sm:pb-2 tracking-tight text-slate-900">
+        <h1 class="font-heading text-display-xl font-extrabold pb-1.5 sm:pb-2 tracking-tight text-slate-900">
             {{ page_config.h1|default(content_metadata.h1|default(content_metadata.schema_name|default(page_config.title))) }}
         </h1>
         {% if page_config.meta_desc %}
-            <p class="text-ui-xs sm:text-body text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium mb-2 sm:mb-3">
+            <p class="text-ui-sm sm:text-body text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal mb-2 sm:mb-3">
                 {{ page_config.meta_desc }}
             </p>
         {% endif %}

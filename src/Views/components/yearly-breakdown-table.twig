@@ -281,9 +281,9 @@
                         {% for row in initial_schedule %}
                             <tr class="hover:bg-slate-50 transition-colors">
                                 <td class="py-2.5 px-2 font-bold text-slate-800 text-left">Yr {{ row.year }}</td>
-                                <td class="py-2.5 px-2 text-right text-slate-600 font-mono">{{ row.cumulative_invested }}</td>
-                                <td class="py-2.5 px-2 text-right text-emerald-700 font-bold font-mono">+{{ row.interest }}</td>
-                                <td class="py-2.5 px-2 text-right font-extrabold text-slate-900 font-mono">{{ row.combined_total }}</td>
+                                <td class="py-2.5 px-2 text-right text-slate-600 font-financial-mono tabular-nums">{{ row.cumulative_invested }}</td>
+                                <td class="py-2.5 px-2 text-right text-emerald-700 font-bold font-financial-mono tabular-nums">+{{ row.interest }}</td>
+                                <td class="py-2.5 px-2 text-right font-extrabold text-slate-900 font-financial-mono tabular-nums">{{ row.combined_total }}</td>
                             </tr>
                         {% endfor %}
                     {% endif %}
