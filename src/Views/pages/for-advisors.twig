@@ -14,15 +14,19 @@
 
 {% include 'components/theme-glow-blobs.twig' %}
 
-{% set hero = {
-    'badge': 'No Sign-Up • Works With Wi-Fi Off • Zero CAS Uploads',
-    'title_prefix': 'Free Practice Tools for ',
-    'title_highlight': 'SEBI RIAs, CAs & MFDs',
-    'description': 'Parse family CAS PDFs in browser memory, export March 31 multi-PAN tax harvest Excel workbooks, compare FD vs. SWP post-tax returns, and ship branded PDFs & embeds.'
-} %}
-{% include 'components/page-hero.twig' %}
+<div class="flex flex-col lg:flex-row items-start gap-5 xl:gap-6">
+    {% include 'components/app-sidebar.twig' %}
 
-<div id="for-advisors-page" class="max-w-7xl mx-auto px-4 pb-16 space-y-8 relative">
+    <div class="flex-1 min-w-0 w-full">
+        {% set hero = {
+            'badge': 'No Sign-Up • Works With Wi-Fi Off • Zero CAS Uploads',
+            'title_prefix': 'Free Practice Tools for ',
+            'title_highlight': 'SEBI RIAs, CAs & MFDs',
+            'description': 'Parse family CAS PDFs in browser memory, export March 31 multi-PAN tax harvest Excel workbooks, compare FD vs. SWP post-tax returns, and ship branded PDFs & embeds.'
+        } %}
+        {% include 'components/page-hero.twig' %}
+
+        <div id="for-advisors-page" class="pb-16 space-y-8 relative">
 
     <!-- Zero-Upload Privacy Trust Strip -->
     <section aria-label="Client Privacy & Offline Architecture"
@@ -316,5 +320,7 @@
         </p>
     </section>
 
+        </div>
+    </div>
 </div>
 {% endblock %}

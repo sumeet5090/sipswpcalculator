@@ -7,11 +7,9 @@
 <div id="{{ container_id|default('calculator-app') }}"
      data-js="calculator-app"
      data-mode="{{ calculator_type|default('combo') }}"
-     class="bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/90 shadow-card p-3 xl:p-4 relative flex flex-col min-h-0 h-fit">
-    <!-- Ambient Aurora Glow (Pure Light Mode: Emerald & Teal Accents) -->
-    <div class="absolute -right-16 -top-16 w-48 h-48 bg-emerald-400/8 rounded-full blur-3xl pointer-events-none"></div>
+     class="bg-white rounded-2xl border border-slate-200/90 shadow-flat p-3 xl:p-4 relative flex flex-col min-h-0 h-fit">
 
-    <form method="post" novalidate id="calculator-form" class="relative z-10 flex flex-col flex-1 min-h-0 space-y-2 xl:space-y-3" onsubmit="event.preventDefault();">
+    <form method="post" novalidate id="calculator-form" class="relative z-10 flex flex-col flex-1 min-h-0 space-y-2.5 xl:space-y-3" onsubmit="event.preventDefault();">
         <input type="hidden" id="calculator_type" name="calculator_type" value="{{ calculator_type|default('combo') }}">
         <!-- SECURITY: Honeypot field (hidden from real users, catches bots) -->
         <div style="position: absolute; left: -9999px; top: -9999px;" aria-hidden="true">
@@ -20,14 +18,14 @@
         </div>
 
         <!-- Privacy & Client-Side Sandbox Seal (Desktop; mobile is covered by dock) -->
-        <div class="hidden sm:flex flex-wrap items-center justify-between px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-caption gap-2">
-            <div class="flex items-center gap-1.5 text-slate-700 min-w-0">
-                <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="hidden sm:flex flex-wrap items-center justify-between px-3 py-1.5 rounded-xl bg-slate-50/80 border border-slate-200/75 text-caption gap-2">
+            <div class="flex items-center gap-1.5 text-slate-600 min-w-0">
+                <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                 </svg>
-                <span class="font-extrabold text-slate-800 truncate">100% Client-Side Private</span>
+                <span class="font-bold text-slate-700 truncate">100% Client-Side Private</span>
             </div>
-            <span class="text-micro text-growth-emphasis font-bold bg-growth-surface px-2 py-0.5 rounded-md border border-growth-border whitespace-nowrap shrink-0"
+            <span class="text-micro text-emerald-800 font-bold whitespace-nowrap shrink-0"
                   title="Calculations execute entirely in your browser sandbox. Zero PII transmitted.">
                 Zero PII Transmitted
             </span>
@@ -35,21 +33,21 @@
 
         {% if calculator_type|default('combo') in ['combo', 'all'] %}
         <!-- 3-Mode Segmented Control Bar (Dual vs SIP Only vs SWP Only) -->
-        <div class="py-0.5 mb-1 xl:mb-2 rounded-2xl">
-            <div class="flex bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70 shadow-flat gap-1" role="tablist" aria-label="Calculator Mode Selector">
+        <div class="rounded-xl">
+            <div class="flex bg-slate-100/85 p-1 rounded-xl border border-slate-200/75 gap-1" role="tablist" aria-label="Calculator Mode Selector">
                 <button type="button" id="tab-combo" role="tab" aria-selected="{% if calculator_type|default('combo') == 'combo' %}true{% else %}false{% endif %}"
-                    class="flex-1 flex items-center justify-center gap-1.5 py-2 px-1.5 text-ui-xs font-extrabold uppercase tracking-normal xl:tracking-wider rounded-xl transition-all duration-200 {% if calculator_type|default('combo') == 'combo' %}bg-white text-emerald-950 shadow-flat border border-slate-200/60{% else %}text-slate-500 hover:text-slate-900{% endif %} cursor-pointer">
-                    <span class="w-2 h-2 rounded-full {% if calculator_type|default('combo') == 'combo' %}bg-emerald-700{% else %}bg-slate-300{% endif %}"></span>
+                    class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1.5 text-ui-xs font-bold tracking-normal rounded-lg transition-all duration-150 {% if calculator_type|default('combo') == 'combo' %}bg-white text-emerald-950 shadow-flat border border-slate-200/70{% else %}text-slate-500 hover:text-slate-900{% endif %} cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full {% if calculator_type|default('combo') == 'combo' %}bg-emerald-600{% else %}bg-slate-300{% endif %}"></span>
                     <span>Dual (SIP+SWP)</span>
                 </button>
                 <button type="button" id="tab-sip" role="tab" aria-selected="{% if calculator_type|default('combo') == 'sip' %}true{% else %}false{% endif %}"
-                    class="flex-1 flex items-center justify-center gap-1.5 py-2 px-1.5 text-ui-xs font-bold uppercase tracking-normal xl:tracking-wider rounded-xl transition-all duration-200 {% if calculator_type|default('combo') == 'sip' %}bg-white text-emerald-950 shadow-flat border border-slate-200/60{% else %}text-slate-500 hover:text-slate-900{% endif %} cursor-pointer">
-                    <span class="w-2 h-2 rounded-full {% if calculator_type|default('combo') == 'sip' %}bg-emerald-700{% else %}bg-slate-300{% endif %}"></span>
+                    class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1.5 text-ui-xs font-bold tracking-normal rounded-lg transition-all duration-150 {% if calculator_type|default('combo') == 'sip' %}bg-white text-emerald-950 shadow-flat border border-slate-200/70{% else %}text-slate-500 hover:text-slate-900{% endif %} cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full {% if calculator_type|default('combo') == 'sip' %}bg-emerald-600{% else %}bg-slate-300{% endif %}"></span>
                     <span>SIP Only</span>
                 </button>
                 <button type="button" id="tab-swp" role="tab" aria-selected="{% if calculator_type|default('combo') == 'swp' %}true{% else %}false{% endif %}"
-                    class="flex-1 flex items-center justify-center gap-1.5 py-2 px-1.5 text-ui-xs font-bold uppercase tracking-normal xl:tracking-wider rounded-xl transition-all duration-200 {% if calculator_type|default('combo') == 'swp' %}bg-white text-amber-950 shadow-flat border border-slate-200/60{% else %}text-slate-500 hover:text-slate-900{% endif %} cursor-pointer">
-                    <span class="w-2 h-2 rounded-full {% if calculator_type|default('combo') == 'swp' %}bg-amber-700{% else %}bg-slate-300{% endif %}"></span>
+                    class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-1.5 text-ui-xs font-bold tracking-normal rounded-lg transition-all duration-150 {% if calculator_type|default('combo') == 'swp' %}bg-white text-amber-950 shadow-flat border border-slate-200/70{% else %}text-slate-500 hover:text-slate-900{% endif %} cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full {% if calculator_type|default('combo') == 'swp' %}bg-amber-600{% else %}bg-slate-300{% endif %}"></span>
                     <span>SWP Only</span>
                 </button>
             </div>
@@ -59,17 +57,14 @@
         <div class="space-y-2.5 xl:space-y-3 flex-1 min-h-0">
             
             <!-- Stage 1 / SIP Panel -->
-            <div id="panel-sip" role="tabpanel" aria-labelledby="tab-sip" class="space-y-2 xl:space-y-2.5 rounded-2xl bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-emerald-600 p-2.5 xl:p-3 shadow-flat transition-all">
+            <div id="panel-sip" role="tabpanel" aria-labelledby="tab-sip" class="space-y-2 xl:space-y-2.5 rounded-xl bg-slate-50/60 border border-slate-200/85 border-l-[3px] border-l-emerald-600 p-2.5 xl:p-3 transition-all">
                 <!-- Stage 1 Header (Visible in Dual Mode) -->
-                <div id="stage-1-header" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50/90 text-emerald-950 border border-emerald-200/80 shadow-flat">
+                <div id="stage-1-header" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center justify-between pb-1.5 border-b border-slate-200/70">
                     <div class="flex items-center gap-2">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-micro font-black shadow-flat">1</span>
-                        <span class="text-ui-xs font-black text-emerald-950">Stage 1:</span>
-                        <span class="text-ui-xs font-bold text-slate-700">Accumulation (SIP)</span>
+                        <span class="flex items-center justify-center w-5 h-5 rounded-md bg-emerald-600 text-white text-micro font-extrabold">1</span>
+                        <span class="text-ui-xs font-extrabold text-slate-900">Stage 1: Accumulation (SIP)</span>
                     </div>
-                    <span class="text-micro font-extrabold text-emerald-800 bg-white border border-emerald-200/80 px-2.5 py-0.5 rounded-full shadow-flat">
-                        Phase 1
-                    </span>
+                    <span class="text-micro font-bold uppercase tracking-wider text-emerald-800">Phase 1</span>
                 </div>
 
                 <!-- SIP Fields -->
@@ -77,30 +72,27 @@
             </div><!-- /panel-sip -->
 
             <!-- Stage Transition Indicator (Visible only in Dual Mode) -->
-            <div id="stage-transition-divider" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center gap-2 py-1 xl:py-1.5 select-none">
-                <div class="flex-1 h-px bg-gradient-to-r from-emerald-400 via-teal-500 to-amber-500"></div>
-                <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-800 border border-slate-200/90 text-micro font-extrabold shadow-flat">
-                    <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div id="stage-transition-divider" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center gap-2 py-0.5 select-none">
+                <div class="flex-1 h-px bg-gradient-to-r from-emerald-300 via-teal-400 to-amber-400"></div>
+                <div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200/90 text-micro font-bold">
+                    <svg class="w-3 h-3 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                     </svg>
                     <span>Matured SIP Seeds Retirement SWP</span>
                     <span class="text-amber-600 font-black">↓</span>
                 </div>
-                <div class="flex-1 h-px bg-gradient-to-r from-amber-500 to-amber-600"></div>
+                <div class="flex-1 h-px bg-gradient-to-r from-amber-400 to-amber-500"></div>
             </div>
 
             <!-- Stage 2 / SWP Panel -->
-            <div id="panel-swp" role="tabpanel" aria-labelledby="tab-swp" class="space-y-2 xl:space-y-3 rounded-2xl bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-amber-600 p-2.5 xl:p-3 shadow-flat transition-all">
+            <div id="panel-swp" role="tabpanel" aria-labelledby="tab-swp" class="space-y-2 xl:space-y-3 rounded-xl bg-slate-50/60 border border-slate-200/85 border-l-[3px] border-l-amber-600 p-2.5 xl:p-3 transition-all">
                 <!-- Stage 2 Header (Visible in Dual Mode) -->
-                <div id="stage-2-header" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50/90 text-amber-950 border border-amber-200/80 shadow-flat">
+                <div id="stage-2-header" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center justify-between pb-1.5 border-b border-slate-200/70">
                     <div class="flex items-center gap-2">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-amber-600 text-white text-micro font-black shadow-flat">2</span>
-                        <span class="text-ui-xs font-black text-amber-950">Stage 2:</span>
-                        <span class="text-ui-xs font-bold text-slate-700">Retirement Cashflow (SWP)</span>
+                        <span class="flex items-center justify-center w-5 h-5 rounded-md bg-amber-600 text-white text-micro font-extrabold">2</span>
+                        <span class="text-ui-xs font-extrabold text-slate-900">Stage 2: Retirement Cashflow (SWP)</span>
                     </div>
-                    <span class="text-micro font-extrabold text-amber-900 bg-white border border-amber-200/80 px-2.5 py-0.5 rounded-full shadow-flat">
-                        Phase 2
-                    </span>
+                    <span class="text-micro font-bold uppercase tracking-wider text-amber-900">Phase 2</span>
                 </div>
 
                 <!-- Dedicated Starting Corpus for SWP-Only Mode (Hidden in Dual Mode where SIP seeds corpus) -->

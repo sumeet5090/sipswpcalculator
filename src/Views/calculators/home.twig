@@ -5,155 +5,159 @@
 
 {% block content %}
 {% include 'components/theme-glow-blobs.twig' %}
-<header class="relative z-10 mt-4 sm:mt-6 px-5 sm:px-8 pt-7 pb-7 sm:pb-8 mb-6 sm:mb-8 text-center bg-gradient-to-b from-white via-slate-50/75 to-white bg-dot-grid text-slate-900 rounded-3xl border border-slate-200/90 shadow-subtle overflow-hidden">
-    <!-- Ambient Emerald Shimmer -->
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-28 bg-emerald-500/8 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
-    <div class="relative z-10">
-        <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50/90 border border-emerald-200/85 mb-3 shadow-flat">
-            <span class="relative flex h-2 w-2">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-            </span>
-            <span class="text-micro font-extrabold text-emerald-900 tracking-wide uppercase">Algorithmic Wealth Planning Engine</span>
-        </div>
+<!-- BAND 1: Hybrid Dashboard Workspace Shell (Collapsible Rail lg+ & Immediate Live Workspace) -->
+<div class="flex flex-col lg:flex-row items-start gap-5 xl:gap-6">
+    {% include 'components/app-sidebar.twig' %}
 
-        <h1 class="font-heading text-display-xl font-extrabold pb-1.5 sm:pb-2 tracking-tight">
-            <span class="bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-900 bg-clip-text text-transparent block">SIP + SWP Calculator Together</span>
-            <span class="text-slate-800 text-heading-sm sm:text-heading-lg md:text-display-md block font-bold mt-1.5 leading-snug">Accumulation to Retirement Cashflow (with Inflation &amp; Excel)</span>
-        </h1>
-        
-        <p class="text-ui-sm sm:text-body text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal mb-5">
-            Plan your complete investment lifecycle: Compound through monthly SIP accumulation, then transition seamlessly into inflation-adjusted SWP retirement cashflows with instant Excel export.
-        </p>
+    <div class="flex-1 min-w-0 w-full space-y-3.5 sm:space-y-4">
+        <!-- Compact FinTech Split Workspace Header -->
+        <header class="relative z-10 bg-white border border-slate-200/90 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-flat">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                <div class="min-w-0 space-y-1">
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-micro font-bold text-slate-500 uppercase tracking-wider">
+                        <span class="inline-flex items-center gap-1.5 text-emerald-800">
+                            <span class="relative flex h-1.5 w-1.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-600"></span>
+                            </span>
+                            <span>Live Wealth Engine</span>
+                        </span>
+                        <span class="text-slate-300" aria-hidden="true">&bull;</span>
+                        <span>Zero Uploads</span>
+                        <span class="hidden sm:inline text-slate-300" aria-hidden="true">&bull;</span>
+                        <span class="hidden sm:inline"><strong class="font-financial-mono text-slate-800">{{ weekly_calculations|number_format(0, '.', ',') }}+</strong> run this week</span>
+                    </div>
 
-        <!-- Compact Institutional Trust & Verification Strip -->
-        <div class="hidden sm:flex items-center justify-center gap-2.5 text-caption text-slate-700 font-medium mb-1 max-w-3xl mx-auto flex-wrap not-prose">
-            <a href="https://www.linkedin.com/in/sumeet-boga/" target="_blank" rel="noopener"
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-slate-200/90 shadow-flat text-slate-800 font-bold hover:border-emerald-500/70 transition-colors">
-                <img src="/assets/sumeet-boga-56.jpg" alt="Sumeet Boga — Creator of SIP Calculator"
-                    class="w-5 h-5 rounded-full shadow-flat border border-slate-200 object-cover" width="20" height="20"
-                    fetchpriority="high" decoding="async">
-                <span>Engineered by <strong class="text-slate-900 font-bold">Sumeet Boga</strong></span>
-            </a>
-            <span class="text-slate-300">•</span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-800 font-bold shadow-flat">
-                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>Verified: {{ "now"|date("F Y") }}</span>
-            </span>
-            <span class="text-slate-300">•</span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-slate-200/90 shadow-flat text-micro font-bold text-slate-700">
-                <span class="inline-block w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
-                <span><strong class="font-financial-mono text-slate-900">{{ weekly_calculations|number_format(0, '.', ',') }}+</strong> run this week</span>
-            </span>
-            <span class="text-slate-300">•</span>
-            <button type="button" onclick="document.getElementById('downloadExcelBtn')?.click()"
-               class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-card active:scale-95 transition-all cursor-pointer border border-emerald-500"
-               aria-label="Download Native Excel (.xlsx) Financial Model">
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                </svg>
-                <span>Free Excel Model</span>
-            </button>
-            <a href="/portfolio-checkup"
-               class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-ui-xs shadow-card active:scale-95 transition-all border border-amber-500">
-                <span>Free CAS PDF &amp; Advisor Studio</span>
-                <span aria-hidden="true">&rarr;</span>
-            </a>
-        </div>
-    </div>
-</header>
+                    <h1 class="font-heading text-heading-lg sm:text-display-md font-extrabold tracking-tight text-slate-900 leading-tight">
+                        SIP + SWP Calculator Together
+                    </h1>
 
-<section id="calculator-section" class="scroll-mt-32" style="scroll-margin-top: 120px;"
-    aria-labelledby="calculator-heading">
-    <h2 class="sr-only" id="calculator-heading">Calculate Your SIP & SWP Returns</h2>
-    
-    <!-- Strategy Starter: 1-Click Blueprints & 3-Step Guided Wizard -->
-    {% include 'components/strategy-starter.twig' %}
-
-    <div class="xl:grid xl:grid-cols-12 xl:grid-rows-[auto_1fr] xl:items-start xl:gap-8 mt-4 sm:mt-6">
-
-        <!-- Row-1 Wrapper (< xl): bounds Child 2 md:sticky strictly to Row 1 height; dissolves at xl+ via xl:contents -->
-        <div class="grid grid-cols-1 md:grid-cols-12 items-start gap-5 lg:gap-8 mb-5 lg:mb-8 xl:mb-0 xl:contents">
-            <!-- Left Column: Form (Shrink-wrapped to content with sticky gliding on xl+ desktop) -->
-            <div class="md:col-span-5 xl:row-span-2 flex flex-col min-h-0 min-w-0 self-start h-fit xl:sticky xl:top-24">
-                {% include 'components/calculator-form.twig' %}
-            </div> <!-- /left column -->
-
-            <!-- Right Column Top: Summary, Chart, Scenario (Sticky beside Stage 2 SWP inputs on md..lg tablets, bounded to Row 1) -->
-            <div class="md:col-span-7 space-y-4 min-h-0 min-w-0 self-start md:sticky md:top-24 xl:static">
-                {% include 'components/chart-visualization.twig' %}
-                
-                <!-- Side-by-Side Scenario Diff Comparison (Unhides when snapshot baseline is taken) -->
-                {% include 'components/scenario-comparison.twig' %}
-            </div><!-- /right column top -->
-        </div>
-
-        <!-- Child 3: Multi-Mode Interactive Analytical Studio (Full-width block below Row 1 on <xl, Right-column Row 2 on xl+) -->
-        <div class="xl:col-span-7 xl:col-start-6 min-w-0">
-            {% include 'components/analytical-studio.twig' %}
-        </div>
-    </div><!-- /12-col grid -->
-</section><!-- /calculator section -->
-
-{% include 'components/studio-tools-strip.twig' %}
-
-{# Institutional Wealth Calculators Quick-Switcher Dock #}
-<div class="mt-8 sm:mt-10">
-    <div class="flex items-center justify-between mb-2.5 px-1">
-        <span class="text-caption font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>
-            </svg>
-            <span>Explore All {{ calculator_route_count() }} Institutional Financial Calculators</span>
-        </span>
-    </div>
-    {% include 'components/calculator-dock.twig' %}
-</div>
-
-<!-- Pre-Calculated Scenario & Benchmark Tables for Search & AI Extractability -->
-<div class="mt-8 sm:mt-10 rounded-3xl bg-slate-50/75 border border-slate-200/85 p-5 sm:p-8 shadow-subtle space-y-6">
-    <!-- Reference Benchmark Quick Answer (Positioned below interactive workspace to prevent confusion with live calculations) -->
-    <div id="quick-answer" class="w-full relative overflow-hidden bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-flat"
-        role="complementary" aria-label="Reference Benchmark Summary">
-        <details open class="sm:contents fintech-accordion group">
-            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none sm:cursor-default sm:pointer-events-none mb-2">
-                <span class="inline-flex items-center gap-1.5 text-micro font-extrabold text-emerald-900 uppercase tracking-wider bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/80">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                    <span>Reference Benchmark Case</span>
-                </span>
-                <div class="flex items-center gap-1.5">
-                    <span class="text-micro font-bold text-slate-500 uppercase tracking-wider">AMFI / SEBI Calibrated</span>
-                    <span class="sm:hidden accordion-chevron text-micro font-bold text-slate-400 transition-transform">▼</span>
+                    <p class="text-ui-xs sm:text-ui-sm text-slate-600 max-w-2xl leading-relaxed font-normal">
+                        Plan your complete lifecycle: compound via monthly SIP, then transition seamlessly into inflation-adjusted SWP retirement cashflows with instant Excel export.
+                    </p>
                 </div>
-            </summary>
-            <div class="mt-1 sm:mt-0 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="space-y-1 max-w-2xl">
-                    <h3 class="text-ui-xs sm:text-ui-sm font-extrabold text-slate-900">How much will a ₹10,000/month SIP grow in 20 years?</h3>
-                    <p class="text-caption sm:text-ui-xs text-slate-600 leading-relaxed">At 12% annual returns with a 10% yearly step-up, a ₹10,000/month SIP will
-                        grow to approximately <strong class="text-growth-emphasis font-financial-mono font-extrabold"><span class="dynamic-amount"
-                                data-amount-inr="19889000">₹1.99 Crore</span></strong> over 20 years. Total invested: <strong class="text-slate-800 font-financial-mono"><span
-                            class="dynamic-amount" data-amount-inr="6873000">₹68.73 Lakh</span></strong> • Total compound gains: <strong class="text-growth-emphasis font-financial-mono font-extrabold"><span class="dynamic-amount"
-                            data-amount-inr="13016000">₹1.30 Crore</span></strong>.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0 text-micro font-financial-mono">
-                    <span class="px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-bold">Invested: ₹68.73L</span>
-                    <span class="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-extrabold">Final: ₹1.99 Cr</span>
+
+                <!-- Right Action Cluster -->
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <a href="https://www.linkedin.com/in/sumeet-boga/" target="_blank" rel="noopener"
+                        class="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/85 text-caption text-slate-700 font-semibold hover:border-emerald-400 transition-colors">
+                        <img src="/assets/sumeet-boga-56.jpg" alt="Sumeet Boga — Creator of SIP Calculator"
+                            class="w-4 h-4 rounded-full border border-slate-200 object-cover" width="16" height="16"
+                            fetchpriority="high" decoding="async">
+                        <span>By <strong class="text-slate-900">Sumeet Boga</strong></span>
+                    </a>
+                    <button type="button" onclick="document.getElementById('downloadExcelBtn')?.click()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-ui-xs shadow-flat active:scale-95 transition-all cursor-pointer"
+                        aria-label="Download Native Excel (.xlsx) Financial Model">
+                        <svg class="w-3.5 h-3.5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>Free Excel Model</span>
+                    </button>
+                    <a href="/portfolio-checkup"
+                        data-checkup-handoff="true"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50/80 text-slate-800 hover:text-amber-950 border border-slate-200/90 hover:border-amber-300 font-bold text-ui-xs shadow-flat active:scale-95 transition-all">
+                        <span>Free CAS PDF &amp; Advisor Studio</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
                 </div>
             </div>
-        </details>
+        </header>
+
+        <section id="calculator-section" class="scroll-mt-24" style="scroll-margin-top: 96px;"
+            aria-labelledby="calculator-heading">
+            <h2 class="sr-only" id="calculator-heading">Calculate Your SIP &amp; SWP Returns</h2>
+
+            <!-- Strategy Starter: 1-Click Blueprints & 3-Step Guided Wizard -->
+            {% include 'components/strategy-starter.twig' %}
+
+            <div class="xl:grid xl:grid-cols-12 xl:grid-rows-[auto_1fr] xl:items-start xl:gap-5 mt-3.5 sm:mt-4">
+
+                <!-- Row-1 Wrapper (< xl): bounds Child 2 md:sticky strictly to Row 1 height; dissolves at xl+ via xl:contents -->
+                <div class="grid grid-cols-1 md:grid-cols-12 items-start gap-4 lg:gap-5 mb-5 lg:mb-6 xl:mb-0 xl:contents">
+                    <!-- Left Column: Form (Shrink-wrapped to content with sticky gliding on xl+ desktop) -->
+                    <div class="md:col-span-5 xl:row-span-2 flex flex-col min-h-0 min-w-0 self-start h-fit xl:sticky xl:top-[4.25rem]">
+                        {% include 'components/calculator-form.twig' %}
+                    </div><!-- /left column -->
+
+                    <!-- Right Column Top: Summary, Chart, Scenario (Sticky beside Stage 2 SWP inputs on md..lg tablets, bounded to Row 1) -->
+                    <div class="md:col-span-7 space-y-4 min-h-0 min-w-0 self-start md:sticky md:top-[4.25rem] xl:static">
+                        {% include 'components/chart-visualization.twig' %}
+
+                        <!-- Side-by-Side Scenario Diff Comparison (Unhides when snapshot baseline is taken) -->
+                        {% include 'components/scenario-comparison.twig' %}
+                    </div><!-- /right column top -->
+                </div>
+
+                <!-- Child 3: Multi-Mode Interactive Analytical Studio (Full-width block below Row 1 on <xl, Right-column Row 2 on xl+) -->
+                <div class="xl:col-span-7 xl:col-start-6 min-w-0">
+                    {% include 'components/analytical-studio.twig' %}
+                </div>
+            </div><!-- /12-col grid -->
+        </section><!-- /calculator section -->
+    </div><!-- /workspace main column -->
+</div><!-- /workspace shell -->
+
+<!-- BAND 2: Full-Width Modern Website Sections Below -->
+<div class="max-w-7xl mx-auto mt-8 sm:mt-10 space-y-8 sm:space-y-10">
+    {% include 'components/studio-tools-strip.twig' %}
+
+    {# Institutional Wealth Calculators Quick-Switcher Dock #}
+    <div>
+        <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="text-caption font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>
+                </svg>
+                <span>Explore All {{ calculator_route_count() }} Institutional Financial Calculators</span>
+            </span>
+        </div>
+        {% include 'components/calculator-dock.twig' %}
     </div>
 
-    {% include 'components/scenario-benchmark-table.twig' %}
+    <!-- Pre-Calculated Scenario & Benchmark Tables for Search & AI Extractability -->
+    <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-7 shadow-flat space-y-6">
+        <!-- Reference Benchmark Quick Answer (Positioned below interactive workspace to prevent confusion with live calculations) -->
+        <div id="quick-answer" class="w-full relative overflow-hidden bg-slate-50/75 rounded-xl border border-slate-200/85 p-4 sm:p-5"
+            role="complementary" aria-label="Reference Benchmark Summary">
+            <details open class="sm:contents fintech-accordion group">
+                <summary class="flex items-center justify-between gap-2 cursor-pointer select-none sm:cursor-default sm:pointer-events-none mb-2">
+                    <span class="inline-flex items-center gap-1.5 text-micro font-extrabold text-emerald-900 uppercase tracking-wider">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                        <span>Reference Benchmark Case</span>
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-micro font-bold text-slate-500 uppercase tracking-wider">AMFI / SEBI Calibrated</span>
+                        <span class="sm:hidden accordion-chevron text-micro font-bold text-slate-400 transition-transform">▼</span>
+                    </div>
+                </summary>
+                <div class="mt-1 sm:mt-0 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="space-y-1 max-w-2xl">
+                        <h3 class="text-ui-xs sm:text-ui-sm font-extrabold text-slate-900">How much will a ₹10,000/month SIP grow in 20 years?</h3>
+                        <p class="text-caption sm:text-ui-xs text-slate-600 leading-relaxed">At 12% annual returns with a 10% yearly step-up, a ₹10,000/month SIP will
+                            grow to approximately <strong class="text-growth-emphasis font-financial-mono font-extrabold"><span class="dynamic-amount"
+                                    data-amount-inr="19889000">₹1.99 Crore</span></strong> over 20 years. Total invested: <strong class="text-slate-800 font-financial-mono"><span
+                                class="dynamic-amount" data-amount-inr="6873000">₹68.73 Lakh</span></strong> • Total compound gains: <strong class="text-growth-emphasis font-financial-mono font-extrabold"><span class="dynamic-amount"
+                                data-amount-inr="13016000">₹1.30 Crore</span></strong>.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0 text-micro font-financial-mono">
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold">Invested: ₹68.73L</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-extrabold">Final: ₹1.99 Cr</span>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        {% include 'components/scenario-benchmark-table.twig' %}
+    </div>
+
+    <!-- Editorial Knowledge & Research Vault -->
+    {% include 'components/home-guide-content.twig' %}
+
+    <!-- Related Calculators Cross-Links Hub -->
+    {% include 'components/related-calculators.twig' %}
 </div>
-
-<!-- Editorial Knowledge & Research Vault -->
-{% include 'components/home-guide-content.twig' %}
-
-<!-- Related Calculators Cross-Links Hub -->
-{% include 'components/related-calculators.twig' %}
 
 <!-- Floating In-Page Discovery Navigation HUD -->
 {% include 'components/floating-discovery-hud.twig' %}

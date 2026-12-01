@@ -117,13 +117,13 @@ class SpecializedCalculatorsMarkupTest extends IntegrationTestCase
 
         if (in_array($route, $statutoryRoutes, true)) {
             $this->assertStringContainsString(
-                'Rules &amp; Rates Verified for FY 2025–26',
+                'Rules &amp; Rates Verified for FY 2026–27',
                 $html,
-                "Statutory page {$route} must render the FY 2025-26 verification trust badge"
+                "Statutory page {$route} must render the FY 2026-27 verification trust badge"
             );
         } else {
             $this->assertStringNotContainsString(
-                'Rules &amp; Rates Verified for FY 2025–26',
+                'Rules &amp; Rates Verified for FY 2026–27',
                 $html,
                 "Non-statutory page {$route} must not render the statutory verification badge"
             );

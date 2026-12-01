@@ -24,9 +24,16 @@ export class CheckupStudioHandoffController {
 
     init(): void {
         const triggerIds = ['chart-pro-dossier-btn', 'mobile-pro-dossier-btn'];
+        const triggers = new Set<HTMLElement>();
         triggerIds.forEach((id) => {
             const btn = this.dom.getElement<HTMLElement>(id);
-            if (!btn) return;
+            if (btn) triggers.add(btn);
+        });
+        document.querySelectorAll<HTMLElement>('[data-checkup-handoff="true"]').forEach((el) => {
+            triggers.add(el);
+        });
+
+        triggers.forEach((btn) => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
                 const targetUrl = this.persistSeed();

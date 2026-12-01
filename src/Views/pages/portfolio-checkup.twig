@@ -14,15 +14,19 @@
 
 {% include 'components/theme-glow-blobs.twig' %}
 
-{% set hero = {
-    'badge': '100% Free • Works With Wi-Fi Off',
-    'title_prefix': 'Client & Personal ',
-    'title_highlight': 'Checkup Studio',
-    'description': 'Read CAMS or KFintech statements privately on your device, spot extra Regular fund charges, export a Tax-Free Profit Excel pack, and generate branded client PDFs or calculator embeds.'
-} %}
-{% include 'components/page-hero.twig' %}
+<div class="flex flex-col lg:flex-row items-start gap-5 xl:gap-6">
+    {% include 'components/app-sidebar.twig' %}
 
-<div id="portfolio-checkup-app" class="max-w-7xl mx-auto px-4 pb-16 space-y-5 relative">
+    <div class="flex-1 min-w-0 w-full">
+        {% set hero = {
+            'badge': '100% Free • Works With Wi-Fi Off',
+            'title_prefix': 'Client & Personal ',
+            'title_highlight': 'Checkup Studio',
+            'description': 'Read CAMS or KFintech statements privately on your device, spot extra Regular fund charges, export a Tax-Free Profit Excel pack, and generate branded client PDFs or calculator embeds.'
+        } %}
+        {% include 'components/page-hero.twig' %}
+
+        <div id="portfolio-checkup-app" class="pb-16 space-y-5 relative">
 
     <!-- Print-Only Practice Letterhead (Shown only when saving Checkup Brief PDF via Browser Print) -->
     <div id="studio-print-letterhead" class="studio-print-only p-4 border-b-2 border-slate-300 mb-4">
@@ -774,6 +778,8 @@
         <span>Indicative planning model &bull; Not personalized tax or investment advice</span>
     </div>
 
+        </div>
+    </div>
 </div>
 
 {% endblock %}

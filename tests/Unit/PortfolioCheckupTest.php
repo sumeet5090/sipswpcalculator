@@ -75,10 +75,15 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-blue-\d+/', $pageTwig);
         $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-gray-\d+/', $pageTwig);
 
-        // Middleman modal removed; direct Checkup Studio handoff + bridges present
+        $sidebarTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/app-sidebar.twig');
+        $headerTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/layouts/header.twig');
+
+        // Middleman modal removed; direct Checkup Studio handoff lives in top nav, left rail & mobile sheet (decluttered from chart bar)
         $this->assertFileDoesNotExist(__DIR__ . '/../../src/Views/components/pro-dossier-preview-modal.twig');
         $this->assertStringNotContainsString('pro-dossier-preview-modal.twig', $baseTwig);
-        $this->assertStringContainsString('Checkup Studio', $chartTwig);
+        $this->assertStringNotContainsString('id="chart-pro-dossier-btn"', $chartTwig);
+        $this->assertStringContainsString('Checkup Studio', $sidebarTwig);
+        $this->assertStringContainsString('Checkup Studio', $headerTwig);
         $this->assertStringContainsString('Checkup Studio', $baseTwig);
         $this->assertStringContainsString('/portfolio-checkup#advisor', $pdfModalTwig);
         $this->assertStringContainsString('/portfolio-checkup#advisor', $embedModalTwig);

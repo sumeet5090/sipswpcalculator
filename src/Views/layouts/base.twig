@@ -73,6 +73,19 @@
     }
     </script>
 
+    {# ── Pre-Paint Zero-CLS Sidebar Rail State Guard ── #}
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('sidebar_collapsed_v1');
+                var collapsed = stored === 'true' ? true : (stored === 'false' ? false : window.innerWidth < 1536);
+                document.documentElement.setAttribute('data-sidebar-collapsed', collapsed ? 'true' : 'false');
+            } catch (e) {
+                document.documentElement.setAttribute('data-sidebar-collapsed', window.innerWidth < 1536 ? 'true' : 'false');
+            }
+        })();
+    </script>
+
     {# ── Vite Asset Integration: HMR client (dev) & compiled CSS links (prod) ── #}
     {{ vite_client() }}
     {{ vite_css('resources/js/app.ts') }}
@@ -134,6 +147,7 @@
 </head>
 <body class="{{ page_config.body_class|default('bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-900') }} overflow-x-clip max-w-full relative" style="{{ page_config.body_style|default('background-image: var(--gradient-surface);') }}">
     {% set is_calculator_route = is_calculator|default(false) or is_calculator_route(active_page|default('')) %}
+    {% set is_workspace_route = is_calculator_route or (active_page|default('') in ['portfolio_checkup', 'for_advisors']) %}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:p-3 focus:bg-emerald-600 focus:text-white focus:rounded-lg focus:shadow-floating focus:z-popover font-bold transition-all">Skip to main content</a>
     <div id="calculator-a11y-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     
@@ -141,7 +155,7 @@
     
     {% if is_calculator_route %}
     <!-- Compact Tablet/Desktop Floating Mini-HUD Capsule (Glides in when primary summary cards scroll off-screen on >= md viewports) -->
-    <div id="mini-hud-anchor" class="hidden md:flex fixed top-20 inset-x-0 justify-center z-header pointer-events-none">
+    <div id="mini-hud-anchor" class="hidden md:flex fixed top-[4.25rem] inset-x-0 justify-center z-header pointer-events-none">
         <div id="mobile-sticky-mini-hud" class="pointer-events-auto bg-white/98 border border-slate-200/90 shadow-floating hover:shadow-card-hover rounded-full px-4 sm:px-5 py-2 flex items-center gap-3 sm:gap-4 divide-x divide-slate-200/80 transform -translate-y-4 opacity-0 pointer-events-none transition-all duration-300 ease-out">
             <!-- Live Signal Pulse -->
             <div class="flex items-center gap-1.5 shrink-0 pr-1">
@@ -181,9 +195,9 @@
     {% endif %}
 
     <!-- spacer to prevent content from being hidden behind fixed header -->
-    <div class="h-16"></div>
+    <div class="h-14"></div>
     
-    <main id="main-content" class="container mt-6 mx-auto px-4 sm:px-6 lg:px-8 {{ page_config.container_class|default('max-w-7xl') }}">
+    <main id="main-content" class="container mt-4 sm:mt-5 mx-auto px-4 sm:px-6 lg:px-8 {{ page_config.container_class|default(is_workspace_route ? 'max-w-[1440px]' : 'max-w-7xl') }}">
         {% block content %}{% endblock %}
     </main>
 

@@ -375,10 +375,8 @@
 
   :root {
     --gradient-surface:
-      radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.06) 0px, transparent 42%),
-      radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.045) 0px, transparent 40%),
-      radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.035) 0px, transparent 55%),
-      linear-gradient(180deg, #f8fafc 0%, #f1f5f9 50%, #eef2f6 100%);
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.045) 0%, transparent 65%),
+      linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
   }
 
   html {
@@ -886,6 +884,33 @@
       border-radius: 9px;
       box-shadow: 0 6px 18px -2px rgba(16, 185, 129, 0.3);
     }
+  }
+
+  /* ── Collapsible Left Workspace Rail (Pre-Paint via html[data-sidebar-collapsed]) ── */
+  #app-workspace-sidebar {
+    width: 236px;
+    transition: width 0.2s var(--ease-spring-smooth);
+  }
+
+  html[data-sidebar-collapsed="true"] #app-workspace-sidebar {
+    width: 64px;
+  }
+
+  html[data-sidebar-collapsed="true"] #app-workspace-sidebar .sidebar-label,
+  html[data-sidebar-collapsed="true"] #app-workspace-sidebar .sidebar-section-title,
+  html[data-sidebar-collapsed="true"] #app-workspace-sidebar .sidebar-expanded-only {
+    display: none;
+  }
+
+  html[data-sidebar-collapsed="true"] #app-workspace-sidebar .sidebar-rail-item,
+  html[data-sidebar-collapsed="true"] #app-workspace-sidebar .sidebar-rail-header {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  html[data-sidebar-collapsed="true"] #app-workspace-sidebar .sidebar-collapse-icon {
+    transform: rotate(180deg);
   }
 
   /* Smooth Accordion Details Transitions */

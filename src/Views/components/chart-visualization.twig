@@ -119,102 +119,97 @@
         {% set card4Title = 'Recommended Savings' %}
     {% endif %}
 
-    <!-- Fluid Quantum Wealth Ribbon Grid (Crisp Executive Daylight: 3 White Cards + 1 Emerald Anchor) -->
-    <div class="p-1.5 sm:p-2 rounded-3xl bg-slate-100/75 border border-slate-200/80 shadow-flat">
-        <div id="summary-cards-grid" class="grid grid-cols-2 {% if isFourCardMode %}xl:grid-cols-4{% else %}xl:grid-cols-3{% endif %} gap-2 sm:gap-2.5 transition-all duration-300">
-            <!-- Card 1: Total Invested / Principal -->
-            <div id="card-invested" role="button" tabindex="0" title="Click to view initial investment milestone in Cashflow Ledger" class="bg-white rounded-2xl border border-slate-200/85 shadow-flat px-3 py-3 text-left overflow-hidden transition-all duration-200 hover:shadow-card hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 group flex flex-col justify-between min-w-0 cursor-pointer">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                    <span id="title-invested" class="text-caption font-bold text-slate-500 uppercase tracking-wider leading-tight">
-                        {{ initial_kpis and initial_kpis.is_dual_mode ? 'Total SIP Invested' : card1Title }}
-                    </span>
-                    <span id="summary-invested-compact" class="hidden text-micro font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 tabular-nums"></span>
-                </div>
-                <div id="summary-invested-headline" class="text-ui-base sm:text-ui-lg font-black text-slate-900 font-financial-mono tabular-nums leading-tight py-0.5 text-left">
-                    {{ initial_kpis and initial_kpis.invested_compact ? initial_kpis.invested_compact : '₹ --' }}
-                </div>
-                <div class="flex items-center justify-between gap-1 text-micro font-medium text-slate-500 font-financial-mono tracking-tight mt-0.5">
-                    <div id="summary-invested" class="text-ui-xs font-bold text-slate-700 font-financial-mono whitespace-nowrap overflow-visible" aria-label="{{ initial_kpis and initial_kpis.invested_exact ? initial_kpis.invested_exact : '₹ --' }}">
-                        <span class="sr-only">{{ initial_kpis and initial_kpis.invested_exact ? initial_kpis.invested_exact : '₹ --' }}</span>
-                        <span aria-hidden="true" data-nosnippet="true">{{ initial_kpis and initial_kpis.invested_exact ? initial_kpis.invested_exact : '₹ --' }}</span>
-                    </div>
-                    <span id="subtitle-invested" class="text-slate-500 truncate">{{ initial_kpis and initial_kpis.is_dual_mode ? (initial_kpis.sip_years ~ ' Yrs Accumulation') : card1Sub }}</span>
-                </div>
+    <!-- Precision FinTech KPI Scoreboard (3 Crisp White Cards + 1 Emerald Anchor) -->
+    <div id="summary-cards-grid" class="grid grid-cols-2 {% if isFourCardMode %}xl:grid-cols-4{% else %}xl:grid-cols-3{% endif %} gap-2.5 transition-all duration-300">
+        <!-- Card 1: Total Invested / Principal -->
+        <div id="card-invested" role="button" tabindex="0" title="Click to view initial investment milestone in Cashflow Ledger" class="bg-white rounded-2xl border border-slate-200/90 shadow-flat px-3.5 py-3 text-left overflow-hidden transition-colors duration-150 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 group flex flex-col justify-between min-w-0 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 mb-1">
+                <span id="title-invested" class="text-caption font-bold text-slate-500 uppercase tracking-wider leading-tight">
+                    {{ initial_kpis and initial_kpis.is_dual_mode ? 'Total SIP Invested' : card1Title }}
+                </span>
+                <span id="summary-invested-compact" class="hidden text-micro font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 tabular-nums"></span>
             </div>
-
-            <!-- Card 2: Compounding Gains / Interest (Morphs into Phase 1 SIP Maturity in Dual Mode) -->
-            <div id="card-maturity" role="button" tabindex="0" title="Click to view Phase 1 SIP Maturity milestone in Cashflow Ledger" class="bg-white rounded-2xl border border-slate-200/85 shadow-flat px-3 py-3 text-left overflow-hidden transition-all duration-200 hover:shadow-card hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 group flex flex-col justify-between relative min-w-0 cursor-pointer">
-                <div id="title-interest-container" class="flex items-center justify-between gap-1 mb-1">
-                    <span id="title-interest" class="text-caption font-bold text-slate-500 uppercase tracking-wider leading-tight">
-                        {{ initial_kpis and initial_kpis.is_dual_mode ? 'Phase 1 SIP Maturity' : card2Title }}
-                    </span>
-                    <span id="summary-gain-badge" class="inline-flex items-center text-micro font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums">
-                        {% if initial_kpis and initial_kpis.gain_badge_text is defined %}
-                            {{ initial_kpis.gain_badge_text }}
-                        {% elseif initial_kpis and initial_kpis.maturity_gain_pct is defined %}
-                            +{{ initial_kpis.maturity_gain_pct }}%
-                        {% else %}
-                            +0%
-                        {% endif %}
-                    </span>
-                </div>
-                <div id="summary-interest-headline" class="text-ui-base sm:text-ui-lg font-black text-slate-900 font-financial-mono tabular-nums leading-tight py-0.5 text-left">
-                    {{ initial_kpis and initial_kpis.maturity_compact ? initial_kpis.maturity_compact : '₹ --' }}
-                </div>
-                <div class="flex items-center justify-between gap-1 text-micro font-medium text-emerald-700 font-financial-mono tracking-tight mt-0.5">
-                    <div id="summary-interest" class="text-ui-xs font-bold text-slate-700 font-financial-mono whitespace-nowrap overflow-visible" aria-label="{{ initial_kpis and initial_kpis.maturity_exact ? initial_kpis.maturity_exact : '₹ --' }}">
-                        <span class="sr-only">{{ initial_kpis and initial_kpis.maturity_exact ? initial_kpis.maturity_exact : '₹ --' }}</span>
-                        <span aria-hidden="true" data-nosnippet="true">{{ initial_kpis and initial_kpis.maturity_exact ? initial_kpis.maturity_exact : '₹ --' }}</span>
-                    </div>
-                    <span id="summary-interest-compact" class="text-emerald-800 font-bold hidden"></span>
-                    <span id="subtitle-interest" class="text-slate-500 truncate">{{ initial_kpis and initial_kpis.is_dual_mode ? ('+' ~ initial_kpis.maturity_gains_compact ~ ' Gains @ Yr ' ~ initial_kpis.sip_years) : 'Compound Growth' }}</span>
-                </div>
+            <div id="summary-invested-headline" class="text-ui-base sm:text-ui-lg font-black text-slate-900 font-financial-mono tabular-nums leading-tight py-0.5 text-left">
+                {{ initial_kpis and initial_kpis.invested_compact ? initial_kpis.invested_compact : '₹ --' }}
             </div>
-
-            <!-- Card 3: Total Withdrawn / Payment (Morphs visible only in SWP/Combo/EMI mode) -->
-            <div id="card-withdrawn" role="button" tabindex="0" title="Click to view Phase 2 SWP Retirement cashflows in Ledger" class="{% if not isFourCardMode %}hidden {% endif %}bg-white rounded-2xl border border-slate-200/85 shadow-flat px-3 py-3 text-left overflow-hidden transition-all duration-200 hover:shadow-card hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-600/40 group flex flex-col justify-between min-w-0 cursor-pointer">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                    <span id="title-withdrawn" class="text-caption font-bold text-slate-500 uppercase tracking-wider leading-tight">
-                        {{ initial_kpis and initial_kpis.is_dual_mode ? 'Phase 2 Total SWP Paid' : card3Title }}
-                    </span>
-                    <span id="summary-withdrawn-compact" class="hidden text-micro font-bold px-1.5 py-0.5 rounded-md bg-amber-100/90 text-amber-950 border border-amber-300/90 tabular-nums"></span>
+            <div class="flex items-center justify-between gap-1 text-micro font-medium text-slate-500 font-financial-mono tracking-tight mt-0.5">
+                <div id="summary-invested" class="text-ui-xs font-bold text-slate-700 font-financial-mono whitespace-nowrap overflow-visible" aria-label="{{ initial_kpis and initial_kpis.invested_exact ? initial_kpis.invested_exact : '₹ --' }}">
+                    <span class="sr-only">{{ initial_kpis and initial_kpis.invested_exact ? initial_kpis.invested_exact : '₹ --' }}</span>
+                    <span aria-hidden="true" data-nosnippet="true">{{ initial_kpis and initial_kpis.invested_exact ? initial_kpis.invested_exact : '₹ --' }}</span>
                 </div>
-                <div id="summary-withdrawn-headline" class="text-ui-base sm:text-ui-lg font-black text-slate-900 font-financial-mono tabular-nums leading-tight py-0.5 text-left">
-                    {{ initial_kpis and initial_kpis.withdrawn_compact ? initial_kpis.withdrawn_compact : '₹ --' }}
-                </div>
-                <div class="flex items-center justify-between gap-1 text-micro font-medium text-slate-500 font-financial-mono tracking-tight mt-0.5">
-                    <div id="summary-withdrawn" class="text-ui-xs font-bold text-slate-700 font-financial-mono whitespace-nowrap overflow-visible" aria-label="{{ initial_kpis and initial_kpis.withdrawn_exact ? initial_kpis.withdrawn_exact : '₹ --' }}">
-                        <span class="sr-only">{{ initial_kpis and initial_kpis.withdrawn_exact ? initial_kpis.withdrawn_exact : '₹ --' }}</span>
-                        <span aria-hidden="true" data-nosnippet="true">{{ initial_kpis and initial_kpis.withdrawn_exact ? initial_kpis.withdrawn_exact : '₹ --' }}</span>
-                    </div>
-                    <span id="subtitle-withdrawn" class="text-slate-500 truncate">{{ initial_kpis and initial_kpis.is_dual_mode ? (initial_kpis.swp_years ~ ' Yrs Retirement') : card3Sub }}</span>
-                </div>
+                <span id="subtitle-invested" class="text-slate-500 truncate">{{ initial_kpis and initial_kpis.is_dual_mode ? (initial_kpis.sip_years ~ ' Yrs Accumulation') : card1Sub }}</span>
             </div>
+        </div>
 
-            <!-- Card 4: Final Corpus / Net Wealth / EMI (Executive Daylight Anchor) -->
-            <div id="card-corpus" role="button" tabindex="0" title="Click to view final wealth corpus in Cashflow Ledger" class="{% if isFourCardMode %}col-span-1{% else %}col-span-2 xl:col-span-1{% endif %} bg-gradient-to-br from-white via-emerald-50/45 to-teal-50/30 text-slate-900 rounded-2xl border border-emerald-500/85 shadow-card px-3.5 py-3 text-left overflow-hidden transition-all duration-200 hover:shadow-card-hover hover:border-emerald-600 ring-1 ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-emerald-600 relative group flex flex-col justify-between min-w-0 cursor-pointer">
-                <!-- Ambient Radial Shimmer -->
-                <div class="absolute -right-8 -top-8 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+        <!-- Card 2: Compounding Gains / Interest (Morphs into Phase 1 SIP Maturity in Dual Mode) -->
+        <div id="card-maturity" role="button" tabindex="0" title="Click to view Phase 1 SIP Maturity milestone in Cashflow Ledger" class="bg-white rounded-2xl border border-slate-200/90 shadow-flat px-3.5 py-3 text-left overflow-hidden transition-colors duration-150 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 group flex flex-col justify-between relative min-w-0 cursor-pointer">
+            <div id="title-interest-container" class="flex items-center justify-between gap-1 mb-1">
+                <span id="title-interest" class="text-caption font-bold text-slate-500 uppercase tracking-wider leading-tight">
+                    {{ initial_kpis and initial_kpis.is_dual_mode ? 'Phase 1 SIP Maturity' : card2Title }}
+                </span>
+                <span id="summary-gain-badge" class="inline-flex items-center text-micro font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums">
+                    {% if initial_kpis and initial_kpis.gain_badge_text is defined %}
+                        {{ initial_kpis.gain_badge_text }}
+                    {% elseif initial_kpis and initial_kpis.maturity_gain_pct is defined %}
+                        +{{ initial_kpis.maturity_gain_pct }}%
+                    {% else %}
+                        +0%
+                    {% endif %}
+                </span>
+            </div>
+            <div id="summary-interest-headline" class="text-ui-base sm:text-ui-lg font-black text-slate-900 font-financial-mono tabular-nums leading-tight py-0.5 text-left">
+                {{ initial_kpis and initial_kpis.maturity_compact ? initial_kpis.maturity_compact : '₹ --' }}
+            </div>
+            <div class="flex items-center justify-between gap-1 text-micro font-medium text-emerald-700 font-financial-mono tracking-tight mt-0.5">
+                <div id="summary-interest" class="text-ui-xs font-bold text-slate-700 font-financial-mono whitespace-nowrap overflow-visible" aria-label="{{ initial_kpis and initial_kpis.maturity_exact ? initial_kpis.maturity_exact : '₹ --' }}">
+                    <span class="sr-only">{{ initial_kpis and initial_kpis.maturity_exact ? initial_kpis.maturity_exact : '₹ --' }}</span>
+                    <span aria-hidden="true" data-nosnippet="true">{{ initial_kpis and initial_kpis.maturity_exact ? initial_kpis.maturity_exact : '₹ --' }}</span>
+                </div>
+                <span id="summary-interest-compact" class="text-emerald-800 font-bold hidden"></span>
+                <span id="subtitle-interest" class="text-slate-500 truncate">{{ initial_kpis and initial_kpis.is_dual_mode ? ('+' ~ initial_kpis.maturity_gains_compact ~ ' Gains @ Yr ' ~ initial_kpis.sip_years) : 'Compound Growth' }}</span>
+            </div>
+        </div>
 
-                <div id="title-corpus" class="text-caption font-bold text-slate-700 uppercase tracking-wider mb-1 leading-tight flex items-center justify-between gap-1 relative z-10">
-                    <span id="title-corpus-text">{{ initial_kpis and initial_kpis.is_dual_mode ? ('Final Corpus @ Yr ' ~ initial_kpis.total_years) : card4Title }}</span>
-                    <span id="summary-corpus-compact" class="hidden text-micro font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full shadow-flat"></span>
-                    <span class="text-micro font-extrabold text-white bg-emerald-600 px-2 py-0.5 rounded-md shadow-flat">
-                        Net Corpus
-                    </span>
+        <!-- Card 3: Total Withdrawn / Payment (Morphs visible only in SWP/Combo/EMI mode) -->
+        <div id="card-withdrawn" role="button" tabindex="0" title="Click to view Phase 2 SWP Retirement cashflows in Ledger" class="{% if not isFourCardMode %}hidden {% endif %}bg-white rounded-2xl border border-slate-200/90 shadow-flat px-3.5 py-3 text-left overflow-hidden transition-colors duration-150 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-600/40 group flex flex-col justify-between min-w-0 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 mb-1">
+                <span id="title-withdrawn" class="text-caption font-bold text-slate-500 uppercase tracking-wider leading-tight">
+                    {{ initial_kpis and initial_kpis.is_dual_mode ? 'Phase 2 Total SWP Paid' : card3Title }}
+                </span>
+                <span id="summary-withdrawn-compact" class="hidden text-micro font-bold px-1.5 py-0.5 rounded-md bg-amber-100/90 text-amber-950 border border-amber-300/90 tabular-nums"></span>
+            </div>
+            <div id="summary-withdrawn-headline" class="text-ui-base sm:text-ui-lg font-black text-slate-900 font-financial-mono tabular-nums leading-tight py-0.5 text-left">
+                {{ initial_kpis and initial_kpis.withdrawn_compact ? initial_kpis.withdrawn_compact : '₹ --' }}
+            </div>
+            <div class="flex items-center justify-between gap-1 text-micro font-medium text-slate-500 font-financial-mono tracking-tight mt-0.5">
+                <div id="summary-withdrawn" class="text-ui-xs font-bold text-slate-700 font-financial-mono whitespace-nowrap overflow-visible" aria-label="{{ initial_kpis and initial_kpis.withdrawn_exact ? initial_kpis.withdrawn_exact : '₹ --' }}">
+                    <span class="sr-only">{{ initial_kpis and initial_kpis.withdrawn_exact ? initial_kpis.withdrawn_exact : '₹ --' }}</span>
+                    <span aria-hidden="true" data-nosnippet="true">{{ initial_kpis and initial_kpis.withdrawn_exact ? initial_kpis.withdrawn_exact : '₹ --' }}</span>
                 </div>
-                <div id="summary-corpus-headline" class="text-ui-base sm:text-ui-lg font-black text-slate-950 font-financial-mono tabular-nums leading-tight py-0.5 text-left relative z-10">
-                    {{ initial_kpis and initial_kpis.corpus_compact ? initial_kpis.corpus_compact : '₹ --' }}
+                <span id="subtitle-withdrawn" class="text-slate-500 truncate">{{ initial_kpis and initial_kpis.is_dual_mode ? (initial_kpis.swp_years ~ ' Yrs Retirement') : card3Sub }}</span>
+            </div>
+        </div>
+
+        <!-- Card 4: Final Corpus / Net Wealth / EMI (Executive Daylight Anchor) -->
+        <div id="card-corpus" role="button" tabindex="0" title="Click to view final wealth corpus in Cashflow Ledger" class="{% if isFourCardMode %}col-span-1{% else %}col-span-2 xl:col-span-1{% endif %} bg-gradient-to-br from-white via-emerald-50/45 to-teal-50/30 text-slate-900 rounded-2xl border border-emerald-500/80 shadow-subtle px-3.5 py-3 text-left overflow-hidden transition-colors duration-150 hover:border-emerald-600 ring-1 ring-emerald-500/15 focus:outline-none focus:ring-2 focus:ring-emerald-600 relative group flex flex-col justify-between min-w-0 cursor-pointer">
+            <div id="title-corpus" class="text-caption font-bold text-slate-700 uppercase tracking-wider mb-1 leading-tight flex items-center justify-between gap-1 relative z-10">
+                <span id="title-corpus-text">{{ initial_kpis and initial_kpis.is_dual_mode ? ('Final Corpus @ Yr ' ~ initial_kpis.total_years) : card4Title }}</span>
+                <span id="summary-corpus-compact" class="hidden text-micro font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full shadow-flat"></span>
+                <span class="text-micro font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-200/80 px-1.5 py-0.2 rounded-md">
+                    Net Corpus
+                </span>
+            </div>
+            <div id="summary-corpus-headline" class="text-ui-base sm:text-ui-lg font-black text-slate-950 font-financial-mono tabular-nums leading-tight py-0.5 text-left relative z-10">
+                {{ initial_kpis and initial_kpis.corpus_compact ? initial_kpis.corpus_compact : '₹ --' }}
+            </div>
+            <div class="flex items-center justify-between gap-1 text-micro font-medium text-emerald-800 font-financial-mono tracking-tight mt-0.5 relative z-10">
+                <div id="summary-corpus" class="text-ui-xs font-bold text-slate-700 font-financial-mono whitespace-nowrap overflow-visible" aria-label="{{ initial_kpis and initial_kpis.corpus_exact ? initial_kpis.corpus_exact : '₹ --' }}">
+                    <span class="sr-only">{{ initial_kpis and initial_kpis.corpus_exact ? initial_kpis.corpus_exact : '₹ --' }}</span>
+                    <span aria-hidden="true" data-nosnippet="true">{{ initial_kpis and initial_kpis.corpus_exact ? initial_kpis.corpus_exact : '₹ --' }}</span>
                 </div>
-                <div class="flex items-center justify-between gap-1 text-micro font-medium text-emerald-800 font-financial-mono tracking-tight mt-0.5 relative z-10">
-                    <div id="summary-corpus" class="text-ui-xs font-bold text-slate-700 font-financial-mono whitespace-nowrap overflow-visible" aria-label="{{ initial_kpis and initial_kpis.corpus_exact ? initial_kpis.corpus_exact : '₹ --' }}">
-                        <span class="sr-only">{{ initial_kpis and initial_kpis.corpus_exact ? initial_kpis.corpus_exact : '₹ --' }}</span>
-                        <span aria-hidden="true" data-nosnippet="true">{{ initial_kpis and initial_kpis.corpus_exact ? initial_kpis.corpus_exact : '₹ --' }}</span>
-                    </div>
-                    <span id="subtitle-corpus" class="text-emerald-800 truncate font-bold">{{ initial_kpis and initial_kpis.is_dual_mode ? ('+' ~ initial_kpis.lifetime_gains_compact ~ ' Lifetime Gains') : '' }}</span>
-                    <div id="post-tax-statutory-pill" class="hidden text-micro font-bold text-slate-900 bg-white border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">
-                        After Tax
-                    </div>
+                <span id="subtitle-corpus" class="text-emerald-800 truncate font-bold">{{ initial_kpis and initial_kpis.is_dual_mode ? ('+' ~ initial_kpis.lifetime_gains_compact ~ ' Lifetime Gains') : '' }}</span>
+                <div id="post-tax-statutory-pill" class="hidden text-micro font-bold text-slate-900 bg-white border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">
+                    After Tax
                 </div>
             </div>
         </div>
@@ -302,7 +297,7 @@
     </div>
 
     <!-- Chart Card -->
-    <div id="chart-card" class="relative z-10 bg-white rounded-3xl border border-slate-200/85 shadow-card transition-shadow duration-300 hover:shadow-card-hover p-3.5 sm:p-4 xl:p-5 flex flex-col gap-2.5 xl:gap-3">
+    <div id="chart-card" class="relative z-10 bg-white rounded-2xl border border-slate-200/90 shadow-flat transition-colors duration-200 p-3.5 sm:p-4 xl:p-5 flex flex-col gap-2.5 xl:gap-3">
         
         <!-- ========================================================================= -->
         <!-- TIER 1: STREAMLINED MASTER COMMAND BAR (Identity · View · Primary Exports) -->
@@ -382,22 +377,12 @@
                 <div class="flex flex-wrap items-center justify-end gap-1.5 min-w-0">
                     <!-- Action Tools Sheet Trigger (< xl) -->
                     <button type="button" onclick="document.getElementById('mobile-actions-sheet')?.showModal()"
-                        class="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] sm:min-h-0 rounded-xl border border-slate-200/85 bg-white hover:bg-slate-50 text-slate-700 text-ui-xs font-bold transition-all active:scale-95 cursor-pointer shadow-flat"
+                        class="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] sm:min-h-0 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-700 text-ui-xs font-bold transition-all active:scale-95 cursor-pointer shadow-flat"
                         aria-label="Open Chart Actions and Tools">
                         <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
                         </svg>
                         <span>Tools</span>
-                    </button>
-
-                    <!-- Direct Checkup Studio Trigger (Zero Middleman Modal) -->
-                    <button type="button" id="chart-pro-dossier-btn"
-                        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] sm:min-h-0 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-caption font-extrabold shadow-flat transition-all active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
-                        title="Open Checkup Studio: Free Offline CAS PDF to Excel, Multi-PAN March 31 Tax Pack, FD vs SWP & Branded Client PDFs">
-                        <svg class="w-3.5 h-3.5 text-amber-100 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        <span>Checkup Studio</span>
                     </button>
 
                     <!-- Desktop Primary & Compact More Menu (>= xl) -->

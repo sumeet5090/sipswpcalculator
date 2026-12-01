@@ -1,0 +1,199 @@
+{#
+  Collapsible Desktop Workspace Rail (lg+ on Calculator, Checkup Studio & Advisor routes)
+  Width and collapsed state are controlled pre-paint via html[data-sidebar-collapsed]
+  so 1024px-1535px viewports default to the 64px icon rail with zero CLS.
+#}
+{% set current_slug = active_page|default('home') %}
+{% set is_calc_page = is_calculator|default(false) or is_calculator_route(current_slug) %}
+
+{% set sidebar_planners = [
+    {'slug': 'home', 'href': '/', 'label': 'SIP + SWP Dual', 'theme': 'emerald', 'icon': 'dual'},
+    {'slug': 'sip-calculator', 'href': '/sip-calculator', 'label': 'SIP Calculator', 'theme': 'emerald', 'icon': 'trend'},
+    {'slug': 'swp-calculator', 'href': '/swp-calculator', 'label': 'SWP Pension', 'theme': 'amber', 'icon': 'shield'},
+    {'slug': 'lumpsum-calculator', 'href': '/lumpsum-calculator', 'label': 'Lumpsum', 'theme': 'emerald', 'icon': 'coin'},
+    {'slug': 'target-corpus-calculator', 'href': '/target-corpus-calculator', 'label': 'Target Corpus', 'theme': 'indigo', 'icon': 'target'},
+    {'slug': 'sip-step-up-calculator', 'href': '/sip-step-up-calculator', 'label': 'Step-Up SIP', 'theme': 'emerald', 'icon': 'stepup'},
+    {'slug': 'retirement-calculator', 'href': '/retirement-calculator', 'label': 'Retirement FIRE', 'theme': 'amber', 'icon': 'sun'}
+] %}
+
+{% set sidebar_statutory = [
+    {'slug': 'ltcg-tax-calculator', 'href': '/ltcg-tax-calculator', 'label': 'LTCG Tax Harvest', 'theme': 'emerald', 'icon': 'scale'},
+    {'slug': 'income-tax-calculator', 'href': '/income-tax-calculator', 'label': 'Income Tax & HRA', 'theme': 'emerald', 'icon': 'doc'},
+    {'slug': 'epf-calculator', 'href': '/epf-calculator', 'label': 'EPF & VPF', 'theme': 'indigo', 'icon': 'bank'},
+    {'slug': 'nps-calculator', 'href': '/nps-calculator', 'label': 'NPS Tier-1', 'theme': 'amber', 'icon': 'clock'},
+    {'slug': 'ppf-calculator', 'href': '/ppf-calculator', 'label': 'PPF Scheme', 'theme': 'indigo', 'icon': 'lock'},
+    {'slug': 'fd-calculator', 'href': '/fd-calculator', 'label': 'Fixed Deposit', 'theme': 'indigo', 'icon': 'bank'},
+    {'slug': 'gratuity-calculator', 'href': '/gratuity-calculator', 'label': 'Gratuity', 'theme': 'emerald', 'icon': 'briefcase'},
+    {'slug': 'post-retirement-calculator', 'href': '/post-retirement-calculator', 'label': 'Post-Retirement', 'theme': 'amber', 'icon': 'shield'}
+] %}
+
+{% set sidebar_studio = [
+    {'slug': 'portfolio_checkup', 'href': '/portfolio-checkup', 'label': 'Checkup Studio', 'theme': 'emerald', 'icon': 'checkup', 'handoff': is_calc_page},
+    {'slug': 'for_advisors', 'href': '/for-advisors', 'label': 'For Advisors', 'theme': 'amber', 'icon': 'users', 'handoff': false}
+] %}
+
+<aside id="app-workspace-sidebar"
+       aria-label="Workspace Tool Rail"
+       class="hidden lg:flex flex-col shrink-0 sticky top-[4.25rem] max-h-[calc(100vh-5rem)] bg-white border border-slate-200/90 rounded-2xl shadow-flat overflow-hidden select-none print:hidden studio-no-print">
+
+    <!-- Rail Header + Collapse Toggle -->
+    <div class="sidebar-rail-header px-3 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2">
+        <span class="sidebar-expanded-only text-micro font-extrabold uppercase tracking-wider text-slate-500 whitespace-nowrap">
+            Workspace
+        </span>
+        <button type="button"
+                id="sidebar-rail-toggle-btn"
+                aria-controls="app-workspace-sidebar"
+                aria-expanded="false"
+                title="Expand or collapse tool rail"
+                aria-label="Toggle workspace rail"
+                class="w-7 h-7 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer shrink-0">
+            <svg class="sidebar-collapse-icon w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Scrollable Tool Groups -->
+    <nav class="flex-1 overflow-y-auto custom-scrollbar px-2 py-2.5 space-y-3.5" aria-label="Calculator & Studio Navigation">
+        <!-- Group 1: Planners -->
+        <div>
+            <div class="sidebar-section-title px-2.5 pb-1 text-micro font-bold uppercase tracking-wider text-slate-400">
+                Planners
+            </div>
+            <ul class="space-y-0.5">
+                {% for item in sidebar_planners %}
+                    {% set is_active = (current_slug == item.slug) %}
+                    {% set active_cls = item.theme == 'amber'
+                        ? 'bg-amber-50/90 text-amber-950 border-amber-200/85 font-bold'
+                        : (item.theme == 'indigo' ? 'bg-indigo-50/90 text-indigo-950 border-indigo-200/85 font-bold' : 'bg-emerald-50/90 text-emerald-950 border-emerald-200/85 font-bold') %}
+                    {% set icon_cls = item.theme == 'amber'
+                        ? 'text-amber-700'
+                        : (item.theme == 'indigo' ? 'text-indigo-700' : 'text-emerald-700') %}
+                    <li>
+                        <a href="{{ item.href }}"
+                           title="{{ item.label }}"
+                           aria-label="{{ item.label }}"
+                           {% if is_active %}aria-current="page"{% endif %}
+                           class="sidebar-rail-item group flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border text-ui-xs transition-colors {{ is_active ? active_cls : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium' }}">
+                            <span class="shrink-0 {{ is_active ? icon_cls : 'text-slate-400 group-hover:text-slate-700' }}" aria-hidden="true">
+                                {% if item.icon == 'dual' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                {% elseif item.icon == 'trend' or item.icon == 'stepup' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                {% elseif item.icon == 'shield' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                {% elseif item.icon == 'coin' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                {% elseif item.icon == 'target' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke-width="2"/></svg>
+                                {% else %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                {% endif %}
+                            </span>
+                            <span class="sidebar-label truncate">{{ item.label }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Group 2: Tax & Statutory -->
+        <div class="pt-2 border-t border-slate-100">
+            <div class="sidebar-section-title px-2.5 pb-1 text-micro font-bold uppercase tracking-wider text-slate-400">
+                Tax &amp; Statutory
+            </div>
+            <ul class="space-y-0.5">
+                {% for item in sidebar_statutory %}
+                    {% set is_active = (current_slug == item.slug) %}
+                    {% set active_cls = item.theme == 'amber'
+                        ? 'bg-amber-50/90 text-amber-950 border-amber-200/85 font-bold'
+                        : (item.theme == 'indigo' ? 'bg-indigo-50/90 text-indigo-950 border-indigo-200/85 font-bold' : 'bg-emerald-50/90 text-emerald-950 border-emerald-200/85 font-bold') %}
+                    {% set icon_cls = item.theme == 'amber'
+                        ? 'text-amber-700'
+                        : (item.theme == 'indigo' ? 'text-indigo-700' : 'text-emerald-700') %}
+                    <li>
+                        <a href="{{ item.href }}"
+                           title="{{ item.label }}"
+                           aria-label="{{ item.label }}"
+                           {% if is_active %}aria-current="page"{% endif %}
+                           class="sidebar-rail-item group flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border text-ui-xs transition-colors {{ is_active ? active_cls : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium' }}">
+                            <span class="shrink-0 {{ is_active ? icon_cls : 'text-slate-400 group-hover:text-slate-700' }}" aria-hidden="true">
+                                {% if item.icon == 'scale' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+                                {% elseif item.icon == 'doc' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                {% elseif item.icon == 'bank' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M3 18h18M12 4l9 4H3l9-4z"/></svg>
+                                {% elseif item.icon == 'clock' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                {% elseif item.icon == 'lock' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                {% elseif item.icon == 'briefcase' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                {% else %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                {% endif %}
+                            </span>
+                            <span class="sidebar-label truncate">{{ item.label }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Group 3: Studio & Practice -->
+        <div class="pt-2 border-t border-slate-100">
+            <div class="sidebar-section-title px-2.5 pb-1 text-micro font-bold uppercase tracking-wider text-slate-400">
+                Practice
+            </div>
+            <ul class="space-y-0.5">
+                {% for item in sidebar_studio %}
+                    {% set is_active = (current_slug == item.slug) %}
+                    {% set active_cls = item.theme == 'amber'
+                        ? 'bg-amber-50/90 text-amber-950 border-amber-200/85 font-bold'
+                        : 'bg-emerald-50/90 text-emerald-950 border-emerald-200/85 font-bold' %}
+                    <li>
+                        <a href="{{ item.href }}"
+                           title="{{ item.label }}"
+                           aria-label="{{ item.label }}"
+                           {% if item.handoff %}data-checkup-handoff="true"{% endif %}
+                           {% if is_active %}aria-current="page"{% endif %}
+                           class="sidebar-rail-item group flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border text-ui-xs transition-colors {{ is_active ? active_cls : 'border-transparent text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold' }}">
+                            <span class="shrink-0 {{ is_active ? (item.theme == 'amber' ? 'text-amber-700' : 'text-emerald-700') : 'text-slate-500 group-hover:text-emerald-700' }}" aria-hidden="true">
+                                {% if item.icon == 'checkup' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                {% else %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                {% endif %}
+                            </span>
+                            <span class="sidebar-label truncate">{{ item.label }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Rail Footer: Quick Search & Privacy Signal -->
+    <div class="px-2 py-2 border-t border-slate-100 space-y-1.5 bg-slate-50/50">
+        <button type="button"
+                onclick="document.getElementById('open-command-palette-btn')?.click()"
+                title="Search all {{ calculator_route_count() }} tools (⌘K)"
+                aria-label="Search all {{ calculator_route_count() }} tools"
+                class="sidebar-rail-item w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/85 text-slate-600 hover:text-slate-900 text-caption font-semibold transition-colors cursor-pointer">
+            <span class="flex items-center gap-2 min-w-0">
+                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <span class="sidebar-label truncate">All {{ calculator_route_count() }} Tools</span>
+            </span>
+            <kbd class="sidebar-expanded-only text-micro font-bold px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">⌘K</kbd>
+        </button>
+
+        <div class="sidebar-expanded-only flex items-center gap-1.5 px-2 py-0.5 text-micro font-medium text-slate-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="truncate">100% Client-Side</span>
+        </div>
+    </div>
+</aside>

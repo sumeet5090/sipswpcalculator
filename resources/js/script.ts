@@ -6,6 +6,7 @@
  */
 import { CalculatorApp } from '../../assets/js/calculators/CalculatorApp';
 import { CurrencyFormatter } from '../../assets/js/calculators/CurrencyHelper';
+import { SidebarController } from '../../assets/js/calculators/controllers/SidebarController';
 import { WebHapticEngine } from '../../assets/js/calculators/helpers/WebHapticEngine';
 
 /**
@@ -112,6 +113,7 @@ export function initReadingProgress(): void {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    new SidebarController().init();
     const app = new CalculatorApp();
     app.init();
     hydrateDynamicAmounts();

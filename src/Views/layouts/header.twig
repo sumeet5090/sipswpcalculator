@@ -87,41 +87,56 @@
     }
 </style>
 
-<header class="navbar-glass fixed w-full z-50 top-0 start-0 border-b border-slate-200/85 transition-all duration-200 shadow-flat">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <!-- Zone 1: Brand Anchor -->
-        <a href="/" class="flex items-center gap-2.5 group shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shadow-subtle transition-transform duration-200 group-hover:scale-105 shrink-0"
-                role="img" aria-label="SIP SWP Calculator Logo">
-                <rect width="24" height="24" rx="6" fill="url(#logo-grad-header)" />
-                <defs>
-                    <linearGradient id="logo-grad-header" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#059669" />
-                        <stop offset="100%" stop-color="#0d9488" />
-                    </linearGradient>
-                </defs>
-                <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                    d="M4 13l5-5 3.5 3.5 7.5-7.5" />
-                <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                    d="M15 4h5v5" />
-                <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                    stroke-opacity="0.5" d="M4 17l5-5 3.5 3.5 7.5-7.5" />
-                <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                    stroke-opacity="0.25" d="M4 21l5-5 3.5 3.5 7.5-7.5" />
-            </svg>
-            <div class="flex items-baseline gap-1 whitespace-nowrap">
-                <span class="font-heading text-ui-base sm:text-heading-sm font-extrabold tracking-tight text-slate-900">SIP &amp; SWP</span>
-                <span class="font-heading text-ui-xs sm:text-ui-sm font-bold text-emerald-700 hidden xs:inline sm:inline">Calculator</span>
-            </div>
-        </a>
+<header class="navbar-glass fixed w-full z-50 top-0 start-0 border-b border-slate-200/90 transition-all duration-200 shadow-flat">
+    <div class="{{ is_workspace_route|default(false) ? 'max-w-[1440px]' : 'max-w-7xl' }} mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+        <!-- Zone 1: Rail Toggle (Workspace lg+) + Brand Anchor -->
+        <div class="flex items-center gap-2 shrink-0">
+            {% if is_workspace_route|default(false) %}
+            <button type="button"
+                id="header-sidebar-toggle-btn"
+                aria-controls="app-workspace-sidebar"
+                aria-expanded="false"
+                title="Toggle workspace tool rail"
+                aria-label="Toggle workspace tool rail"
+                class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/>
+                </svg>
+            </button>
+            {% endif %}
+            <a href="/" class="flex items-center gap-2 group shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-flat transition-transform duration-200 group-hover:scale-105 shrink-0"
+                    role="img" aria-label="SIP SWP Calculator Logo">
+                    <rect width="24" height="24" rx="6" fill="url(#logo-grad-header)" />
+                    <defs>
+                        <linearGradient id="logo-grad-header" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#059669" />
+                            <stop offset="100%" stop-color="#0d9488" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                        d="M4 13l5-5 3.5 3.5 7.5-7.5" />
+                    <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                        d="M15 4h5v5" />
+                    <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-opacity="0.5" d="M4 17l5-5 3.5 3.5 7.5-7.5" />
+                    <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-opacity="0.25" d="M4 21l5-5 3.5 3.5 7.5-7.5" />
+                </svg>
+                <div class="flex items-baseline gap-1 whitespace-nowrap">
+                    <span class="font-heading text-ui-sm sm:text-ui-base font-extrabold tracking-tight text-slate-900">SIP &amp; SWP</span>
+                    <span class="font-heading text-ui-xs font-semibold text-slate-500 hidden sm:inline">FinTech Suite</span>
+                </div>
+            </a>
+        </div>
 
-        <!-- Zone 2: Sleek Pill Navigation (visible on >= 1024px) -->
-        <nav class="hidden lg:flex items-center gap-1 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/80 text-ui-xs font-semibold whitespace-nowrap" aria-label="Main navigation">
+        <!-- Zone 2: Clean Precision Inline Navigation (visible on >= 1024px) -->
+        <nav class="hidden lg:flex items-center gap-1 text-ui-xs font-semibold whitespace-nowrap" aria-label="Main navigation">
             <!-- Calculators Mega-Menu -->
             <div class="relative nav-dropdown">
                 <button type="button" aria-haspopup="true" aria-expanded="false"
-                    class="px-3 py-1.5 rounded-xl transition-all inline-flex items-center gap-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 {{ is_calculator_route|default(false) ? 'bg-white text-emerald-800 font-bold shadow-flat border border-slate-200/80' : 'text-slate-600 hover:text-slate-900 hover:bg-white/70' }}">
+                    class="px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 {{ is_calculator_route|default(false) ? 'bg-emerald-50/90 text-emerald-900 font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/75' }}">
                     <span>Calculators</span>
                     <svg class="w-3.5 h-3.5 nav-chevron transition-transform duration-200 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
@@ -209,24 +224,23 @@
             <!-- Checkup Studio Direct Link -->
             {% set is_checkup_active = active_page|default('') == 'portfolio_checkup' %}
             <a href="/portfolio-checkup"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all {{ is_checkup_active ? 'bg-white text-emerald-800 font-extrabold shadow-flat border border-emerald-200/90' : 'text-slate-800 font-bold hover:text-emerald-800 hover:bg-white/80' }}">
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-colors {{ is_checkup_active ? 'bg-emerald-50/90 text-emerald-900 font-bold' : 'text-slate-700 font-semibold hover:text-emerald-800 hover:bg-slate-100/75' }}">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
                 <span>Checkup Studio</span>
-                <span class="hidden xl:inline-block px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/90 text-micro font-extrabold">Free</span>
             </a>
 
             <!-- For Advisors Direct Link -->
             {% set is_advisors_active = active_page|default('') == 'for_advisors' %}
             <a href="/for-advisors"
                 title="Free offline CAS parser, March 31 Excel &amp; white-label PDFs for SEBI RIAs, CAs &amp; MFDs"
-                class="px-3 py-1.5 rounded-xl transition-all {{ is_advisors_active ? 'bg-white text-amber-950 font-extrabold shadow-flat border border-amber-200/90' : 'text-slate-700 hover:text-amber-950 hover:bg-white/80' }}">
+                class="px-2.5 py-1.5 rounded-lg transition-colors {{ is_advisors_active ? 'bg-amber-50/90 text-amber-950 font-bold' : 'text-slate-600 hover:text-amber-950 hover:bg-slate-100/75' }}">
                 For Advisors
             </a>
 
             <!-- Resources Direct Link -->
             {% set is_resources_active = (active_page|default('') == 'resources') or (active_page|default('') == 'blog_post') %}
             <a href="/resources"
-                class="px-3 py-1.5 rounded-xl transition-all {{ is_resources_active ? 'bg-white text-emerald-800 font-bold shadow-flat border border-slate-200/80' : 'text-slate-600 hover:text-slate-900 hover:bg-white/70' }}">
+                class="px-2.5 py-1.5 rounded-lg transition-colors {{ is_resources_active ? 'bg-emerald-50/90 text-emerald-900 font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/75' }}">
                 Resources
             </a>
 
@@ -234,7 +248,7 @@
             {% set is_learn_active = active_page|default('') in ['glossary', 'faq', 'about'] %}
             <div class="relative nav-dropdown">
                 <button type="button" aria-haspopup="true" aria-expanded="false"
-                    class="px-3 py-1.5 rounded-xl transition-all inline-flex items-center gap-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 {{ is_learn_active ? 'bg-white text-emerald-800 font-bold shadow-flat border border-slate-200/80' : 'text-slate-600 hover:text-slate-900 hover:bg-white/70' }}">
+                    class="px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 {{ is_learn_active ? 'bg-emerald-50/90 text-emerald-900 font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/75' }}">
                     <span>Learn</span>
                     <svg class="w-3.5 h-3.5 nav-chevron transition-transform duration-200 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
