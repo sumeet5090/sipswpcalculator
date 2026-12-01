@@ -528,7 +528,7 @@ export class PortfolioCheckupController {
             const label = !online
                 ? 'Wi-Fi Off Active — Running 100% Locally'
                 : (enginesWarmed
-                    ? 'Offline Ready ✓ (Try Turning Wi-Fi Off)'
+                    ? 'Ready Offline ✓ (Works With Wi-Fi Off)'
                     : 'Works With Wi-Fi Off (100% Browser Privacy)');
             pill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${label}</span>`;
         };
@@ -539,14 +539,19 @@ export class PortfolioCheckupController {
         const runWarmup = async () => {
             if (preloadBtn) {
                 preloadBtn.disabled = true;
-                preloadBtn.textContent = 'Caching PDF + Excel Engine...';
+                preloadBtn.textContent = 'Caching Engine...';
             }
             const ok = await CasParserEngine.warmOfflineEngines();
             enginesWarmed = ok;
             refreshOnlinePill();
             if (preloadBtn) {
                 preloadBtn.disabled = false;
-                preloadBtn.textContent = ok ? 'Offline Engine Ready ✓' : 'Retry Offline Preload';
+                if (ok || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+                    preloadBtn.classList.add('hidden');
+                } else {
+                    preloadBtn.textContent = 'Retry Offline Preload';
+                    preloadBtn.classList.remove('hidden');
+                }
             }
         };
 
@@ -663,7 +668,7 @@ export class PortfolioCheckupController {
 
             const profit = s.currentValue - s.investedCost;
             const tdName = document.createElement('td');
-            tdName.className = 'py-2.5 px-3 text-ui-xs font-bold text-slate-900 min-w-[200px]';
+            tdName.className = 'py-2.5 px-2 text-ui-xs font-bold text-slate-900 min-w-[145px]';
             tdName.textContent = s.fundName;
             const subFolio = document.createElement('div');
             subFolio.className = 'text-micro font-normal text-slate-500';
@@ -671,19 +676,19 @@ export class PortfolioCheckupController {
             tdName.appendChild(subFolio);
 
             const tdPlan = document.createElement('td');
-            tdPlan.className = 'py-2.5 px-3 whitespace-nowrap';
+            tdPlan.className = 'py-2.5 px-2 whitespace-nowrap';
             const badge = document.createElement('button');
             badge.type = 'button';
             badge.dataset.togglePlan = s.id;
-            badge.title = 'Click to switch between Regular and Direct fee assumptions';
+            badge.title = 'Click to switch between Regular (Higher Fee) and Direct fee assumptions';
             badge.className = s.plan === 'regular'
                 ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-micro font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 cursor-pointer transition-colors'
                 : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-micro font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300/80 cursor-pointer transition-colors';
-            badge.textContent = s.plan === 'regular' ? 'Regular (Higher Fee) ⇄' : 'Direct ⇄';
+            badge.textContent = s.plan === 'regular' ? 'Regular ⇄' : 'Direct ⇄';
             tdPlan.appendChild(badge);
 
             const tdValue = document.createElement('td');
-            tdValue.className = 'py-2.5 px-3 text-right text-ui-xs font-financial-mono font-bold text-slate-900 whitespace-nowrap';
+            tdValue.className = 'py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-bold text-slate-900 whitespace-nowrap';
             tdValue.textContent = this.formatter.formatDynamic(s.currentValue);
             const tdProfit = document.createElement('div');
             tdProfit.className = `text-micro ${profit >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
@@ -691,21 +696,21 @@ export class PortfolioCheckupController {
             tdValue.appendChild(tdProfit);
 
             const tdXirr = document.createElement('td');
-            tdXirr.className = 'py-2.5 px-3 text-right text-ui-xs font-financial-mono font-bold text-slate-800 whitespace-nowrap';
+            tdXirr.className = 'py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-bold text-slate-800 whitespace-nowrap';
             tdXirr.textContent = XirrEngine.formatPct(s.xirrPct);
 
             const tdFee = document.createElement('td');
-            tdFee.className = `py-2.5 px-3 text-right text-ui-xs font-financial-mono font-extrabold whitespace-nowrap ${s.annualExtraFeeInr > 0 ? 'text-amber-900' : 'text-emerald-800'}`;
+            tdFee.className = `py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-extrabold whitespace-nowrap ${s.annualExtraFeeInr > 0 ? 'text-amber-900' : 'text-emerald-800'}`;
             tdFee.textContent = s.annualExtraFeeInr > 0
                 ? `-${this.formatter.formatDynamic(s.annualExtraFeeInr)}/yr`
                 : '₹0/yr';
 
             const tdAction = document.createElement('td');
-            tdAction.className = 'studio-no-print py-2.5 px-3 text-right';
+            tdAction.className = 'studio-no-print py-2.5 px-2 text-right whitespace-nowrap';
             const rmBtn = document.createElement('button');
             rmBtn.type = 'button';
             rmBtn.dataset.removeScheme = s.id;
-            rmBtn.className = 'text-micro font-bold text-slate-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 cursor-pointer';
+            rmBtn.className = 'text-micro font-bold text-slate-500 hover:text-rose-700 px-1.5 py-1 rounded-lg hover:bg-rose-50 cursor-pointer';
             rmBtn.textContent = 'Remove';
             tdAction.appendChild(rmBtn);
 

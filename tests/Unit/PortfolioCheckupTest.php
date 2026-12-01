@@ -152,5 +152,12 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('components/studio-tools-strip.twig', $guideTwig);
         $this->assertStringContainsString('Free CAS PDF &amp; Advisor Studio', $homeTwig);
         $this->assertStringContainsString('Free Offline Audit &amp; Practice Suite', $headerTwig);
+
+        $pageTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pages/portfolio-checkup.twig');
+        $heroTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/page-hero.twig');
+        $this->assertStringContainsString('autocomplete="off"', $pageTwig);
+        $this->assertStringContainsString('Extra Fee/yr', $pageTwig);
+        $this->assertStringContainsString('hidden px-3 py-1.5', $pageTwig);
+        $this->assertStringContainsString('2026 Tax Rules (&#8377;1.25L Free)', $heroTwig);
     }
 }

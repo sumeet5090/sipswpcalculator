@@ -53,8 +53,8 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
             <button type="button" id="checkup-preload-offline-btn"
-                class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-900 border border-emerald-300 text-caption font-extrabold shadow-flat cursor-pointer transition-all">
-                Preload Offline Engine
+                class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-900 border border-emerald-300 text-caption font-extrabold shadow-flat cursor-pointer transition-all">
+                Retry Offline Preload
             </button>
             <a href="/swp-calculator"
                 class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-caption font-bold shadow-flat">
@@ -256,12 +256,12 @@
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="border-b border-slate-200 bg-slate-50/90 text-micro font-extrabold uppercase tracking-wider text-slate-500">
-                                    <th class="py-2 px-3">Mutual Fund</th>
-                                    <th class="py-2 px-3">Plan</th>
-                                    <th class="py-2 px-3 text-right">Current Value</th>
-                                    <th class="py-2 px-3 text-right">Yearly Growth</th>
-                                    <th class="py-2 px-3 text-right">Extra Fee/Yr</th>
-                                    <th class="studio-no-print py-2 px-3 text-right">Action</th>
+                                    <th class="py-2 px-2">Mutual Fund</th>
+                                    <th class="py-2 px-2 whitespace-nowrap">Plan</th>
+                                    <th class="py-2 px-2 text-right whitespace-nowrap">Value</th>
+                                    <th class="py-2 px-2 text-right whitespace-nowrap">Growth</th>
+                                    <th class="py-2 px-2 text-right whitespace-nowrap">Extra Fee/yr</th>
+                                    <th class="studio-no-print py-2 px-2 text-right whitespace-nowrap">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="checkup-schemes-tbody"></tbody>
@@ -555,32 +555,32 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <label class="block space-y-1">
                         <span class="text-caption font-bold text-slate-700">Client / Investor Name</span>
-                        <input id="studio-client-name" type="text" placeholder="e.g., Rajesh Kumar"
+                        <input id="studio-client-name" name="practice_client_name" type="text" autocomplete="off" placeholder="e.g., Rajesh Kumar"
                             class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
                     </label>
                     <label class="block space-y-1">
                         <span class="text-caption font-bold text-slate-700">Report Title</span>
-                        <input id="studio-proposal-title" type="text" placeholder="Portfolio, Tax & Retirement Brief"
+                        <input id="studio-proposal-title" name="practice_report_title" type="text" autocomplete="off" placeholder="Portfolio, Tax & Retirement Brief"
                             class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
                     </label>
                     <label class="block space-y-1">
                         <span class="text-caption font-bold text-slate-700">Advisor / CA Name</span>
-                        <input id="studio-advisor-name" type="text" placeholder="e.g., Ananya Mehta"
+                        <input id="studio-advisor-name" name="practice_advisor_name" type="text" autocomplete="off" placeholder="e.g., Ananya Mehta"
                             class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
                     </label>
                     <label class="block space-y-1">
                         <span class="text-caption font-bold text-slate-700">Practice / Firm Name</span>
-                        <input id="studio-advisor-firm" type="text" placeholder="e.g., Horizon Fee-Only Planners"
+                        <input id="studio-advisor-firm" name="practice_firm_name" type="text" autocomplete="off" placeholder="e.g., Horizon Fee-Only Planners"
                             class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
                     </label>
                     <label class="block space-y-1">
                         <span class="text-caption font-bold text-slate-700">SEBI RIA / AMFI ARN No.</span>
-                        <input id="studio-advisor-reg" type="text" placeholder="e.g., SEBI INA000012345 / ARN-189234"
+                        <input id="studio-advisor-reg" name="practice_reg_no" type="text" autocomplete="off" placeholder="e.g., SEBI INA000012345 / ARN-189234"
                             class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono">
                     </label>
                     <label class="block space-y-1">
                         <span class="text-caption font-bold text-slate-700">Phone / Email</span>
-                        <input id="studio-advisor-contact" type="text" placeholder="e.g., +91 98200 12345 | hello@firm.in"
+                        <input id="studio-advisor-contact" name="practice_contact_line" type="text" autocomplete="off" data-lpignore="true" data-1p-ignore="true" placeholder="e.g., +91 98200 12345 | hello@firm.in"
                             class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
                     </label>
                 </div>
