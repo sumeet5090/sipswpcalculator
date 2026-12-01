@@ -14,6 +14,7 @@ use Controllers\ProcessAdminLoginAction;
 use Controllers\ProcessAdminLogoutAction;
 use Controllers\RenderAboutAction;
 use Controllers\RenderFaqAction;
+use Controllers\RenderForAdvisorsAction;
 use Controllers\RenderGlossaryAction;
 use Controllers\RenderGuideAction;
 use Controllers\RenderHomeAction;
@@ -273,6 +274,14 @@ class ControllerServiceProvider implements ServiceProviderInterface
 
         $container->singleton(RenderPortfolioCheckupAction::class, function (Container $c) {
             return new RenderPortfolioCheckupAction(
+                $c->get(SchemaHelper::class),
+                $c->get(ViewRenderer::class),
+                $c->get(MetaManager::class)
+            );
+        });
+
+        $container->singleton(RenderForAdvisorsAction::class, function (Container $c) {
+            return new RenderForAdvisorsAction(
                 $c->get(SchemaHelper::class),
                 $c->get(ViewRenderer::class),
                 $c->get(MetaManager::class)

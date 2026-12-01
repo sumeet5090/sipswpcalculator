@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
+use Controllers\RenderForAdvisorsAction;
 use Controllers\RenderPortfolioCheckupAction;
 use Core\Http\Request;
 use Core\MetaManager;
@@ -81,5 +82,43 @@ final class PortfolioCheckupTest extends TestCase
         // Service worker precaches /portfolio-checkup and CSP allows self/blob worker
         $this->assertStringContainsString("'/portfolio-checkup'", $swJs);
         $this->assertStringContainsString("worker-src 'self' blob:", $htaccess);
+    }
+
+    public function testRenderForAdvisorsActionRendersCleanlyAndFollowsLightMode(): void
+    {
+        $siteConfig = new SiteConfig('https://sipswpcalculator.com');
+        $metaManager = new MetaManager($siteConfig);
+        $schemaHelper = new SchemaHelper($siteConfig, 'Sumeet Boga', 'SIP SWP Calculator');
+        $viewRenderer = new ViewRenderer(
+            new \Core\ViteHelper('testing'),
+            'testing',
+            'https://sipswpcalculator.com',
+            __DIR__ . '/../../src/Views'
+        );
+
+        $action = new RenderForAdvisorsAction($schemaHelper, $viewRenderer, $metaManager);
+        $response = $action(new Request());
+
+        $this->assertSame(200, $response->getStatusCode());
+        $html = $response->getContent();
+
+        $this->assertStringContainsString('id="for-advisors-page"', $html);
+        $this->assertStringContainsString('Works With Wi-Fi Off (100% Browser Privacy)', $html);
+        $this->assertStringContainsString('/portfolio-checkup#cas', $html);
+        $this->assertStringContainsString('/portfolio-checkup#tax', $html);
+        $this->assertStringContainsString('/portfolio-checkup#buckets', $html);
+        $this->assertStringContainsString('/portfolio-checkup#advisor', $html);
+        $this->assertStringContainsString('BreadcrumbList', $html);
+        $this->assertStringContainsString('FAQPage', $html);
+
+        $advisorsTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pages/for-advisors.twig');
+        $headerTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/layouts/header.twig');
+        $footerTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/layouts/footer.twig');
+
+        $this->assertDoesNotMatchRegularExpression('/(?<!backdrop:)bg-(?:slate|gray|zinc|neutral)-(?:900|950)\b/', $advisorsTwig);
+        $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-blue-\d+/', $advisorsTwig);
+        $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-gray-\d+/', $advisorsTwig);
+        $this->assertStringContainsString('/for-advisors', $headerTwig);
+        $this->assertStringContainsString('/for-advisors', $footerTwig);
     }
 }

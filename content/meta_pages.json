@@ -50,5 +50,11 @@
         "meta_desc": "Free browser-only mutual fund fee checkup, Oldest-Shares-First tax Excel pack (12.5% above ₹1.25L), 3-year cash cushion planner, and SEBI fee-only advisor guide.",
         "og_title": "Portfolio & Fee Checkup — Free Mutual Fund X-Ray",
         "og_desc": "Free browser-only mutual fund fee checkup, Oldest-Shares-First tax Excel pack (12.5% above ₹1.25L), 3-year cash cushion planner, and SEBI fee-only advisor guide."
+    },
+    "for_advisors": {
+        "title": "Tools for SEBI RIAs, CAs & MFDs — Free Checkup Studio",
+        "meta_desc": "Free browser-only CAS PDF parser, multi-PAN March 31 tax-harvest Excel pack, white-label client PDFs with saved practice profile, and embed widgets for Indian advisors.",
+        "og_title": "Tools for SEBI RIAs, CAs & MFDs — Free Checkup Studio",
+        "og_desc": "Free browser-only CAS PDF parser, multi-PAN March 31 tax-harvest Excel pack, white-label client PDFs with saved practice profile, and embed widgets for Indian advisors."
     }
 }
