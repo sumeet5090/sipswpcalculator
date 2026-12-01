@@ -57,14 +57,14 @@
         <div class="space-y-2.5 xl:space-y-3 flex-1 min-h-0">
             
             <!-- Stage 1 / SIP Panel -->
-            <div id="panel-sip" role="tabpanel" aria-labelledby="tab-sip" class="space-y-2 xl:space-y-2.5 rounded-xl bg-slate-50/60 border border-slate-200/85 border-l-[3px] border-l-emerald-600 p-2.5 xl:p-3 transition-all">
+            <div id="panel-sip" role="tabpanel" aria-labelledby="tab-sip" class="space-y-2.5 rounded-xl bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-emerald-600 p-2.5 xl:p-3 transition-colors">
                 <!-- Stage 1 Header (Visible in Dual Mode) -->
-                <div id="stage-1-header" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center justify-between pb-1.5 border-b border-slate-200/70">
+                <div id="stage-1-header" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center justify-between pb-2 border-b border-slate-200/75">
                     <div class="flex items-center gap-2">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-md bg-emerald-600 text-white text-micro font-extrabold">1</span>
-                        <span class="text-ui-xs font-extrabold text-slate-900">Stage 1: Accumulation (SIP)</span>
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/85 text-micro font-extrabold font-financial-mono">01</span>
+                        <span class="text-ui-xs font-bold text-slate-900 tracking-tight">Accumulation Phase</span>
                     </div>
-                    <span class="text-micro font-bold uppercase tracking-wider text-emerald-800">Phase 1</span>
+                    <span class="text-micro font-bold uppercase tracking-wider text-emerald-700">SIP</span>
                 </div>
 
                 <!-- SIP Fields -->
@@ -72,34 +72,31 @@
             </div><!-- /panel-sip -->
 
             <!-- Stage Transition Indicator (Visible only in Dual Mode) -->
-            <div id="stage-transition-divider" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center gap-2 py-0.5 select-none">
-                <div class="flex-1 h-px bg-gradient-to-r from-emerald-300 via-teal-400 to-amber-400"></div>
-                <div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200/90 text-micro font-bold">
-                    <svg class="w-3 h-3 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            <div id="stage-transition-divider" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center gap-2.5 py-0.5 px-1 select-none">
+                <div class="flex-1 h-px bg-slate-200/85"></div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200/90 text-micro font-semibold tracking-tight">
+                    <svg class="w-3 h-3 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
                     </svg>
-                    <span>Matured SIP Seeds Retirement SWP</span>
-                    <span class="text-amber-600 font-black">↓</span>
+                    <span>Matured corpus funds withdrawals</span>
                 </div>
-                <div class="flex-1 h-px bg-gradient-to-r from-amber-400 to-amber-500"></div>
+                <div class="flex-1 h-px bg-slate-200/85"></div>
             </div>
 
             <!-- Stage 2 / SWP Panel -->
-            <div id="panel-swp" role="tabpanel" aria-labelledby="tab-swp" class="space-y-2 xl:space-y-3 rounded-xl bg-slate-50/60 border border-slate-200/85 border-l-[3px] border-l-amber-600 p-2.5 xl:p-3 transition-all">
+            <div id="panel-swp" role="tabpanel" aria-labelledby="tab-swp" class="space-y-2.5 rounded-xl bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-amber-600 p-2.5 xl:p-3 transition-colors">
                 <!-- Stage 2 Header (Visible in Dual Mode) -->
-                <div id="stage-2-header" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center justify-between pb-1.5 border-b border-slate-200/70">
+                <div id="stage-2-header" class="{% if calculator_type|default('combo') != 'combo' %}hidden {% endif %}flex items-center justify-between pb-2 border-b border-slate-200/75">
                     <div class="flex items-center gap-2">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-md bg-amber-600 text-white text-micro font-extrabold">2</span>
-                        <span class="text-ui-xs font-extrabold text-slate-900">Stage 2: Retirement Cashflow (SWP)</span>
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/85 text-micro font-extrabold font-financial-mono">02</span>
+                        <span class="text-ui-xs font-bold text-slate-900 tracking-tight">Withdrawal Phase</span>
                     </div>
-                    <span class="text-micro font-bold uppercase tracking-wider text-amber-900">Phase 2</span>
+                    <span class="text-micro font-bold uppercase tracking-wider text-amber-800">SWP</span>
                 </div>
 
                 <!-- Dedicated Starting Corpus for SWP-Only Mode (Hidden in Dual Mode where SIP seeds corpus) -->
-                <div id="swp-standalone-corpus" class="{% if calculator_type|default('combo') != 'swp' %}hidden {% endif %}space-y-2">
-                    <div class="mb-1">
-                        <span class="text-caption font-bold text-amber-800 tracking-wider uppercase">Your Starting Wealth</span>
-                    </div>
+                <div id="swp-standalone-corpus" class="{% if calculator_type|default('combo') != 'swp' %}hidden {% endif %}space-y-1.5">
+                    <span class="text-micro font-bold text-amber-800 tracking-wider uppercase block px-0.5">Starting Corpus</span>
                     {% include 'components/forms/corpus-field.twig' %}
                 </div>
 
@@ -112,7 +109,7 @@
                         checked>
                 </div>
 
-                <div id="swp-fields" class="space-y-3">
+                <div id="swp-fields" class="space-y-2.5">
                     <!-- SWP Fields -->
                     {% include 'components/forms/swp-fields.twig' %}
                 </div>
@@ -121,22 +118,19 @@
 
         {% elseif calculator_type in ['sip', 'sip-step-up'] %}
         <input type="hidden" id="enable_swp" name="enable_swp" value="0">
-        <div class="space-y-3 flex-1 min-h-0">
-            <div id="panel-sip" class="space-y-2.5 rounded-2xl bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-emerald-600 p-2.5 sm:p-3 shadow-flat transition-all">
-                <div id="stage-1-header" class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50/90 border border-emerald-200/80 shadow-flat">
-                    <div class="flex items-center gap-2 text-slate-800">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-micro font-black shadow-flat">
-                            {% if calculator_type == 'sip-step-up' %}↗{% else %}1{% endif %}
+        <div class="space-y-2.5 flex-1 min-h-0">
+            <div id="panel-sip" class="space-y-2.5 rounded-xl bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-emerald-600 p-2.5 xl:p-3 transition-colors">
+                <div id="stage-1-header" class="flex items-center justify-between pb-2 border-b border-slate-200/75">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/85 text-micro font-extrabold font-financial-mono">
+                            {% if calculator_type == 'sip-step-up' %}↗{% else %}01{% endif %}
                         </span>
-                        <span class="text-ui-xs font-black text-emerald-950">
-                            {% if calculator_type == 'sip-step-up' %}Step-Up SIP:{% else %}Stage 1:{% endif %}
-                        </span>
-                        <span class="text-ui-xs font-bold text-slate-700">
-                            {% if calculator_type == 'sip-step-up' %}Top-Up Growth Model{% else %}Accumulation (SIP){% endif %}
+                        <span class="text-ui-xs font-bold text-slate-900 tracking-tight">
+                            {% if calculator_type == 'sip-step-up' %}Step-Up SIP Model{% else %}Accumulation Phase{% endif %}
                         </span>
                     </div>
-                    <span class="text-micro font-extrabold text-emerald-800 bg-white border border-emerald-200/80 px-2.5 py-0.5 rounded-full shadow-flat">
-                        {% if calculator_type == 'sip-step-up' %}10% Step-Up{% else %}Phase 1{% endif %}
+                    <span class="text-micro font-bold uppercase tracking-wider text-emerald-700">
+                        {% if calculator_type == 'sip-step-up' %}10% Top-Up{% else %}SIP{% endif %}
                     </span>
                 </div>
                 {% include 'components/forms/sip-fields.twig' %}
@@ -145,25 +139,22 @@
 
         {% elseif calculator_type == 'swp' %}
         <input type="hidden" id="enable_swp" name="enable_swp" value="1">
-        <div class="space-y-3 flex-1 min-h-0">
-            <div id="panel-swp" class="space-y-3 rounded-2xl bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-amber-600 p-2.5 sm:p-3 shadow-flat transition-all">
-                <div id="stage-2-header" class="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50/90 border border-amber-200/80 shadow-flat">
-                    <div class="flex items-center gap-2 text-slate-800">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-amber-600 text-white text-micro font-black shadow-flat">2</span>
-                        <span class="text-ui-xs font-black text-amber-950">Stage 2:</span>
-                        <span class="text-ui-xs font-bold text-slate-700">Retirement Cashflow (SWP)</span>
+        <div class="space-y-2.5 flex-1 min-h-0">
+            <div id="panel-swp" class="space-y-2.5 rounded-xl bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-amber-600 p-2.5 xl:p-3 transition-colors">
+                <div id="stage-2-header" class="flex items-center justify-between pb-2 border-b border-slate-200/75">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/85 text-micro font-extrabold font-financial-mono">02</span>
+                        <span class="text-ui-xs font-bold text-slate-900 tracking-tight">Withdrawal Phase</span>
                     </div>
-                    <span class="text-micro font-extrabold text-amber-900 bg-white border border-amber-200/80 px-2.5 py-0.5 rounded-full shadow-flat">
-                        Phase 2
-                    </span>
+                    <span class="text-micro font-bold uppercase tracking-wider text-amber-800">SWP</span>
                 </div>
 
-                <div id="swp-standalone-corpus" class="space-y-1.5 mb-2">
-                    <span class="text-caption font-bold text-amber-800 tracking-wider uppercase">Your Starting Wealth</span>
+                <div id="swp-standalone-corpus" class="space-y-1.5">
+                    <span class="text-micro font-bold text-amber-800 tracking-wider uppercase block px-0.5">Starting Corpus</span>
                     {% include 'components/forms/corpus-field.twig' %}
                 </div>
 
-                <div id="swp-fields" class="space-y-3">
+                <div id="swp-fields" class="space-y-2.5">
                     {% include 'components/forms/swp-fields.twig' %}
                 </div>
             </div>
@@ -171,17 +162,14 @@
 
         {% elseif calculator_type == 'lumpsum' %}
         <input type="hidden" id="enable_swp" name="enable_swp" value="0">
-        <div class="space-y-3 flex-1 min-h-0">
-            <div class="space-y-3 rounded-2xl bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-emerald-600 p-2.5 sm:p-3 shadow-flat transition-all">
-                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50/90 border border-emerald-200/80 shadow-flat">
-                    <div class="flex items-center gap-2 text-slate-800">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-micro font-black shadow-flat">✦</span>
-                        <span class="text-ui-xs font-black text-emerald-950">One-Time Capital:</span>
-                        <span class="text-ui-xs font-bold text-slate-700">Lumpsum Growth</span>
+        <div class="space-y-2.5 flex-1 min-h-0">
+            <div class="space-y-2.5 rounded-xl bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-emerald-600 p-2.5 xl:p-3 transition-colors">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200/75">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/85 text-micro font-extrabold font-financial-mono">01</span>
+                        <span class="text-ui-xs font-bold text-slate-900 tracking-tight">One-Time Capital</span>
                     </div>
-                    <span class="text-micro font-extrabold text-emerald-800 bg-white border border-emerald-200/80 px-2.5 py-0.5 rounded-full shadow-flat">
-                        Single Deposit
-                    </span>
+                    <span class="text-micro font-bold uppercase tracking-wider text-emerald-700">Lumpsum</span>
                 </div>
                 {% include 'components/forms/lumpsum-only-fields.twig' %}
             </div>
@@ -189,22 +177,19 @@
 
         {% elseif calculator_type == 'target_corpus' %}
         <input type="hidden" id="enable_swp" name="enable_swp" value="0">
-        <div class="space-y-3 flex-1 min-h-0">
-            <div class="space-y-3 rounded-2xl bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-emerald-600 p-2.5 sm:p-3 shadow-flat transition-all">
-                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50/90 border border-emerald-200/80 shadow-flat">
-                    <div class="flex items-center gap-2 text-slate-800">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white shadow-flat">
+        <div class="space-y-2.5 flex-1 min-h-0">
+            <div class="space-y-2.5 rounded-xl bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-emerald-600 p-2.5 xl:p-3 transition-colors">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200/75">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/85 text-micro font-extrabold">
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="12" r="9" stroke-width="2.2"/>
                                 <circle cx="12" cy="12" r="4" stroke-width="2.2"/>
                             </svg>
                         </span>
-                        <span class="text-ui-xs font-black text-emerald-950">Goal-Seek Engine:</span>
-                        <span class="text-ui-xs font-bold text-slate-700">Target Corpus</span>
+                        <span class="text-ui-xs font-bold text-slate-900 tracking-tight">Target Corpus Goal</span>
                     </div>
-                    <span class="text-micro font-extrabold text-emerald-800 bg-white border border-emerald-200/80 px-2.5 py-0.5 rounded-full shadow-flat">
-                        Inverse Math
-                    </span>
+                    <span class="text-micro font-bold uppercase tracking-wider text-emerald-700">Goal-Seek</span>
                 </div>
                 {% include 'components/forms/target-corpus-fields.twig' %}
             </div>
@@ -215,45 +200,36 @@
         {% set hdr = meta.form_header|default({}) %}
         {% set theme_map = {
             'emerald': {
-                'wrapper': 'bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-emerald-600',
-                'header': 'bg-emerald-50/90 border border-emerald-200/80',
-                'icon_bg': 'bg-emerald-600 text-white',
-                'title': 'text-emerald-950',
-                'badge': 'text-emerald-800 bg-white border border-emerald-200/80'
+                'wrapper': 'bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-emerald-600',
+                'icon_bg': 'bg-emerald-50 text-emerald-700 border border-emerald-200/85',
+                'badge': 'text-emerald-700'
             },
             'indigo': {
-                'wrapper': 'bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-indigo-600',
-                'header': 'bg-indigo-50/90 border border-indigo-200/80',
-                'icon_bg': 'bg-indigo-600 text-white',
-                'title': 'text-indigo-950',
-                'badge': 'text-indigo-800 bg-white border border-indigo-200/80'
+                'wrapper': 'bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-indigo-600',
+                'icon_bg': 'bg-indigo-50 text-indigo-700 border border-indigo-200/85',
+                'badge': 'text-indigo-700'
             },
             'amber': {
-                'wrapper': 'bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-amber-600',
-                'header': 'bg-amber-50/90 border border-amber-200/80',
-                'icon_bg': 'bg-amber-600 text-white',
-                'title': 'text-amber-950',
-                'badge': 'text-amber-900 bg-white border border-amber-200/80'
+                'wrapper': 'bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-amber-600',
+                'icon_bg': 'bg-amber-50 text-amber-800 border border-amber-200/85',
+                'badge': 'text-amber-800'
             },
             'teal': {
-                'wrapper': 'bg-slate-50/75 border border-slate-200/85 border-l-[3px] border-l-teal-600',
-                'header': 'bg-teal-50/90 border border-teal-200/80',
-                'icon_bg': 'bg-teal-600 text-white',
-                'title': 'text-teal-950',
-                'badge': 'text-teal-800 bg-white border border-teal-200/80'
+                'wrapper': 'bg-slate-50/45 border border-slate-200/80 border-l-2 border-l-teal-600',
+                'icon_bg': 'bg-teal-50 text-teal-700 border border-teal-200/85',
+                'badge': 'text-teal-700'
             }
         } %}
         {% set tc = theme_map[hdr.theme|default('emerald')]|default(theme_map.emerald) %}
         <input type="hidden" id="enable_swp" name="enable_swp" value="{{ meta.enable_swp_default ? '1' : '0' }}">
-        <div class="space-y-3 flex-1 min-h-0">
-            <div class="space-y-3 {{ tc.wrapper }} rounded-2xl p-2.5 sm:p-3 shadow-card transition-all">
-                <div class="flex items-center justify-between px-3.5 py-2 rounded-xl {{ tc.header }} shadow-flat">
-                    <div class="flex items-center gap-2 text-slate-800">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full {{ tc.icon_bg }} text-micro font-black shadow-flat">{{ hdr.icon|default('✦') }}</span>
-                        <span class="text-ui-xs font-black {{ tc.title }}">{{ hdr.prefix|default('') }}</span>
-                        <span class="text-ui-xs font-bold text-slate-700">{{ hdr.subtitle|default('') }}</span>
+        <div class="space-y-2.5 flex-1 min-h-0">
+            <div class="space-y-2.5 {{ tc.wrapper }} rounded-xl p-2.5 xl:p-3 transition-colors">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200/75">
+                    <div class="flex items-center gap-2 text-slate-900">
+                        <span class="flex items-center justify-center w-5 h-5 rounded-md {{ tc.icon_bg }} text-micro font-extrabold">{{ hdr.icon|default('✦') }}</span>
+                        <span class="text-ui-xs font-bold text-slate-900 tracking-tight">{{ hdr.prefix|default('') }} {{ hdr.subtitle|default('') }}</span>
                     </div>
-                    <span class="text-micro font-black {{ tc.badge }} px-2.5 py-0.5 rounded-full shadow-flat">
+                    <span class="text-micro font-bold uppercase tracking-wider {{ tc.badge }}">
                         {{ hdr.badge|default('') }}
                     </span>
                 </div>
@@ -264,52 +240,39 @@
 
         <!-- Non-Shifting Contextual Milestone Bridges Dock (Anchored below inputs to avoid mid-drag layout shifts) -->
         <div id="contextual-bridges-dock" class="space-y-2">
-            <div id="contextual-sip-milestone-bridge" class="hidden p-2 sm:p-2.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/85 shadow-flat transition-all" role="region" aria-label="Related Milestone Blueprint">
+            <div id="contextual-sip-milestone-bridge" class="hidden px-3 py-2 rounded-xl bg-emerald-50/65 border border-emerald-200/80 transition-colors" role="region" aria-label="Related Milestone Blueprint">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 text-micro sm:text-ui-xs font-bold text-slate-800 min-w-0">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white shadow-flat shrink-0">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="12" cy="12" r="9" stroke-width="2.2"/>
-                                <circle cx="12" cy="12" r="4" stroke-width="2.2"/>
-                            </svg>
-                        </span>
-                        <span id="sip-bridge-message" class="truncate font-semibold text-slate-900">Dedicated Wealth Blueprint available</span>
+                    <div class="flex items-center gap-2 text-micro sm:text-ui-xs font-semibold text-slate-800 min-w-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true"></span>
+                        <span id="sip-bridge-message" class="truncate text-slate-800">Dedicated Wealth Blueprint available</span>
                     </div>
-                    <a id="sip-bridge-link" href="#" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-caption shadow-flat shrink-0 transition-transform active:scale-95">
+                    <a id="sip-bridge-link" href="#" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-caption shrink-0 transition-colors">
                         <span id="sip-bridge-action">Explore</span>
                         <span>↗</span>
                     </a>
                 </div>
             </div>
 
-            <div id="contextual-swp-milestone-bridge" class="hidden p-2 sm:p-2.5 rounded-2xl bg-amber-50/80 border border-amber-200/85 shadow-flat transition-all" role="region" aria-label="Related Retirement Milestone Blueprint">
+            <div id="contextual-swp-milestone-bridge" class="hidden px-3 py-2 rounded-xl bg-amber-50/65 border border-amber-200/80 transition-colors" role="region" aria-label="Related Retirement Milestone Blueprint">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 text-micro sm:text-ui-xs font-bold text-slate-800 min-w-0">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-amber-600 text-white shadow-flat shrink-0">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
-                        </span>
-                        <span id="swp-bridge-message" class="truncate font-semibold text-slate-900">Dedicated Pension Blueprint available</span>
+                    <div class="flex items-center gap-2 text-micro sm:text-ui-xs font-semibold text-slate-800 min-w-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" aria-hidden="true"></span>
+                        <span id="swp-bridge-message" class="truncate text-slate-800">Dedicated Pension Blueprint available</span>
                     </div>
-                    <a id="swp-bridge-link" href="#" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-caption shadow-flat shrink-0 transition-transform active:scale-95">
+                    <a id="swp-bridge-link" href="#" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-caption shrink-0 transition-colors">
                         <span id="swp-bridge-action">View Guide</span>
                         <span>↗</span>
                     </a>
                 </div>
             </div>
 
-            <div id="contextual-corpus-milestone-bridge" class="hidden p-2 sm:p-2.5 rounded-2xl bg-amber-50/80 border border-amber-200/85 shadow-flat transition-all" role="region" aria-label="Related SWP Milestone Blueprint">
+            <div id="contextual-corpus-milestone-bridge" class="hidden px-3 py-2 rounded-xl bg-amber-50/65 border border-amber-200/80 transition-colors" role="region" aria-label="Related SWP Milestone Blueprint">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 text-micro sm:text-ui-xs font-bold text-slate-800 min-w-0">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-amber-600 text-white shadow-flat shrink-0">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
-                        </span>
-                        <span id="corpus-bridge-message" class="truncate font-semibold text-slate-900">Dedicated Corpus Blueprint available</span>
+                    <div class="flex items-center gap-2 text-micro sm:text-ui-xs font-semibold text-slate-800 min-w-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" aria-hidden="true"></span>
+                        <span id="corpus-bridge-message" class="truncate text-slate-800">Dedicated Corpus Blueprint available</span>
                     </div>
-                    <a id="corpus-bridge-link" href="#" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-caption shadow-flat shrink-0 transition-transform active:scale-95">
+                    <a id="corpus-bridge-link" href="#" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-caption shrink-0 transition-colors">
                         <span id="corpus-bridge-action">View Guide</span>
                         <span>↗</span>
                     </a>

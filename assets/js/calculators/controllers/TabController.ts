@@ -30,7 +30,7 @@ export class TabController {
                 tab.setAttribute('aria-selected', 'true');
                 tab.setAttribute('tabindex', '0');
                 if (span) {
-                    span.className = `w-2 h-2 rounded-full ${badgeActiveClasses[0]}`;
+                    span.className = `w-1.5 h-1.5 rounded-full ${badgeActiveClasses[0]}`;
                 }
             } else {
                 tab.classList.remove('bg-white', 'shadow-flat', 'border', 'border-slate-200/60', ...activeColorClasses);
@@ -38,7 +38,7 @@ export class TabController {
                 tab.setAttribute('aria-selected', 'false');
                 tab.setAttribute('tabindex', '-1');
                 if (span) {
-                    span.className = `w-2 h-2 rounded-full ${badgeActiveClasses[1]}`;
+                    span.className = `w-1.5 h-1.5 rounded-full ${badgeActiveClasses[1]}`;
                 }
             }
         };

@@ -2,25 +2,16 @@
 
 {% if calculator_type != 'swp' %}
 <!-- Lifecycle Accumulation Bridge (Transfer Matured SIP Corpus to SWP Starting Corpus) -->
-<div id="swp-accumulation-bridge" class="p-2.5 rounded-xl bg-white border border-slate-200/90 flex flex-col xl:flex-row xl:items-center justify-between gap-2">
+<div id="swp-accumulation-bridge" class="px-3 py-2 rounded-xl bg-white border border-slate-200/90 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2 min-w-0">
-        <span class="flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-200/80 text-emerald-700 shrink-0">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-            </svg>
-        </span>
-        <div class="min-w-0">
-            <div class="text-micro font-bold text-emerald-800 uppercase tracking-wider">
-                Phase 1 Matured SIP Corpus
-            </div>
-            <div class="text-ui-xs font-bold text-slate-800 truncate">
-                <span id="bridge-matured-corpus-val" class="font-financial-mono text-growth-emphasis font-extrabold whitespace-nowrap">{{ initial_kpis and initial_kpis.maturity_compact ? initial_kpis.maturity_compact : '₹ --' }}</span>
-                <span class="text-slate-500 font-medium ml-1 text-micro">(Auto-seeded into Phase 2 SWP)</span>
-            </div>
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true"></span>
+        <div class="flex items-baseline gap-1.5 min-w-0 flex-wrap">
+            <span class="text-micro font-semibold text-slate-500 whitespace-nowrap">Seeded Corpus:</span>
+            <span id="bridge-matured-corpus-val" class="text-ui-xs font-extrabold font-financial-mono text-growth-emphasis whitespace-nowrap">{{ initial_kpis and initial_kpis.maturity_compact ? initial_kpis.maturity_compact : '₹ --' }}</span>
         </div>
     </div>
-    <button type="button" id="apply-sip-to-swp-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-white border border-slate-200/90 hover:border-slate-300 text-slate-700 hover:text-slate-900 text-ui-xs font-semibold active:scale-95 transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center justify-center gap-1" title="Customize starting wealth as a standalone SWP calculator">
-        <span>Edit as Standalone SWP</span>
+    <button type="button" id="apply-sip-to-swp-btn" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/85 text-slate-700 hover:text-slate-900 text-micro font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1" title="Customize starting wealth as a standalone SWP calculator">
+        <span>Standalone SWP</span>
         <span class="text-slate-400">→</span>
     </button>
 </div>
