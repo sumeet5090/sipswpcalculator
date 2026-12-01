@@ -157,7 +157,14 @@ final class PortfolioCheckupTest extends TestCase
         $heroTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/page-hero.twig');
         $this->assertStringContainsString('autocomplete="off"', $pageTwig);
         $this->assertStringContainsString('Extra Fee/yr', $pageTwig);
-        $this->assertStringContainsString('hidden px-3 py-1.5', $pageTwig);
+        $this->assertStringContainsString('id="checkup-preload-offline-btn" hidden', $pageTwig);
+        $this->assertStringContainsString('Generated privately (zero-upload) via', $pageTwig);
+        $this->assertStringContainsString('sipswpcalculator.com/portfolio-checkup', $pageTwig);
         $this->assertStringContainsString('2026 Tax Rules (&#8377;1.25L Free)', $heroTwig);
+
+        $excelTs = (string) file_get_contents(__DIR__ . '/../../assets/js/calculators/controllers/CheckupExcelExporter.ts');
+        $pdfFooterTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pdf/components/callouts-footer.twig');
+        $this->assertStringContainsString('Generated privately (zero-upload) via sipswpcalculator.com/portfolio-checkup', $excelTs);
+        $this->assertStringContainsString('Generated privately (zero-upload) via sipswpcalculator.com/portfolio-checkup', $pdfFooterTwig);
     }
 }

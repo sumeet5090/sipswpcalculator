@@ -52,7 +52,7 @@
             </span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-            <button type="button" id="checkup-preload-offline-btn"
+            <button type="button" id="checkup-preload-offline-btn" hidden
                 class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-900 border border-emerald-300 text-caption font-extrabold shadow-flat cursor-pointer transition-all">
                 Retry Offline Preload
             </button>
@@ -763,9 +763,15 @@
     </section>
 
     <!-- Indicative Disclaimer Banner -->
-    <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/85 text-caption text-slate-600 leading-relaxed">
+    <div class="studio-no-print p-4 rounded-2xl bg-slate-50/90 border border-slate-200/85 text-caption text-slate-600 leading-relaxed">
         <strong class="text-slate-900">Indicative Planning &amp; Privacy Guarantee:</strong>
         Everything on this page runs 100% inside your browser using JavaScript; no mutual fund PDFs, CSVs, or rupee balances are sent to or stored on any server. Long-term equity tax estimates follow the 12.5% + 4% cess (13.0% total) rate above the ₹1.25L/yr Tax-Free Limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A). Educational planning model only — not personalized tax or investment advice.
+    </div>
+
+    <!-- Print-Only Clean Attribution Footer -->
+    <div id="studio-print-footer" class="studio-print-only mt-4 pt-2.5 border-t border-slate-300 text-micro text-slate-600 flex items-center justify-between gap-2">
+        <span>Generated privately (zero-upload) via <strong class="text-slate-900">sipswpcalculator.com/portfolio-checkup</strong></span>
+        <span>Indicative planning model &bull; Not personalized tax or investment advice</span>
     </div>
 
 </div>

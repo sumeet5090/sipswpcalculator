@@ -65,6 +65,7 @@ export class CheckupExcelExporter {
 
         summaryAoA.push([]);
         summaryAoA.push(['Disclosure: Indicative planning model only—not personalized tax or investment advice. Verify with your CA before transacting.']);
+        summaryAoA.push(['Generated privately (zero-upload) via sipswpcalculator.com/portfolio-checkup']);
 
         const wsSummary = XLSX.utils.aoa_to_sheet(summaryAoA);
         wsSummary['!cols'] = [{ wch: 56 }, { wch: 24 }];

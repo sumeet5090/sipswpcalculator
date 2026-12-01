@@ -547,9 +547,11 @@ export class PortfolioCheckupController {
             if (preloadBtn) {
                 preloadBtn.disabled = false;
                 if (ok || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+                    preloadBtn.hidden = true;
                     preloadBtn.classList.add('hidden');
                 } else {
                     preloadBtn.textContent = 'Retry Offline Preload';
+                    preloadBtn.hidden = false;
                     preloadBtn.classList.remove('hidden');
                 }
             }

@@ -6,7 +6,7 @@
  * enabling offline calculations for mobile and desktop users.
  */
 
-const CACHE_NAME = 'sipswp-cache-v4';
+const CACHE_NAME = 'sipswp-cache-v5';
 const PRECACHE_ASSETS = [
     '/',
     '/manifest.json',
