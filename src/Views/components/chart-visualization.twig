@@ -191,15 +191,16 @@
         </div>
 
         <!-- Card 4: Final Corpus / Net Wealth / EMI (Executive Daylight Anchor) -->
-        <div id="card-corpus" role="button" tabindex="0" title="Click to view final wealth corpus in Cashflow Ledger" class="{% if isFourCardMode %}col-span-1{% else %}col-span-2 xl:col-span-1{% endif %} bg-gradient-to-br from-white via-emerald-50/45 to-teal-50/30 text-slate-900 rounded-2xl border border-emerald-500/80 shadow-subtle px-3.5 py-3 text-left overflow-hidden transition-colors duration-150 hover:border-emerald-600 ring-1 ring-emerald-500/15 focus:outline-none focus:ring-2 focus:ring-emerald-600 relative group flex flex-col justify-between min-w-0 cursor-pointer">
+        <div id="card-corpus" role="button" tabindex="0" title="Click to view final wealth corpus in Cashflow Ledger" class="{% if isFourCardMode %}col-span-1{% else %}col-span-2 xl:col-span-1{% endif %} bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/25 text-slate-900 rounded-2xl border border-emerald-500/75 shadow-flat px-3.5 py-3 text-left overflow-hidden transition-colors duration-150 hover:border-emerald-600 ring-1 ring-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-600 relative group flex flex-col justify-between min-w-0 cursor-pointer">
             <div id="title-corpus" class="text-caption font-bold text-slate-700 uppercase tracking-wider mb-1 leading-tight flex items-center justify-between gap-1 relative z-10">
                 <span id="title-corpus-text">{{ initial_kpis and initial_kpis.is_dual_mode ? ('Final Corpus @ Yr ' ~ initial_kpis.total_years) : card4Title }}</span>
                 <span id="summary-corpus-compact" class="hidden text-micro font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full shadow-flat"></span>
-                <span class="text-micro font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-200/80 px-1.5 py-0.2 rounded-md">
-                    Net Corpus
+                <span class="inline-flex items-center gap-1 text-micro font-bold text-emerald-800 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    <span>Net</span>
                 </span>
             </div>
-            <div id="summary-corpus-headline" class="text-ui-base sm:text-ui-lg font-black text-slate-950 font-financial-mono tabular-nums leading-tight py-0.5 text-left relative z-10">
+            <div id="summary-corpus-headline" class="text-ui-base sm:text-ui-lg font-extrabold text-slate-950 font-financial-mono tabular-nums leading-tight py-0.5 text-left relative z-10">
                 {{ initial_kpis and initial_kpis.corpus_compact ? initial_kpis.corpus_compact : '₹ --' }}
             </div>
             <div class="flex items-center justify-between gap-1 text-micro font-medium text-emerald-800 font-financial-mono tracking-tight mt-0.5 relative z-10">
@@ -217,32 +218,32 @@
 
     {% if not is_specialized_mode(calculator_type|default('')) %}
     <!-- Real Purchasing Power & Peace-of-Mind Telemetry Strip (Dynamic Risk Empathy) -->
-    <div id="purchasing-power-telemetry-strip" class="p-3 sm:p-3.5 rounded-2xl bg-white border border-slate-200/85 border-l-[3px] border-l-emerald-500 shadow-flat flex flex-col gap-2 transition-all">
+    <div id="purchasing-power-telemetry-strip" class="p-3 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 border-l-[3px] border-l-emerald-500 shadow-flat flex flex-col gap-1.5 transition-colors">
         <!-- Row 1: Header (Icon, Reality Metric & Peace-of-Mind Score Pill) -->
         <div class="w-full flex items-center justify-between gap-2 flex-wrap xl:flex-nowrap">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-ui-sm font-extrabold shrink-0 shadow-flat">
-                    <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200/80 text-emerald-700 shrink-0">
+                    <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
                     </svg>
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-caption font-extrabold text-slate-500 uppercase tracking-wider">Inflation-Adjusted Reality:</span>
-                    <strong id="real-purchasing-corpus" class="text-ui-xs sm:text-ui-sm font-black font-financial-mono text-slate-900">{{ initial_telemetry and initial_telemetry.real_corpus ? initial_telemetry.real_corpus : '₹ --' }}</strong>
+                    <span class="text-caption font-bold text-slate-500 uppercase tracking-wider">Inflation-Adjusted Reality:</span>
+                    <strong id="real-purchasing-corpus" class="text-ui-xs sm:text-ui-sm font-extrabold font-financial-mono text-slate-900">{{ initial_telemetry and initial_telemetry.real_corpus ? initial_telemetry.real_corpus : '₹ --' }}</strong>
                 </div>
             </div>
             <!-- Score & Resilience Badge -->
-            <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 min-w-0 max-w-full ml-auto xl:ml-0">
+            <div class="flex flex-wrap items-center justify-end gap-1.5 min-w-0 max-w-full ml-auto xl:ml-0">
                 {% set tier = initial_telemetry.resilience_tier|default('bulletproof') %}
                 {% set badgeClasses = tier == 'vulnerable'
                     ? 'bg-amber-50 text-amber-800 border-amber-200'
                     : (tier == 'prudent' ? 'bg-teal-50 text-teal-800 border-teal-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200') %}
-                <span id="peace-of-mind-badge" class="text-ui-xs font-bold px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full {{ badgeClasses }} border whitespace-normal sm:whitespace-nowrap max-w-full text-center leading-tight shadow-flat flex items-center gap-1.5">
+                <span id="peace-of-mind-badge" class="text-micro font-bold px-2.5 py-0.5 rounded-full {{ badgeClasses }} border whitespace-normal sm:whitespace-nowrap max-w-full text-center leading-tight flex items-center gap-1.5">
                     <span>{{ initial_telemetry and initial_telemetry.resilience_label ? initial_telemetry.resilience_label : 'Bulletproof Resilience (Institutional Grade)' }}</span>
                 </span>
-                <div class="text-right flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div class="text-right flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200/80">
                     <span class="text-micro font-bold uppercase tracking-wider text-slate-500">Score</span>
-                    <span id="peace-of-mind-score" class="text-ui-xs font-black font-financial-mono text-emerald-800">{{ initial_telemetry and initial_telemetry.peace_score is defined ? (initial_telemetry.peace_score ~ '/100') : '85/100' }}</span>
+                    <span id="peace-of-mind-score" class="text-ui-xs font-extrabold font-financial-mono text-emerald-800">{{ initial_telemetry and initial_telemetry.peace_score is defined ? (initial_telemetry.peace_score ~ '/100') : '85/100' }}</span>
                 </div>
             </div>
         </div>
@@ -543,7 +544,7 @@
                     <span class="text-micro font-extrabold text-slate-500 uppercase tracking-wider">Benchmark</span>
                     <span class="text-micro font-medium text-slate-400 hidden sm:inline">•</span>
                 </div>
-                <div class="inline-flex items-center p-1 rounded-xl bg-slate-100/90 border border-slate-200/70 shadow-flat gap-1 max-w-full overflow-x-auto no-scrollbar" role="group" aria-label="Historical Return Benchmarks">
+                <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-100/85 border border-slate-200/75 gap-0.5 max-w-full overflow-x-auto no-scrollbar" role="group" aria-label="Historical Return Benchmarks">
                     <button type="button" class="benchmark-chip px-2.5 py-1 text-ui-xs font-bold rounded-lg transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center justify-center is-active bg-white text-growth-emphasis border border-slate-200/80 shadow-flat" data-benchmark="none">
                         None
                     </button>
@@ -563,15 +564,15 @@
             </div>
 
             <!-- Right Console: Analytical Projection Lenses (Multi-Toggle Segmented Dock) -->
-            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 min-w-0 xl:self-center">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 min-w-0 xl:self-center">
                 <div class="flex items-center justify-between sm:justify-start gap-1.5 shrink-0">
-                    <span class="text-micro font-extrabold text-slate-500 uppercase tracking-wider">Analysis Lenses</span>
-                    <span id="active-lens-indicator" class="inline-flex items-center text-micro font-bold text-slate-500 bg-slate-100/90 px-2 py-0.5 rounded-full border border-slate-200/70 shrink-0">
+                    <span class="text-micro font-extrabold text-slate-500 uppercase tracking-wider">Lenses</span>
+                    <span id="active-lens-indicator" class="inline-flex items-center text-micro font-semibold text-slate-500 shrink-0">
                         Standard View
                     </span>
                 </div>
 
-                <div class="inline-flex items-center p-1 rounded-xl bg-slate-100/90 border border-slate-200/70 shadow-flat gap-1 max-w-full overflow-x-auto no-scrollbar" role="group" aria-label="Analytical Projection Lenses">
+                <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-100/85 border border-slate-200/75 gap-0.5 max-w-full overflow-x-auto no-scrollbar" role="group" aria-label="Analytical Projection Lenses">
                     {% if supports_post_tax_toggle(calculator_type|default('all')) %}
                     <!-- Lens: Section 112A LTCG Tax -->
                     <label id="overlay-chip-post-tax" 

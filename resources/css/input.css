@@ -902,7 +902,16 @@
     display: none;
   }
 
-  html[data-sidebar-collapsed="true"] #app-workspace-sidebar .sidebar-rail-item,
+  html[data-sidebar-collapsed="true"] #app-workspace-sidebar .sidebar-rail-item {
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.25rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   html[data-sidebar-collapsed="true"] #app-workspace-sidebar .sidebar-rail-header {
     justify-content: center;
     padding-left: 0;

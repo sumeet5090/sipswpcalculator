@@ -2,7 +2,7 @@
 
 {% if calculator_type != 'swp' %}
 <!-- Lifecycle Accumulation Bridge (Transfer Matured SIP Corpus to SWP Starting Corpus) -->
-<div id="swp-accumulation-bridge" class="p-2.5 rounded-2xl bg-white border border-slate-200/85 flex flex-col xl:flex-row xl:items-center justify-between gap-2 shadow-flat">
+<div id="swp-accumulation-bridge" class="p-2.5 rounded-xl bg-white border border-slate-200/90 flex flex-col xl:flex-row xl:items-center justify-between gap-2">
     <div class="flex items-center gap-2 min-w-0">
         <span class="flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-200/80 text-emerald-700 shrink-0">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -10,9 +10,8 @@
             </svg>
         </span>
         <div class="min-w-0">
-            <div class="text-micro font-extrabold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
-                <span>Phase 1 Matured SIP Corpus</span>
-                <span class="text-micro font-bold text-growth-emphasis bg-growth-surface border border-growth-border px-1.5 py-0.2 rounded-full">Auto-Seeded</span>
+            <div class="text-micro font-bold text-emerald-800 uppercase tracking-wider">
+                Phase 1 Matured SIP Corpus
             </div>
             <div class="text-ui-xs font-bold text-slate-800 truncate">
                 <span id="bridge-matured-corpus-val" class="font-financial-mono text-growth-emphasis font-extrabold whitespace-nowrap">{{ initial_kpis and initial_kpis.maturity_compact ? initial_kpis.maturity_compact : '₹ --' }}</span>
@@ -20,7 +19,7 @@
             </div>
         </div>
     </div>
-    <button type="button" id="apply-sip-to-swp-btn" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 hover:text-slate-900 text-ui-xs font-bold shadow-flat active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center justify-center gap-1" title="Customize starting wealth as a standalone SWP calculator">
+    <button type="button" id="apply-sip-to-swp-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-white border border-slate-200/90 hover:border-slate-300 text-slate-700 hover:text-slate-900 text-ui-xs font-semibold active:scale-95 transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center justify-center gap-1" title="Customize starting wealth as a standalone SWP calculator">
         <span>Edit as Standalone SWP</span>
         <span class="text-slate-400">→</span>
     </button>
@@ -90,16 +89,13 @@
 }) }}
 
 <!-- SWP Inflation Escalation -->
-<div class="rounded-2xl bg-slate-50/70 border border-slate-200/90 p-2 xl:p-2.5 space-y-1.5 xl:space-y-2 shadow-subtle mt-1">
-    <div class="flex items-center justify-between gap-2">
-        <span class="text-caption font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<div class="pt-2.5 mt-1 border-t border-slate-200/75 space-y-2">
+    <div class="flex items-center justify-between gap-2 px-0.5">
+        <span class="text-micro font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
             </svg>
             <span>Inflation Escalation</span>
-        </span>
-        <span class="text-micro font-bold text-amber-900 bg-amber-100/90 border border-amber-300/80 px-2.5 py-0.5 rounded-full shadow-flat">
-            Annual Hikes
         </span>
     </div>
 
