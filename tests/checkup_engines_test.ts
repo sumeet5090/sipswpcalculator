@@ -3,6 +3,7 @@ import { XirrEngine } from '../assets/js/calculators/engines/XirrEngine.ts';
 import { CasParserEngine } from '../assets/js/calculators/engines/CasParserEngine.ts';
 import { TaxHarvestLotEngine } from '../assets/js/calculators/engines/TaxHarvestLotEngine.ts';
 import { ThreeBucketEngine } from '../assets/js/calculators/engines/ThreeBucketEngine.ts';
+import { FdVsSwpEngine } from '../assets/js/calculators/engines/FdVsSwpEngine.ts';
 
 // 1. XirrEngine Exact Compounding Check (~12.0% annualized over 2 years)
 const xirr = XirrEngine.calculate([
@@ -93,6 +94,26 @@ assert.equal(safeCrashPlan.monthsSafeCashCushion, 36, 'Months of safe cash cushi
 assert.equal(safeCrashPlan.equitySoldDuringCrashInr, 0, '3-Year Cash Cushion must prevent selling equity at loss in Year 1 crash');
 assert.equal(safeCrashPlan.survivedYears, 20, 'Classic 4.0% SWR plan must survive all 20 years even after -35% Year-1 crash');
 assert.ok(safeCrashPlan.unbufferedEquityEndInr >= 0, 'Must compute unbuffered equity baseline cleanly');
+
+// 5. Multi-PAN Household Merge Tax-Free Exemption (Self ₹1.25L + Spouse ₹1.25L = ₹2.50L)
+const selfSchemes = CasParserEngine.assignOwnerLabel(parsedSchemes, 'Self', 'self');
+const spouseSchemes = CasParserEngine.assignOwnerLabel(parsedSchemes, 'Spouse', 'spouse');
+const householdPlan = TaxHarvestLotEngine.buildHarvestPlan([...selfSchemes, ...spouseSchemes], false, true, 0);
+assert.equal(householdPlan.ownerBreakdown.length, 2, 'Household plan must track 2 distinct family members');
+assert.equal(householdPlan.recommendedHarvestedGainInr, 250000, 'Two PAN holders must unlock ₹2,50,000 combined annual tax-free limit');
+
+// 6. Bank FD vs. Equity SWP Post-Tax Comparison (30% Slab)
+const fdVsSwp = FdVsSwpEngine.compare({
+    corpusInr: 7500000,
+    monthlyWithdrawalInr: 35000,
+    years: 20,
+    inflationPct: 6,
+    fdRatePct: 7.0,
+    swpRatePct: 10.5,
+    taxSlabPct: 30,
+});
+assert.ok(fdVsSwp.taxSavedWithSwpInr > 0, 'Equity SWP must pay lower tax than 30%-slab Bank FD');
+assert.ok(fdVsSwp.wealthAdvantageInr > 0, 'Equity SWP must preserve higher ending corpus than Bank FD');
 
 const aggressiveCrashPlan = ThreeBucketEngine.simulate({
     corpusInr: 7500000,

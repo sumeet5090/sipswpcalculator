@@ -330,6 +330,23 @@ function finalizeScheme(block: InternalSchemeBlock, index: number, asOfDateIso: 
  * as well as CSV / pasted portfolio holdings. Zero bytes leave the user's device.
  */
 export class CasParserEngine {
+    public static assignOwnerLabel(
+        schemes: ReadonlyArray<ParsedFundScheme>,
+        ownerLabel: string,
+        prefixId: string = 'member'
+    ): ParsedFundScheme[] {
+        const cleanOwner = ownerLabel.trim() || 'Primary Holder';
+        return schemes.map((s, idx) => ({
+            ...s,
+            id: `${prefixId}-${idx + 1}-${s.id}`,
+            ownerLabel: cleanOwner,
+            lots: s.lots.map((l) => ({
+                ...l,
+                ownerLabel: cleanOwner,
+            })),
+        }));
+    }
+
     public static toggleSchemePlan(scheme: ParsedFundScheme, nextPlan: PlanKind): ParsedFundScheme {
         const erGap = nextPlan === 'regular' ? REGULAR_ER_GAP_BY_CATEGORY[scheme.category] : 0;
         return {
@@ -375,7 +392,8 @@ export class CasParserEngine {
     public static async parseCasPdfBuffer(
         buffer: ArrayBuffer,
         password?: string,
-        onProgress?: (page: number, total: number) => void
+        onProgress?: (page: number, total: number) => void,
+        ownerLabel?: string
     ): Promise<ParsedCasResult> {
         try {
             const pdfjsLib = await import('pdfjs-dist');
@@ -416,7 +434,10 @@ export class CasParserEngine {
             }
 
             const fullText = pageLines.join('\n');
-            const schemes = CasParserEngine.parseCasText(fullText);
+            const rawSchemes = CasParserEngine.parseCasText(fullText);
+            const schemes = ownerLabel
+                ? CasParserEngine.assignOwnerLabel(rawSchemes, ownerLabel, ownerLabel.toLowerCase().replace(/[^a-z0-9]/g, '') || 'cas')
+                : rawSchemes;
             if (schemes.length === 0) {
                 return {
                     status: 'no_schemes_found',

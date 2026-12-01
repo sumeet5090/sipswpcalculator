@@ -12,6 +12,7 @@ export interface CasTransaction {
 
 export interface HoldingLot {
     id: string;
+    ownerLabel?: string;
     fundName: string;
     folio: string;
     category: AssetCategory;
@@ -29,6 +30,7 @@ export interface HoldingLot {
 
 export interface ParsedFundScheme {
     id: string;
+    ownerLabel?: string;
     folio: string;
     fundName: string;
     isin: string;

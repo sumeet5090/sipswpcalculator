@@ -45,6 +45,11 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('id="studio-print-pdf-btn"', $html);
         $this->assertStringContainsString('id="studio-dompdf-btn"', $html);
         $this->assertStringContainsString('id="studio-embed-code"', $html);
+        $this->assertStringContainsString('id="cas-owner-select"', $html);
+        $this->assertStringContainsString('id="cas-merge-toggle"', $html);
+        $this->assertStringContainsString('id="fd-vs-swp-card"', $html);
+        $this->assertStringContainsString('id="fd-end-corpus"', $html);
+        $this->assertStringContainsString('id="swp-end-corpus"', $html);
         $this->assertStringContainsString('Official SEBI RIA Registry', $html);
         $this->assertStringContainsString('BreadcrumbList', $html);
         $this->assertStringContainsString('FAQPage', $html);

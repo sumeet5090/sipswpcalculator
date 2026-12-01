@@ -94,6 +94,7 @@ export class CheckupExcelExporter {
 
         // Sheet 3: Oldest-Shares-First (FIFO) Lots & March 31 Action Plan
         const taxHeaders = [
+            'Family Member / PAN',
             'Mutual Fund Scheme',
             'Folio',
             'Purchase Date (Oldest First)',
@@ -105,6 +106,7 @@ export class CheckupExcelExporter {
             'Exit-Load Caution (<380 Days)',
         ];
         const taxRows = params.taxPlan.recommendations.map((rec) => [
+            rec.ownerLabel,
             rec.fundName,
             rec.folio,
             rec.purchaseDate,
@@ -117,11 +119,11 @@ export class CheckupExcelExporter {
         ]);
         const wsTax = XLSX.utils.aoa_to_sheet([taxHeaders, ...taxRows]);
         wsTax['!cols'] = [
-            { wch: 40 }, { wch: 15 }, { wch: 24 }, { wch: 12 },
+            { wch: 18 }, { wch: 38 }, { wch: 15 }, { wch: 24 }, { wch: 12 },
             { wch: 16 }, { wch: 16 }, { wch: 24 }, { wch: 22 }, { wch: 26 },
         ];
         for (let r = 2; r <= taxRows.length + 1; r++) {
-            ['F', 'G', 'H'].forEach((col) => {
+            ['G', 'H', 'I'].forEach((col) => {
                 const c = wsTax[`${col}${r}`];
                 if (c && typeof c.v === 'number') c.z = currFmt;
             });

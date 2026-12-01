@@ -3,6 +3,7 @@ import { CasParserEngine, type CsvHoldingRow } from '../engines/CasParserEngine.
 import type { AssetCategory, ParsedFundScheme, PlanKind, PortfolioFeeSummary } from '../engines/CheckupTypes.ts';
 import { TaxHarvestLotEngine, type TaxHarvestPlanResult } from '../engines/TaxHarvestLotEngine.ts';
 import { ThreeBucketEngine, type CrashScenario, type ThreeBucketPlanResult } from '../engines/ThreeBucketEngine.ts';
+import { FdVsSwpEngine, type FdVsSwpResult } from '../engines/FdVsSwpEngine.ts';
 import { XirrEngine } from '../engines/XirrEngine.ts';
 import { CheckupExcelExporter } from './CheckupExcelExporter.ts';
 import { StudioClientOutputController } from './StudioClientOutputController.ts';
@@ -33,10 +34,12 @@ export class PortfolioCheckupController {
     private alreadyBookedLtcgInr: number = 0;
     private crashScenario: CrashScenario = 'year1_crash';
     private bucket1Years: number = 3;
+    private fdTaxSlabPct: number = 30;
 
     private summary!: PortfolioFeeSummary;
     private taxPlan!: TaxHarvestPlanResult;
     private threeBucket!: ThreeBucketPlanResult;
+    private fdVsSwp!: FdVsSwpResult;
 
     private lastPdfBuffer: ArrayBuffer | null = null;
     private advisorCheckedSignals: Set<string> = new Set();
@@ -173,28 +176,42 @@ export class PortfolioCheckupController {
         const unlockBtn = document.getElementById('cas-unlock-pdf-btn');
 
         const handlePdfFile = async (file: File) => {
+            const ownerLabel = (document.getElementById('cas-owner-select') as HTMLSelectElement | null)?.value || 'Self';
+            const mergeExisting = (document.getElementById('cas-merge-toggle') as HTMLInputElement | null)?.checked ?? false;
+
             if (!file.name.toLowerCase().endsWith('.pdf') && !file.name.toLowerCase().endsWith('.csv')) {
                 this.setStatusBanner('Please select a CAMS / KFintech PDF statement or a .csv holdings export.', 'error');
                 return;
             }
             if (file.name.toLowerCase().endsWith('.csv')) {
                 const text = await file.text();
-                const parsedCsv = CasParserEngine.parseCsvHoldings(text);
+                const parsedCsv = CasParserEngine.assignOwnerLabel(
+                    CasParserEngine.parseCsvHoldings(text),
+                    ownerLabel,
+                    `csv-${Date.now()}`
+                );
                 if (parsedCsv.length === 0) {
                     this.setStatusBanner('Could not find valid fund rows in CSV. Expected columns: Fund Name, Plan, Category, Invested, Current Value.', 'error');
                     return;
                 }
-                this.schemes = parsedCsv;
+                this.schemes = mergeExisting ? [...this.schemes, ...parsedCsv] : parsedCsv;
                 this.syncBucketCorpusFromPortfolio();
                 this.recomputeAllAndRender();
-                this.setStatusBanner(`Loaded ${parsedCsv.length} funds from CSV locally in browser.`, 'success');
+                this.setStatusBanner(`Loaded ${parsedCsv.length} funds for ${ownerLabel} (${this.schemes.length} total) locally in browser.`, 'success');
                 return;
             }
 
             const buffer = await file.arrayBuffer();
             this.lastPdfBuffer = buffer;
-            await this.tryParsePdf(buffer, passwordInput?.value || undefined, passwordForm);
+            await this.tryParsePdf(buffer, passwordInput?.value || undefined, passwordForm, ownerLabel, mergeExisting);
         };
+
+        document.getElementById('cas-clear-all-btn')?.addEventListener('click', () => {
+            this.schemes = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
+            this.syncBucketCorpusFromPortfolio();
+            this.recomputeAllAndRender();
+            this.setStatusBanner('Reset to sample ₹75L mutual fund portfolio.', 'info');
+        });
 
         fileInput?.addEventListener('change', () => {
             const f = fileInput.files?.[0];
@@ -217,7 +234,9 @@ export class PortfolioCheckupController {
 
         unlockBtn?.addEventListener('click', () => {
             if (this.lastPdfBuffer) {
-                void this.tryParsePdf(this.lastPdfBuffer, passwordInput?.value || undefined, passwordForm);
+                const ownerLabel = (document.getElementById('cas-owner-select') as HTMLSelectElement | null)?.value || 'Self';
+                const mergeExisting = (document.getElementById('cas-merge-toggle') as HTMLInputElement | null)?.checked ?? false;
+                void this.tryParsePdf(this.lastPdfBuffer, passwordInput?.value || undefined, passwordForm, ownerLabel, mergeExisting);
             }
         });
 
@@ -308,12 +327,14 @@ export class PortfolioCheckupController {
     private async tryParsePdf(
         buffer: ArrayBuffer,
         password: string | undefined,
-        passwordRow: HTMLElement | null
+        passwordRow: HTMLElement | null,
+        ownerLabel: string = 'Self',
+        mergeExisting: boolean = false
     ): Promise<void> {
         this.setStatusBanner('Reading your PDF privately inside this browser tab (nothing uploaded)...', 'info');
         const result = await CasParserEngine.parseCasPdfBuffer(buffer, password, (page, total) => {
             this.setStatusBanner(`Scanning CAS page ${page} of ${total} locally...`, 'info');
-        });
+        }, ownerLabel);
 
         if (result.status === 'needs_password' || result.status === 'wrong_password') {
             passwordRow?.classList.remove('hidden');
@@ -327,10 +348,10 @@ export class PortfolioCheckupController {
         }
 
         passwordRow?.classList.add('hidden');
-        this.schemes = result.schemes;
+        this.schemes = mergeExisting ? [...this.schemes, ...result.schemes] : result.schemes;
         this.syncBucketCorpusFromPortfolio();
         this.recomputeAllAndRender();
-        this.setStatusBanner(`Successfully parsed ${result.schemes.length} mutual fund schemes from ${result.pageCount} pages completely offline in your browser.`, 'success');
+        this.setStatusBanner(`Parsed ${result.schemes.length} schemes for ${ownerLabel} from ${result.pageCount} pages offline (${this.schemes.length} total tracked).`, 'success');
     }
 
     private bindTaxControls(): void {
@@ -424,6 +445,28 @@ export class PortfolioCheckupController {
         document.getElementById('sync-corpus-to-buckets-btn')?.addEventListener('click', () => {
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
+        });
+
+        document.querySelectorAll<HTMLButtonElement>('[data-fd-slab]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const slab = parseInt(btn.dataset.fdSlab || '30', 10);
+                if (!Number.isFinite(slab)) return;
+                this.fdTaxSlabPct = slab;
+                document.querySelectorAll<HTMLButtonElement>('[data-fd-slab]').forEach((b) => {
+                    const active = b === btn;
+                    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    b.className = active
+                        ? 'px-2.5 py-1 rounded-xl bg-indigo-600 text-white text-caption font-extrabold shadow-flat cursor-pointer'
+                        : 'px-2.5 py-1 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-caption font-bold cursor-pointer';
+                });
+                this.recomputeAllAndRender();
+            });
+        });
+
+        ['fd-rate-input', 'swp-rate-input'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('input', () => {
+                this.recomputeAllAndRender();
+            });
         });
     }
 
@@ -529,19 +572,35 @@ export class PortfolioCheckupController {
             return allowZero ? (parsed >= 0 ? parsed : fallback) : (parsed > 0 ? parsed : fallback);
         };
 
+        const corpusInr = readNum('bucket-corpus-input', Math.max(500000, this.summary.totalCorpusInr || 7500000));
+        const monthlyWithdrawalInr = readNum('bucket-withdrawal-input', 48750);
+        const years = readNum('bucket-years-input', 20);
+        const inflationPct = readNum('bucket-inflation-input', 6, true);
+
         this.threeBucket = ThreeBucketEngine.simulate({
-            corpusInr: readNum('bucket-corpus-input', Math.max(500000, this.summary.totalCorpusInr || 7500000)),
-            monthlyWithdrawalInr: readNum('bucket-withdrawal-input', 48750),
-            years: readNum('bucket-years-input', 20),
-            inflationPct: readNum('bucket-inflation-input', 6, true),
+            corpusInr,
+            monthlyWithdrawalInr,
+            years,
+            inflationPct,
             bucket1Years: this.bucket1Years,
             crashScenario: this.crashScenario,
+        });
+
+        this.fdVsSwp = FdVsSwpEngine.compare({
+            corpusInr,
+            monthlyWithdrawalInr,
+            years,
+            inflationPct,
+            fdRatePct: readNum('fd-rate-input', 7.0),
+            swpRatePct: readNum('swp-rate-input', 10.5),
+            taxSlabPct: this.fdTaxSlabPct,
         });
 
         this.renderSummaryCards();
         this.renderSchemesTable();
         this.renderTaxPanel();
         this.renderThreeBucketPanel();
+        this.renderFdVsSwpPanel();
     }
 
     private renderSummaryCards(): void {
@@ -586,7 +645,7 @@ export class PortfolioCheckupController {
             tdName.textContent = s.fundName;
             const subFolio = document.createElement('div');
             subFolio.className = 'text-micro font-normal text-slate-500';
-            subFolio.textContent = `${s.folio} • ${s.category.toUpperCase()}`;
+            subFolio.textContent = `${s.ownerLabel ? `${s.ownerLabel} • ` : ''}${s.folio} • ${s.category.toUpperCase()}`;
             tdName.appendChild(subFolio);
 
             const tdPlan = document.createElement('td');
@@ -643,6 +702,18 @@ export class PortfolioCheckupController {
         setTxt('tax-harvest-amount', this.formatter.formatDynamic(this.taxPlan.recommendedSwitchAmountInr));
         setTxt('tax-harvest-gain', this.formatter.formatDynamic(this.taxPlan.recommendedHarvestedGainInr));
         setTxt('tax-harvest-saved', this.formatter.formatDynamic(this.taxPlan.indicativeTaxSavedInr));
+
+        const ownerStrip = document.getElementById('tax-owner-breakdown-strip');
+        if (ownerStrip) {
+            if (this.taxPlan.ownerBreakdown.length > 1) {
+                ownerStrip.textContent = `Household Tax-Free Limits: ${this.taxPlan.ownerBreakdown.map(
+                    (o) => `${o.ownerLabel}: ${this.formatter.formatDynamic(o.harvestedGainInr)} / ${this.formatter.formatDynamic(o.limitInr)}`
+                ).join('  •  ')}`;
+                ownerStrip.classList.remove('hidden');
+            } else {
+                ownerStrip.classList.add('hidden');
+            }
+        }
 
         const upcomingEl = document.getElementById('tax-upcoming-banner');
         if (upcomingEl) {
@@ -768,6 +839,29 @@ export class PortfolioCheckupController {
             );
             tbody.appendChild(tr);
         });
+    }
+
+    private renderFdVsSwpPanel(): void {
+        const res = this.fdVsSwp;
+        const setTxt = (id: string, val: string) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        };
+
+        setTxt('fd-end-corpus', this.formatter.formatDynamic(res.fdEndingCorpusInr));
+        setTxt('fd-survived-yrs', `${res.fdSurvivedYears} yrs payouts covered`);
+        setTxt('fd-total-tax', `Total Income Tax Paid (${res.effectiveSlabRatePct.toFixed(1)}% slab): ${this.formatter.formatDynamic(res.fdTotalTaxPaidInr)}`);
+
+        setTxt('swp-end-corpus', this.formatter.formatDynamic(res.swpEndingCorpusInr));
+        setTxt('swp-survived-yrs', `${res.swpSurvivedYears} yrs payouts covered`);
+        setTxt('swp-total-tax', `Total LTCG Tax Paid (13.0% above ₹1.25L/yr): ${this.formatter.formatDynamic(res.swpTotalTaxPaidInr)}`);
+
+        setTxt(
+            'fd-swp-verdict',
+            res.wealthAdvantageInr >= 0
+                ? `Equity SWP Advantage: ${this.formatter.formatDynamic(res.wealthAdvantageInr)} more ending corpus & ${this.formatter.formatDynamic(Math.max(0, res.taxSavedWithSwpInr))} lower tax vs. Bank FD at the ${res.taxSlabPct}% slab.`
+                : `At these inputs, Bank FD preserves ${this.formatter.formatDynamic(Math.abs(res.wealthAdvantageInr))} more ending corpus.`
+        );
     }
 
     private setStatusBanner(message: string, kind: 'success' | 'error' | 'info'): void {

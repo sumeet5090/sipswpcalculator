@@ -127,6 +127,29 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-micro font-extrabold shrink-0">Free Forever</span>
                 </div>
 
+                <!-- Multi-PAN / Family Household Merge Controls -->
+                <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/85 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="cas-owner-select" class="text-caption font-bold text-slate-800">Family Member / PAN:</label>
+                        <select id="cas-owner-select"
+                            class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-bold">
+                            <option value="Self">Self (Primary PAN)</option>
+                            <option value="Spouse">Spouse PAN</option>
+                            <option value="Parent">Parent PAN</option>
+                            <option value="HUF">Family HUF PAN</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="inline-flex items-center gap-2 text-caption font-semibold text-slate-700 cursor-pointer">
+                            <input id="cas-merge-toggle" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                            <span>Merge with existing funds (Multi-PAN Household)</span>
+                        </label>
+                        <button type="button" id="cas-clear-all-btn" class="text-micro font-bold text-slate-500 hover:text-rose-700 cursor-pointer">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
                 <label id="cas-drop-zone" for="cas-pdf-file-input"
                     class="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/75 hover:border-emerald-500 hover:bg-emerald-50/40 text-center cursor-pointer transition-all">
                     <svg class="w-8 h-8 text-emerald-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -283,6 +306,8 @@
                         class="w-28 px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono font-bold">
                 </label>
             </div>
+
+            <div id="tax-owner-breakdown-strip" class="hidden flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 text-caption font-bold text-emerald-950"></div>
 
             <div id="tax-upcoming-banner" class="hidden p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-ui-xs font-semibold text-indigo-950" role="status"></div>
 
@@ -457,6 +482,54 @@
                     </thead>
                     <tbody id="bucket-schedule-tbody"></tbody>
                 </table>
+            </div>
+        </div>
+
+        <!-- Bank FD vs. Equity SWP Post-Tax Comparison Card -->
+        <div id="fd-vs-swp-card" class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Bank FD vs. Equity SWP (Post-Tax Comparison)</h3>
+                    <p class="text-caption text-slate-600 mt-0.5">FD interest is taxed yearly at your income slab; SWP taxes only profit above ₹1.25L/yr at 12.5% + 4% cess.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-caption font-bold text-slate-700 mr-1">Tax Slab:</span>
+                    <button type="button" data-fd-slab="10" aria-pressed="false" class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-caption font-bold cursor-pointer">10%</button>
+                    <button type="button" data-fd-slab="20" aria-pressed="false" class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-caption font-bold cursor-pointer">20%</button>
+                    <button type="button" data-fd-slab="30" aria-pressed="true" class="px-2.5 py-1 rounded-xl bg-indigo-600 text-white text-caption font-extrabold shadow-flat cursor-pointer">30%</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <span class="text-caption font-bold text-slate-700">Bank FD Interest Rate (% p.a.)</span>
+                    <input id="fd-rate-input" type="number" min="3" max="10" step="0.25" value="7.0"
+                        class="w-20 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono font-bold text-right">
+                </label>
+                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <span class="text-caption font-bold text-slate-700">Equity SWP Expected Return (% p.a.)</span>
+                    <input id="swp-rate-input" type="number" min="5" max="16" step="0.5" value="10.5"
+                        class="w-20 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono font-bold text-right">
+                </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200 shadow-flat space-y-1">
+                    <div class="text-micro font-extrabold uppercase tracking-wider text-slate-600">Bank FD (After Annual Slab Tax)</div>
+                    <div id="fd-end-corpus" class="text-ui-sm sm:text-body font-black font-financial-mono text-slate-900">₹ --</div>
+                    <div id="fd-survived-yrs" class="text-caption font-bold text-slate-700">-- yrs payouts covered</div>
+                    <div id="fd-total-tax" class="text-micro text-rose-700 font-bold">Total Income Tax Paid: ₹ --</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 shadow-flat space-y-1">
+                    <div class="text-micro font-extrabold uppercase tracking-wider text-emerald-900">Equity SWP (After ₹1.25L/yr Exemption)</div>
+                    <div id="swp-end-corpus" class="text-ui-sm sm:text-body font-black font-financial-mono text-emerald-950">₹ --</div>
+                    <div id="swp-survived-yrs" class="text-caption font-bold text-emerald-900">-- yrs payouts covered</div>
+                    <div id="swp-total-tax" class="text-micro text-emerald-800 font-bold">Total LTCG Tax Paid: ₹ --</div>
+                </div>
+            </div>
+
+            <div id="fd-swp-verdict" class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-ui-xs font-bold text-indigo-950" role="status">
+                --
             </div>
         </div>
     </section>

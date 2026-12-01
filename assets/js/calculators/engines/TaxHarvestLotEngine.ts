@@ -1,6 +1,7 @@
 import type { HoldingLot, ParsedFundScheme } from './CheckupTypes.ts';
 
 export interface HarvestRecommendation {
+    ownerLabel: string;
     fundName: string;
     folio: string;
     purchaseDate: string;
@@ -21,6 +22,14 @@ export interface UpcomingLongTermLot {
     currentGainInr: number;
 }
 
+export interface OwnerTaxBreakdown {
+    ownerLabel: string;
+    limitInr: number;
+    harvestedGainInr: number;
+    switchAmountInr: number;
+    taxSavedInr: number;
+}
+
 export interface TaxHarvestPlanResult {
     annualExemptionLimitInr: number;
     twoFySplitLimitInr: number;
@@ -38,6 +47,7 @@ export interface TaxHarvestPlanResult {
     allLots: HoldingLot[];
     recommendations: HarvestRecommendation[];
     upcomingLongTermLots: UpcomingLongTermLot[];
+    ownerBreakdown: OwnerTaxBreakdown[];
 }
 
 /**
@@ -121,19 +131,40 @@ export class TaxHarvestLotEngine {
             }
         }
 
-        // Greedy Oldest-Shares-First harvest up to remaining annual / split tax-free limit
-        let remainingRoom = Math.max(0, baseLimit - safeBooked);
+        // Group exemption room per distinct family member / PAN holder (each gets ₹1.25L/yr)
+        const ownerRooms = new Map<string, number>();
+        const ownerStats = new Map<string, OwnerTaxBreakdown>();
+        let firstOwnerAssigned = false;
+
+        for (const lot of allLots) {
+            const owner = (lot.ownerLabel || 'Primary Holder').trim() || 'Primary Holder';
+            if (!ownerRooms.has(owner)) {
+                const startRoom = !firstOwnerAssigned ? Math.max(0, baseLimit - safeBooked) : baseLimit;
+                firstOwnerAssigned = true;
+                ownerRooms.set(owner, startRoom);
+                ownerStats.set(owner, {
+                    ownerLabel: owner,
+                    limitInr: startRoom,
+                    harvestedGainInr: 0,
+                    switchAmountInr: 0,
+                    taxSavedInr: 0,
+                });
+            }
+        }
+
         const recommendations: HarvestRecommendation[] = [];
         let recommendedSwitchAmountInr = 0;
         let recommendedHarvestedGainInr = 0;
 
         for (const lot of allLots) {
-            if (remainingRoom <= 1) break;
             if (!lot.isLongTerm || lot.category === 'debt' || lot.gainInr <= 0 || lot.units <= 0) {
                 continue;
             }
+            const owner = (lot.ownerLabel || 'Primary Holder').trim() || 'Primary Holder';
+            const ownerRoom = ownerRooms.get(owner) ?? 0;
+            if (ownerRoom <= 1) continue;
 
-            const ratio = Math.min(1, remainingRoom / lot.gainInr);
+            const ratio = Math.min(1, ownerRoom / lot.gainInr);
             const switchUnits = Math.round(lot.units * ratio * 1000) / 1000;
             const switchAmountInr = Math.round(lot.currentValue * ratio);
             const harvestedGainInr = Math.round(lot.gainInr * ratio);
@@ -141,6 +172,7 @@ export class TaxHarvestLotEngine {
 
             const taxSavedInr = Math.round(harvestedGainInr * effectiveRate);
             recommendations.push({
+                ownerLabel: owner,
                 fundName: lot.fundName,
                 folio: lot.folio,
                 purchaseDate: lot.purchaseDate,
@@ -155,8 +187,20 @@ export class TaxHarvestLotEngine {
 
             recommendedSwitchAmountInr += switchAmountInr;
             recommendedHarvestedGainInr += harvestedGainInr;
-            remainingRoom = Math.max(0, remainingRoom - harvestedGainInr);
+            ownerRooms.set(owner, Math.max(0, ownerRoom - harvestedGainInr));
+            const stat = ownerStats.get(owner);
+            if (stat) {
+                stat.harvestedGainInr += harvestedGainInr;
+                stat.switchAmountInr += switchAmountInr;
+                stat.taxSavedInr += taxSavedInr;
+            }
         }
+
+        let remainingRoom = 0;
+        ownerRooms.forEach((r) => {
+            remainingRoom += r;
+        });
+        const ownerBreakdown = Array.from(ownerStats.values());
 
         const taxWithoutHarvestInr = Math.round(
             Math.max(0, totalEmbeddedLtcgInr - TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT) * effectiveRate
@@ -184,6 +228,7 @@ export class TaxHarvestLotEngine {
             allLots,
             recommendations,
             upcomingLongTermLots,
+            ownerBreakdown,
         };
     }
 }
