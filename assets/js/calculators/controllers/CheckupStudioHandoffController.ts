@@ -29,19 +29,19 @@ export class CheckupStudioHandoffController {
             if (!btn) return;
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
-                this.persistSeed();
-                window.location.assign('/portfolio-checkup');
+                const targetUrl = this.persistSeed();
+                window.location.assign(targetUrl);
             });
         });
     }
 
-    private persistSeed(): void {
+    private persistSeed(): string {
+        const appEl = this.dom.getElement('calculator-app')
+            || document.querySelector<HTMLElement>('[data-js="calculator-app"]');
+        const mode = appEl?.dataset?.mode || 'swp';
         try {
             const inputs = this.getInputs();
             const results = this.getLatestResults();
-            const appEl = this.dom.getElement('calculator-app')
-                || document.querySelector<HTMLElement>('[data-js="calculator-app"]');
-            const mode = appEl?.dataset?.mode || 'swp';
 
             let liveCorpus = 5000000;
             if (mode === 'swp') {
@@ -75,5 +75,8 @@ export class CheckupStudioHandoffController {
         } catch {
             // Safe ignore when sessionStorage disabled
         }
+        if (mode === 'tax_harvest') return '/portfolio-checkup#tax';
+        if (mode === 'fd' || mode === 'post_retirement') return '/portfolio-checkup#buckets';
+        return '/portfolio-checkup';
     }
 }

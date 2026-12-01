@@ -135,5 +135,22 @@ final class PortfolioCheckupTest extends TestCase
         $llmsTxt = (string) file_get_contents(__DIR__ . '/../../llms.txt');
         $this->assertStringContainsString('/for-advisors', $llmsTxt);
         $this->assertStringContainsString('/portfolio-checkup', $llmsTxt);
+
+        $stripTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/studio-tools-strip.twig');
+        $homeTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/calculators/home.twig');
+        $guideTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/calculators/calculator-guide.twig');
+
+        $this->assertStringContainsString('/portfolio-checkup#cas', $stripTwig);
+        $this->assertStringContainsString('/portfolio-checkup#tax', $stripTwig);
+        $this->assertStringContainsString('/portfolio-checkup#buckets', $stripTwig);
+        $this->assertStringContainsString('/portfolio-checkup#advisor', $stripTwig);
+        $this->assertStringContainsString('/for-advisors', $stripTwig);
+        $this->assertDoesNotMatchRegularExpression('/(?<!backdrop:)bg-(?:slate|gray|zinc|neutral)-(?:900|950)\b/', $stripTwig);
+        $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-(?:blue|gray)-\d+/', $stripTwig);
+
+        $this->assertStringContainsString('components/studio-tools-strip.twig', $homeTwig);
+        $this->assertStringContainsString('components/studio-tools-strip.twig', $guideTwig);
+        $this->assertStringContainsString('Free CAS PDF &amp; Advisor Studio', $homeTwig);
+        $this->assertStringContainsString('Free Offline Audit &amp; Practice Suite', $headerTwig);
     }
 }

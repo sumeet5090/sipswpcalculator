@@ -60,10 +60,12 @@
 ] %}
 
 {% set primary_nav_links = [
+    {'label': 'Checkup Studio', 'href': '/portfolio-checkup', 'id': 'portfolio_checkup', 'badge': 'Free'},
+    {'label': 'For Advisors & CAs', 'href': '/for-advisors', 'id': 'for_advisors'},
     {'label': 'Resources', 'href': '/resources', 'id': 'resources'},
     {'label': 'Glossary', 'href': '/glossary', 'id': 'glossary'},
     {'label': 'FAQ', 'href': '/faq', 'id': 'faq'},
-    {'label': 'About Me', 'href': '/about', 'id': 'about'}
+    {'label': 'About', 'href': '/about', 'id': 'about'}
 ] %}
 
 <style>
@@ -115,7 +117,7 @@
         </a>
 
         <!-- Desktop nav (visible on >= 1024px) -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium" aria-label="Main navigation">
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-ui-xs xl:text-sm font-medium whitespace-nowrap" aria-label="Main navigation">
             <!-- Tier 1 Clustered Calculators Mega-Menu -->
             <div class="relative nav-dropdown py-2">
                 <button aria-haspopup="true" aria-expanded="false" class="{{ is_calculator_route|default(false) ? 'text-emerald-600 font-semibold' : 'text-slate-600 hover:text-emerald-600' }} transition-colors inline-flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 rounded">
@@ -196,8 +198,11 @@
             {% for item in primary_nav_links %}
                 {% set is_active = (active_page|default('') == item.id) or (item.id == 'resources' and active_page|default('') == 'blog_post') %}
                 <a href="{{ item.href }}"
-                    class="{{ is_active ? 'text-emerald-600 font-semibold' : 'text-slate-600 hover:text-emerald-600' }} transition-colors">
-                    {{ item.label }}
+                    class="inline-flex items-center gap-1.5 {{ is_active ? 'text-emerald-700 font-bold' : (item.badge is defined ? 'text-slate-900 font-bold hover:text-emerald-700' : 'text-slate-600 hover:text-emerald-600') }} transition-colors whitespace-nowrap">
+                    <span>{{ item.label }}</span>
+                    {% if item.badge is defined %}
+                    <span class="hidden xl:inline-block px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/90 text-micro font-extrabold">{{ item.badge }}</span>
+                    {% endif %}
                 </a>
             {% endfor %}
         </nav>
@@ -241,6 +246,21 @@
     <!-- Mobile & Tablet menu dropdown (Contained Scroll, visible on < 1024px) -->
     <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-200 bg-white max-h-[calc(100vh-4.5rem)] overflow-y-auto custom-scrollbar shadow-modal overscroll-contain">
         <div class="px-4 py-3 space-y-3">
+            <!-- Pinned Free Pro Tools Spotlight (Immediate Mobile Access) -->
+            <div class="p-2.5 rounded-2xl bg-emerald-50/75 border border-emerald-200/90 space-y-2">
+                <div class="text-micro font-extrabold uppercase tracking-wider text-emerald-900 px-1">Free Offline Audit &amp; Practice Suite</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    <a href="/portfolio-checkup" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-emerald-200 text-ui-xs font-extrabold text-emerald-900 shadow-flat">
+                        <span>Checkup Studio (CAS &rarr; Excel)</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a href="/for-advisors" class="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-ui-xs font-extrabold text-amber-950 shadow-flat">
+                        <span>For Advisors, SEBI RIAs &amp; CAs</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
             <!-- Mobile Category: Core Engines -->
             <div>
                 <div class="text-slate-500 font-extrabold px-3 py-1.5 text-xs uppercase tracking-wider flex items-center justify-between">
