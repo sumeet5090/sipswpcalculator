@@ -84,27 +84,6 @@
     } %}
 </div>
 
-<!-- Pro-Dossier Product 1 Demand Validation Funnel -->
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
-    {% include 'admin/components/stat_card.twig' with {
-        title: 'Pro X-Ray Opens',
-        value: demandModalOpens|default(0),
-        subtitle: 'Users inspecting CAS / Pro preview'
-    } %}
-
-    {% include 'admin/components/stat_card.twig' with {
-        title: 'Pro Capability Votes',
-        value: demandVotesTotal|default(0),
-        subtitle: 'Zero-PII feature demand signals'
-    } %}
-
-    {% include 'admin/components/stat_card.twig' with {
-        title: 'Anonymized Shares',
-        value: demandSharesTotal|default(0),
-        subtitle: (demandShareRate|default('0.0') ~ '% share rate from opens')
-    } %}
-</div>
-
 <!-- Charts Grid -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     {% include 'admin/components/chart_card.twig' with {
@@ -166,36 +145,6 @@
         description: 'Calculated target sizes. Gauges user financial ambition categories.',
         canvas_id: 'ambitionChart'
     } %}
-
-    {% include 'admin/components/chart_card.twig' with {
-        title: 'Pro-Dossier Capability Votes',
-        description: 'Which Product 1 capability users actually request (CAS X-Ray vs ITR Pack vs SWP Dossier vs Fee-Only RIA).',
-        canvas_id: 'demandCapabilityChart'
-    } %}
-
-    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-card p-6 flex flex-col justify-between">
-        <div>
-            <h3 class="text-lg font-extrabold text-slate-900 tracking-tight">Recent Anonymized Demand Notes</h3>
-            <p class="text-slate-500 text-xs mt-1 mb-4">PII-scrubbed user requests from the Pro-Dossier preview modal.</p>
-            {% if demandRecentNotes is not empty %}
-                <ul class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
-                    {% for note in demandRecentNotes %}
-                        <li class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <span class="font-bold text-emerald-800 uppercase">{{ note.capability_key|replace({'_': ' '}) }}</span>
-                                <span class="text-slate-500 font-mono">{{ note.corpus_bucket }} • {{ note.created_at }}</span>
-                            </div>
-                            <p class="text-slate-800 leading-relaxed">{{ note.feedback_note }}</p>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% else %}
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-500">
-                    No anonymized capability notes recorded yet in this period.
-                </div>
-            {% endif %}
-        </div>
-    </div>
 </div>
 {% endblock %}
 

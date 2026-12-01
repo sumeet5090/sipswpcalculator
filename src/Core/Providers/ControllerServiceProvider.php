@@ -8,7 +8,6 @@ use Controllers\DownloadCsvAction;
 use Controllers\ErrorController;
 use Controllers\GeneratePdfAction;
 use Controllers\ListResourcesAction;
-use Controllers\LogDemandSignalApiAction;
 use Controllers\LogInsightApiAction;
 use Controllers\ProcessAdminLoginAction;
 use Controllers\ProcessAdminLogoutAction;
@@ -28,7 +27,6 @@ use Controllers\ShowResourcePostAction;
 use Controllers\SitemapController;
 use Core\AdminAuthService;
 use Core\AdminDashboardPresenter;
-use Core\AnonymizedDemandLogger;
 use Core\AnonymizedInsightLogger;
 use Core\BlogRepository;
 use Core\Container;
@@ -145,12 +143,6 @@ class ControllerServiceProvider implements ServiceProviderInterface
         $container->singleton(LogInsightApiAction::class, function (Container $c) {
             return new LogInsightApiAction(
                 $c->get(AnonymizedInsightLogger::class)
-            );
-        });
-
-        $container->singleton(LogDemandSignalApiAction::class, function (Container $c) {
-            return new LogDemandSignalApiAction(
-                $c->get(AnonymizedDemandLogger::class)
             );
         });
 

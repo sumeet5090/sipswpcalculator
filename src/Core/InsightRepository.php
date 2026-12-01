@@ -92,11 +92,10 @@ class InsightRepository
         $volume = $this->getVolumeSeries($unit, $cteStart, $interval);
         $distributions = $this->getDistributionMetrics($whereClause, $params, $scalars);
         $engagement = $this->getEngagementMetrics($whereClause, $params, $scalars);
-        $demand = $this->getDemandMetrics($whereClause, $params);
 
         return array_merge($overview, [
             'dailyVolume' => $volume,
-        ], $distributions, $engagement, $demand);
+        ], $distributions, $engagement);
     }
 
     /**
@@ -423,94 +422,6 @@ class InsightRepository
             'avgScrollDepth' => $avgScrollDepth,
             'avgDwellTime' => $avgDwellTime,
         ];
-    }
-
-    /**
-     * Aggregate Pro-Dossier & CAS X-Ray demand validation metrics.
-     *
-     * @param array<int|string, mixed> $params
-     * @return array<string, mixed>
-     */
-    private function getDemandMetrics(string $whereClause, array $params): array
-    {
-        $empty = [
-            'demandModalOpens' => 0,
-            'demandVotesTotal' => 0,
-            'demandSharesTotal' => 0,
-            'demandFeedbackCount' => 0,
-            'demandShareRate' => 0.0,
-            'demandCapabilityDist' => [],
-            'demandShareChannelDist' => [],
-            'demandRecentNotes' => [],
-        ];
-
-        if (!$this->tableExists('demand_signals')) {
-            return $empty;
-        }
-
-        $scalarStmt = $this->pdo->prepare("
-            SELECT
-                COALESCE(SUM(CASE WHEN event_type = 'modal_opened' THEN 1 ELSE 0 END), 0) AS opens,
-                COALESCE(SUM(CASE WHEN event_type = 'capability_vote' THEN 1 ELSE 0 END), 0) AS votes,
-                COALESCE(SUM(CASE WHEN event_type = 'share_clicked' THEN 1 ELSE 0 END), 0) AS shares,
-                COALESCE(SUM(CASE WHEN feedback_note IS NOT NULL AND feedback_note != '' THEN 1 ELSE 0 END), 0) AS notes
-            FROM demand_signals
-            {$whereClause}
-        ");
-        $scalarStmt->execute($params);
-        $scalars = $scalarStmt->fetch(PDO::FETCH_ASSOC);
-        $opens = is_array($scalars) ? (int) ($scalars['opens'] ?? 0) : 0;
-        $votes = is_array($scalars) ? (int) ($scalars['votes'] ?? 0) : 0;
-        $shares = is_array($scalars) ? (int) ($scalars['shares'] ?? 0) : 0;
-        $notes = is_array($scalars) ? (int) ($scalars['notes'] ?? 0) : 0;
-
-        $capStmt = $this->pdo->prepare("
-            SELECT capability_key, COUNT(*) AS cnt
-            FROM demand_signals
-            {$whereClause} AND event_type = 'capability_vote' AND capability_key != 'none'
-            GROUP BY capability_key
-            ORDER BY cnt DESC
-        ");
-        $capStmt->execute($params);
-        $capDist = $capStmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $shareStmt = $this->pdo->prepare("
-            SELECT share_channel, COUNT(*) AS cnt
-            FROM demand_signals
-            {$whereClause} AND event_type = 'share_clicked' AND share_channel != 'none'
-            GROUP BY share_channel
-            ORDER BY cnt DESC
-        ");
-        $shareStmt->execute($params);
-        $shareDist = $shareStmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $notesStmt = $this->pdo->prepare("
-            SELECT capability_key, corpus_bucket, feedback_note, created_at
-            FROM demand_signals
-            {$whereClause} AND feedback_note IS NOT NULL AND feedback_note != ''
-            ORDER BY id DESC
-            LIMIT 10
-        ");
-        $notesStmt->execute($params);
-        $recentNotes = $notesStmt->fetchAll(PDO::FETCH_ASSOC);
-
-        return [
-            'demandModalOpens' => $opens,
-            'demandVotesTotal' => $votes,
-            'demandSharesTotal' => $shares,
-            'demandFeedbackCount' => $notes,
-            'demandShareRate' => $opens > 0 ? round(($shares / $opens) * 100, 1) : 0.0,
-            'demandCapabilityDist' => $capDist,
-            'demandShareChannelDist' => $shareDist,
-            'demandRecentNotes' => $recentNotes,
-        ];
-    }
-
-    private function tableExists(string $tableName): bool
-    {
-        $stmt = $this->pdo->prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = :name LIMIT 1");
-        $stmt->execute([':name' => $tableName]);
-        return $stmt->fetchColumn() !== false;
     }
 
     /**

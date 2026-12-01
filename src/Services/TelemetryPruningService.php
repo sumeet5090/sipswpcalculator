@@ -34,13 +34,6 @@ class TelemetryPruningService implements TelemetryPruningServiceInterface
             $stmt->execute([':retention' => "-{$this->retentionDays} days"]);
             $deleted += $stmt->rowCount();
 
-            $checkStmt = $this->pdo->query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'demand_signals' LIMIT 1");
-            if ($checkStmt !== false && $checkStmt->fetchColumn() !== false) {
-                $demandStmt = $this->pdo->prepare("DELETE FROM demand_signals WHERE created_at < datetime('now', :retention)");
-                $demandStmt->execute([':retention' => "-{$this->retentionDays} days"]);
-                $deleted += $demandStmt->rowCount();
-            }
-
             return $deleted;
         } catch (\Throwable $e) {
             error_log("TelemetryPruningService Error: " . $e->getMessage());

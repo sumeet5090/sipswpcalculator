@@ -7,7 +7,6 @@ namespace Tests\Unit;
 use Controllers\DownloadCsvAction;
 use Controllers\ErrorController;
 use Controllers\GeneratePdfAction;
-use Controllers\LogDemandSignalApiAction;
 use Controllers\LogInsightApiAction;
 use Controllers\RenderGuideAction;
 use Controllers\RenderHomeAction;
@@ -16,7 +15,6 @@ use Controllers\SitemapController;
 use Core\ActionDispatcher;
 use Core\AdminAuthService;
 use Core\AdminDashboardPresenter;
-use Core\AnonymizedDemandLogger;
 use Core\AnonymizedInsightLogger;
 use Core\App;
 use Core\BlogRepository;
@@ -93,7 +91,6 @@ class ServiceProviderTest extends TestCase
         $this->assertInstanceOf(BlogRepository::class, $this->container->get(BlogRepository::class));
         $this->assertInstanceOf(InsightRepository::class, $this->container->get(InsightRepository::class));
         $this->assertInstanceOf(AnonymizedInsightLogger::class, $this->container->get(AnonymizedInsightLogger::class));
-        $this->assertInstanceOf(AnonymizedDemandLogger::class, $this->container->get(AnonymizedDemandLogger::class));
         $this->assertInstanceOf(\Services\TelemetryPruningServiceInterface::class, $this->container->get(\Services\TelemetryPruningServiceInterface::class));
         $this->assertInstanceOf(SchemaFactory::class, $this->container->get(SchemaFactory::class));
     }
@@ -124,7 +121,6 @@ class ServiceProviderTest extends TestCase
         $this->assertInstanceOf(FileUploadService::class, $this->container->get(FileUploadService::class));
         $this->assertInstanceOf(ShowAdminDashboardAction::class, $this->container->get(ShowAdminDashboardAction::class));
         $this->assertInstanceOf(LogInsightApiAction::class, $this->container->get(LogInsightApiAction::class));
-        $this->assertInstanceOf(LogDemandSignalApiAction::class, $this->container->get(LogDemandSignalApiAction::class));
         $this->assertInstanceOf(RenderHomeAction::class, $this->container->get(RenderHomeAction::class));
         $this->assertInstanceOf(DownloadCsvAction::class, $this->container->get(DownloadCsvAction::class));
         $this->assertInstanceOf(GeneratePdfAction::class, $this->container->get(GeneratePdfAction::class));

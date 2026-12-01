@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Core\Providers;
 
-use Core\AnonymizedDemandLogger;
 use Core\AnonymizedInsightLogger;
 use Core\BlogRepository;
 use Core\Container;
@@ -80,13 +79,6 @@ class RepositoryServiceProvider implements ServiceProviderInterface
 
         $container->singleton(AnonymizedInsightLogger::class, function (Container $c) {
             return new AnonymizedInsightLogger(
-                $c->get(PDO::class),
-                $c->get(TelemetryPruningService::class)
-            );
-        });
-
-        $container->singleton(AnonymizedDemandLogger::class, function (Container $c) {
-            return new AnonymizedDemandLogger(
                 $c->get(PDO::class),
                 $c->get(TelemetryPruningService::class)
             );

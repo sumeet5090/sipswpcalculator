@@ -35,6 +35,9 @@ jobs:
       - name: Typecheck & Build Frontend Assets
         run: npm run build
 
+      - name: Run Checkup Studio TypeScript Tests
+        run: npm test
+
       - name: Run PHP/TypeScript Math Parity Suite
         run: php tests/parity_check.php
 
