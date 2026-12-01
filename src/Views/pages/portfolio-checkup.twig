@@ -12,14 +12,53 @@
 {% include 'components/theme-glow-blobs.twig' %}
 
 {% set hero = {
-    'badge': '100% Free • Private Browser Engine',
-    'title_prefix': 'Portfolio & ',
-    'title_highlight': 'Fee Checkup',
-    'description': 'Read CAMS or KFintech statements privately on your device, spot extra Regular fund charges, build an Oldest-Shares-First tax Excel pack, and plan a 3-year cash cushion for market downturns.'
+    'badge': '100% Free • Works With Wi-Fi Off',
+    'title_prefix': 'Client & Personal ',
+    'title_highlight': 'Checkup Studio',
+    'description': 'Read CAMS or KFintech statements privately on your device, spot extra Regular fund charges, export a Tax-Free Profit Excel pack, and generate branded client PDFs or calculator embeds.'
 } %}
 {% include 'components/page-hero.twig' %}
 
 <div id="portfolio-checkup-app" class="max-w-7xl mx-auto px-4 pb-16 space-y-5 relative">
+
+    <!-- Print-Only Practice Letterhead (Shown only when saving Checkup Brief PDF via Browser Print) -->
+    <div id="studio-print-letterhead" class="studio-print-only p-4 border-b-2 border-slate-300 mb-4">
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <div id="print-proposal-title" class="text-heading-sm font-black text-slate-900">Portfolio, Tax &amp; Retirement Checkup Brief</div>
+                <div class="text-caption text-slate-600 mt-0.5">Prepared for: <strong id="print-client-name" class="text-slate-900">Valued Investor</strong> &bull; <span id="print-report-date">--</span></div>
+            </div>
+            <div class="text-right">
+                <img id="print-logo-img" src="" alt="Practice Logo" class="hidden max-h-10 max-w-[140px] ml-auto mb-1 object-contain">
+                <div id="print-advisor-name" class="text-ui-xs font-extrabold text-emerald-800">Independent Portfolio Checkup</div>
+                <div id="print-advisor-firm" class="text-caption text-slate-700 font-semibold"></div>
+                <div id="print-advisor-reg" class="text-micro text-slate-600 font-financial-mono"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spotlight Privacy Bar: Works With Wi-Fi Off -->
+    <div id="checkup-offline-bar" class="studio-no-print p-3 sm:px-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/90 shadow-flat flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span id="checkup-offline-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-emerald-900 border border-emerald-300 text-micro font-extrabold shadow-flat">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Works With Wi-Fi Off (100% Browser Privacy)</span>
+            </span>
+            <span class="text-caption font-semibold text-emerald-950">
+                Try disconnecting Wi-Fi after loading — CAS PDF parsing, tax sheets &amp; Excel exports stay 100% on your device.
+            </span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="checkup-preload-offline-btn"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-900 border border-emerald-300 text-caption font-extrabold shadow-flat cursor-pointer transition-all">
+                Preload Offline Engine
+            </button>
+            <a href="/swp-calculator"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-caption font-bold shadow-flat">
+                ← Back to Calculators
+            </a>
+        </div>
+    </div>
 
     <!-- Top Live KPI Strip -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -54,7 +93,7 @@
     </div>
 
     <!-- 4-Tool Workspace Tab Bar -->
-    <nav class="flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white/95 border border-slate-200/90 shadow-flat" role="tablist" aria-label="Portfolio Checkup Tools">
+    <nav class="studio-no-print flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white/95 border border-slate-200/90 shadow-flat" role="tablist" aria-label="Portfolio Checkup Tools">
         <button type="button" id="checkup-tab-cas" role="tab" aria-selected="true" data-checkup-tab="cas"
             class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
             1. Fund Fee &amp; Growth Checkup
@@ -69,7 +108,7 @@
         </button>
         <button type="button" id="checkup-tab-advisor" role="tab" aria-selected="false" data-checkup-tab="advisor"
             class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
-            4. SEBI Fee-Only Advisor Check
+            4. Branded Client PDF &amp; Embed
         </button>
     </nav>
 
@@ -423,14 +462,154 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TOOL 4: VETTED SEBI FEE-ONLY ADVISOR READINESS & SCORECARD            -->
+    <!-- TOOL 4: BRANDED CLIENT PDF, SCENARIO LINK & EMBED STUDIO              -->
     <!-- ===================================================================== -->
     <section id="checkup-panel-advisor" class="hidden space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div class="lg:col-span-6 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3">
-                <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Do You Even Need an Advisor?</h2>
-                <p class="text-caption text-slate-600">Tick what applies to you to see whether our free DIY tools are enough or if a one-time flat-fee advisor makes sense.</p>
+            <!-- Left: Practice Branding Profile (Synced via localStorage['advisor_profile_v1']) -->
+            <div class="lg:col-span-6 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Your Practice Branding (Saved in Browser)</h2>
+                        <p class="text-caption text-slate-600 mt-0.5">Synced automatically with calculator PDFs — stamps your SEBI INA / ARN &amp; logo.</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-micro font-extrabold">White-Label Free</span>
+                </div>
 
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <label class="block space-y-1">
+                        <span class="text-caption font-bold text-slate-700">Client / Investor Name</span>
+                        <input id="studio-client-name" type="text" placeholder="e.g., Rajesh Kumar"
+                            class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                    </label>
+                    <label class="block space-y-1">
+                        <span class="text-caption font-bold text-slate-700">Report Title</span>
+                        <input id="studio-proposal-title" type="text" placeholder="Portfolio, Tax & Retirement Brief"
+                            class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                    </label>
+                    <label class="block space-y-1">
+                        <span class="text-caption font-bold text-slate-700">Advisor / CA Name</span>
+                        <input id="studio-advisor-name" type="text" placeholder="e.g., Ananya Mehta"
+                            class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                    </label>
+                    <label class="block space-y-1">
+                        <span class="text-caption font-bold text-slate-700">Practice / Firm Name</span>
+                        <input id="studio-advisor-firm" type="text" placeholder="e.g., Horizon Fee-Only Planners"
+                            class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                    </label>
+                    <label class="block space-y-1">
+                        <span class="text-caption font-bold text-slate-700">SEBI RIA / AMFI ARN No.</span>
+                        <input id="studio-advisor-reg" type="text" placeholder="e.g., SEBI INA000012345 / ARN-189234"
+                            class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-financial-mono">
+                    </label>
+                    <label class="block space-y-1">
+                        <span class="text-caption font-bold text-slate-700">Phone / Email</span>
+                        <input id="studio-advisor-contact" type="text" placeholder="e.g., +91 98200 12345 | hello@firm.in"
+                            class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
+                    </label>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="studio-advisor-logo" class="block text-caption font-bold text-slate-700">Practice Logo (PNG / JPEG / WebP • Max 1 MB)</label>
+                    <input id="studio-advisor-logo" type="file" accept="image/png, image/jpeg, image/webp"
+                        class="w-full text-caption text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-caption file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 cursor-pointer">
+                </div>
+
+                <!-- Live Studio Header Preview -->
+                <div id="studio-preview-box" class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200 flex items-start justify-between gap-3">
+                    <div>
+                        <div id="studio-preview-title" class="text-ui-xs font-extrabold text-slate-900">Portfolio, Tax &amp; Retirement Brief</div>
+                        <div class="text-caption text-slate-500">Prepared for: <strong id="studio-preview-client" class="text-slate-800">Valued Investor</strong></div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <img id="studio-preview-logo" src="" alt="Practice Logo" class="hidden max-h-8 max-w-[100px] ml-auto mb-1 object-contain">
+                        <div id="studio-preview-advisor" class="text-ui-xs font-extrabold text-emerald-800">Financial Advisor</div>
+                        <div id="studio-preview-firm" class="text-micro text-slate-600 font-semibold"></div>
+                        <div id="studio-preview-reg" class="text-micro text-emerald-700 font-financial-mono font-bold"></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button type="button" id="studio-save-profile-btn"
+                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer transition-all">
+                        Save Practice Branding
+                    </button>
+                    <button type="button" id="studio-clear-profile-btn"
+                        class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 text-caption font-bold cursor-pointer">
+                        Clear Saved Branding
+                    </button>
+                </div>
+                <div id="studio-profile-status" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-caption font-bold text-emerald-900" role="status"></div>
+            </div>
+
+            <!-- Right: Client Outputs & Website Calculator Embed Builder -->
+            <div class="lg:col-span-6 space-y-4">
+                <div class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3">
+                    <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Client Meeting Deliverables</h3>
+                    <p class="text-caption text-slate-600">Export private client briefs offline (Wi-Fi off) or download a server-rendered SWP cashflow proposal.</p>
+
+                    <div class="space-y-2.5">
+                        <button type="button" id="studio-print-pdf-btn"
+                            class="w-full p-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer flex items-center justify-between transition-all">
+                            <span>Print / Save Private Checkup Brief PDF (Works With Wi-Fi Off)</span>
+                            <span>→</span>
+                        </button>
+
+                        <button type="button" id="studio-dompdf-btn"
+                            class="w-full p-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer flex items-center justify-between transition-all">
+                            <span>Download Branded SWP Cashflow Proposal PDF (Online)</span>
+                            <span>↓</span>
+                        </button>
+
+                        <button type="button" id="studio-copy-link-btn"
+                            class="w-full p-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/90 font-extrabold text-ui-xs shadow-flat cursor-pointer flex items-center justify-between transition-all">
+                            <span>Copy Pre-Filled SWP Calculator Link for Client WhatsApp</span>
+                            <span>📋</span>
+                        </button>
+                    </div>
+                    <div id="studio-output-feedback" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-caption font-bold text-emerald-900" role="status"></div>
+                </div>
+
+                <!-- Website Embed Snippet Builder -->
+                <div class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Embed Calculator on Your Website</h3>
+                        <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 text-micro font-extrabold">WordPress / Webflow</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="studio-embed-select" class="text-caption font-bold text-slate-700">Choose Widget:</label>
+                        <select id="studio-embed-select"
+                            class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-semibold">
+                            <option value="swp-calculator">SWP Retirement Withdrawal Calculator</option>
+                            <option value="sip-calculator">SIP Step-Up Wealth Calculator</option>
+                            <option value="retirement-calculator">Combined SIP + SWP Retirement Planner</option>
+                            <option value="ltcg-tax-calculator">LTCG Tax-Free Harvesting Calculator</option>
+                        </select>
+                    </div>
+                    <textarea id="studio-embed-code" rows="3" readonly
+                        class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 font-financial-mono text-caption select-all"></textarea>
+                    <button type="button" id="studio-copy-embed-btn"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer transition-all">
+                        Copy Embed Iframe Code
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compact Expandable SEBI Fee-Only Verification & Registry Reference -->
+    <details class="studio-no-print p-4 rounded-2xl bg-white/95 border border-slate-200/90 shadow-flat group">
+        <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 text-micro font-extrabold">SEBI Verification</span>
+                <span class="text-ui-xs sm:text-ui-sm font-extrabold text-slate-900">Official SEBI RIA Registry, Readiness Check &amp; 7-Point Fee-Only Scorecard</span>
+            </div>
+            <span class="text-caption font-bold text-indigo-800">Expand Guide ▾</span>
+        </summary>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-6 space-y-3">
+                <h3 class="text-ui-xs font-extrabold text-slate-900">Do You Even Need an Advisor?</h3>
                 <div class="space-y-2">
                     <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
                         <input type="checkbox" data-advisor-signal="corpus_50l" class="mt-0.5 rounded border-slate-300 text-indigo-600">
@@ -449,18 +628,14 @@
                         <span class="text-ui-xs font-semibold text-slate-800">I need coordinated family income, health insurance, &amp; retirement goals</span>
                     </label>
                 </div>
-
                 <div id="advisor-readiness-verdict" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-ui-xs font-bold text-emerald-900">
                     --
                 </div>
             </div>
 
-            <div class="lg:col-span-6 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">7-Point Fee-Only Vetting Scorecard</h3>
-                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 text-micro font-extrabold">Zero Commission Standard</span>
-                </div>
-                <ol class="space-y-2 text-caption text-slate-700 list-decimal pl-4">
+            <div class="lg:col-span-6 space-y-3">
+                <h3 class="text-ui-xs font-extrabold text-slate-900">7-Point Fee-Only Vetting Scorecard</h3>
+                <ol class="space-y-1.5 text-caption text-slate-700 list-decimal pl-4">
                     <li><strong class="text-slate-900">SEBI RIA License:</strong> Ask for their active <code class="font-financial-mono">INA000...</code> number (not just an AMFI ARN distributor code).</li>
                     <li><strong class="text-slate-900">Direct Mutual Funds Only:</strong> A true fee-only adviser must invest exclusively in Direct plans so they earn ₹0 hidden trail commission.</li>
                     <li><strong class="text-slate-900">Clear Flat Fee:</strong> Prefer a written fixed annual fee (typically ₹15,000–₹35,000) rather than percentage-of-assets AUM fees.</li>
@@ -469,7 +644,6 @@
                     <li><strong class="text-slate-900">Written Fiduciary Scope:</strong> Get deliverables (cashflow plan, insurance audit, tax switch calendar) documented before paying.</li>
                     <li><strong class="text-slate-900">Verify Independently:</strong> Cross-check credentials directly on official public registries below.</li>
                 </ol>
-
                 <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
                     <a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&amp;intmId=13" target="_blank" rel="noopener noreferrer"
                         class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-ui-xs shadow-flat transition-all">
@@ -482,7 +656,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </details>
 
     <!-- Indicative Disclaimer Banner -->
     <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/85 text-caption text-slate-600 leading-relaxed">

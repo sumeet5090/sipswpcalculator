@@ -5,6 +5,7 @@ import { TaxHarvestLotEngine, type TaxHarvestPlanResult } from '../engines/TaxHa
 import { ThreeBucketEngine, type CrashScenario, type ThreeBucketPlanResult } from '../engines/ThreeBucketEngine.ts';
 import { XirrEngine } from '../engines/XirrEngine.ts';
 import { CheckupExcelExporter } from './CheckupExcelExporter.ts';
+import { StudioClientOutputController } from './StudioClientOutputController.ts';
 
 type CheckupTab = 'cas' | 'tax' | 'buckets' | 'advisor';
 
@@ -39,6 +40,11 @@ export class PortfolioCheckupController {
 
     private lastPdfBuffer: ArrayBuffer | null = null;
     private advisorCheckedSignals: Set<string> = new Set();
+    private studioOutputController: StudioClientOutputController;
+
+    constructor() {
+        this.studioOutputController = new StudioClientOutputController(() => this.threeBucket);
+    }
 
     init(): void {
         const root = document.getElementById('portfolio-checkup-app');
@@ -50,7 +56,9 @@ export class PortfolioCheckupController {
         this.bindTaxControls();
         this.bindThreeBucketControls();
         this.bindAdvisorChecklist();
+        this.bindOfflineReadiness();
         this.recomputeAllAndRender();
+        this.studioOutputController.init();
 
         const hash = window.location.hash.replace('#', '');
         const queryTab = new URLSearchParams(window.location.search).get('tab');
@@ -441,6 +449,51 @@ export class PortfolioCheckupController {
         });
 
         this.renderAdvisorVerdict();
+    }
+
+    private bindOfflineReadiness(): void {
+        const pill = document.getElementById('checkup-offline-pill');
+        const preloadBtn = document.getElementById('checkup-preload-offline-btn') as HTMLButtonElement | null;
+        let enginesWarmed = false;
+
+        const refreshOnlinePill = () => {
+            if (!pill) return;
+            const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+            const dotClass = online ? 'bg-emerald-500' : 'bg-amber-500';
+            const label = !online
+                ? 'Wi-Fi Off Active — Running 100% Locally'
+                : (enginesWarmed
+                    ? 'Offline Ready ✓ (Try Turning Wi-Fi Off)'
+                    : 'Works With Wi-Fi Off (100% Browser Privacy)');
+            pill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${label}</span>`;
+        };
+
+        window.addEventListener('online', refreshOnlinePill);
+        window.addEventListener('offline', refreshOnlinePill);
+
+        const runWarmup = async () => {
+            if (preloadBtn) {
+                preloadBtn.disabled = true;
+                preloadBtn.textContent = 'Caching PDF + Excel Engine...';
+            }
+            const ok = await CasParserEngine.warmOfflineEngines();
+            enginesWarmed = ok;
+            refreshOnlinePill();
+            if (preloadBtn) {
+                preloadBtn.disabled = false;
+                preloadBtn.textContent = ok ? 'Offline Engine Ready ✓' : 'Retry Offline Preload';
+            }
+        };
+
+        preloadBtn?.addEventListener('click', () => {
+            void runWarmup();
+        });
+
+        refreshOnlinePill();
+        // Warm offline PDF/XLSX bundles quietly after initial paint
+        setTimeout(() => {
+            void runWarmup();
+        }, 1200);
     }
 
     private renderAdvisorVerdict(): void {

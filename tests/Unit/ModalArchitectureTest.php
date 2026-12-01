@@ -30,7 +30,6 @@ final class ModalArchitectureTest extends TestCase
             'goal-commitment-modal.twig' => 'goal-commitment-modal',
             'sebibenchmark-modal.twig' => 'sebiBenchmarkModal',
             'command-palette.twig' => 'command-palette-modal',
-            'pro-dossier-preview-modal.twig' => 'pro-dossier-preview-modal',
         ];
 
         foreach ($modalFiles as $filename => $expectedId) {
@@ -57,7 +56,6 @@ final class ModalArchitectureTest extends TestCase
             'goal-commitment-modal.twig',
             'sebibenchmark-modal.twig',
             'command-palette.twig',
-            'pro-dossier-preview-modal.twig',
         ];
 
         foreach ($modalFiles as $filename) {
@@ -107,7 +105,6 @@ final class ModalArchitectureTest extends TestCase
             'goal-commitment-modal.twig' => 'pledge-modal-title',
             'sebibenchmark-modal.twig' => 'sebi-modal-title',
             'command-palette.twig' => 'command-palette-title',
-            'pro-dossier-preview-modal.twig' => 'pro-dossier-modal-title',
         ];
 
         foreach ($modalFiles as $filename => $expectedTitleId) {

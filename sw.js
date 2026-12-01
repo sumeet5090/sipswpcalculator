@@ -6,7 +6,7 @@
  * enabling offline calculations for mobile and desktop users.
  */
 
-const CACHE_NAME = 'sipswp-cache-v2';
+const CACHE_NAME = 'sipswp-cache-v3';
 const PRECACHE_ASSETS = [
     '/',
     '/manifest.json',
@@ -15,7 +15,8 @@ const PRECACHE_ASSETS = [
     '/assets/logo.svg',
     '/offline.html',
     '/sip-calculator',
-    '/swp-calculator'
+    '/swp-calculator',
+    '/portfolio-checkup'
 ];
 
 // Install: precache critical assets

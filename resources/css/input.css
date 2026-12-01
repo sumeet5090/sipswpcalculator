@@ -896,3 +896,40 @@
     transform: rotate(180deg);
   }
 }
+
+.studio-print-only {
+  display: none;
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  details,
+  .studio-no-print,
+  #mobile-sticky-mini-hud,
+  #floating-discovery-hud,
+  #mobile-scroll-top-fab {
+    display: none !important;
+  }
+
+  .studio-print-only {
+    display: block !important;
+  }
+
+  body,
+  #portfolio-checkup-app {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #checkup-panel-cas,
+  #checkup-panel-tax,
+  #checkup-panel-buckets {
+    display: block !important;
+    page-break-inside: avoid;
+  }
+}

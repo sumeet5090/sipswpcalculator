@@ -40,15 +40,24 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('id="cas-pdf-file-input"', $html);
         $this->assertStringContainsString('id="download-tax-excel-btn"', $html);
         $this->assertStringContainsString('id="bucket1-amount"', $html);
+        $this->assertStringContainsString('id="checkup-offline-bar"', $html);
+        $this->assertStringContainsString('Works With Wi-Fi Off', $html);
+        $this->assertStringContainsString('id="studio-print-pdf-btn"', $html);
+        $this->assertStringContainsString('id="studio-dompdf-btn"', $html);
+        $this->assertStringContainsString('id="studio-embed-code"', $html);
         $this->assertStringContainsString('Official SEBI RIA Registry', $html);
         $this->assertStringContainsString('BreadcrumbList', $html);
         $this->assertStringContainsString('FAQPage', $html);
     }
 
-    public function testPortfolioCheckupTemplateAndModalFollowLightModeAndLinkAllFourTools(): void
+    public function testStudioDirectHandoffOfflineSupportAndLightModeCompliance(): void
     {
         $pageTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pages/portfolio-checkup.twig');
-        $modalTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/pro-dossier-preview-modal.twig');
+        $baseTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/layouts/base.twig');
+        $chartTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/chart-visualization.twig');
+        $pdfModalTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/pdf-modal.twig');
+        $embedModalTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/embed-modal.twig');
+        $swJs = (string) file_get_contents(__DIR__ . '/../../sw.js');
         $htaccess = (string) file_get_contents(__DIR__ . '/../../.htaccess');
 
         // Pure Light Mode & semantic design checks
@@ -56,16 +65,16 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-blue-\d+/', $pageTwig);
         $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-gray-\d+/', $pageTwig);
 
-        // Quick modal links cleanly into all 4 free tools without blurred teaser/vote poll bloat
-        $this->assertStringContainsString('/portfolio-checkup#cas', $modalTwig);
-        $this->assertStringContainsString('/portfolio-checkup#tax', $modalTwig);
-        $this->assertStringContainsString('/portfolio-checkup#buckets', $modalTwig);
-        $this->assertStringContainsString('/portfolio-checkup#advisor', $modalTwig);
-        $this->assertStringContainsString('data-checkup-seed-link', $modalTwig);
-        $this->assertStringNotContainsString('blur-[', $modalTwig);
-        $this->assertStringNotContainsString('dossier-vote-btn', $modalTwig);
+        // Middleman modal removed; direct Checkup Studio handoff + bridges present
+        $this->assertFileDoesNotExist(__DIR__ . '/../../src/Views/components/pro-dossier-preview-modal.twig');
+        $this->assertStringNotContainsString('pro-dossier-preview-modal.twig', $baseTwig);
+        $this->assertStringContainsString('Checkup Studio', $chartTwig);
+        $this->assertStringContainsString('Checkup Studio', $baseTwig);
+        $this->assertStringContainsString('/portfolio-checkup#advisor', $pdfModalTwig);
+        $this->assertStringContainsString('/portfolio-checkup#advisor', $embedModalTwig);
 
-        // CSP allows self/blob Web Worker for local PDF.js parsing
+        // Service worker precaches /portfolio-checkup and CSP allows self/blob worker
+        $this->assertStringContainsString("'/portfolio-checkup'", $swJs);
         $this->assertStringContainsString("worker-src 'self' blob:", $htaccess);
     }
 }

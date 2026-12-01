@@ -355,6 +355,23 @@ export class CasParserEngine {
         return Math.max(0, Math.round(fvDirect - fvRegular));
     }
 
+    public static async warmOfflineEngines(): Promise<boolean> {
+        try {
+            const [, workerModule] = await Promise.all([
+                import('pdfjs-dist'),
+                import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+                import('xlsx'),
+            ]);
+            const workerUrl = normalizeWorkerUrl(workerModule.default);
+            if (typeof fetch === 'function') {
+                await fetch(workerUrl, { cache: 'force-cache' }).catch(() => null);
+            }
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
     public static async parseCasPdfBuffer(
         buffer: ArrayBuffer,
         password?: string,

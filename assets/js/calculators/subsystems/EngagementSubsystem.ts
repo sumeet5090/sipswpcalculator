@@ -9,7 +9,7 @@ import { CityBenchmarkController } from '../controllers/CityBenchmarkController.
 import { DailyAccrualController } from '../controllers/DailyAccrualController.ts';
 import { SmartNudgeController } from '../controllers/SmartNudgeController.ts';
 import { GoalCommitmentController } from '../controllers/GoalCommitmentController.ts';
-import { ProDossierPreviewController } from '../controllers/ProDossierPreviewController.ts';
+import { CheckupStudioHandoffController } from '../controllers/CheckupStudioHandoffController.ts';
 import { InvestmentInputs, YearResult } from '../../types';
 
 export interface EngagementSubsystemConfig {
@@ -39,7 +39,7 @@ export class EngagementSubsystem {
     private dailyAccrualController: DailyAccrualController;
     private smartNudgeController: SmartNudgeController;
     private goalCommitmentController: GoalCommitmentController;
-    private proDossierPreviewController: ProDossierPreviewController;
+    private checkupStudioHandoffController: CheckupStudioHandoffController;
 
     constructor(config: EngagementSubsystemConfig) {
         this.dom = config.dom;
@@ -91,9 +91,8 @@ export class EngagementSubsystem {
             () => this.analytics.setGuidedWizardCompleted()
         );
 
-        this.proDossierPreviewController = new ProDossierPreviewController(
+        this.checkupStudioHandoffController = new CheckupStudioHandoffController(
             this.dom,
-            this.formatter,
             this.getInputs,
             this.getLatestResults
         );
@@ -107,7 +106,7 @@ export class EngagementSubsystem {
         this.goalCommitmentController.init();
         this.quizController.init();
         this.celebrationController.init();
-        this.proDossierPreviewController.init();
+        this.checkupStudioHandoffController.init();
     }
 
     public updateResults(combined: YearResult[], inputs: InvestmentInputs): void {
