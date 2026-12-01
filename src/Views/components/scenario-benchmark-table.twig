@@ -8,27 +8,29 @@
 {% set benchmark_tpl = benchmark_template|default('components/benchmarks/sip-swp-dual.twig') %}
 {% set heading_title = benchmark_title|default('SIP & SWP Growth Benchmark Reference Table') %}
 
-<section id="scenario-benchmarks" class="max-w-5xl mx-auto" aria-labelledby="benchmark-tables-heading" itemscope itemtype="https://schema.org/Table">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-micro font-bold uppercase tracking-wider mb-2">
-                <span>📊</span>
+<section id="scenario-benchmarks" class="max-w-5xl mx-auto space-y-5" aria-labelledby="benchmark-tables-heading" itemscope itemtype="https://schema.org/Table">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-micro font-extrabold uppercase tracking-wider">
+                <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
                 <span>Pre-Calculated Scenario Benchmarks</span>
             </div>
-            <h2 id="benchmark-tables-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            <h2 id="benchmark-tables-heading" class="text-heading-sm sm:text-heading-md font-black text-slate-900 tracking-tight">
                 {{ heading_title }}
             </h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            <p class="text-caption sm:text-ui-xs text-slate-600 max-w-2xl">
                 Definitive numerical projections calculated using AMFI-compliant compounding formulas and Indian financial standards.
             </p>
         </div>
         <div class="shrink-0 flex items-center gap-2">
-            <span class="text-micro font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
-                100% Client Math Verified
+            <span class="inline-flex items-center gap-1.5 text-micro font-bold text-slate-700 bg-white px-3 py-1 rounded-full border border-slate-200/90 shadow-flat whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>100% Client Math Verified</span>
             </span>
         </div>
     </div>
 
     {% include [benchmark_tpl, 'components/benchmarks/sip-swp-dual.twig'] %}
 </section>
-

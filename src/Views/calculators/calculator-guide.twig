@@ -139,7 +139,9 @@
 {% include 'components/studio-tools-strip.twig' %}
 
 <!-- Pre-Calculated Scenario & Benchmark Tables for Search & AI Extractability -->
-{% include 'components/scenario-benchmark-table.twig' %}
+<div class="my-8 sm:my-10 rounded-3xl bg-slate-50/75 border border-slate-200/80 p-4 sm:p-7 shadow-flat">
+    {% include 'components/scenario-benchmark-table.twig' %}
+</div>
 
 <!-- Markdown Educational Guide with Progressive Disclosure on Mobile -->
 <section id="guide-section" class="mt-8 sm:mt-12 max-w-4xl mx-auto border-t border-slate-200 pt-8" aria-labelledby="guide-heading">
