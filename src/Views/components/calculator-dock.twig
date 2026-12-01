@@ -91,72 +91,85 @@
 
 {% set is_secondary_active = secondary_dock_items[current_slug] is defined %}
 
-<nav aria-label="Financial Calculators Quick Switcher" class="relative mb-2.5 sm:mb-3 not-prose border-b border-slate-200/85">
+<nav aria-label="Financial Calculators Quick Switcher" class="relative mb-3 sm:mb-4 not-prose rounded-2xl bg-white/95 border border-slate-200/85 shadow-flat px-2 sm:px-2.5 flex items-center justify-between gap-2">
     <!-- Horizontal Scrollable Underline Tab Track (Tier-1 Core Anchors) -->
-    <div id="calculator-dock-track" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar scroll-smooth -mb-px">
-        {% for item in core_dock_calculators %}
-            {% set is_active = (current_slug == item.slug) %}
-            <a href="{{ item.href }}"
-               id="dock-pill-{{ item.slug }}"
-               class="shrink-0 flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 text-ui-xs transition-all duration-150 whitespace-nowrap {{ is_active ? 'border-b-2 border-emerald-600 text-slate-900 font-extrabold' : 'border-b-2 border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 font-semibold' }}"
-               {% if is_active %}aria-current="page"{% endif %}
-               title="{{ item.short_title }} — Indian Financial Calculator">
-                <span class="inline-flex items-center shrink-0 {{ is_active ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600' }}" aria-hidden="true">
-                    {% if item.icon_type == 'dual' %}
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-                    {% elseif item.icon_type == 'sip' or item.icon_type == 'stepup' or item.icon_type == 'cagr' %}
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-                    {% elseif item.icon_type == 'swp' %}
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    {% elseif item.icon_type == 'target' %}
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
-                    {% elseif item.icon_type == 'lumpsum' %}
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    {% else %}
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    {% endif %}
-                </span>
-                <span>{{ item.short_title }}</span>
-                {% if item.badge %}
-                    <span class="text-micro font-extrabold uppercase px-1.5 py-0.2 rounded-full tracking-wider leading-none {{ is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600' }}">
-                        {{ item.badge }}
+    <div class="relative flex-1 min-w-0">
+        <div id="calculator-dock-track" class="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth py-1.5 pr-4">
+            {% for item in core_dock_calculators %}
+                {% set is_active = (current_slug == item.slug) %}
+                {% set is_amber_theme = item.icon_type in ['swp', 'fire'] %}
+                {% set is_indigo_theme = item.icon_type == 'target' %}
+                {% set active_pill_cls = is_amber_theme
+                    ? 'bg-amber-50/90 text-amber-950 border-amber-200/90 shadow-flat font-extrabold'
+                    : (is_indigo_theme ? 'bg-indigo-50/90 text-indigo-950 border-indigo-200/90 shadow-flat font-extrabold' : 'bg-emerald-50/90 text-emerald-950 border-emerald-200/90 shadow-flat font-extrabold') %}
+                {% set active_icon_cls = is_amber_theme
+                    ? 'text-amber-700'
+                    : (is_indigo_theme ? 'text-indigo-700' : 'text-emerald-700') %}
+                <a href="{{ item.href }}"
+                   id="dock-pill-{{ item.slug }}"
+                   class="group relative shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-ui-xs transition-all duration-150 whitespace-nowrap {{ is_active ? active_pill_cls : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-semibold' }}"
+                   {% if is_active %}aria-current="page"{% endif %}
+                   title="{{ item.short_title }} — Indian Financial Calculator">
+                    <span class="inline-flex items-center shrink-0 transition-colors {{ is_active ? active_icon_cls : 'text-slate-400 group-hover:text-slate-700' }}" aria-hidden="true">
+                        {% if item.icon_type == 'dual' %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                        {% elseif item.icon_type == 'sip' or item.icon_type == 'stepup' or item.icon_type == 'cagr' %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        {% elseif item.icon_type == 'swp' %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        {% elseif item.icon_type == 'target' %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2.1"/><circle cx="12" cy="12" r="5" stroke-width="2.1"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+                        {% elseif item.icon_type == 'lumpsum' %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        {% else %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        {% endif %}
                     </span>
-                {% endif %}
-            </a>
-        {% endfor %}
-
-        {# Contextual Active Tab for Milestone Hubs #}
-        {% if is_secondary_active %}
-            {% set active_meta = secondary_dock_items[current_slug] %}
-            <a href="/{{ current_slug }}"
-               id="dock-pill-{{ current_slug }}"
-               class="shrink-0 flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 text-ui-xs transition-all duration-150 whitespace-nowrap border-b-2 border-emerald-600 text-slate-900 font-extrabold"
-               aria-current="page"
-               title="{{ active_meta.title }} — Active Milestone Blueprint">
-                <span class="inline-flex items-center shrink-0 text-emerald-700" aria-hidden="true">
-                    {% if active_meta.icon == 'swp' %}
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    {% elseif active_meta.icon == 'target' %}
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
-                    {% else %}
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    <span>{{ item.short_title }}</span>
+                    {% if is_active %}
+                        <span class="w-1.5 h-1.5 rounded-full {{ is_amber_theme ? 'bg-amber-600' : (is_indigo_theme ? 'bg-indigo-600' : 'bg-emerald-600') }} shrink-0" aria-hidden="true"></span>
                     {% endif %}
-                </span>
-                <span>{{ active_meta.title }}</span>
-                <span class="text-micro font-extrabold uppercase px-1.5 py-0.2 rounded-full tracking-wider leading-none bg-emerald-100 text-emerald-800">
-                    {{ active_meta.badge }}
-                </span>
-            </a>
-        {% endif %}
+                </a>
+            {% endfor %}
 
-        {# Quick Access to All Blueprints via Command Palette #}
+            {# Contextual Active Tab for Milestone & Specialized Hubs #}
+            {% if is_secondary_active %}
+                {% set active_meta = secondary_dock_items[current_slug] %}
+                <a href="/{{ current_slug }}"
+                   id="dock-pill-{{ current_slug }}"
+                   class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-200/90 bg-emerald-50/90 text-emerald-950 font-extrabold text-ui-xs shadow-flat transition-all duration-150 whitespace-nowrap"
+                   aria-current="page"
+                   title="{{ active_meta.title }} — Active Milestone Blueprint">
+                    <span class="inline-flex items-center shrink-0 text-emerald-700" aria-hidden="true">
+                        {% if active_meta.icon == 'swp' %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        {% elseif active_meta.icon == 'target' %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2.1"/><circle cx="12" cy="12" r="5" stroke-width="2.1"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+                        {% else %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        {% endif %}
+                    </span>
+                    <span>{{ active_meta.title }}</span>
+                    <span class="text-micro font-extrabold uppercase px-1.5 py-0.2 rounded-full tracking-wider leading-none bg-white text-emerald-800 border border-emerald-200/80">
+                        {{ active_meta.badge }}
+                    </span>
+                </a>
+            {% endif %}
+        </div>
+        <!-- Soft Edge Fade Cue -->
+        <div class="pointer-events-none absolute right-0 inset-y-1 w-6 bg-gradient-to-l from-white/95 to-transparent" aria-hidden="true"></div>
+    </div>
+
+    {# Pinned Right Quick Access to All Blueprints via Command Palette #}
+    <div class="shrink-0 pl-2 border-l border-slate-200/80 py-1">
         <button type="button"
             onclick="document.getElementById('open-command-palette-btn')?.click() || document.querySelector('.open-command-palette-btn')?.click()"
-            class="shrink-0 flex items-center gap-1.5 px-3 py-2 text-ui-xs text-slate-500 hover:text-emerald-700 hover:bg-emerald-50/70 rounded-xl font-bold transition-all ml-auto cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200/85 hover:border-emerald-200 text-caption font-bold shadow-flat transition-all cursor-pointer whitespace-nowrap"
             title="Search all {{ calculator_route_count() }} blueprints (Cmd + K)">
-            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <span>All {{ calculator_route_count() }} Blueprints</span>
-            <kbd class="hidden md:inline-block text-micro font-bold px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500">⌘K</kbd>
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <span class="hidden sm:inline">All {{ calculator_route_count() }} Tools</span>
+            <span class="sm:hidden">{{ calculator_route_count() }} Tools</span>
+            <kbd class="hidden md:inline-block text-micro font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500">⌘K</kbd>
         </button>
     </div>
 </nav>
