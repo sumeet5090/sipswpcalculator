@@ -142,5 +142,10 @@ final class CalculatorFormTest extends TestCase
         $this->assertStringContainsString('class="preset-chip', $this->macroContent);
         $this->assertStringContainsString('data-preset-for=', $this->macroContent);
         $this->assertStringContainsString('data-preset-val=', $this->macroContent);
+
+        // Ensure SliderUiHelper strips SSR inactive background/border classes when activating chips
+        $sliderUiHelper = (string) file_get_contents(__DIR__ . '/../../assets/js/calculators/helpers/SliderUiHelper.ts');
+        $this->assertStringContainsString("'bg-white'", $sliderUiHelper);
+        $this->assertStringContainsString("'border-slate-200/85'", $sliderUiHelper);
     }
 }
