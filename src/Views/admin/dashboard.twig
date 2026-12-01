@@ -1,49 +1,57 @@
 {% extends 'admin/layouts/admin.twig' %}
 
 {% block content %}
-<div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
     <div>
-        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Dashboard Overview</h1>
-        <p class="text-slate-500 text-sm mt-1">Real-time usage statistics and telemetry metrics (Asia/Kolkata IST)</p>
-    </div>
-    
-    <div class="flex flex-wrap items-center gap-3">
-        <!-- Range Filters -->
-        <div class="flex gap-2">
-            {% for key, range in time_ranges %}
-                <a href="?range={{ key }}" 
-                   class="px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-300 border 
-                   {% if current_range_key == key %}
-                       bg-emerald-600 text-white border-emerald-600 shadow-card shadow-emerald-600/15
-                   {% else %}
-                       bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-950
-                   {% endif %}">
-                    {{ range.label }}
-                </a>
-            {% endfor %}
+        <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Dashboard Overview</h1>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 shadow-flat">
+                All-Time: {{ totalAllTime }}
+            </span>
         </div>
+        <p class="text-slate-500 text-sm mt-1">Real-time usage statistics, funnels, financial averages &amp; Core Web Vitals (Asia/Kolkata IST)</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 bg-slate-100/90 border border-slate-200/80 p-1 rounded-2xl">
+        {% for key, range in time_ranges %}
+            <a href="?range={{ key }}"
+               class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-200
+               {% if current_range_key == key %}
+                   bg-emerald-600 text-white shadow-flat
+               {% else %}
+                   text-slate-600 hover:text-slate-950 hover:bg-white/80
+               {% endif %}">
+                {{ range.label }}
+            </a>
+        {% endfor %}
     </div>
 </div>
 
-<!-- KPI Stats Row 1 -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+<!-- Section 1: Overview & Conversion KPIs -->
+<div class="mb-3 flex items-center justify-between">
+    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">1. Overview &amp; Conversion</h2>
+    <span class="text-xs font-medium text-slate-400">Window: {{ current_range.label }}</span>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
     {% include 'admin/components/stat_card.twig' with {
         title: 'Total Calculations',
-        value: totalCalculations
+        value: totalCalculations,
+        subtitle: 'Completed in ' ~ current_range.label
     } %}
-    
+
     {% include 'admin/components/stat_card.twig' with {
         title: 'Avg Step-Up',
         value: avgStepUpPct ~ '%',
         subtitle: stepUpRatioText
     } %}
-    
+
     {% include 'admin/components/stat_card.twig' with {
         title: 'Table View Depth',
         value: tableViewEngagement ~ '%',
         subtitle: tableViewRatioText
     } %}
-    
+
     {% include 'admin/components/stat_card.twig' with {
         title: 'Avg Return Multiplier',
         value: avgWealthMultiplier ~ 'x',
@@ -51,20 +59,19 @@
     } %}
 </div>
 
-<!-- KPI Stats Row 2 (Advanced Privacy, SEO & Intent Signals) -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-10">
     {% include 'admin/components/stat_card.twig' with {
         title: 'B2B Advisor Rate',
         value: b2bAdvisorRate ~ '%',
         subtitle: b2bRatioText
     } %}
-    
+
     {% include 'admin/components/stat_card.twig' with {
         title: 'Inflation Adjusted',
         value: inflationRate ~ '%',
         subtitle: inflationRatioText
     } %}
-    
+
     {% include 'admin/components/stat_card.twig' with {
         title: 'Avg Scenario Iterations',
         value: avgIterations,
@@ -84,14 +91,18 @@
     } %}
 </div>
 
-<!-- Charts Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Section 2: Growth, Traffic & Export Funnels -->
+<div class="mb-3 flex items-center justify-between">
+    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">2. Growth, Attribution &amp; Product Funnels</h2>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
     {% include 'admin/components/chart_card.twig' with {
         title: 'Daily Volume (' ~ current_range.label ~ ')',
         description: 'Calculations run over time. Helps monitor overall site engagement.',
         canvas_id: 'volumeChart'
     } %}
-    
+
     {% include 'admin/components/chart_card.twig' with {
         title: 'Search & Traffic Attribution',
         description: 'Organic search engines, AI search, social, and direct referral distribution.',
@@ -109,13 +120,53 @@
         description: 'Deliverable conversions across PDF proposals, Branded B2B PDFs, Excel (.xlsx), CSV, and embed copies.',
         canvas_id: 'exportFunnelChart'
     } %}
+</div>
 
+<!-- Section 3: Investor Financial Profile -->
+<div class="mb-3 flex items-center justify-between">
+    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">3. Investor Financial &amp; Tool Profile</h2>
+</div>
+
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-flat">
+        <div class="text-caption font-bold uppercase tracking-wider text-slate-400">Avg Monthly SIP</div>
+        <div class="text-xl font-extrabold text-emerald-700 mt-1">{{ avgSipFormatted }}</div>
+        <div class="text-caption text-slate-500 mt-0.5">Across SIP inputs</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-flat">
+        <div class="text-caption font-bold uppercase tracking-wider text-slate-400">Avg Monthly SWP</div>
+        <div class="text-xl font-extrabold text-amber-700 mt-1">{{ avgSwpFormatted }}</div>
+        <div class="text-caption text-slate-500 mt-0.5">Across SWP payouts</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-flat">
+        <div class="text-caption font-bold uppercase tracking-wider text-slate-400">Avg Return</div>
+        <div class="text-xl font-extrabold text-slate-900 mt-1">{{ avgInterestRate }}%</div>
+        <div class="text-caption text-slate-500 mt-0.5">Expected p.a. rate</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-flat">
+        <div class="text-caption font-bold uppercase tracking-wider text-slate-400">Avg Horizon</div>
+        <div class="text-xl font-extrabold text-slate-900 mt-1">{{ avgDurationSIP }}y / {{ avgDurationSWP }}y</div>
+        <div class="text-caption text-slate-500 mt-0.5">SIP yrs / SWP yrs</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-flat">
+        <div class="text-caption font-bold uppercase tracking-wider text-slate-400">Avg End Corpus</div>
+        <div class="text-xl font-extrabold text-slate-900 mt-1">{{ avgCorpusFormatted }}</div>
+        <div class="text-caption text-slate-500 mt-0.5">Projected wealth</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-flat">
+        <div class="text-caption font-bold uppercase tracking-wider text-slate-400">SWP Adoption</div>
+        <div class="text-xl font-extrabold text-slate-900 mt-1">{{ swpAdoptionRate }}%</div>
+        <div class="text-caption text-slate-500 mt-0.5">{{ swpRatioText }}</div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
     {% include 'admin/components/chart_card.twig' with {
         title: 'Device Form Factor',
         description: 'Mobile vs Desktop usage split. Guides UX optimization priorities.',
         canvas_id: 'deviceChart'
     } %}
-    
+
     {% include 'admin/components/chart_card.twig' with {
         title: 'Goal Mode Distribution',
         description: 'Wealth Creation (Grow) vs Target Corpus back-calculation mode.',
@@ -133,18 +184,255 @@
         description: 'Step-Up vs Flat SIP ratio. Shows user preference for active vs flat growth planning.',
         canvas_id: 'stepUpChart'
     } %}
-    
+
     {% include 'admin/components/chart_card.twig' with {
         title: 'Duration Distribution',
         description: 'Compounding span. Higher projection years suggest users with long-term goals.',
         canvas_id: 'durationChart'
     } %}
-    
+
     {% include 'admin/components/chart_card.twig' with {
         title: 'Wealth Goals (Ambition)',
         description: 'Calculated target sizes. Gauges user financial ambition categories.',
         canvas_id: 'ambitionChart'
     } %}
+</div>
+
+<!-- Section 4: Routes, Referrers, Speed & Live Activity -->
+<div class="mb-3 flex items-center justify-between">
+    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">4. Pages, Referrers, Core Web Vitals &amp; Recent Activity</h2>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <!-- Top Calculator Routes -->
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat">
+        <div class="mb-4">
+            <h3 class="text-base font-bold text-slate-900">Top Calculator Pages</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Entry routes ranked by calculation volume &amp; deliverable export rate</p>
+        </div>
+        {% if topLandingPaths is not empty %}
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead>
+                        <tr class="border-b border-slate-100 text-caption font-bold uppercase tracking-wider text-slate-400">
+                            <th class="py-2 pr-3">Route</th>
+                            <th class="py-2 px-2 text-right">Calcs</th>
+                            <th class="py-2 px-2 text-right">Share</th>
+                            <th class="py-2 pl-2 text-right">Exports</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for row in topLandingPaths %}
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-2.5 pr-3 font-mono font-semibold text-slate-800">{{ row.path }}</td>
+                                <td class="py-2.5 px-2 text-right font-bold text-slate-900">{{ row.cnt }}</td>
+                                <td class="py-2.5 px-2 text-right text-slate-500">{{ row.sharePct }}%</td>
+                                <td class="py-2.5 pl-2 text-right">
+                                    <span class="font-semibold text-emerald-700">{{ row.exports }}</span>
+                                    <span class="text-slate-400">({{ row.exportPct }}%)</span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-xs text-slate-400 py-6 text-center">No route activity recorded in this window.</p>
+        {% endif %}
+    </div>
+
+    <!-- Top Referrer Sources -->
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat">
+        <div class="mb-4">
+            <h3 class="text-base font-bold text-slate-900">Top Referrer Sources</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Direct HTTP referrers driving calculation sessions</p>
+        </div>
+        {% if topReferrers is not empty %}
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead>
+                        <tr class="border-b border-slate-100 text-caption font-bold uppercase tracking-wider text-slate-400">
+                            <th class="py-2 pr-3">Referrer</th>
+                            <th class="py-2 px-2 text-right">Calcs</th>
+                            <th class="py-2 pl-2 text-right">Share</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for row in topReferrers %}
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-2.5 pr-3 text-slate-700 font-medium break-all">{{ row.source }}</td>
+                                <td class="py-2.5 px-2 text-right font-bold text-slate-900">{{ row.cnt }}</td>
+                                <td class="py-2.5 pl-2 text-right text-slate-500">{{ row.sharePct }}%</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-xs text-slate-400 py-6 text-center">No referrer activity recorded in this window.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Core Web Vitals, Currency Split & Feature Adoption -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+    <!-- Core Web Vitals -->
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h3 class="text-base font-bold text-slate-900">Core Web Vitals</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Real-user field telemetry ({{ cwvSamples }} samples)</p>
+            </div>
+        </div>
+        <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+                <div>
+                    <div class="text-xs font-bold text-slate-700">LCP (Largest Contentful Paint)</div>
+                    <div class="text-caption text-slate-400">Target &le; 2500ms</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm font-extrabold text-slate-900">{{ cwvLcpMs }} ms</div>
+                    <span class="text-micro font-bold px-2 py-0.5 rounded-full {{ cwvLcpGood ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800' }}">
+                        {{ cwvLcpGood ? 'Good' : 'Needs Work' }}
+                    </span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+                <div>
+                    <div class="text-xs font-bold text-slate-700">CLS (Layout Shift)</div>
+                    <div class="text-caption text-slate-400">Target &le; 0.100</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm font-extrabold text-slate-900">{{ cwvCls }}</div>
+                    <span class="text-micro font-bold px-2 py-0.5 rounded-full {{ cwvClsGood ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800' }}">
+                        {{ cwvClsGood ? 'Good' : 'Needs Work' }}
+                    </span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+                <div>
+                    <div class="text-xs font-bold text-slate-700">INP (Interaction Latency)</div>
+                    <div class="text-caption text-slate-400">Target &le; 200ms</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm font-extrabold text-slate-900">{{ cwvInpMs }} ms</div>
+                    <span class="text-micro font-bold px-2 py-0.5 rounded-full {{ cwvInpGood ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800' }}">
+                        {{ cwvInpGood ? 'Good' : 'Needs Work' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Currency Split -->
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat">
+        <div class="mb-4">
+            <h3 class="text-base font-bold text-slate-900">Currency Distribution</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Active currency modes across user calculations</p>
+        </div>
+        {% if currencySummary is not empty %}
+            <div class="space-y-3">
+                {% for row in currencySummary %}
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-800">{{ row.currency }}</span>
+                            <span class="text-slate-600">{{ row.cnt }} <span class="text-slate-400">({{ row.sharePct }}%)</span></span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                            <div class="h-full rounded-full bg-emerald-600" style="width: {{ row.sharePct }}%;"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-xs text-slate-400 py-8 text-center">No currency distribution recorded yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Feature Adoption Micro-Signals -->
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat">
+        <div class="mb-4">
+            <h3 class="text-base font-bold text-slate-900">Feature Adoption</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Interactive tools triggered inside calculator sessions</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+                <div class="text-caption font-semibold text-slate-500">Tax Breakdown</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">{{ featureAdoption.taxWaterfall }}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+                <div class="text-caption font-semibold text-slate-500">QR Share Modal</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">{{ featureAdoption.qrModal }}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+                <div class="text-caption font-semibold text-slate-500">Guided Wizard</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">{{ featureAdoption.wizard }}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+                <div class="text-caption font-semibold text-slate-500">Snapshot Compare</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">{{ featureAdoption.scenarioDiff }}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+                <div class="text-caption font-semibold text-slate-500">City Benchmark</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">{{ featureAdoption.cityBenchmark }}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+                <div class="text-caption font-semibold text-slate-500">Quick Answer</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">{{ featureAdoption.quickAnswer }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Anonymized Activity Stream -->
+<div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat mb-4">
+    <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+            <h3 class="text-base font-bold text-slate-900">Recent Anonymized Activity</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Latest 15 calculation &amp; Checkup Studio funnel events (IST · zero PII)</p>
+        </div>
+    </div>
+    {% if recentActivity is not empty %}
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead>
+                    <tr class="border-b border-slate-100 text-caption font-bold uppercase tracking-wider text-slate-400">
+                        <th class="py-2 pr-3">Time (IST)</th>
+                        <th class="py-2 px-3">Tool / Funnel Event</th>
+                        <th class="py-2 px-3">Page</th>
+                        <th class="py-2 px-3">Device</th>
+                        <th class="py-2 px-3">Source</th>
+                        <th class="py-2 pl-3 text-right">Outcome</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for item in recentActivity %}
+                        <tr class="hover:bg-slate-50/80">
+                            <td class="py-2.5 pr-3 text-slate-500 whitespace-nowrap">{{ item.timeIst }}</td>
+                            <td class="py-2.5 px-3 font-bold text-slate-900">{{ item.eventLabel }}</td>
+                            <td class="py-2.5 px-3 font-mono text-slate-600">{{ item.landingPath }}</td>
+                            <td class="py-2.5 px-3 text-slate-600">{{ item.deviceType }}</td>
+                            <td class="py-2.5 px-3 text-slate-600">{{ item.referrerCategory }}</td>
+                            <td class="py-2.5 pl-3 text-right">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-caption font-semibold
+                                    {% if item.outcome == 'B2B PDF' or item.outcome == 'Funnel Step' %}
+                                        bg-amber-50 text-amber-800 border border-amber-200/80
+                                    {% elseif item.outcome == 'PDF' or item.outcome == 'Excel' or item.outcome == 'CSV' %}
+                                        bg-emerald-50 text-emerald-700 border border-emerald-200/80
+                                    {% else %}
+                                        bg-slate-100 text-slate-600
+                                    {% endif %}">
+                                    {{ item.outcome }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-xs text-slate-400 py-8 text-center">No recent events recorded in this time window.</p>
+    {% endif %}
 </div>
 {% endblock %}
 
@@ -152,4 +440,3 @@
 <script type="application/json" id="admin-dashboard-data">{{ chartPayload|json_island }}</script>
 {{ vite_js('assets/js/admin/AdminDashboardApp.ts') }}
 {% endblock %}
-

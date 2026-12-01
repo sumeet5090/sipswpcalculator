@@ -173,6 +173,59 @@ class AdminDashboardPresenterTest extends TestCase
         $this->assertSame('26.7', $viewData['exportConversionRate']);
         $this->assertSame('[22,18,9,6,3,5,6,7]', $viewData['studioFunnelData']);
         $this->assertSame('[25,3,10,5,7]', $viewData['exportFunnelData']);
+        $this->assertSame('₹3.50 Cr', $viewData['avgCorpusFormatted']);
+    }
+
+    public function testDetailedOperationalFormatting(): void
+    {
+        $stats = [
+            'totalCalculations' => 10,
+            'totalAllTime' => 1250,
+            'avgSipAmount' => 15000,
+            'avgSwpWithdrawal' => 125000,
+            'avgFinalCorpus' => 25000000,
+            'avgInterestRate' => 12.0,
+            'avgDurationSIP' => 15.0,
+            'avgDurationSWP' => 20.0,
+            'swpAdoptionRate' => 40.0,
+            'totalSWPEnabled' => 4,
+            'cwvSamples' => 8,
+            'cwvLcpMs' => 1850,
+            'cwvCls' => 0.045,
+            'cwvInpMs' => 75,
+            'topLandingPaths' => [
+                ['path' => '/swp-calculator', 'cnt' => 6, 'exports' => 3],
+            ],
+            'topReferrers' => [
+                ['source' => 'https://google.com/', 'cnt' => 7],
+            ],
+            'currencyDist' => [
+                ['currency' => 'INR', 'cnt' => 9],
+            ],
+            'recentActivity' => [
+                [
+                    'time_ist' => '02 Dec, 00:40',
+                    'event_label' => 'checkup_cas_parse',
+                    'landing_path' => '/portfolio-checkup',
+                    'device_type' => 'desktop',
+                    'referrer_category' => 'google_organic',
+                    'outcome' => 'Funnel Step',
+                    'kind' => 'funnel',
+                ],
+            ],
+        ];
+
+        $viewData = $this->presenter->formatForView($stats);
+
+        $this->assertSame('1,250', $viewData['totalAllTime']);
+        $this->assertSame('₹15,000', $viewData['avgSipFormatted']);
+        $this->assertSame('₹1.25 L', $viewData['avgSwpFormatted']);
+        $this->assertSame('₹2.50 Cr', $viewData['avgCorpusFormatted']);
+        $this->assertSame('4 / 10 enabled SWP', $viewData['swpRatioText']);
+        $this->assertTrue($viewData['cwvLcpGood']);
+        $this->assertSame('60.0', $viewData['topLandingPaths'][0]['sharePct']);
+        $this->assertSame('50.0', $viewData['topLandingPaths'][0]['exportPct']);
+        $this->assertSame('Checkup Cas Parse', $viewData['recentActivity'][0]['eventLabel']);
     }
 
     public function testJsonEncodingEscapesScriptBreakouts(): void

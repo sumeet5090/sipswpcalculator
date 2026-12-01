@@ -110,6 +110,75 @@ class AdminDashboardPresenter
             return ucwords(str_replace(['_', '-'], ' ', $val));
         };
 
+        $totalAllTime = (int) ($stats['totalAllTime'] ?? 0);
+        $totalSWPEnabled = (int) ($stats['totalSWPEnabled'] ?? 0);
+
+        $topLandingPaths = is_array($stats['topLandingPaths'] ?? null) ? $stats['topLandingPaths'] : [];
+        $topLandingPathsFormatted = [];
+        foreach ($topLandingPaths as $row) {
+            $cnt = (int) ($row['cnt'] ?? 0);
+            $exports = (int) ($row['exports'] ?? 0);
+            $topLandingPathsFormatted[] = [
+                'path' => (string) ($row['path'] ?? '/'),
+                'cnt' => $cnt,
+                'sharePct' => $totalCalculations > 0 ? number_format(($cnt / $totalCalculations) * 100, 1) : '0.0',
+                'exports' => $exports,
+                'exportPct' => $cnt > 0 ? number_format(($exports / $cnt) * 100, 1) : '0.0',
+            ];
+        }
+
+        $topReferrers = is_array($stats['topReferrers'] ?? null) ? $stats['topReferrers'] : [];
+        $topReferrersFormatted = [];
+        foreach ($topReferrers as $row) {
+            $cnt = (int) ($row['cnt'] ?? 0);
+            $topReferrersFormatted[] = [
+                'source' => (string) ($row['source'] ?? '(direct / unknown)'),
+                'cnt' => $cnt,
+                'sharePct' => $totalCalculations > 0 ? number_format(($cnt / $totalCalculations) * 100, 1) : '0.0',
+            ];
+        }
+
+        $currencySummary = [];
+        foreach ($currencyDist as $row) {
+            $cnt = (int) ($row['cnt'] ?? 0);
+            $currencySummary[] = [
+                'currency' => (string) ($row['currency'] ?? 'UNKNOWN'),
+                'cnt' => $cnt,
+                'sharePct' => $totalCalculations > 0 ? number_format(($cnt / $totalCalculations) * 100, 1) : '0.0',
+            ];
+        }
+
+        $rawFeatures = is_array($stats['featureAdoption'] ?? null) ? $stats['featureAdoption'] : [];
+        $featureAdoption = [
+            'taxWaterfall' => (int) ($rawFeatures['taxWaterfall'] ?? 0),
+            'qrModal' => (int) ($rawFeatures['qrModal'] ?? 0),
+            'wizard' => (int) ($rawFeatures['wizard'] ?? 0),
+            'scenarioDiff' => (int) ($rawFeatures['scenarioDiff'] ?? 0),
+            'cityBenchmark' => (int) ($rawFeatures['cityBenchmark'] ?? 0),
+            'quickAnswer' => (int) ($rawFeatures['quickAnswer'] ?? 0),
+        ];
+
+        $rawRecent = is_array($stats['recentActivity'] ?? null) ? $stats['recentActivity'] : [];
+        $recentActivity = [];
+        foreach ($rawRecent as $row) {
+            $rawEvent = (string) ($row['event_label'] ?? '');
+            $kind = (string) ($row['kind'] ?? 'calc');
+            $recentActivity[] = [
+                'timeIst' => (string) ($row['time_ist'] ?? ''),
+                'eventLabel' => $kind === 'funnel' ? $formatLabel($rawEvent) : $rawEvent,
+                'landingPath' => (string) ($row['landing_path'] ?? '/'),
+                'deviceType' => ucfirst((string) ($row['device_type'] ?? 'desktop')),
+                'referrerCategory' => $formatLabel((string) ($row['referrer_category'] ?? 'direct')),
+                'outcome' => (string) ($row['outcome'] ?? 'Calculated'),
+                'kind' => $kind,
+            ];
+        }
+
+        $cwvLcpMs = (int) ($stats['cwvLcpMs'] ?? 0);
+        $cwvCls = (float) ($stats['cwvCls'] ?? 0.0);
+        $cwvInpMs = (int) ($stats['cwvInpMs'] ?? 0);
+        $cwvSamples = (int) ($stats['cwvSamples'] ?? 0);
+
         return [
             // KPI Scalars
             'totalCalculations'   => $totalCalculations,
@@ -133,6 +202,32 @@ class AdminDashboardPresenter
             'avgIterations'       => number_format((float) ($stats['avgIterations'] ?? 1.0), 1),
             'avgScrollDepth'      => number_format((float) ($stats['avgScrollDepth'] ?? 0), 1),
             'avgDwellTime'        => (int) round((float) ($stats['avgDwellTime'] ?? 0)),
+
+            // Financial & Investor Profile Metrics
+            'totalAllTime'        => number_format($totalAllTime),
+            'avgSipFormatted'     => $this->formatInrCompact((float) ($stats['avgSipAmount'] ?? 0)),
+            'avgSwpFormatted'     => $this->formatInrCompact((float) ($stats['avgSwpWithdrawal'] ?? 0)),
+            'avgCorpusFormatted'  => $this->formatInrCompact((float) ($stats['avgFinalCorpus'] ?? 0)),
+            'avgInterestRate'     => number_format((float) ($stats['avgInterestRate'] ?? 0), 1),
+            'avgDurationSIP'      => number_format((float) ($stats['avgDurationSIP'] ?? 0), 1),
+            'avgDurationSWP'      => number_format((float) ($stats['avgDurationSWP'] ?? 0), 1),
+            'swpAdoptionRate'     => number_format((float) ($stats['swpAdoptionRate'] ?? 0), 1),
+            'totalSWPEnabled'     => $totalSWPEnabled,
+            'swpRatioText'        => "{$totalSWPEnabled} / {$totalCalculations} enabled SWP",
+
+            // Operational Tables, CWV & Micro-Signals
+            'topLandingPaths'     => $topLandingPathsFormatted,
+            'topReferrers'        => $topReferrersFormatted,
+            'currencySummary'     => $currencySummary,
+            'featureAdoption'     => $featureAdoption,
+            'recentActivity'      => $recentActivity,
+            'cwvSamples'          => $cwvSamples,
+            'cwvLcpMs'            => $cwvLcpMs,
+            'cwvCls'              => number_format($cwvCls, 3),
+            'cwvInpMs'            => $cwvInpMs,
+            'cwvLcpGood'          => $cwvSamples === 0 || $cwvLcpMs <= 2500,
+            'cwvClsGood'          => $cwvSamples === 0 || $cwvCls <= 0.1,
+            'cwvInpGood'          => $cwvSamples === 0 || $cwvInpMs <= 200,
 
             // Raw (n / N) denominator captions
             'stepUpRatioText'     => "{$stepUpSIP} / {$totalSIP} SIPs with step-up > 0",
@@ -210,6 +305,21 @@ class AdminDashboardPresenter
                 'exportFunnelData'      => $exportFunnelData,
             ],
         ];
+    }
+
+    private function formatInrCompact(float $amount): string
+    {
+        if ($amount <= 0) {
+            return '₹0';
+        }
+        if ($amount >= 10000000) {
+            return '₹' . number_format($amount / 10000000, 2) . ' Cr';
+        }
+        if ($amount >= 100000) {
+            return '₹' . number_format($amount / 100000, 2) . ' L';
+        }
+
+        return '₹' . number_format((int) round($amount));
     }
 
     private function encodeJson(mixed $data): string

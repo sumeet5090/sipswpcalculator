@@ -237,5 +237,47 @@ class InsightRepositoryTest extends TestCase
         $this->assertSame(1, $data['studioFunnel']['checkup_cas_parse']);
         $this->assertSame(1, $data['studioFunnel']['checkup_tax_excel']);
         $this->assertSame(0, $data['studioFunnel']['checkup_sample_load']);
+        $this->assertArrayHasKey('topLandingPaths', $data);
+        $this->assertArrayHasKey('recentActivity', $data);
+        $this->assertCount(6, $data['recentActivity']); // 2 calc + 4 funnel
+    }
+
+    public function testDetailedOperationalMetricsAndCwv(): void
+    {
+        $this->pdo->exec("
+            INSERT INTO user_calculations (
+                calc_type, amount, duration, landing_path, pdf_downloaded,
+                cwv_lcp_ms, cwv_cls, cwv_inp_ms, tax_waterfall_opened, qr_modal_opened,
+                guided_wizard_completed, scenario_diff_saved, city_benchmark_city, quick_answer_viewed,
+                created_at
+            ) VALUES
+            ('SWP', 5000000, 20, '/swp-calculator', 1, 1200, 0.02, 40, 1, 1, 1, 0, 'bengaluru', 1, datetime('now', '-1 hour')),
+            ('SIP', 15000, 15, '/sip-calculator', 0, 1800, 0.04, 80, 0, 0, 0, 1, 'none', 0, datetime('now', '-2 hours'))
+        ");
+
+        $range = [
+            'label' => '24 Hours',
+            'interval' => '-1 day',
+            'unit' => 'hour',
+            'cte_start' => '-23 hours',
+        ];
+
+        $data = $this->repository->getDashboardData($range);
+
+        $this->assertSame(1500, $data['cwvLcpMs']);
+        $this->assertSame(0.03, $data['cwvCls']);
+        $this->assertSame(60, $data['cwvInpMs']);
+        $this->assertSame(2, $data['cwvSamples']);
+        $this->assertSame([
+            'taxWaterfall' => 1,
+            'qrModal' => 1,
+            'wizard' => 1,
+            'scenarioDiff' => 1,
+            'cityBenchmark' => 1,
+            'quickAnswer' => 1,
+        ], $data['featureAdoption']);
+        $this->assertCount(2, $data['topLandingPaths']);
+        $this->assertSame('/swp-calculator', $data['topLandingPaths'][0]['path']);
+        $this->assertSame(1, (int) $data['topLandingPaths'][0]['exports']);
     }
 }

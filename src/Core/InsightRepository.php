@@ -93,10 +93,11 @@ class InsightRepository
         $distributions = $this->getDistributionMetrics($whereClause, $params, $scalars);
         $engagement = $this->getEngagementMetrics($whereClause, $params, $scalars);
         $studioFunnel = $this->getStudioFunnelMetrics($whereClause, $params);
+        $detailMetrics = $this->getDetailedOperationalMetrics($whereClause, $params, $scalars);
 
         return array_merge($overview, [
             'dailyVolume' => $volume,
-        ], $distributions, $engagement, $studioFunnel);
+        ], $distributions, $engagement, $studioFunnel, $detailMetrics);
     }
 
     /**
@@ -127,7 +128,17 @@ class InsightRepository
                 COALESCE(AVG(CASE WHEN scroll_depth_pct > 0 THEN scroll_depth_pct END), 0) AS avg_scroll_depth,
                 COALESCE(AVG(CASE WHEN dwell_time_seconds > 0 THEN dwell_time_seconds END), 0) AS avg_dwell_time,
                 COALESCE(SUM(CASE WHEN exit_action = 'excel_download' THEN 1 ELSE 0 END), 0) AS total_excel_downloads,
-                COALESCE(SUM(CASE WHEN csv_exported = 1 OR exit_action = 'csv_download' THEN 1 ELSE 0 END), 0) AS total_csv_downloads
+                COALESCE(SUM(CASE WHEN csv_exported = 1 OR exit_action = 'csv_download' THEN 1 ELSE 0 END), 0) AS total_csv_downloads,
+                COALESCE(AVG(CASE WHEN cwv_lcp_ms > 0 THEN cwv_lcp_ms END), 0) AS avg_lcp_ms,
+                COALESCE(AVG(CASE WHEN cwv_cls IS NOT NULL AND cwv_cls >= 0 THEN cwv_cls END), 0) AS avg_cls,
+                COALESCE(AVG(CASE WHEN cwv_inp_ms > 0 THEN cwv_inp_ms END), 0) AS avg_inp_ms,
+                COALESCE(SUM(CASE WHEN cwv_lcp_ms > 0 THEN 1 ELSE 0 END), 0) AS cwv_samples,
+                COALESCE(SUM(CASE WHEN tax_waterfall_opened = 1 THEN 1 ELSE 0 END), 0) AS tax_waterfall_count,
+                COALESCE(SUM(CASE WHEN qr_modal_opened = 1 THEN 1 ELSE 0 END), 0) AS qr_modal_count,
+                COALESCE(SUM(CASE WHEN guided_wizard_completed = 1 THEN 1 ELSE 0 END), 0) AS wizard_count,
+                COALESCE(SUM(CASE WHEN scenario_diff_saved = 1 THEN 1 ELSE 0 END), 0) AS scenario_diff_count,
+                COALESCE(SUM(CASE WHEN city_benchmark_city IS NOT NULL AND city_benchmark_city != '' AND city_benchmark_city != 'none' THEN 1 ELSE 0 END), 0) AS city_benchmark_count,
+                COALESCE(SUM(CASE WHEN quick_answer_viewed = 1 THEN 1 ELSE 0 END), 0) AS quick_answer_count
             FROM user_calculations {$whereClause}
         ";
         $stmt = $this->pdo->prepare($sql);
@@ -488,6 +499,102 @@ class InsightRepository
         }
 
         return ['studioFunnel' => $counts];
+    }
+
+    /**
+     * Collects top calculator routes, Core Web Vitals averages, feature adoption counts,
+     * and the latest 15 anonymized calculation/funnel events.
+     *
+     * @param array<int|string, mixed> $params
+     * @param array<string, mixed> $scalars
+     * @return array<string, mixed>
+     */
+    private function getDetailedOperationalMetrics(string $whereClause, array $params, array $scalars): array
+    {
+        $stmt = $this->pdo->prepare("
+            SELECT
+                COALESCE(NULLIF(TRIM(landing_path), ''), '/') AS path,
+                COUNT(*) AS cnt,
+                COALESCE(SUM(CASE WHEN pdf_downloaded = 1 OR exit_action = 'excel_download' OR csv_exported = 1 OR exit_action = 'csv_download' THEN 1 ELSE 0 END), 0) AS exports
+            FROM user_calculations
+            {$whereClause}
+            GROUP BY path
+            ORDER BY cnt DESC
+            LIMIT 10
+        ");
+        $stmt->execute($params);
+        $topLandingPaths = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $recentCalcStmt = $this->pdo->prepare("
+            SELECT
+                strftime('%d %b, %H:%M', created_at, '+5 hours', '+30 minutes') AS time_ist,
+                created_at,
+                calc_type AS event_label,
+                COALESCE(NULLIF(TRIM(landing_path), ''), '/') AS landing_path,
+                COALESCE(device_type, 'desktop') AS device_type,
+                COALESCE(referrer_category, 'direct') AS referrer_category,
+                CASE
+                    WHEN pdf_has_custom_name = 1 THEN 'B2B PDF'
+                    WHEN pdf_downloaded = 1 THEN 'PDF'
+                    WHEN exit_action = 'excel_download' THEN 'Excel'
+                    WHEN csv_exported = 1 OR exit_action = 'csv_download' THEN 'CSV'
+                    ELSE 'Calculated'
+                END AS outcome,
+                'calc' AS kind
+            FROM user_calculations
+            {$whereClause}
+            ORDER BY created_at DESC, id DESC
+            LIMIT 15
+        ");
+        $recentCalcStmt->execute($params);
+        $recentEvents = $recentCalcStmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $tableExists = $this->pdo->query(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'studio_funnel_events'"
+        );
+        if ($tableExists !== false && $tableExists->fetchColumn() !== false) {
+            $funnelStmt = $this->pdo->prepare("
+                SELECT
+                    strftime('%d %b, %H:%M', created_at, '+5 hours', '+30 minutes') AS time_ist,
+                    created_at,
+                    event_name AS event_label,
+                    COALESCE(NULLIF(TRIM(landing_path), ''), '/') AS landing_path,
+                    COALESCE(device_type, 'desktop') AS device_type,
+                    COALESCE(referrer_category, 'direct') AS referrer_category,
+                    'Funnel Step' AS outcome,
+                    'funnel' AS kind
+                FROM studio_funnel_events
+                {$whereClause}
+                ORDER BY created_at DESC, id DESC
+                LIMIT 15
+            ");
+            $funnelStmt->execute($params);
+            $funnelEvents = $funnelStmt->fetchAll(PDO::FETCH_ASSOC);
+            if (!empty($funnelEvents)) {
+                $recentEvents = array_merge($recentEvents, $funnelEvents);
+                usort($recentEvents, static function (array $a, array $b): int {
+                    return strcmp((string) ($b['created_at'] ?? ''), (string) ($a['created_at'] ?? ''));
+                });
+                $recentEvents = array_slice($recentEvents, 0, 15);
+            }
+        }
+
+        return [
+            'topLandingPaths' => $topLandingPaths,
+            'recentActivity' => $recentEvents,
+            'cwvLcpMs' => (int) round((float) ($scalars['avg_lcp_ms'] ?? 0)),
+            'cwvCls' => round((float) ($scalars['avg_cls'] ?? 0), 3),
+            'cwvInpMs' => (int) round((float) ($scalars['avg_inp_ms'] ?? 0)),
+            'cwvSamples' => (int) ($scalars['cwv_samples'] ?? 0),
+            'featureAdoption' => [
+                'taxWaterfall' => (int) ($scalars['tax_waterfall_count'] ?? 0),
+                'qrModal' => (int) ($scalars['qr_modal_count'] ?? 0),
+                'wizard' => (int) ($scalars['wizard_count'] ?? 0),
+                'scenarioDiff' => (int) ($scalars['scenario_diff_count'] ?? 0),
+                'cityBenchmark' => (int) ($scalars['city_benchmark_count'] ?? 0),
+                'quickAnswer' => (int) ($scalars['quick_answer_count'] ?? 0),
+            ],
+        ];
     }
 
     /**
