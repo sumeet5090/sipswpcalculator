@@ -64,7 +64,7 @@ sipswpcalculator/
 │   │   │   ├── controllers/  # Single-responsibility UI controllers (Results, SummaryMetrics, ExcelExport, PortfolioCheckup, StudioClientOutput, CheckupStudioHandoff, CheckupExcelExporter)
 │   │   │   ├── drivers/      # 12 Specialized calculator strategy drivers (ISpecializedDriver)
 │   │   │   ├── engines/      # 12 TypeScript specialized engines parity-synced with PHP + 5 browser-local Checkup engines (CasParser, Xirr, TaxHarvestLot, ThreeBucket, FdVsSwp)
-│   │   │   ├── helpers/      # CoreInputReader, CoreFormControlsBinder, SavedPlansStorage, SliderUiHelper, PassiveTelemetryHelper, MathPrecisionHelper
+│   │   │   ├── helpers/      # CoreInputReader, CoreFormControlsBinder, SavedPlansStorage, SliderUiHelper, PassiveTelemetryHelper, MathPrecisionHelper, ExcelWorkbookDesigner, CalculatorExcelBuilder
 │   │   │   ├── strategies/   # Client-side calculator strategies
 │   │   │   ├── subsystems/   # Decomposed subsystems (Export, Engagement, Lifecycle, Ergonomics)
 │   │   │   └── views/        # RollingOdometerView, chart views
@@ -340,7 +340,7 @@ To deploy automatically, you must configure the following **GitHub Secrets**:
 
 The site includes several modern SEO optimizations built into the core services:
 - **Clean Schema Markup (Zero Suppression):** `SoftwareApplication`, `FinancialProduct`, `FAQPage`, `BreadcrumbList`, `WebPage` (home), `Article` (educational blog posts), and `HowTo` generated dynamically across all calculators and guides. Self-served `AggregateRating` schemas are strictly omitted to comply with Google Search Central guidelines and preserve rich snippet eligibility.
-- **Universal Excel (`.xlsx`), CSV & Branded PDF Exports Across All 34 Calculator Routes:** `DownloadCsvAction`, `GeneratePdfAction`, `Services\SpecializedReportBuilder`, `ExcelExportController.ts`, and `ModeTableSchema.ts` deliver mode-accurate multi-column Excel/CSV schedules (UTF-8 BOM + DDE-safe) and Dompdf reports for core modes and all 12 specialized calculators.
+- **Universal Branded Excel (`.xlsx`), CSV & Branded PDF Exports Across All 34 Calculator Routes:** `DownloadCsvAction`, `GeneratePdfAction`, `Services\SpecializedReportBuilder`, `ExcelExportController.ts` + `CalculatorExcelBuilder.ts` + `ExcelWorkbookDesigner.ts` (lazy-loaded `exceljs`), and `ModeTableSchema.ts` deliver styled, branded multi-sheet Excel workbooks (synced with `advisor_profile_v1` logos/credentials when configured), mode-accurate CSV schedules (UTF-8 BOM + DDE-safe), and Dompdf reports for core modes and all 12 specialized calculators.
 - **Deterministic Sitemap & Redirect Consolidation:** `SitemapGenerator` resolves `<lastmod>` from deterministic frontmatter `updated_at` / `date` fields rather than volatile CI `filemtime()`, and `robots.txt` permits legacy URL crawling so `301` redirects in `content/redirects.json` consolidate ranking signals onto canonical routes.
 - **Static Pre-Calculated Scenario & Benchmark Tables (`scenario-benchmark-table.twig`):** Semantic HTML tables embedded on the homepage and across all calculator sub-pages, enabling Google rich answers and AI search engines (Gemini, Copilot, Perplexity) to scrape and quote verified numerical projections without client-side JavaScript execution.
 - **Dedicated OpenGraph Images for Calculator & Preset Routes:** Dedicated `1200×630` branded OpenGraph images (`assets/og/og-{slug}.jpg`, 34 calculator/preset assets) with pure light-mode fintech styling, eliminating generic OG fallbacks and unlocking Google Discover eligibility.

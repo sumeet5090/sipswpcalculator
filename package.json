@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.2.0",
-    "pdfjs-dist": "^6.5.438",
-    "xlsx": "^0.18.5"
+    "exceljs": "^4.4.0",
+    "pdfjs-dist": "^6.5.438"
   }
 }

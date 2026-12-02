@@ -4,6 +4,10 @@ import { CasParserEngine } from '../assets/js/calculators/engines/CasParserEngin
 import { TaxHarvestLotEngine } from '../assets/js/calculators/engines/TaxHarvestLotEngine.ts';
 import { ThreeBucketEngine } from '../assets/js/calculators/engines/ThreeBucketEngine.ts';
 import { FdVsSwpEngine } from '../assets/js/calculators/engines/FdVsSwpEngine.ts';
+import { MathEngine } from '../assets/js/calculators/MathEngine.ts';
+import { buildCalculatorWorkbook } from '../assets/js/calculators/helpers/CalculatorExcelBuilder.ts';
+import { buildCheckupWorkbook } from '../assets/js/calculators/controllers/CheckupExcelExporter.ts';
+import { loadExcelJS } from '../assets/js/calculators/helpers/ExcelWorkbookDesigner.ts';
 
 // 1. XirrEngine Exact Compounding Check (~12.0% annualized over 2 years)
 const xirr = XirrEngine.calculate([
@@ -131,5 +135,89 @@ const aggressiveCrashPlan = ThreeBucketEngine.simulate({
 });
 assert.equal(aggressiveCrashPlan.equitySoldDuringCrashInr, 0, 'Cash cushion still shields Year-1 crash on higher withdrawals');
 assert.ok(aggressiveCrashPlan.survivedYears < 20, 'High 7.2% inflation-adjusted withdrawal after -35% crash accurately flags early depletion');
+
+// 7. Branded & Styled ExcelJS Workbook Verification (Calculator + Checkup Studio)
+const TINY_PNG_DATA_URI =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+
+const comboInputs = {
+    sip: 25000,
+    years: 10,
+    rate: 12,
+    stepup: 10,
+    inflation: 6,
+    lumpsum: 100000,
+    enable_swp: true,
+    swp_withdrawal: 40000,
+    swp_years: 10,
+    swp_rate: 8,
+    swp_stepup: 5,
+    corpus: 0,
+};
+const comboResults = MathEngine.calculate(comboInputs);
+const calcWb = await buildCalculatorWorkbook({
+    calcType: 'combo',
+    inputs: comboInputs,
+    payload: { calculator_type: 'combo', currency_symbol: '₹' },
+    results: comboResults,
+    advisorProfile: {
+        advisorName: 'Rajesh Sharma',
+        advisorFirm: 'Apex Wealth Partners',
+        advisorRegNo: 'INA000012345',
+        advisorContact: 'rajesh@apexwealth.in',
+        logoBase64: TINY_PNG_DATA_URI,
+    },
+});
+assert.equal(calcWb.worksheets.length, 2, 'Calculator Excel workbook must contain 2 sheets');
+const calcSummaryWs = calcWb.getWorksheet('Summary & Inputs');
+const calcScheduleWs = calcWb.getWorksheet('Yearly Cashflow Schedule');
+assert.ok(calcSummaryWs && calcScheduleWs, 'Both calculator worksheets must exist by exact name');
+assert.equal(calcSummaryWs.views[0]?.showGridLines, false, 'Summary sheet must hide raw gridlines for clean card layout');
+assert.equal(calcScheduleWs.views[0]?.state, 'frozen', 'Schedule sheet must freeze header row');
+assert.equal(calcScheduleWs.views[0]?.ySplit, 4, 'Schedule sheet must freeze below Row 4 table header');
+assert.equal(calcWb.media.length, 1, 'Advisor PNG logo must be embedded in Excel workbook media');
+
+const calcBuf = await calcWb.xlsx.writeBuffer();
+const ExcelJSRef = await loadExcelJS();
+const reloadedCalcWb = new ExcelJSRef.Workbook();
+await reloadedCalcWb.xlsx.load(calcBuf);
+const reloadedSchedule = reloadedCalcWb.getWorksheet('Yearly Cashflow Schedule');
+assert.ok(reloadedSchedule, 'Reloaded .xlsx buffer must preserve Schedule worksheet');
+assert.equal(reloadedSchedule.getRow(4).getCell(1).value, 'Year', 'Row 4 must hold table headers');
+const hdrFill = reloadedSchedule.getRow(4).getCell(1).fill as { fgColor?: { argb?: string } } | undefined;
+assert.equal(hdrFill?.fgColor?.argb, 'FF064E3B', 'Schedule header must retain Institutional Emerald dark fill');
+const totalCellVal = reloadedSchedule.getRow(5 + comboResults.length).getCell(4).value as { formula?: string } | undefined;
+assert.ok(totalCellVal?.formula?.startsWith('SUM(D5:'), 'TOTAL row must carry dynamic SUM formula starting at row 5');
+
+// Specialized mode (EMI) must strip unused '—' and duplicate columns
+const emiWb = await buildCalculatorWorkbook({
+    calcType: 'emi',
+    inputs: comboInputs,
+    payload: { calculator_type: 'emi', currency_symbol: '₹', emi_principal: 5000000, emi_rate: 8.5, emi_years: 20 },
+    results: comboResults.slice(0, 5),
+});
+const emiSchedule = emiWb.getWorksheet('Loan Amortization Schedule');
+assert.ok(emiSchedule, 'EMI workbook must create Loan Amortization Schedule');
+assert.equal(emiSchedule.columnCount, 7, 'EMI schedule must omit unused — and duplicate columns (7 clean columns)');
+
+// 6-Sheet Checkup Studio Workbook Check
+const checkupWb = await buildCheckupWorkbook({
+    summary: feeSummary,
+    schemes: parsedSchemes,
+    taxPlan: householdPlan,
+    threeBucket: safeCrashPlan,
+    fdVsSwp,
+    clientName: 'Aarav Mehta',
+});
+assert.equal(checkupWb.worksheets.length, 6, 'Checkup Studio workbook must contain all 6 sheets');
+const feeWs = checkupWb.getWorksheet('Fund Fee Checkup');
+assert.ok(feeWs, 'Fund Fee Checkup sheet must exist');
+assert.equal(feeWs.getRow(5).getCell(4).value, 'Regular (Higher Fee)', 'First scheme plan must appear in row 5');
+const regularPlanFill = feeWs.getRow(5).getCell(4).fill as { fgColor?: { argb?: string } } | undefined;
+assert.equal(regularPlanFill?.fgColor?.argb, 'FFFFF1F2', 'Regular plan cell must carry soft rose highlight');
+const checkupBuf = await checkupWb.xlsx.writeBuffer();
+const reloadedCheckupWb = new ExcelJSRef.Workbook();
+await reloadedCheckupWb.xlsx.load(checkupBuf);
+assert.equal(reloadedCheckupWb.worksheets.length, 6, 'Reloaded Checkup .xlsx buffer must retain all 6 sheets');
 
 console.log('ALL PORTFOLIO CHECKUP TS ENGINE TESTS PASSED');

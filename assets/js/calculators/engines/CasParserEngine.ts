@@ -377,7 +377,7 @@ export class CasParserEngine {
             const [, workerModule] = await Promise.all([
                 import('pdfjs-dist'),
                 import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
-                import('xlsx'),
+                import('exceljs'),
             ]);
             const workerUrl = normalizeWorkerUrl(workerModule.default);
             if (typeof fetch === 'function') {
