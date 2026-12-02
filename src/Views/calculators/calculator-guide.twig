@@ -20,7 +20,7 @@
     }
 
     body {
-        background-color: #f8fafc;
+        background-color: #eef2f6;
         font-family: 'Inter', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', Arial, sans-serif;
         color: #0f172a;
         -webkit-font-smoothing: antialiased;
@@ -55,7 +55,7 @@
 
     <div class="flex-1 min-w-0 w-full space-y-3.5 sm:space-y-4">
         <!-- Compact Split Workspace Header (Breadcrumb + Title + Action/Statutory Verification) -->
-        <header class="relative z-10 bg-white border border-slate-200/90 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-flat">
+        <header class="relative z-10 bg-white border border-slate-300/85 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-card">
             <!-- Visual Breadcrumb Navigation (aligned with JSON-LD BreadcrumbList schema) -->
             <nav aria-label="Breadcrumb" class="mb-2">
                 <ol role="list" class="flex items-center space-x-1.5 text-micro text-slate-500 flex-wrap">
@@ -145,15 +145,15 @@
     {% include 'components/studio-tools-strip.twig' %}
 
     <!-- Pre-Calculated Scenario & Benchmark Tables for Search & AI Extractability -->
-    <div class="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-7 shadow-flat">
+    <div class="rounded-2xl bg-white border border-slate-300/85 p-4 sm:p-7 shadow-subtle">
         {% include 'components/scenario-benchmark-table.twig' %}
     </div>
 
     <!-- Markdown Educational Guide with Progressive Disclosure on Mobile -->
-    <section id="guide-section" class="max-w-4xl mx-auto border-t border-slate-200 pt-8" aria-labelledby="guide-heading">
+    <section id="guide-section" class="max-w-4xl mx-auto border-t border-slate-300/80 pt-8" aria-labelledby="guide-heading">
         <h2 id="guide-heading" class="sr-only">In-Depth Guide &amp; Technical Notes</h2>
-        <details id="guide-accordion" open class="fintech-accordion group rounded-2xl bg-white border border-slate-200/90 shadow-flat overflow-hidden sm:border-0 sm:shadow-none sm:bg-transparent">
-            <summary class="flex sm:hidden items-center justify-between p-4 bg-slate-50/90 hover:bg-slate-100 cursor-pointer select-none border-b border-slate-200/80 font-bold text-slate-900 text-ui-xs">
+        <details id="guide-accordion" open class="fintech-accordion group rounded-2xl bg-white border border-slate-300/85 shadow-subtle overflow-hidden sm:border-0 sm:shadow-none sm:bg-transparent">
+            <summary class="flex sm:hidden items-center justify-between p-4 bg-slate-100/90 hover:bg-slate-200/70 cursor-pointer select-none border-b border-slate-300/80 font-bold text-slate-900 text-ui-xs">
                 <span class="flex items-center gap-2">
                     <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>

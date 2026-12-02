@@ -12,10 +12,10 @@
 
     <div class="flex-1 min-w-0 w-full space-y-3.5 sm:space-y-4">
         <!-- Compact FinTech Split Workspace Header -->
-        <header class="relative z-10 bg-white border border-slate-200/90 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-flat">
+        <header class="relative z-10 bg-white border border-slate-300/85 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-card">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
                 <div class="min-w-0 space-y-1">
-                    <div class="hidden sm:flex flex-wrap items-center gap-x-2 gap-y-1 text-micro font-bold text-slate-500 uppercase tracking-wider">
+                    <div class="hidden sm:flex flex-wrap items-center gap-x-2 gap-y-1 text-micro font-bold text-slate-600 uppercase tracking-wider">
                         <span><strong class="font-financial-mono text-slate-800">{{ weekly_calculations|number_format(0, '.', ',') }}+</strong> run this week</span>
                     </div>
 
@@ -89,7 +89,7 @@
     {# Institutional Wealth Calculators Quick-Switcher Dock #}
     <div>
         <div class="flex items-center justify-between mb-2.5 px-1">
-            <span class="text-caption font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+            <span class="text-caption font-extrabold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
                 <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>
                 </svg>
@@ -100,9 +100,9 @@
     </div>
 
     <!-- Pre-Calculated Scenario & Benchmark Tables for Search & AI Extractability -->
-    <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-7 shadow-flat space-y-6">
+    <div class="rounded-2xl bg-white border border-slate-300/85 p-5 sm:p-7 shadow-subtle space-y-6">
         <!-- Reference Benchmark Quick Answer (Positioned below interactive workspace to prevent confusion with live calculations) -->
-        <div id="quick-answer" class="w-full relative overflow-hidden bg-slate-50/75 rounded-xl border border-slate-200/85 p-4 sm:p-5"
+        <div id="quick-answer" class="w-full relative overflow-hidden bg-slate-100/75 rounded-xl border border-slate-300/80 p-4 sm:p-5"
             role="complementary" aria-label="Reference Benchmark Summary">
             <details open class="sm:contents fintech-accordion group">
                 <summary class="flex items-center justify-between gap-2 cursor-pointer select-none sm:cursor-default sm:pointer-events-none mb-2">
@@ -111,8 +111,8 @@
                         <span>Reference Benchmark Case</span>
                     </span>
                     <div class="flex items-center gap-1.5">
-                        <span class="text-micro font-bold text-slate-500 uppercase tracking-wider">AMFI / SEBI Calibrated</span>
-                        <span class="sm:hidden accordion-chevron text-micro font-bold text-slate-400 transition-transform">▼</span>
+                        <span class="text-micro font-bold text-slate-600 uppercase tracking-wider">AMFI / SEBI Calibrated</span>
+                        <span class="sm:hidden accordion-chevron text-micro font-bold text-slate-500 transition-transform">▼</span>
                     </div>
                 </summary>
                 <div class="mt-1 sm:mt-0 flex flex-col md:flex-row md:items-center justify-between gap-3">

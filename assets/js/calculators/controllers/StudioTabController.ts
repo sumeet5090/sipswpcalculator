@@ -22,10 +22,10 @@ export class StudioTabController {
 
     // Strict pure light-mode active and inactive class descriptors
     private readonly activeClasses = [
-        'bg-white', 'text-emerald-900', 'shadow-flat', 'border-slate-200/90', 'font-black'
+        'bg-emerald-50', 'text-emerald-950', 'shadow-flat', 'border-emerald-300/80', 'font-black'
     ];
     private readonly inactiveClasses = [
-        'text-slate-600', 'hover:text-slate-900', 'hover:bg-white/60', 'font-bold', 'border-transparent'
+        'text-slate-700', 'hover:text-slate-900', 'hover:bg-white/80', 'font-bold', 'border-transparent'
     ];
 
     constructor(

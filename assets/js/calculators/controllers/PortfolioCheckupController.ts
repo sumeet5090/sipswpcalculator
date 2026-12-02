@@ -116,7 +116,7 @@ export class PortfolioCheckupController {
                         parsed.years || 20,
                         parsed.inflationPct ?? 6
                     );
-                    this.setStatusBanner('Loaded your active calculator plan privately in browser.', 'success');
+                    this.setStatusBanner('Loaded your active calculator plan on this device.', 'success');
                     return;
                 }
             }
@@ -153,8 +153,8 @@ export class PortfolioCheckupController {
             const isActive = btn.dataset.checkupTab === tab;
             btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
             btn.className = isActive
-                ? 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all'
-                : 'px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all';
+                ? 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-subtle cursor-pointer whitespace-nowrap transition-all'
+                : 'px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all';
         });
 
         (['cas', 'tax', 'buckets', 'advisor'] as CheckupTab[]).forEach((panelKey) => {
@@ -208,7 +208,7 @@ export class PortfolioCheckupController {
                 this.syncBucketCorpusFromPortfolio();
                 this.recomputeAllAndRender();
                 AnalyticsService.sendFunnelEvent('checkup_csv_load');
-                this.setStatusBanner(`Loaded ${parsedCsv.length} funds for ${ownerLabel} (${this.schemes.length} total) locally in browser.`, 'success');
+                this.setStatusBanner(`Loaded ${parsedCsv.length} funds for ${ownerLabel} (${this.schemes.length} total) on this device.`, 'success');
                 return;
             }
 

@@ -69,52 +69,52 @@
 
     <!-- Top Live KPI Strip -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="p-4 rounded-2xl bg-white/95 border border-slate-200/90 shadow-flat">
-            <div class="text-micro font-extrabold uppercase tracking-wider text-slate-500">Portfolio Tracked</div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-300/85 border-t-2 border-t-slate-600 shadow-subtle">
+            <div class="text-micro font-extrabold uppercase tracking-wider text-slate-600">Portfolio Tracked</div>
             <div id="checkup-total-corpus" class="text-heading-sm font-black font-financial-mono text-slate-900 mt-1">₹ --</div>
             <p id="checkup-total-profit" class="text-caption text-emerald-800 font-semibold mt-0.5">Unrealised Gain: ₹ --</p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-amber-50/75 border border-amber-200/90 shadow-flat">
+        <div class="p-4 rounded-2xl bg-amber-50/85 border border-amber-300/85 border-t-2 border-t-amber-600 shadow-subtle">
             <div class="text-micro font-extrabold uppercase tracking-wider text-amber-900">Extra Fund Fees You Pay</div>
             <div id="checkup-extra-fee" class="text-heading-sm font-black font-financial-mono text-amber-950 mt-1">₹ --/yr</div>
-            <p id="checkup-extra-fee-sub" class="text-caption text-amber-900/90 font-medium mt-0.5">Money lost to higher fund charges</p>
+            <p id="checkup-extra-fee-sub" class="text-caption text-amber-900 font-medium mt-0.5">Money lost to higher fund charges</p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-emerald-50/75 border border-emerald-200/90 shadow-flat">
+        <div class="p-4 rounded-2xl bg-emerald-50/85 border border-emerald-300/85 border-t-2 border-t-emerald-600 shadow-subtle">
             <div class="text-micro font-extrabold uppercase tracking-wider text-emerald-900">Tax You Can Save Each Year</div>
             <div id="checkup-tax-saved" class="text-heading-sm font-black font-financial-mono text-emerald-900 mt-1">+₹ --</div>
-            <p id="checkup-tax-saved-sub" class="text-caption text-emerald-900/90 font-medium mt-0.5">Yearly tax-free profit limit (₹1.25L/yr)</p>
+            <p id="checkup-tax-saved-sub" class="text-caption text-emerald-900 font-medium mt-0.5">Yearly tax-free profit limit (₹1.25L/yr)</p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-indigo-50/75 border border-indigo-200/90 shadow-flat">
+        <div class="p-4 rounded-2xl bg-indigo-50/85 border border-indigo-300/85 border-t-2 border-t-indigo-600 shadow-subtle">
             <div class="text-micro font-extrabold uppercase tracking-wider text-indigo-900">Actual Yearly Growth &amp; Cash Cushion</div>
             <div class="flex items-baseline gap-2 mt-1">
                 <span id="checkup-xirr-val" class="text-heading-sm font-black font-financial-mono text-indigo-950">--%</span>
-                <span class="text-caption text-slate-500 font-semibold">Yearly Growth</span>
-                <span class="text-slate-300">•</span>
+                <span class="text-caption text-slate-600 font-semibold">Yearly Growth</span>
+                <span class="text-slate-400">•</span>
                 <span id="checkup-cushion-val" class="text-ui-sm font-extrabold font-financial-mono text-indigo-900">-- Months</span>
             </div>
-            <p class="text-caption text-indigo-900/80 font-medium mt-0.5">Actual yearly growth rate &amp; safe cash reserve</p>
+            <p class="text-caption text-indigo-900 font-medium mt-0.5">Actual yearly growth rate &amp; safe cash reserve</p>
         </div>
     </div>
 
     <!-- 4-Tool Workspace Tab Bar -->
-    <nav class="studio-no-print flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white/95 border border-slate-200/90 shadow-flat" role="tablist" aria-label="Portfolio Checkup Tools">
+    <nav class="studio-no-print flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white border border-slate-300/85 shadow-subtle" role="tablist" aria-label="Portfolio Checkup Tools">
         <button type="button" id="checkup-tab-cas" role="tab" aria-selected="true" data-checkup-tab="cas"
-            class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
+            class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-subtle cursor-pointer whitespace-nowrap transition-all">
             1. Fund Fee &amp; Growth Checkup
         </button>
         <button type="button" id="checkup-tab-tax" role="tab" aria-selected="false" data-checkup-tab="tax"
-            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
             2. CA-Ready Yearly Tax Excel Pack
         </button>
         <button type="button" id="checkup-tab-buckets" role="tab" aria-selected="false" data-checkup-tab="buckets"
-            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
             3. 3-Year Cash Cushion Plan
         </button>
         <button type="button" id="checkup-tab-advisor" role="tab" aria-selected="false" data-checkup-tab="advisor"
-            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
             4. Branded Client PDF &amp; Embed
         </button>
     </nav>
@@ -125,7 +125,7 @@
     <section id="checkup-panel-cas" class="space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <!-- Left: CAS PDF Dropzone + Password + Samples -->
-            <div class="studio-no-print lg:col-span-5 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-4">
+            <div class="studio-no-print lg:col-span-5 p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card space-y-4">
                 <div class="flex items-start justify-between gap-2">
                     <div>
                         <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">1. Load Mutual Fund Statement</h2>
@@ -247,19 +247,19 @@
             </div>
 
             <!-- Right: Scheme-by-Scheme Fee & XIRR Table -->
-            <div id="checkup-schemes-card" class="lg:col-span-7 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card flex flex-col justify-between gap-3">
+            <div id="checkup-schemes-card" class="lg:col-span-7 p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card flex flex-col justify-between gap-3">
                 <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
                         <div>
                             <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Mutual Fund Fee &amp; Actual Yearly Growth Table</h3>
-                            <p class="text-caption text-slate-500">Click any fund&apos;s <strong class="text-slate-700">Regular / Direct</strong> badge to test switching it and see fees drop instantly.</p>
+                            <p class="text-caption text-slate-600">Click any fund&apos;s <strong class="text-slate-800">Regular / Direct</strong> badge to test switching it and see fees drop instantly.</p>
                         </div>
                     </div>
 
                     <div class="overflow-x-auto custom-scrollbar mt-2">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="border-b border-slate-200 bg-slate-50/90 text-micro font-extrabold uppercase tracking-wider text-slate-500">
+                                <tr class="border-b border-slate-300/80 bg-slate-100/90 text-micro font-extrabold uppercase tracking-wider text-slate-800">
                                     <th class="py-2 px-2">Mutual Fund</th>
                                     <th class="py-2 px-2 whitespace-nowrap">Plan</th>
                                     <th class="py-2 px-2 text-right whitespace-nowrap">Value</th>
@@ -273,8 +273,8 @@
                     </div>
                 </div>
 
-                <p class="text-micro text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
-                    <strong class="font-bold text-slate-700">Note:</strong> Extra fund fee estimates compare illustrative Regular vs Direct expense gaps. When a fund shows Regular, switching only lots held &gt;12 months inside the ₹1.25L yearly tax-free limit avoids unnecessary tax and exit loads.
+                <p class="text-micro text-slate-600 leading-relaxed pt-2 border-t border-slate-200/80">
+                    <strong class="font-bold text-slate-800">Note:</strong> Extra fund fee estimates compare illustrative Regular vs Direct expense gaps. When a fund shows Regular, switching only lots held &gt;12 months inside the ₹1.25L yearly tax-free limit avoids unnecessary tax and exit loads.
                 </p>
             </div>
         </div>
@@ -284,8 +284,8 @@
     <!-- TOOL 2: CA-READY YEARLY TAX EXCEL PACK (OLDEST SHARES FIRST / FIFO)   -->
     <!-- ===================================================================== -->
     <section id="checkup-panel-tax" class="hidden space-y-4">
-        <div class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
                 <div>
                     <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">CA-Ready Yearly Tax Excel Pack (.xlsx)</h2>
                     <p class="text-caption text-slate-600 mt-0.5">Uses Oldest Shares First to book up to ₹1.25L/yr equity profit per PAN holder &amp; exports a 6-sheet workbook (Summary, Fees, Switch Plan, Lots, Crash Plan &amp; FD vs. SWP).</p>
@@ -319,19 +319,19 @@
             <div id="tax-upcoming-banner" class="hidden p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-ui-xs font-semibold text-indigo-950" role="status"></div>
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                    <div class="text-micro font-bold uppercase text-slate-500">Built-Up Long-Term Profit</div>
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-300/80">
+                    <div class="text-micro font-bold uppercase text-slate-600">Unrealised Long-Term Gain</div>
                     <div id="tax-embedded-ltcg" class="text-ui-sm sm:text-body font-black font-financial-mono text-slate-900 mt-0.5">₹ --</div>
                 </div>
-                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                    <div class="text-micro font-bold uppercase text-slate-500">Safe Switch Amount</div>
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-300/80">
+                    <div class="text-micro font-bold uppercase text-slate-600">Safe Switch Amount</div>
                     <div id="tax-harvest-amount" class="text-ui-sm sm:text-body font-black font-financial-mono text-slate-900 mt-0.5">₹ --</div>
                 </div>
-                <div class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200">
+                <div class="p-3 rounded-2xl bg-emerald-50/85 border border-emerald-300/80">
                     <div class="text-micro font-bold uppercase text-emerald-900">Tax-Free Profit Booked</div>
                     <div id="tax-harvest-gain" class="text-ui-sm sm:text-body font-black font-financial-mono text-emerald-900 mt-0.5">₹ --</div>
                 </div>
-                <div class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200">
+                <div class="p-3 rounded-2xl bg-emerald-50/85 border border-emerald-300/80">
                     <div class="text-micro font-bold uppercase text-emerald-900">Indicative Tax Saved</div>
                     <div id="tax-harvest-saved" class="text-ui-sm sm:text-body font-black font-financial-mono text-emerald-900 mt-0.5">₹ --</div>
                 </div>
@@ -340,7 +340,7 @@
             <div class="overflow-x-auto custom-scrollbar">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-slate-200 bg-slate-50/90 text-micro font-extrabold uppercase tracking-wider text-slate-500">
+                        <tr class="border-b border-slate-300/80 bg-slate-100/90 text-micro font-extrabold uppercase tracking-wider text-slate-800">
                             <th class="py-2 px-3">Mutual Fund &amp; Oldest Purchase Lot</th>
                             <th class="py-2 px-3 text-right">Units to Switch</th>
                             <th class="py-2 px-3 text-right">Switch Value</th>
@@ -358,8 +358,8 @@
     <!-- TOOL 3: 3-YEAR MARKET CRASH SAFETY PLAN (3-BUCKET PLANNER)            -->
     <!-- ===================================================================== -->
     <section id="checkup-panel-buckets" class="hidden space-y-4">
-        <div class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
                 <div>
                     <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">3-Year Market Crash Safety Plan</h2>
                     <p class="text-caption text-slate-600 mt-0.5">Splits your savings into safe cash (Years 1–3), stability debt (Years 4–7), and equity growth (Year 8+).</p>
@@ -476,8 +476,8 @@
 
             <div class="overflow-x-auto max-h-96 overflow-y-auto custom-scrollbar">
                 <table class="w-full text-left border-collapse">
-                    <thead class="sticky top-0 bg-slate-50 border-b border-slate-200">
-                        <tr class="text-micro font-extrabold uppercase tracking-wider text-slate-500">
+                    <thead class="sticky top-0 bg-slate-100/90 border-b border-slate-300/80">
+                        <tr class="text-micro font-extrabold uppercase tracking-wider text-slate-800">
                             <th class="py-2 px-3">Year</th>
                             <th class="py-2 px-3 text-right">Withdrawal</th>
                             <th class="py-2 px-3 text-right">Cash Cushion</th>
@@ -493,8 +493,8 @@
         </div>
 
         <!-- Bank FD vs. Equity SWP Post-Tax Comparison Card -->
-        <div id="fd-vs-swp-card" class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div id="fd-vs-swp-card" class="p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
                 <div>
                     <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Bank FD vs. Equity SWP (Post-Tax Comparison)</h3>
                     <p class="text-caption text-slate-600 mt-0.5">FD interest is taxed yearly at your income slab; SWP taxes only profit above ₹1.25L/yr at 12.5% + 4% cess.</p>
@@ -547,7 +547,7 @@
     <section id="checkup-panel-advisor" class="hidden space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <!-- Left: Practice Branding Profile (Synced via localStorage['advisor_profile_v1']) -->
-            <div class="lg:col-span-6 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3.5">
+            <div class="lg:col-span-6 p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card space-y-3.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
                     <div>
                         <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Your Practice Branding (Saved on This Device)</h2>
@@ -624,7 +624,7 @@
 
             <!-- Right: Client Outputs & Website Calculator Embed Builder -->
             <div class="lg:col-span-6 space-y-4">
-                <div class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3">
+                <div class="p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card space-y-3">
                     <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Client Meeting Deliverables</h3>
                     <p class="text-caption text-slate-600">Print a Checkup Brief directly or download a formatted SWP cashflow proposal PDF.</p>
 
@@ -739,7 +739,7 @@
     </details>
 
     <!-- Visible Checkup FAQ (Aligned 1:1 with FAQPage JSON-LD) -->
-    <section aria-label="Portfolio Checkup Questions" class="studio-no-print p-4 sm:p-5 rounded-2xl bg-white/95 border border-slate-200/90 shadow-flat space-y-3">
+    <section aria-label="Portfolio Checkup Questions" class="studio-no-print p-4 sm:p-5 rounded-2xl bg-white border border-slate-300/85 shadow-subtle space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-ui-sm font-extrabold text-slate-900">Portfolio Check-up Questions &amp; Methodology</h2>
             <a href="/for-advisors" class="text-caption font-bold text-emerald-800 hover:underline">

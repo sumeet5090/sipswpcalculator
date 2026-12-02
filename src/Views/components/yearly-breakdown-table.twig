@@ -3,7 +3,7 @@
     <!-- ========================================================================= -->
     <!-- TIER 1: UNIFIED BIFURCATED CONTROL & CONVERSION DISPATCH HUB              -->
     <!-- ========================================================================= -->
-    <div class="{{ isStudio ? 'hidden sm:flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200/80' : 'flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3.5 pb-3.5 border-b border-slate-100' }}">
+    <div class="{{ isStudio ? 'hidden sm:flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-slate-100/75 border-b border-slate-300/80' : 'flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3.5 pb-3.5 border-b border-slate-200/80' }}">
         <!-- Left Operational Dock (Title · Horizon Density · Column Mode) -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
             {% if not isStudio %}
@@ -17,7 +17,7 @@
                     <h2 class="font-heading text-heading-sm sm:text-heading-md font-extrabold text-slate-900 tracking-tight leading-tight">
                         Yearly Cashflow Ledger
                     </h2>
-                    <p class="text-caption font-medium text-slate-500 hidden sm:block">Annual compounding progression &amp; cashflows</p>
+                    <p class="text-caption font-medium text-slate-600 hidden sm:block">Annual compounding progression &amp; cashflows</p>
                 </div>
             </div>
             {% endif %}
@@ -162,32 +162,32 @@
     <!-- ========================================================================= -->
     <!-- TIER 2: INSTITUTIONAL HIGH-DENSITY LEDGER GRID                             -->
     <!-- ========================================================================= -->
-    <div class="{{ isStudio ? 'bg-white/95 rounded-b-3xl overflow-hidden' : 'bg-white/95 rounded-3xl overflow-hidden border border-slate-200/80 shadow-card' }}">
+    <div class="{{ isStudio ? 'bg-white/95 rounded-b-3xl overflow-hidden' : 'bg-white/95 rounded-3xl overflow-hidden border border-slate-300/85 shadow-card' }}">
         <!-- Desktop Table View with Sticky Year Pin Elevation -->
         <div id="table-scroll-wrapper" class="hidden sm:block max-h-[600px] overflow-y-auto overflow-x-auto custom-scrollbar">
             <table id="results-table" class="w-full text-ui-xs sm:text-ui-sm relative border-separate border-spacing-0">
                 <thead id="breakdown-head"
-                    class="bg-slate-50/95 text-micro uppercase font-bold text-slate-700 tracking-wider sticky top-0 z-20 shadow-subtle border-b border-slate-200/90">
+                    class="bg-slate-100/90 text-micro uppercase font-bold text-slate-800 tracking-wider sticky top-0 z-20 shadow-subtle border-b border-slate-300/80">
                     <tr>
-                        <th scope="col" id="th-year" class="px-3.5 lg:px-5 py-3 text-left sticky left-0 z-30 table-sticky-col-0 bg-slate-50/98 shadow-[3px_0_8px_-2px_rgba(15,23,42,0.06)] border-b border-slate-200/90 font-bold text-slate-900 whitespace-nowrap min-w-[5rem]">Year</th>
-                        <th scope="col" id="th-begin-balance" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 whitespace-nowrap text-slate-700">Start Corpus</th>
-                        <th scope="col" id="th-sip-monthly" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 text-growth-emphasis whitespace-nowrap">Monthly SIP</th>
-                        <th scope="col" id="th-annual-sip" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 text-growth-emphasis whitespace-nowrap">Annual SIP</th>
-                        <th scope="col" id="th-total-invested" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 whitespace-nowrap text-slate-900 font-bold">Total Invested</th>
-                        <th scope="col" id="th-swp-monthly" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 text-rose-700 whitespace-nowrap">Monthly SWP</th>
-                        <th scope="col" id="th-annual-swp" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 text-rose-700 whitespace-nowrap">Annual SWP</th>
-                        <th scope="col" id="th-total-withdrawn" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 text-slate-900 whitespace-nowrap">Total Withdrawn</th>
-                        <th scope="col" id="th-interest" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 text-growth-emphasis whitespace-nowrap">Annual Gain</th>
-                        <th scope="col" id="th-tax" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 text-indigo-700 whitespace-nowrap">LTCG Tax (§112A)</th>
-                        <th scope="col" id="th-end-corpus" class="px-3.5 lg:px-5 py-3 text-right bg-slate-50/95 border-b border-slate-200/90 font-bold text-slate-900 whitespace-nowrap">End Corpus</th>
+                        <th scope="col" id="th-year" class="px-3.5 lg:px-5 py-3 text-left sticky left-0 z-30 table-sticky-col-0 bg-slate-100 shadow-[3px_0_8px_-2px_rgba(15,23,42,0.08)] border-b border-slate-300/80 font-bold text-slate-900 whitespace-nowrap min-w-[5rem]">Year</th>
+                        <th scope="col" id="th-begin-balance" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 whitespace-nowrap text-slate-800">Start Corpus</th>
+                        <th scope="col" id="th-sip-monthly" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 text-growth-emphasis whitespace-nowrap">Monthly SIP</th>
+                        <th scope="col" id="th-annual-sip" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 text-growth-emphasis whitespace-nowrap">Annual SIP</th>
+                        <th scope="col" id="th-total-invested" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 whitespace-nowrap text-slate-900 font-bold">Total Invested</th>
+                        <th scope="col" id="th-swp-monthly" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 text-rose-700 whitespace-nowrap">Monthly SWP</th>
+                        <th scope="col" id="th-annual-swp" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 text-rose-700 whitespace-nowrap">Annual SWP</th>
+                        <th scope="col" id="th-total-withdrawn" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 text-slate-900 whitespace-nowrap">Total Withdrawn</th>
+                        <th scope="col" id="th-interest" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 text-growth-emphasis whitespace-nowrap">Annual Gain</th>
+                        <th scope="col" id="th-tax" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 text-indigo-800 whitespace-nowrap">LTCG Tax (§112A)</th>
+                        <th scope="col" id="th-end-corpus" class="px-3.5 lg:px-5 py-3 text-right bg-slate-100/90 border-b border-slate-300/80 font-bold text-slate-900 whitespace-nowrap">End Corpus</th>
                     </tr>
                 </thead>
-                <tbody id="breakdown-body" class="divide-y divide-slate-100 text-slate-600 font-financial-mono"></tbody>
+                <tbody id="breakdown-body" class="divide-y divide-slate-200/70 text-slate-700 font-financial-mono"></tbody>
             </table>
         </div>
 
         <!-- Desktop Progressive Disclosure Card Footer (Institutional Milestone Cap) -->
-        <div id="desktop-table-footer" class="hidden sm:flex items-center justify-between px-5 py-3 bg-slate-50/90 border-t border-slate-200/80 text-caption font-semibold text-slate-600">
+        <div id="desktop-table-footer" class="hidden sm:flex items-center justify-between px-5 py-3 bg-slate-100/80 border-t border-slate-300/80 text-caption font-semibold text-slate-700">
             <span id="desktop-table-milestone-counter">Showing 9 Milestone Years</span>
             <button type="button" id="desktop-toggle-all-years-btn"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 hover:bg-slate-50 text-slate-700 font-bold transition-all shadow-flat hover:shadow-subtle active:scale-95 cursor-pointer text-caption">
