@@ -159,7 +159,7 @@ export async function buildCalculatorWorkbook(opts: {
     addExecutiveBrandHeader(wb, wsSummary, {
         title: `${shareTitle} — Interactive Model`,
         subtitle: `${calcType.replace(/_/g, ' ').toUpperCase()} Projection & Live What-If Workbench`,
-        metaLine: `Generated: ${generatedDate}  •  100% Browser-Computed  •  sipswpcalculator.com`,
+        metaLine: `Prepared: ${generatedDate}  •  sipswpcalculator.com`,
         colCount: 4,
         theme,
         advisorProfile,
@@ -436,7 +436,7 @@ export async function buildCalculatorWorkbook(opts: {
         wsSummary,
         [
             disclaimerText,
-            `Generated privately (zero-upload) via sipswpcalculator.com  •  All schedules & KPIs recalculate live in Excel, Google Sheets, and LibreOffice.`,
+            `Prepared via sipswpcalculator.com  •  All schedules & KPIs recalculate live in Excel, Google Sheets, and LibreOffice.`,
         ],
         4
     );
@@ -1296,7 +1296,7 @@ function buildWhatIfAndMilestonesSheet(opts: {
         ws,
         [
             'Note: Sensitivity projections assume continuous monthly compounding across the accumulation horizon at your Sheet 1 Step-Up rate.',
-            'Generated privately (zero-upload) via sipswpcalculator.com',
+            'Prepared via sipswpcalculator.com',
         ],
         4
     );

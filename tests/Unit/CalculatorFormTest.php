@@ -29,10 +29,11 @@ final class CalculatorFormTest extends TestCase
 
     public function testCalculatorFormCoreStructureAndTabs(): void
     {
-        // Form & Honeypot
+        // Form & Honeypot (free of technical privacy seals)
         $this->assertStringContainsString('id="calculator-form"', $this->formContent);
         $this->assertStringContainsString('id="website_url"', $this->formContent);
-        $this->assertStringContainsString('100% Client-Side Private', $this->formContent);
+        $this->assertStringNotContainsString('100% Client-Side Private', $this->formContent);
+        $this->assertStringNotContainsString('Zero PII Transmitted', $this->formContent);
 
         // Segmented Tabs
         $this->assertStringContainsString('id="tab-sip"', $this->formContent);

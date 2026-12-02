@@ -219,7 +219,7 @@ export class WealthPassCanvasRenderer {
         ctx.textAlign = 'right';
         ctx.fillStyle = '#94a3b8';
         ctx.font = `500 12px ${THEME_FONTS.sans}`;
-        ctx.fillText('Pure Client-Side Simulation • SEBI Educational Standard', cardX + cardW - 44, footY);
+        ctx.fillText('Educational Illustration • SEBI & AMFI Reference', cardX + cardW - 44, footY);
 
         // Convert canvas to Blob
         return new Promise<Blob | null>(resolve => {

@@ -288,7 +288,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     {
         id: 'studio-portfolio-checkup',
         title: 'Portfolio & Fee Checkup Studio',
-        description: 'Offline CAMS/KFintech CAS PDF to Excel, Multi-PAN ₹1.25L tax-harvest pack, 3-Year Crash Cushion & FD vs SWP.',
+        description: 'Analyze CAMS/KFintech CAS PDF to Excel, Multi-PAN ₹1.25L tax-harvest pack, 3-Year Crash Cushion & FD vs SWP.',
         category: 'Tax & Rules',
         url: '/portfolio-checkup',
         icon: '🔎'
@@ -296,7 +296,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     {
         id: 'hub-for-advisors',
         title: 'For Advisors, SEBI RIAs & CAs',
-        description: 'Zero-upload CAS analyzer, March 31 tax Excel sheet, white-label client PDFs & website embed widgets.',
+        description: 'Private CAS analyzer, March 31 tax Excel sheet, branded client PDFs & website calculator embeds.',
         category: 'Guide',
         url: '/for-advisors',
         icon: '💼'

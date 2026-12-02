@@ -90,7 +90,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
     addExecutiveBrandHeader(wb, wsSummary, {
         title: 'Portfolio, Tax & 3-Bucket Checkup Pack',
         subtitle: 'Interactive Fee Audit  •  FIFO Tax Switch Plan  •  Retirement Crash Cushion',
-        metaLine: `Generated: ${generatedDate}  •  100% Browser-Computed (Zero File Uploads, Zero Data Stored)`,
+        metaLine: `Prepared: ${generatedDate}  •  sipswpcalculator.com/portfolio-checkup`,
         colCount: 4,
         theme: EXCEL_THEMES.emerald,
         advisorProfile: params.advisorProfile,
@@ -281,13 +281,13 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
     const bucketRows: ExcelSummaryRow[] = [
         { label: 'Bucket 1: Safe Cash Cushion', value: params.threeBucket.bucket1InitialInr, numFmt: currFmt, note: '36 months of withdrawals shielded from market crashes' },
         { label: 'Bucket 2: Years 4–7 Stability Bridge', value: params.threeBucket.bucket2InitialInr, numFmt: currFmt, note: 'Conservative debt / hybrid buffer' },
-        { label: 'Bucket 3: Year 8+ Equity Growth Engine', value: params.threeBucket.bucket3InitialInr, numFmt: currFmt, note: 'Long-term equity compounding sleeve' },
+        { label: 'Bucket 3: Year 8+ Equity Growth', value: params.threeBucket.bucket3InitialInr, numFmt: currFmt, note: 'Long-term equity compounding sleeve' },
         { label: 'Years Portfolio Sustained', value: params.threeBucket.survivedYears, numFmt: '0" yrs"', note: 'Full withdrawal durability under stress test' },
         { label: 'Extra Wealth Preserved vs. 100% Equity During Crash', value: params.threeBucket.crashProtectionGainInr, numFmt: currFmt, note: 'Sequence-of-returns crash shield alpha', highlight: params.threeBucket.crashProtectionGainInr >= 0 ? 'positive' : 'none' },
     ];
     addSummaryTableSection(wsSummary, {
         title: '3. 3-Year Market Crash Safety Plan',
-        rightTag: '3-BUCKET RETIREMENT ENGINE',
+        rightTag: '3-BUCKET RETIREMENT PLAN',
         headers: ['Bucket Strategy Metric', 'Allocation / Value', 'Strategy Role'],
         rows: bucketRows,
         colCount: 4,
@@ -340,7 +340,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         wsSummary,
         [
             'Disclosure: Indicative planning model only—not personalized tax or investment advice. Verify with your CA before transacting.',
-            'Generated privately (zero-upload) via sipswpcalculator.com/portfolio-checkup',
+            'Prepared via sipswpcalculator.com/portfolio-checkup',
         ],
         4
     );

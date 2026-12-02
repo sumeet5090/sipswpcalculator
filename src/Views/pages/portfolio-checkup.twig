@@ -19,10 +19,10 @@
 
     <div class="flex-1 min-w-0 w-full">
         {% set hero = {
-            'badge': '100% Free • Works With Wi-Fi Off',
+            'badge': 'Free Portfolio & Tax Checkup',
             'title_prefix': 'Client & Personal ',
             'title_highlight': 'Checkup Studio',
-            'description': 'Read CAMS or KFintech statements privately on your device, spot extra Regular fund charges, export a Tax-Free Profit Excel pack, and generate branded client PDFs or calculator embeds.'
+            'description': 'Read CAMS or KFintech statements on your device, spot extra Regular fund charges, export a Tax-Free Profit Excel pack, and generate branded client PDFs or calculator embeds.'
         } %}
         {% include 'components/page-hero.twig' %}
 
@@ -44,21 +44,21 @@
         </div>
     </div>
 
-    <!-- Spotlight Privacy Bar: Works With Wi-Fi Off -->
+    <!-- Spotlight Privacy Bar -->
     <div id="checkup-offline-bar" class="studio-no-print p-3 sm:px-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/90 shadow-flat flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
             <span id="checkup-offline-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-emerald-900 border border-emerald-300 text-micro font-extrabold shadow-flat">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>Works With Wi-Fi Off (100% Browser Privacy)</span>
+                <span>Stays on Your Device</span>
             </span>
             <span class="text-caption font-semibold text-emerald-950">
-                Try disconnecting Wi-Fi after loading — CAS PDF parsing, tax sheets &amp; Excel exports stay 100% on your device.
+                Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).
             </span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
             <button type="button" id="checkup-preload-offline-btn" hidden
                 class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-900 border border-emerald-300 text-caption font-extrabold shadow-flat cursor-pointer transition-all">
-                Retry Offline Preload
+                Retry Offline Setup
             </button>
             <a href="/swp-calculator"
                 class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-caption font-bold shadow-flat">
@@ -124,12 +124,12 @@
     <!-- ===================================================================== -->
     <section id="checkup-panel-cas" class="space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <!-- Left: Zero-Upload PDF Dropzone + Password + Samples -->
+            <!-- Left: CAS PDF Dropzone + Password + Samples -->
             <div class="studio-no-print lg:col-span-5 p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-4">
                 <div class="flex items-start justify-between gap-2">
                     <div>
                         <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">1. Load Mutual Fund Statement</h2>
-                        <p class="text-caption text-slate-600 mt-0.5">Zero server upload — PDF decryption runs strictly inside your browser tab.</p>
+                        <p class="text-caption text-slate-600 mt-0.5">Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).</p>
                     </div>
                     <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-micro font-extrabold shrink-0">Free Forever</span>
                 </div>
@@ -163,13 +163,13 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                     </svg>
                     <span class="text-ui-xs font-extrabold text-slate-900">Select CAMS / KFintech CAS PDF or CSV</span>
-                    <span class="text-micro text-slate-500 mt-1">Works offline with password-protected statements (never leaves device)</span>
+                    <span class="text-micro text-slate-500 mt-1">Supports password-protected statements — stays on your device</span>
                     <input id="cas-pdf-file-input" type="file" accept=".pdf,.csv" class="sr-only">
                 </label>
 
                 <!-- Conditional PDF Password Unlock Bar -->
                 <div id="cas-password-row" class="hidden p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
-                    <label for="cas-pdf-password" class="block text-caption font-bold text-amber-950">Statement Password (kept strictly in browser RAM)</label>
+                    <label for="cas-pdf-password" class="block text-caption font-bold text-amber-950">Statement Password (never leaves your device)</label>
                     <div class="flex gap-2">
                         <input id="cas-pdf-password" type="password" placeholder="Usually your PAN or PAN+DOB"
                             class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-body md:text-ui-xs">
@@ -626,18 +626,18 @@
             <div class="lg:col-span-6 space-y-4">
                 <div class="p-4 sm:p-5 rounded-3xl bg-white/95 border border-slate-200/90 shadow-card space-y-3">
                     <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Client Meeting Deliverables</h3>
-                    <p class="text-caption text-slate-600">Export private client briefs offline (Wi-Fi off) or download a server-rendered SWP cashflow proposal.</p>
+                    <p class="text-caption text-slate-600">Print a Checkup Brief directly or download a formatted SWP cashflow proposal PDF.</p>
 
                     <div class="space-y-2.5">
                         <button type="button" id="studio-print-pdf-btn"
                             class="w-full p-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer flex items-center justify-between transition-all">
-                            <span>Print / Save Private Checkup Brief PDF (Works With Wi-Fi Off)</span>
+                            <span>Print / Save Checkup Brief PDF</span>
                             <span>→</span>
                         </button>
 
                         <button type="button" id="studio-dompdf-btn"
                             class="w-full p-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer flex items-center justify-between transition-all">
-                            <span>Download Branded SWP Cashflow Proposal PDF (Online)</span>
+                            <span>Download Branded SWP Cashflow Proposal PDF</span>
                             <span>↓</span>
                         </button>
 
@@ -749,7 +749,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <article class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1">
                 <h3 class="text-ui-xs font-extrabold text-slate-900">Is my mutual fund CAS PDF uploaded to any server?</h3>
-                <p class="text-caption text-slate-700 leading-relaxed">No. Your CAMS or KFintech statement is read completely inside your own browser tab using client-side JavaScript. Zero files, PANs, or rupee balances leave your device—even with Wi-Fi disconnected.</p>
+                <p class="text-caption text-slate-700 leading-relaxed">No. Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).</p>
             </article>
             <article class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1">
                 <h3 class="text-ui-xs font-extrabold text-slate-900">How is the yearly tax-free profit limit calculated?</h3>
@@ -768,8 +768,8 @@
 
     <!-- Indicative Disclaimer Banner -->
     <div class="studio-no-print p-4 rounded-2xl bg-slate-50/90 border border-slate-200/85 text-caption text-slate-600 leading-relaxed">
-        <strong class="text-slate-900">Indicative Planning &amp; Privacy Guarantee:</strong>
-        Everything on this page runs 100% inside your browser using JavaScript; no mutual fund PDFs, CSVs, or rupee balances are sent to or stored on any server. Long-term equity tax estimates follow the 12.5% + 4% cess (13.0% total) rate above the ₹1.25L/yr Tax-Free Limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A). Educational planning model only — not personalized tax or investment advice.
+        <strong class="text-slate-900">Indicative Planning &amp; Privacy Note:</strong>
+        Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off). Long-term equity tax estimates follow the 12.5% + 4% cess (13.0% total) rate above the ₹1.25L/yr Tax-Free Limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A). Educational planning model only — not personalized tax or investment advice.
     </div>
 
     <!-- Print-Only CA / Advisor Review & Sign-Off Strip -->
@@ -788,7 +788,7 @@
 
     <!-- Print-Only Clean Attribution Footer -->
     <div id="studio-print-footer" class="studio-print-only mt-4 pt-2.5 border-t border-slate-300 text-micro text-slate-600 flex items-center justify-between gap-2">
-        <span>Generated privately (zero-upload) via <strong class="text-slate-900">sipswpcalculator.com/portfolio-checkup</strong></span>
+        <span>Prepared via <strong class="text-slate-900">sipswpcalculator.com/portfolio-checkup</strong></span>
         <span>Indicative planning model &bull; Not personalized tax or investment advice</span>
     </div>
 

@@ -102,7 +102,8 @@ final class EditorialReadingErgonomicsTest extends TestCase
 
         $this->assertStringContainsString('aria-label="Simulate Your Wealth Journey"', $interactiveCta);
         $this->assertStringContainsString('SEBI / AMFI Formula Certified', $interactiveCta);
-        $this->assertStringContainsString('100% Client-Side Privacy', $interactiveCta);
+        $this->assertStringNotContainsString('100% Client-Side Privacy', $interactiveCta);
+        $this->assertStringNotContainsString('Real-Time Instant Math', $interactiveCta);
         $this->assertStringContainsString('Simulate My Compounding Goals', $interactiveCta);
         $this->assertStringContainsString('Simulate My Retirement Drawdown', $interactiveCta);
         $this->assertStringContainsString('Launch Head-to-Head Comparison', $interactiveCta);

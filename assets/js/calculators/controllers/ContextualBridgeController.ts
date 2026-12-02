@@ -41,7 +41,7 @@ export class ContextualBridgeController {
         { threshold: 10000000, url: '/my-first-crore-calculator', label: 'How to reach ₹1 Crore faster', action: 'View Plan' },
         { threshold: 20000000, url: '/2-crore-sip-calculator', label: 'Dedicated ₹2 Crore Wealth Plan', action: 'View Plan' },
         { threshold: 30000000, url: '/3-crore-sip-calculator', label: 'Dedicated ₹3 Crore FIRE Strategy', action: 'View Plan' },
-        { threshold: 50000000, url: '/reach-5-crore-via-sip', label: 'Dedicated ₹5 Crore Wealth Engine', action: 'View Plan' }
+        { threshold: 50000000, url: '/reach-5-crore-via-sip', label: 'Dedicated ₹5 Crore Wealth Planner', action: 'View Plan' }
     ];
 
     constructor(dom: DOMAdapter = new DOMAdapter(), currentPath?: string) {

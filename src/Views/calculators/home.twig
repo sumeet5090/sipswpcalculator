@@ -15,18 +15,8 @@
         <header class="relative z-10 bg-white border border-slate-200/90 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-flat">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
                 <div class="min-w-0 space-y-1">
-                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-micro font-bold text-slate-500 uppercase tracking-wider">
-                        <span class="inline-flex items-center gap-1.5 text-emerald-800">
-                            <span class="relative flex h-1.5 w-1.5">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-600"></span>
-                            </span>
-                            <span>Live Wealth Engine</span>
-                        </span>
-                        <span class="text-slate-300" aria-hidden="true">&bull;</span>
-                        <span>Zero Uploads</span>
-                        <span class="hidden sm:inline text-slate-300" aria-hidden="true">&bull;</span>
-                        <span class="hidden sm:inline"><strong class="font-financial-mono text-slate-800">{{ weekly_calculations|number_format(0, '.', ',') }}+</strong> run this week</span>
+                    <div class="hidden sm:flex flex-wrap items-center gap-x-2 gap-y-1 text-micro font-bold text-slate-500 uppercase tracking-wider">
+                        <span><strong class="font-financial-mono text-slate-800">{{ weekly_calculations|number_format(0, '.', ',') }}+</strong> run this week</span>
                     </div>
 
                     <h1 class="font-heading text-heading-lg sm:text-display-md font-extrabold tracking-tight text-slate-900 leading-tight">

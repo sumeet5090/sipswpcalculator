@@ -358,9 +358,9 @@ export class PortfolioCheckupController {
         ownerLabel: string = 'Self',
         mergeExisting: boolean = false
     ): Promise<void> {
-        this.setStatusBanner('Reading your PDF privately inside this browser tab (nothing uploaded)...', 'info');
+        this.setStatusBanner('Reading your PDF on this device (nothing uploaded)...', 'info');
         const result = await CasParserEngine.parseCasPdfBuffer(buffer, password, (page, total) => {
-            this.setStatusBanner(`Scanning CAS page ${page} of ${total} locally...`, 'info');
+            this.setStatusBanner(`Reading CAS page ${page} of ${total} on your device...`, 'info');
         }, ownerLabel);
 
         if (result.status === 'needs_password' || result.status === 'wrong_password') {
@@ -533,10 +533,10 @@ export class PortfolioCheckupController {
             const online = typeof navigator === 'undefined' ? true : navigator.onLine;
             const dotClass = online ? 'bg-emerald-500' : 'bg-amber-500';
             const label = !online
-                ? 'Wi-Fi Off Active — Running 100% Locally'
+                ? 'Wi-Fi Off — Running on Your Device'
                 : (enginesWarmed
-                    ? 'Ready Offline ✓ (Works With Wi-Fi Off)'
-                    : 'Works With Wi-Fi Off (100% Browser Privacy)');
+                    ? 'Ready on Your Device (Works With Wi-Fi Off)'
+                    : 'Stays on Your Device');
             pill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${label}</span>`;
         };
 
@@ -546,7 +546,7 @@ export class PortfolioCheckupController {
         const runWarmup = async () => {
             if (preloadBtn) {
                 preloadBtn.disabled = true;
-                preloadBtn.textContent = 'Caching Engine...';
+                preloadBtn.textContent = 'Preparing tools...';
             }
             const ok = await CasParserEngine.warmOfflineEngines();
             enginesWarmed = ok;
@@ -557,7 +557,7 @@ export class PortfolioCheckupController {
                     preloadBtn.hidden = true;
                     preloadBtn.classList.add('hidden');
                 } else {
-                    preloadBtn.textContent = 'Retry Offline Preload';
+                    preloadBtn.textContent = 'Retry Offline Setup';
                     preloadBtn.hidden = false;
                     preloadBtn.classList.remove('hidden');
                 }

@@ -344,7 +344,7 @@ export function addExecutiveBrandHeader(
             profile?.advisorRegNo || '',
             profile?.advisorContact || '',
         ].filter(Boolean)
-        : ['100% Browser-Computed', 'Zero Data Stored'];
+        : ['Financial Planning Model', 'Illustrative Projections'];
 
     const parsedLogo = parseImageDataUri(profile?.logoBase64);
     const rightTopCell = rTitle.getCell(rightCol);

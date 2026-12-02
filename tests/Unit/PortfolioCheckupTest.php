@@ -42,7 +42,7 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('id="download-tax-excel-btn"', $html);
         $this->assertStringContainsString('id="bucket1-amount"', $html);
         $this->assertStringContainsString('id="checkup-offline-bar"', $html);
-        $this->assertStringContainsString('Works With Wi-Fi Off', $html);
+        $this->assertStringContainsString('Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).', $html);
         $this->assertStringContainsString('id="studio-print-pdf-btn"', $html);
         $this->assertStringContainsString('id="studio-dompdf-btn"', $html);
         $this->assertStringContainsString('id="studio-embed-code"', $html);
@@ -112,7 +112,8 @@ final class PortfolioCheckupTest extends TestCase
         $html = $response->getContent();
 
         $this->assertStringContainsString('id="for-advisors-page"', $html);
-        $this->assertStringContainsString('Works With Wi-Fi Off (100% Browser Privacy)', $html);
+        $this->assertStringContainsString('DPDP-Safe &bull; Stays on Your Device', $html);
+        $this->assertStringContainsString('Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).', $html);
         $this->assertStringContainsString('/portfolio-checkup#cas', $html);
         $this->assertStringContainsString('/portfolio-checkup#tax', $html);
         $this->assertStringContainsString('/portfolio-checkup#buckets', $html);
@@ -156,20 +157,22 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('components/studio-tools-strip.twig', $homeTwig);
         $this->assertStringContainsString('components/studio-tools-strip.twig', $guideTwig);
         $this->assertStringContainsString('Free CAS PDF &amp; Advisor Studio', $homeTwig);
-        $this->assertStringContainsString('Free Offline Audit &amp; Practice Suite', $headerTwig);
+        $this->assertStringContainsString('Portfolio Audit &amp; Advisor Suite', $headerTwig);
 
         $pageTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pages/portfolio-checkup.twig');
         $heroTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/page-hero.twig');
         $this->assertStringContainsString('autocomplete="off"', $pageTwig);
         $this->assertStringContainsString('Extra Fee/yr', $pageTwig);
         $this->assertStringContainsString('id="checkup-preload-offline-btn" hidden', $pageTwig);
-        $this->assertStringContainsString('Generated privately (zero-upload) via', $pageTwig);
-        $this->assertStringContainsString('sipswpcalculator.com/portfolio-checkup', $pageTwig);
+        $this->assertStringContainsString('Prepared via <strong class="text-slate-900">sipswpcalculator.com/portfolio-checkup</strong>', $pageTwig);
+        $this->assertStringNotContainsString('zero-upload', $pageTwig);
         $this->assertStringContainsString('2026 Tax Rules (&#8377;1.25L Free)', $heroTwig);
 
         $excelTs = (string) file_get_contents(__DIR__ . '/../../assets/js/calculators/controllers/CheckupExcelExporter.ts');
         $pdfFooterTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pdf/components/callouts-footer.twig');
-        $this->assertStringContainsString('Generated privately (zero-upload) via sipswpcalculator.com/portfolio-checkup', $excelTs);
-        $this->assertStringContainsString('Generated privately (zero-upload) via sipswpcalculator.com/portfolio-checkup', $pdfFooterTwig);
+        $this->assertStringContainsString('Prepared via sipswpcalculator.com/portfolio-checkup', $excelTs);
+        $this->assertStringContainsString('Prepared via sipswpcalculator.com/portfolio-checkup', $pdfFooterTwig);
+        $this->assertStringNotContainsString('zero-upload', $excelTs);
+        $this->assertStringNotContainsString('zero-upload', $pdfFooterTwig);
     }
 }

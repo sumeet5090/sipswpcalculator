@@ -183,7 +183,7 @@ export class GoalCommitmentController {
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 13px sans-serif';
         const dateStr = new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
-        ctx.fillText(`Certified on ${dateStr} • SIP & SWP Wealth Planner Engine • Non-Binding Sovereign Commitment`, 600, 560);
+        ctx.fillText(`Prepared on ${dateStr} • SIP & SWP Wealth Planner • Educational Goal Illustration`, 600, 560);
 
         // Trigger Download
         const link = document.createElement('a');

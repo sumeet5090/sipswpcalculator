@@ -128,7 +128,7 @@
             "form_header": {
                 "theme": "emerald",
                 "icon": "↗",
-                "prefix": "CAGR Engine:",
+                "prefix": "CAGR Calculator:",
                 "subtitle": "Holding Period Returns",
                 "badge": "CAGR Solved"
             },

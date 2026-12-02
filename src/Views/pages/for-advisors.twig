@@ -19,26 +19,26 @@
 
     <div class="flex-1 min-w-0 w-full">
         {% set hero = {
-            'badge': 'No Sign-Up • Works With Wi-Fi Off • Zero CAS Uploads',
+            'badge': 'Free Practice Tools • No Sign-Up',
             'title_prefix': 'Free Practice Tools for ',
             'title_highlight': 'SEBI RIAs, CAs & MFDs',
-            'description': 'Parse family CAS PDFs in browser memory, export March 31 multi-PAN tax harvest Excel workbooks, compare FD vs. SWP post-tax returns, and ship branded PDFs & embeds.'
+            'description': 'Analyze family CAS PDFs on your device, export March 31 multi-PAN tax harvest Excel workbooks, compare FD vs. SWP post-tax returns, and create branded PDFs & embeds.'
         } %}
         {% include 'components/page-hero.twig' %}
 
         <div id="for-advisors-page" class="pb-16 space-y-8 relative">
 
-    <!-- Zero-Upload Privacy Trust Strip -->
-    <section aria-label="Client Privacy & Offline Architecture"
+    <!-- Privacy Strip -->
+    <section aria-label="Client Statement Privacy"
         class="p-4 sm:p-6 rounded-2xl bg-emerald-50/80 border border-emerald-200/90 shadow-flat flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1.5 max-w-3xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-emerald-900 border border-emerald-300 text-micro font-extrabold shadow-flat">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>DPDP-Safe &bull; Works With Wi-Fi Off (100% Browser Privacy)</span>
+                <span>DPDP-Safe &bull; Stays on Your Device</span>
             </div>
             <h2 class="text-heading-sm font-black text-slate-900">Built for sensitive client meetings where PDFs cannot leave your laptop</h2>
             <p class="text-ui-xs text-slate-700 leading-relaxed">
-                Every CAMS &amp; KFintech CAS PDF, PAN mapping, tax-lot sheet, and client PDF header runs strictly inside your browser tab. Disconnect Wi-Fi after loading if your firm policy requires air-gapped client file review.
+                Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).
             </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -75,7 +75,7 @@
                         </span>
                         <span class="text-micro font-semibold text-slate-600">CAMS + KFintech</span>
                     </div>
-                    <h3 class="text-heading-sm font-black text-slate-900">Zero-Upload CAS Parser &amp; Family PAN Merge</h3>
+                    <h3 class="text-heading-sm font-black text-slate-900">Private CAS Analyzer &amp; Family PAN Merge</h3>
                     <p class="text-ui-xs text-slate-700 leading-relaxed">
                         Decrypt password-protected CAMS or KFintech CAS PDFs locally, compute Actual Yearly Growth (XIRR), spot hidden Regular-plan commission drag, and merge Self, Spouse, Parent, and HUF statements into one unified household checkup.
                     </p>
@@ -214,8 +214,8 @@
                 <tbody class="divide-y divide-slate-100 text-slate-700">
                     <tr>
                         <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">CAS PDF &amp; DPDP Act 2023</td>
-                        <td class="py-2.5 px-3">CAMS, KFintech &amp; MFCentral PDF decryption via client-side WASM/JS; zero bytes leave device RAM</td>
-                        <td class="py-2.5 px-3 font-semibold text-emerald-800">Works With Wi-Fi Off &amp; Air-Gapped Laptops</td>
+                        <td class="py-2.5 px-3">CAMS, KFintech &amp; MFCentral statements stay on your device and are never uploaded or saved</td>
+                        <td class="py-2.5 px-3 font-semibold text-emerald-800">Even Works With Wi-Fi Off</td>
                     </tr>
                     <tr>
                         <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">Equity LTCG Harvesting</td>
@@ -234,7 +234,7 @@
                     </tr>
                     <tr>
                         <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">Practice White-Labeling</td>
-                        <td class="py-2.5 px-3">Firm Name, SEBI INA / AMFI ARN, Contact &amp; Logo stored strictly in browser localStorage</td>
+                        <td class="py-2.5 px-3">Firm Name, SEBI INA / AMFI ARN, Contact &amp; Logo saved only on your device</td>
                         <td class="py-2.5 px-3 font-semibold text-slate-800">Branded Client PDFs + Clean Responsive Iframe</td>
                     </tr>
                 </tbody>
@@ -279,9 +279,9 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                <h3 class="text-ui-xs font-extrabold text-slate-900">Can SEBI RIAs and CAs parse client CAS PDFs without uploading client data under DPDP Act 2023?</h3>
+                <h3 class="text-ui-xs font-extrabold text-slate-900">Can SEBI RIAs and CAs analyze client CAS PDFs without uploading client data under DPDP Act 2023?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">
-                    Yes. Client CAMS, KFintech, and MFCentral CAS PDFs are decrypted and parsed strictly in local browser memory using WebAssembly/JavaScript. No PDFs, PAN numbers, or folio values ever leave your laptop&mdash;you can disconnect Wi-Fi after loading Checkup Studio.
+                    Yes. Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).
                 </p>
             </article>
             <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
@@ -305,7 +305,7 @@
             <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
                 <h3 class="text-ui-xs font-extrabold text-slate-900">How does the White-Label Practice Profile stay saved across PDFs and calculator embeds?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">
-                    Your Advisor Name, Firm Name, SEBI RIA INA or AMFI ARN number, contact line, and practice logo stay in browser localStorage and automatically pre-fill offline Checkup Brief printouts and downloadable SWP Proposal PDFs.
+                    Your Advisor Name, Firm Name, SEBI RIA INA or AMFI ARN number, contact line, and practice logo are saved on your own device and automatically pre-fill Checkup Brief printouts and downloadable SWP Proposal PDFs.
                 </p>
             </article>
             <article class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">

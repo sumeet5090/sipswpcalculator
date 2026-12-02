@@ -194,7 +194,7 @@ export class StudioClientOutputController {
 
     private async downloadBrandedSwpProposalPdf(): Promise<void> {
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-            this.setOutputStatus('Wi-Fi is currently off — use "Print / Save Private Checkup Brief PDF" above (works 100% offline).', true);
+            this.setOutputStatus('Wi-Fi is currently off — use "Print / Save Checkup Brief PDF" above.', true);
             return;
         }
 
@@ -276,7 +276,7 @@ export class StudioClientOutputController {
             AnalyticsService.sendFunnelEvent('checkup_client_pdf');
             this.setOutputStatus('✓ Downloaded Branded SWP Proposal PDF!', false);
         } catch {
-            this.setOutputStatus('Could not reach PDF server — use the Offline Checkup Brief button above.', true);
+            this.setOutputStatus('Could not generate the proposal PDF right now — please use "Print / Save Checkup Brief PDF" above.', true);
         } finally {
             if (btn) {
                 btn.disabled = false;

@@ -27,9 +27,9 @@
     },
     "privacy": {
         "title": "Privacy Policy \u2014 SIP & SWP Calculator",
-        "meta_desc": "Privacy Policy for SIP & SWP Calculator. Learn how your parameters and calculations remain 100% private in your browser session.",
+        "meta_desc": "Privacy Policy for SIP & SWP Calculator. Learn how your numbers and plans stay private on your device and are not stored.",
         "og_title": "Privacy Policy \u2014 SIP & SWP Calculator",
-        "og_desc": "Privacy Policy for SIP & SWP Calculator. Learn how your parameters and calculations remain 100% private in your browser session.",
+        "og_desc": "Privacy Policy for SIP & SWP Calculator. Learn how your numbers and plans stay private on your device and are not stored.",
         "robots": "noindex, follow"
     },
     "terms": {
@@ -47,16 +47,16 @@
     },
     "portfolio_checkup": {
         "title": "Portfolio & Fee Checkup — CAS to Excel & Tax Pack",
-        "meta_desc": "Offline CAMS & KFintech CAS PDF parser, multi-PAN Sec 198 (112A) LTCG tax harvest Excel, Regular vs Direct fees, FD vs SWP tax & 3-year cash cushion.",
-        "keywords": "portfolio and fee checkup, cams cas pdf to excel free offline, kfintech cas parser browser, section 112a section 198 tax harvesting excel, multi pan huf capital gains calculator, regular vs direct mutual fund commission loss, 3 bucket crash cushion swp, fd vs swp tax comparison",
+        "meta_desc": "Private CAMS & KFintech CAS PDF checkup, multi-PAN Sec 198 (112A) LTCG tax harvest Excel, Regular vs Direct fees, FD vs SWP tax & 3-year cash cushion.",
+        "keywords": "portfolio and fee checkup, cams cas pdf to excel free, kfintech cas checkup tool, section 112a section 198 tax harvesting excel, multi pan huf capital gains calculator, regular vs direct mutual fund commission loss, 3 bucket crash cushion swp, fd vs swp tax comparison",
         "og_title": "Portfolio & Fee Checkup — CAS to Excel & Tax Pack",
-        "og_desc": "Offline CAMS & KFintech CAS PDF parser, multi-PAN Sec 198 (112A) LTCG tax harvest Excel, Regular vs Direct fees, FD vs SWP tax & 3-year cash cushion."
+        "og_desc": "Private CAMS & KFintech CAS PDF checkup, multi-PAN Sec 198 (112A) LTCG tax harvest Excel, Regular vs Direct fees, FD vs SWP tax & 3-year cash cushion."
     },
     "for_advisors": {
         "title": "Free SEBI RIA, CA & MFD Tools — CAS to Excel & PDFs",
-        "meta_desc": "Offline CAMS/KFintech CAS PDF to Excel, multi-PAN Sec 198 (112A) tax harvest sheet, FD vs SWP tax compare, branded client PDFs & embeds for CAs & SEBI RIAs.",
-        "keywords": "sebi ria client report tool free, cams cas pdf to excel free ca, section 112a section 198 march 31 tax harvesting sheet, multi pan huf ltcg exemption excel, mfd white label mutual fund calculator embed, regular vs direct trail fee audit, dpdp compliant offline cas analyzer, fd vs swp 30 percent slab",
+        "meta_desc": "Private CAMS/KFintech CAS PDF to Excel, multi-PAN Sec 198 (112A) tax harvest sheet, FD vs SWP tax compare, branded client PDFs & embeds for CAs & SEBI RIAs.",
+        "keywords": "sebi ria client report tool free, cams cas pdf to excel free ca, section 112a section 198 march 31 tax harvesting sheet, multi pan huf ltcg exemption excel, mfd white label mutual fund calculator embed, regular vs direct trail fee audit, dpdp compliant cas analyzer, fd vs swp 30 percent slab",
         "og_title": "Free SEBI RIA, CA & MFD Tools — CAS to Excel & PDFs",
-        "og_desc": "Offline CAMS/KFintech CAS PDF to Excel, multi-PAN Sec 198 (112A) tax harvest sheet, FD vs SWP tax compare, branded client PDFs & embeds for CAs & SEBI RIAs."
+        "og_desc": "Private CAMS/KFintech CAS PDF to Excel, multi-PAN Sec 198 (112A) tax harvest sheet, FD vs SWP tax compare, branded client PDFs & embeds for CAs & SEBI RIAs."
     }
 }
