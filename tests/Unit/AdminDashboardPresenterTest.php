@@ -56,9 +56,11 @@ class AdminDashboardPresenterTest extends TestCase
         $this->assertSame('[]', $viewData['calcTypeLabels']);
         $this->assertSame('[]', $viewData['calcTypeData']);
         $this->assertSame('0.0', $viewData['exportConversionRate']);
-        $this->assertSame('0 / 0 PDFs with custom branding', $viewData['b2bRatioText']);
+        $this->assertSame('(0 / 0) PDFs with custom branding', $viewData['b2bRatioText']);
         $this->assertSame('[0,0,0,0,0,0,0,0]', $viewData['studioFunnelData']);
         $this->assertSame('[0,0,0,0,0]', $viewData['exportFunnelData']);
+        $this->assertSame(0, $viewData['funnelSummary']['totalCasLoads']);
+        $this->assertSame(0, $viewData['funnelSummary']['totalExcelAll']);
     }
 
     public function testFormatForViewWithPopulatedStats(): void
@@ -168,11 +170,17 @@ class AdminDashboardPresenterTest extends TestCase
         $this->assertSame('[70,50]', $viewData['strategyStarterData']);
         $this->assertStringContainsString('Compound Interest', $viewData['calcTypeLabels']);
         $this->assertSame('[80,30]', $viewData['calcTypeData']);
-        $this->assertSame('3 / 25 PDFs with custom branding', $viewData['b2bRatioText']);
-        $this->assertSame('40 / 150 PDF · XLSX · CSV', $viewData['exportRatioText']);
+        $this->assertSame('(3 / 25) PDFs with custom branding', $viewData['b2bRatioText']);
+        $this->assertSame('(40 / 150) PDF · XLSX · CSV', $viewData['exportRatioText']);
         $this->assertSame('26.7', $viewData['exportConversionRate']);
         $this->assertSame('[22,18,9,6,3,5,6,7]', $viewData['studioFunnelData']);
         $this->assertSame('[25,3,10,5,7]', $viewData['exportFunnelData']);
+        $this->assertSame(9, $viewData['funnelSummary']['totalCasLoads']);
+        $this->assertSame('(9 / 18)', $viewData['funnelSummary']['casLoadRatio']);
+        $this->assertSame('50.0', $viewData['funnelSummary']['casLoadRate']);
+        $this->assertSame(15, $viewData['funnelSummary']['totalExcelAll']);
+        $this->assertSame(9, $viewData['funnelSummary']['totalBrandedPdfs']);
+        $this->assertSame(7, $viewData['funnelSummary']['checkupEmbedCopy']);
         $this->assertSame('₹3.50 Cr', $viewData['avgCorpusFormatted']);
     }
 
@@ -221,7 +229,7 @@ class AdminDashboardPresenterTest extends TestCase
         $this->assertSame('₹15,000', $viewData['avgSipFormatted']);
         $this->assertSame('₹1.25 L', $viewData['avgSwpFormatted']);
         $this->assertSame('₹2.50 Cr', $viewData['avgCorpusFormatted']);
-        $this->assertSame('4 / 10 enabled SWP', $viewData['swpRatioText']);
+        $this->assertSame('(4 / 10) enabled SWP', $viewData['swpRatioText']);
         $this->assertTrue($viewData['cwvLcpGood']);
         $this->assertSame('60.0', $viewData['topLandingPaths'][0]['sharePct']);
         $this->assertSame('50.0', $viewData['topLandingPaths'][0]['exportPct']);

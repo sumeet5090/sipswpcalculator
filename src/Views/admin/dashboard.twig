@@ -96,6 +96,65 @@
     <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">2. Growth, Attribution &amp; Product Funnels</h2>
 </div>
 
+<!-- Checkup Studio & Export Funnel Traction Summary Card -->
+<div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
+        <div>
+            <h3 class="text-base font-bold text-slate-900">Checkup Studio &amp; Export Funnel</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Raw traction counts and (n / N) conversion ratios across CAS loads, .xlsx workbooks, branded PDFs, and embeds</p>
+        </div>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-micro font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 self-start sm:self-center">
+            {{ funnelSummary.forAdvisorsVisit }} /for-advisors · {{ funnelSummary.checkupOpen }} Studio Opens
+        </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-100">
+            <div class="text-caption font-bold uppercase tracking-wider text-slate-500">CAS &amp; CSV Loads</div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+                <span class="text-2xl font-extrabold text-emerald-700">{{ funnelSummary.totalCasLoads }}</span>
+                <span class="text-xs font-bold text-slate-500">{{ funnelSummary.casLoadRatio }} · {{ funnelSummary.casLoadRate }}%</span>
+            </div>
+            <div class="text-caption text-slate-500 mt-1">
+                CAS PDF: <strong class="text-slate-700">{{ funnelSummary.checkupCasParse }}</strong> · CSV/Manual: <strong class="text-slate-700">{{ funnelSummary.checkupCsvLoad }}</strong> · Samples: <strong class="text-slate-700">{{ funnelSummary.checkupSample }}</strong>
+            </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-100">
+            <div class="text-caption font-bold uppercase tracking-wider text-slate-500">.xlsx Downloads</div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+                <span class="text-2xl font-extrabold text-teal-700">{{ funnelSummary.totalExcelAll }}</span>
+                <span class="text-xs font-bold text-slate-500">({{ funnelSummary.totalExcelAll }} / {{ totalCalculations }})</span>
+            </div>
+            <div class="text-caption text-slate-500 mt-1">
+                Studio 6-Sheet Tax: <strong class="text-slate-700">{{ funnelSummary.checkupTaxExcel }}</strong> · Calculator: <strong class="text-slate-700">{{ funnelSummary.calcExcelDownloads }}</strong>
+            </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-100">
+            <div class="text-caption font-bold uppercase tracking-wider text-slate-500">Branded PDFs</div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+                <span class="text-2xl font-extrabold text-amber-700">{{ funnelSummary.totalBrandedPdfs }}</span>
+                <span class="text-xs font-bold text-slate-500">{{ funnelSummary.b2bPdfRatio }} B2B · {{ b2bAdvisorRate }}%</span>
+            </div>
+            <div class="text-caption text-slate-500 mt-1">
+                Custom PDF: <strong class="text-slate-700">{{ funnelSummary.b2bCount }} / {{ funnelSummary.totalPdfDownloads }}</strong> · Studio Brief/PDF: <strong class="text-slate-700">{{ funnelSummary.checkupClientOutputs }}</strong>
+            </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-100">
+            <div class="text-caption font-bold uppercase tracking-wider text-slate-500">Embed Copies</div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+                <span class="text-2xl font-extrabold text-indigo-700">{{ funnelSummary.checkupEmbedCopy }}</span>
+                <span class="text-xs font-bold text-slate-500">({{ funnelSummary.checkupEmbedCopy }} / {{ totalCalculations }})</span>
+            </div>
+            <div class="text-caption text-slate-500 mt-1">
+                Iframe snippets copied across Modals &amp; Studio
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
     {% include 'admin/components/chart_card.twig' with {
         title: 'Daily Volume (' ~ current_range.label ~ ')',

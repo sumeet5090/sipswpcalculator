@@ -179,6 +179,29 @@ class AdminDashboardPresenter
         $cwvInpMs = (int) ($stats['cwvInpMs'] ?? 0);
         $cwvSamples = (int) ($stats['cwvSamples'] ?? 0);
 
+        $totalCasLoads = $checkupCasParse + $checkupCsvLoad;
+        $totalExcelAll = $totalExcelDownloads + $checkupTaxExcel;
+        $totalBrandedPdfs = $b2bCount + $checkupClientOutputs;
+        $funnelSummary = [
+            'forAdvisorsVisit'     => $forAdvisorsVisit,
+            'checkupOpen'          => $checkupOpen,
+            'checkupSample'        => $checkupSample,
+            'checkupCasParse'      => $checkupCasParse,
+            'checkupCsvLoad'       => $checkupCsvLoad,
+            'totalCasLoads'        => $totalCasLoads,
+            'casLoadRatio'         => "({$totalCasLoads} / {$checkupOpen})",
+            'casLoadRate'          => $checkupOpen > 0 ? number_format(($totalCasLoads / $checkupOpen) * 100, 1) : '0.0',
+            'checkupTaxExcel'      => $checkupTaxExcel,
+            'calcExcelDownloads'   => $totalExcelDownloads,
+            'totalExcelAll'        => $totalExcelAll,
+            'totalBrandedPdfs'     => $totalBrandedPdfs,
+            'b2bCount'             => $b2bCount,
+            'totalPdfDownloads'    => $totalPdfDownloads,
+            'b2bPdfRatio'          => "({$b2bCount} / {$totalPdfDownloads})",
+            'checkupClientOutputs' => $checkupClientOutputs,
+            'checkupEmbedCopy'     => $checkupEmbedCopy,
+        ];
+
         return [
             // KPI Scalars
             'totalCalculations'   => $totalCalculations,
@@ -213,7 +236,8 @@ class AdminDashboardPresenter
             'avgDurationSWP'      => number_format((float) ($stats['avgDurationSWP'] ?? 0), 1),
             'swpAdoptionRate'     => number_format((float) ($stats['swpAdoptionRate'] ?? 0), 1),
             'totalSWPEnabled'     => $totalSWPEnabled,
-            'swpRatioText'        => "{$totalSWPEnabled} / {$totalCalculations} enabled SWP",
+            'swpRatioText'        => "({$totalSWPEnabled} / {$totalCalculations}) enabled SWP",
+            'funnelSummary'       => $funnelSummary,
 
             // Operational Tables, CWV & Micro-Signals
             'topLandingPaths'     => $topLandingPathsFormatted,
@@ -230,11 +254,11 @@ class AdminDashboardPresenter
             'cwvInpGood'          => $cwvSamples === 0 || $cwvInpMs <= 200,
 
             // Raw (n / N) denominator captions
-            'stepUpRatioText'     => "{$stepUpSIP} / {$totalSIP} SIPs with step-up > 0",
-            'tableViewRatioText'  => "{$tableViewedCount} / {$totalCalculations} inspected breakdown",
-            'b2bRatioText'        => "{$b2bCount} / {$totalPdfDownloads} PDFs with custom branding",
-            'inflationRatioText'  => "{$inflationCount} / {$totalCalculations} adjusted for inflation",
-            'exportRatioText'     => "{$totalExports} / {$totalCalculations} PDF · XLSX · CSV",
+            'stepUpRatioText'     => "({$stepUpSIP} / {$totalSIP}) SIPs with step-up > 0",
+            'tableViewRatioText'  => "({$tableViewedCount} / {$totalCalculations}) inspected breakdown",
+            'b2bRatioText'        => "({$b2bCount} / {$totalPdfDownloads}) PDFs with custom branding",
+            'inflationRatioText'  => "({$inflationCount} / {$totalCalculations}) adjusted for inflation",
+            'exportRatioText'     => "({$totalExports} / {$totalCalculations}) PDF · XLSX · CSV",
 
             // Chart.js JSON Payloads
             'volumeLabels'       => $this->encodeJson(array_column($dailyVolume, 'day')),
