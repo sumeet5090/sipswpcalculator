@@ -245,7 +245,12 @@ final class SavingsAndLoanReportHandler extends AbstractSpecializedReportHandler
                 ['l1' => 'Effective Annual Rate:', 'v1' => $res['effective_annual_rate'] . '%', 'l2' => 'Rule of 72 Doubling:', 'v2' => $res['rule_of_72_years'] !== null ? $res['rule_of_72_years'] . ' Years' : 'N/A'],
             ],
             'has_inflation_callout' => false,
-            'table_html'            => $this->buildHtmlTable($headers, $rows),
+            'table_html'            => $this->buildHtmlTable($headers, $rows, [
+                'TOTAL / END',
+                $this->formatMoney($res['principal'], $symbol),
+                $this->formatMoney($res['total_interest'], $symbol),
+                $this->formatMoney($res['final_amount'], $symbol),
+            ]),
         ];
     }
 
@@ -292,7 +297,12 @@ final class SavingsAndLoanReportHandler extends AbstractSpecializedReportHandler
                 ['l1' => 'Holding Period:', 'v1' => $res['years'] . ' Years', 'l2' => 'Absolute Return:', 'v2' => sprintf('%.2f%%', $res['absolute_return_percentage'])],
             ],
             'has_inflation_callout' => false,
-            'table_html'            => $this->buildHtmlTable($headers, $rows),
+            'table_html'            => $this->buildHtmlTable($headers, $rows, [
+                'TOTAL / END',
+                $this->formatMoney($res['beginning_value'], $symbol),
+                $this->formatMoney($res['total_gain'], $symbol),
+                $this->formatMoney($res['ending_value'], $symbol),
+            ]),
         ];
     }
 
@@ -346,7 +356,13 @@ final class SavingsAndLoanReportHandler extends AbstractSpecializedReportHandler
                 ['l1' => 'Lock-in / Horizon:', 'v1' => $res['tenure_years'] . ' Years', 'l2' => 'Deposit Schedule:', 'v2' => $inputs->getTiming() === 'monthly' ? 'Monthly (Before 5th)' : 'Annual (Before Apr 5)'],
             ],
             'has_inflation_callout' => false,
-            'table_html'            => $this->buildHtmlTable($headers, $rows),
+            'table_html'            => $this->buildHtmlTable($headers, $rows, [
+                'TOTAL / END',
+                '—',
+                $this->formatMoney($res['total_invested'], $symbol),
+                $this->formatMoney($res['total_interest'], $symbol),
+                $this->formatMoney($res['maturity_amount'], $symbol),
+            ]),
         ];
     }
 
@@ -403,7 +419,13 @@ final class SavingsAndLoanReportHandler extends AbstractSpecializedReportHandler
                 ['l1' => 'Est. Annual TDS:', 'v1' => $this->formatMoney($res['estimated_annual_tds'], $symbol), 'l2' => 'Post-Tax Yield (30% Slab):', 'v2' => $res['post_tax_yield_30_percent'] . '% p.a.'],
             ],
             'has_inflation_callout' => false,
-            'table_html'            => $this->buildHtmlTable($headers, $rows),
+            'table_html'            => $this->buildHtmlTable($headers, $rows, [
+                'TOTAL / END',
+                $this->formatMoney($res['principal'], $symbol),
+                $this->formatMoney($res['total_interest'], $symbol),
+                $isCumulative ? '—' : $this->formatMoney($res['total_interest'], $symbol),
+                $this->formatMoney($res['maturity_amount'], $symbol),
+            ]),
         ];
     }
 

@@ -1,11 +1,13 @@
 <div class="review-box">
     <div class="review-title">Advisor Action Plan &amp; Annual Review Record</div>
     <ol class="review-list">
-        <li><strong>Goal &amp; Horizon Alignment:</strong> Confirm investment tenure, emergency cash buffer, and risk suitability prior to mandate execution.</li>
-        <li><strong>Plan &amp; Execution Hygiene:</strong> Verify KYC compliance, Direct vs. Regular plan structure, and nominee registration across all folios.</li>
-        <li><strong>Annual Tax-Harvest Check (March):</strong> Utilize the &#8377;1,25,000/yr equity LTCG exemption per PAN under Section 198, Income-tax Act, 2025.</li>
-        <li><strong>Scheduled Portfolio Review:</strong> Next formal step-up, asset-drift, and cashflow audit due on <strong>{{ review_due_date|default('Annual Cycle (+12 Months)') }}</strong>.</li>
+        {% for item in action_plan_items %}
+        <li><strong>{{ item.title }}:</strong> {{ item.detail }}</li>
+        {% endfor %}
     </ol>
+    <div style="font-size: 7.5px; color: #475569; margin-bottom: 4px;">
+        <strong>Next Scheduled Portfolio Review:</strong> {{ review_due_date|default('Annual Cycle (+12 Months)') }}
+    </div>
     <table class="signoff-table">
         <tr>
             <td>
@@ -15,7 +17,7 @@
             </td>
             <td style="text-align: right;">
                 <div class="signoff-line" style="margin-left: auto;">
-                    <strong>Prepared &amp; Reviewed By:</strong> {{ advisor_name }}{% if advisor_reg_no %} ({{ advisor_reg_no }}){% endif %}
+                    <strong>Prepared &amp; Reviewed By:</strong> {{ has_custom_advisor ? (advisor_name ?: advisor_firm) : 'CA / SEBI RIA / Advisor' }}{% if advisor_reg_no %} ({{ advisor_reg_no }}){% endif %}
                 </div>
             </td>
         </tr>

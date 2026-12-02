@@ -144,7 +144,14 @@ final class LoanAndInflationReportHandler extends AbstractSpecializedReportHandl
                     ['l1' => 'Loan Tenure:', 'v1' => $res['tenure_years'] . ' Years (' . ($res['tenure_years'] * 12) . ' EMIs)', 'l2' => 'Monthly EMI:', 'v2' => $this->formatMoney(round((float) $res['monthly_emi']), $symbol)],
                 ],
                 'has_inflation_callout' => false,
-                'table_html'            => $this->buildHtmlTable($headers, $rows),
+                'table_html'            => $this->buildHtmlTable($headers, $rows, [
+                    'TOTAL / END',
+                    $this->formatMoney($res['principal'], $symbol),
+                    $this->formatMoney($res['principal'], $symbol),
+                    $this->formatMoney($res['total_interest'], $symbol),
+                    $this->formatMoney($totalPayment, $symbol),
+                    $this->formatMoney(0.0, $symbol),
+                ]),
             ];
         }
 

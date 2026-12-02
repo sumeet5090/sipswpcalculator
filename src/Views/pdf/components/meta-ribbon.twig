@@ -2,7 +2,13 @@
     <table class="meta-table">
         <tr>
             <td style="width: 30%;">Investor: <strong>{{ client_name }}</strong></td>
-            <td style="width: 40%; text-align: center;">Advisor: <strong>{{ advisor_name }}</strong>{% if advisor_firm %} ({{ advisor_firm }}){% endif %}{% if advisor_reg_no %} | <strong>{{ advisor_reg_no }}</strong>{% endif %}</td>
+            <td style="width: 40%; text-align: center;">
+                {% if has_custom_advisor %}
+                    Advisor: <strong>{{ advisor_name ?: advisor_firm }}</strong>{% if advisor_firm and advisor_name %} ({{ advisor_firm }}){% endif %}{% if advisor_reg_no %} | <strong>{{ advisor_reg_no }}</strong>{% endif %}
+                {% else %}
+                    Model Source: <strong>sipswpcalculator.com</strong>
+                {% endif %}
+            </td>
             <td style="width: 30%; text-align: right;">Date: <strong>{{ date_str }}</strong> | Ref: <strong>{{ proposal_id }}</strong></td>
         </tr>
     </table>

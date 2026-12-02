@@ -6,20 +6,27 @@
         </td>
         <td style="text-align: right; vertical-align: top;">
             {% if logo_base64 %}
-                <img src="{{ logo_base64 }}" alt="Logo" style="max-width: 150px; max-height: 50px;">
-                {% if advisor_firm or advisor_reg_no %}
+                <img src="{{ logo_base64 }}" alt="Logo" style="max-width: 140px; max-height: 44px;">
+                {% if advisor_firm or advisor_reg_no or advisor_name %}
                     <div class="advisor-credentials-sub">
-                        {% if advisor_firm %}<div>{{ advisor_firm }}</div>{% endif %}
+                        {% if advisor_firm %}<div><strong>{{ advisor_firm }}</strong></div>{% endif %}
+                        {% if advisor_name %}<div>{{ advisor_name }}</div>{% endif %}
                         {% if advisor_reg_no %}<div>{{ advisor_reg_no }}</div>{% endif %}
                     </div>
                 {% endif %}
-            {% else %}
+            {% elseif has_custom_advisor %}
                 <div class="advisor-badge">
                     <div class="advisor-label">Prepared By Advisor</div>
-                    <div class="advisor-name">{{ advisor_name }}</div>
-                    {% if advisor_firm %}<div class="advisor-firm">{{ advisor_firm }}</div>{% endif %}
+                    <div class="advisor-name">{{ advisor_name ?: (advisor_firm ?: 'Financial Advisor') }}</div>
+                    {% if advisor_firm and advisor_name %}<div class="advisor-firm">{{ advisor_firm }}</div>{% endif %}
                     {% if advisor_reg_no %}<div class="advisor-reg">{{ advisor_reg_no }}</div>{% endif %}
                     {% if advisor_contact %}<div class="advisor-contact">{{ advisor_contact }}</div>{% endif %}
+                </div>
+            {% else %}
+                <div class="advisor-badge">
+                    <div class="advisor-label">SIP &amp; SWP FinTech Suite</div>
+                    <div class="advisor-name">sipswpcalculator.com</div>
+                    <div class="advisor-contact">Client Advisory Brief &bull; Private Model</div>
                 </div>
             {% endif %}
         </td>

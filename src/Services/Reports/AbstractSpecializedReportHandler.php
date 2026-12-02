@@ -80,8 +80,9 @@ abstract class AbstractSpecializedReportHandler implements SpecializedReportHand
     /**
      * @param list<string> $headers
      * @param list<list<string>> $rows
+     * @param list<string>|null $totalRow
      */
-    protected function buildHtmlTable(array $headers, array $rows): string
+    protected function buildHtmlTable(array $headers, array $rows, ?array $totalRow = null): string
     {
         $html = '<table class="breakdown-table"><thead><tr>';
         foreach ($headers as $idx => $header) {
@@ -96,6 +97,15 @@ abstract class AbstractSpecializedReportHandler implements SpecializedReportHand
                 $align = $idx === 0 ? 'left' : 'right';
                 $weight = ($idx === 0 || $idx === count($row) - 1) ? 'font-weight: bold; color: #0f172a;' : '';
                 $html .= '<td style="text-align: ' . $align . '; ' . $weight . '">' . htmlspecialchars($cell) . '</td>';
+            }
+            $html .= '</tr>';
+        }
+
+        if ($totalRow !== null && $rows !== []) {
+            $html .= '<tr class="total-row">';
+            foreach ($totalRow as $idx => $cell) {
+                $align = $idx === 0 ? 'left' : 'right';
+                $html .= '<td style="text-align: ' . $align . ';">' . htmlspecialchars($cell) . '</td>';
             }
             $html .= '</tr>';
         }

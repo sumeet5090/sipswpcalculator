@@ -165,4 +165,36 @@ class PdfReportTemplateTest extends TestCase
         $this->assertStringContainsString('1-Year Start Delay Cost:', $html);
         $this->assertStringContainsString('TOTAL / END', $html);
     }
+
+    public function testRenderHandlesEmptyAdvisorNamePureSwpConfigAndSpecializedActionPlan(): void
+    {
+        $swpHtml = $this->template->render([
+            'calculator_type' => 'swp',
+            'client_name'     => 'Kiran Rao',
+            'advisor_name'    => '',
+            'years'           => 0,
+            'sip'             => 0,
+            'lumpsum'         => 5000000,
+            'swp_withdrawal'  => 35000,
+            'swp_years'       => 15,
+            'swp_rate'        => 9.0,
+            'swp_stepup'      => 5.0,
+            'has_swp'         => true,
+        ]);
+
+        $this->assertStringContainsString('Systematic Withdrawal Plan (SWP) Report', $swpHtml);
+        $this->assertStringContainsString('sipswpcalculator.com', $swpHtml);
+        $this->assertStringNotContainsString('Prepared By Advisor', $swpHtml);
+        $this->assertStringContainsString('Retirement SWP Parameters', $swpHtml);
+        $this->assertStringNotContainsString('Monthly SIP:', $swpHtml);
+
+        $fdHtml = $this->template->render([
+            'calculator_type' => 'fd',
+            'client_name'     => 'Anita Verma',
+            'config_rows'     => [['l1' => 'Deposit Principal:', 'v1' => '₹10,00,000', 'l2' => 'Rate:', 'v2' => '7.5% p.a.']],
+        ]);
+
+        $this->assertStringContainsString('TDS Threshold Check (Sec 194A)', $fdHtml);
+        $this->assertStringNotContainsString('After-Tax Realization (Sec 198)', $fdHtml);
+    }
 }

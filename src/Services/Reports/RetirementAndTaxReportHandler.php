@@ -381,7 +381,13 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
                 ['l1' => 'Service Tenure:', 'v1' => "{$res['tenure_years']} Yrs {$res['tenure_months']} Mos", 'l2' => 'Effective Rounded Yrs:', 'v2' => $res['effective_years'] . ' Years'],
             ],
             'has_inflation_callout' => false,
-            'table_html'            => $this->buildHtmlTable($headers, $rows),
+            'table_html'            => $this->buildHtmlTable($headers, $rows, [
+                'TOTAL / END',
+                $this->formatMoney($res['gratuity_amount'], $symbol),
+                $res['is_eligible'] ? 'Vested' : 'Unvested',
+                $this->formatMoney($res['tax_exempt_amount'], $symbol),
+                $this->formatMoney($res['taxable_amount'], $symbol),
+            ]),
         ];
     }
 
@@ -441,7 +447,14 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
                 ['l1' => 'Total Corpus at Exit:', 'v1' => $this->formatMoney($res['total_corpus'], $symbol), 'l2' => 'Annuity Purchase:', 'v2' => $this->formatMoney($res['annuity_amount'], $symbol)],
             ],
             'has_inflation_callout' => false,
-            'table_html'            => $this->buildHtmlTable($headers, $rows),
+            'table_html'            => $this->buildHtmlTable($headers, $rows, [
+                'TOTAL / END',
+                (string) $res['retirement_age'],
+                $this->formatMoney($res['total_invested'], $symbol),
+                $this->formatMoney($res['total_corpus'], $symbol),
+                $this->formatMoney($res['lump_sum_amount'], $symbol),
+                $this->formatMoney($res['annuity_amount'], $symbol),
+            ]),
         ];
     }
 
@@ -570,7 +583,15 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
                 ['l1' => 'Total Diverted to EPS:', 'v1' => $this->formatMoney($res['total_eps_diverted'], $symbol), 'l2' => '₹2.5L Tax-Free Check:', 'v2' => $res['exceeds_250k_cap'] ? 'Exceeds ₹2.5L Limit' : 'Within Tax-Free Cap'],
             ],
             'has_inflation_callout' => false,
-            'table_html'            => $this->buildHtmlTable($headers, $rows),
+            'table_html'            => $this->buildHtmlTable($headers, $rows, [
+                'TOTAL / END',
+                (string) $res['retirement_age'],
+                $this->formatMoney($res['total_invested'], $symbol),
+                $this->formatMoney($res['total_employee_contribution'], $symbol),
+                $this->formatMoney($res['total_employer_contribution'], $symbol),
+                $this->formatMoney($res['total_interest'], $symbol),
+                $this->formatMoney($res['maturity_corpus'], $symbol),
+            ]),
         ];
     }
 
@@ -599,6 +620,8 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
             $this->formatMoney($r['tax_saved'], $symbol),
             $this->formatMoney($r['net_harvested_wealth'], $symbol),
         ], $res['schedule']);
+        $totalHarvested = (float) array_sum(array_map(static fn(array $r): float => (float) $r['harvested_this_year'], $res['schedule']));
+        $lastGross = !empty($res['schedule']) ? (float) $res['schedule'][count($res['schedule']) - 1]['gross_value'] : (float) $res['net_post_tax_wealth'];
 
         return [
             'years'                 => $inputs->getHoldingYears(),
@@ -627,7 +650,14 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
                 ['l1' => 'Expected Return:', 'v1' => "{$res['expected_return']}% CAGR ({$res['holding_years']} Yrs)", 'l2' => 'Mar 31 + Apr 1 Split:', 'v2' => $this->formatMoney($res['march_april_savings'], $symbol)],
             ],
             'has_inflation_callout' => false,
-            'table_html'            => $this->buildHtmlTable($headers, $rows),
+            'table_html'            => $this->buildHtmlTable($headers, $rows, [
+                'TOTAL / END',
+                $this->formatMoney($lastGross, $symbol),
+                $this->formatMoney($res['buy_hold_tax'], $symbol),
+                $this->formatMoney($totalHarvested, $symbol),
+                $this->formatMoney($res['cumulative_tax_saved'], $symbol),
+                $this->formatMoney($res['net_post_tax_wealth'], $symbol),
+            ]),
         ];
     }
 

@@ -83,11 +83,13 @@ class GeneratePdfAction
             $advisorRegNo = $this->sanitizer->sanitizeText((string) ($post['advisorRegNo'] ?? ''), 50);
             $advisorContact = $this->sanitizer->sanitizeText((string) ($post['advisorContact'] ?? ''), 100);
 
+            $rawAdvisorName = $this->sanitizer->sanitizeText((string) ($post['advisorName'] ?? ''), 100);
             $commonMeta = [
-                'client_name'       => $this->sanitizer->sanitizeText((string) ($post['clientName'] ?? 'Valued Investor'), 100),
+                'calculator_type'   => $calcType !== '' ? $calcType : 'combo',
+                'client_name'       => $this->sanitizer->sanitizeText((string) ($post['clientName'] ?? 'Valued Investor'), 100) ?: 'Valued Investor',
                 'proposal_title'    => $proposalTitle !== '' ? $proposalTitle : null,
                 'advisor_notes'     => $advisorNotes !== '' ? $advisorNotes : null,
-                'advisor_name'      => $this->sanitizer->sanitizeText((string) ($post['advisorName'] ?? 'Financial Advisor'), 100),
+                'advisor_name'      => $rawAdvisorName !== '' ? $rawAdvisorName : null,
                 'advisor_firm'      => $advisorFirm !== '' ? $advisorFirm : null,
                 'advisor_reg_no'    => $advisorRegNo !== '' ? $advisorRegNo : null,
                 'advisor_contact'   => $advisorContact !== '' ? $advisorContact : null,

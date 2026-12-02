@@ -65,7 +65,9 @@ final class PdfAdvisoryBuilder
             'swp_initial_rate_pct' => $swpSummary['swp_initial_rate_pct'],
             'swp_status'           => $swpSummary['swp_status'],
             'swp_status_tone'      => $swpSummary['swp_status_tone'],
-            'tax_harvest_note'     => 'Annual ₹1.25L Sec 198 reset shelters up to ₹16,250/yr per PAN',
+            'tax_harvest_note'     => $hasSwp
+                ? 'Annual ₹1.25L Sec 198 exemption applies per FY of SWP'
+                : 'Annual ₹1.25L Sec 198 reset shelters up to ₹16,250/yr per PAN',
         ];
 
         $sensitivity = $this->buildSensitivityScenarios($calculator, $inputs, $hasSwp);
@@ -138,7 +140,9 @@ final class PdfAdvisoryBuilder
             'swp_initial_rate_pct' => $swpRatePct,
             'swp_status'           => $swpStatus,
             'swp_status_tone'      => $swpTone,
-            'tax_harvest_note'     => 'Annual ₹1.25L Sec 198 reset shelters up to ₹16,250/yr per PAN',
+            'tax_harvest_note'     => $hasSwp
+                ? 'Annual ₹1.25L Sec 198 exemption applies per FY of SWP'
+                : 'Annual ₹1.25L Sec 198 reset shelters up to ₹16,250/yr per PAN',
         ];
     }
 
@@ -256,11 +260,84 @@ final class PdfAdvisoryBuilder
                 'rate_label' => $rateLabel,
                 'invested'   => $this->formatter->format($invested),
                 'withdrawn'  => $this->formatter->format($withdrawn),
-                'corpus'     => $this->formatter->format($corpus),
+                'corpus'     => $this->formatMoneySafe($corpus, $hasSwp),
                 'post_tax'   => $this->formatter->format($postTax),
             ];
         }
 
         return $scenarios;
+    }
+
+    private function formatMoneySafe(float $corpus, bool $hasSwp): string
+    {
+        $formatted = $this->formatter->format($corpus);
+        if ($hasSwp && $corpus <= 0.0) {
+            return $formatted . ' (Depleted)';
+        }
+        return $formatted;
+    }
+
+    /**
+     * Returns mode-appropriate CA & SEBI advisor review checklist items.
+     *
+     * @return list<array{title: string, detail: string}>
+     */
+    public function getActionPlan(string $calcType, bool $hasSwp = false): array
+    {
+        return match ($calcType) {
+            'fd' => [
+                ['title' => 'TDS Threshold Check (Sec 194A)', 'detail' => 'Verify Form 15G/15H eligibility and ₹40,000 (₹50,000 senior citizen) bank-wise annual TDS limit.'],
+                ['title' => 'Post-Tax Yield Comparison', 'detail' => 'At 20%–30% tax slabs, compare post-tax FD yield against Arbitrage or Equity SWP (₹1.25L LTCG exempt/yr).'],
+                ['title' => 'DICGC & Liquidity Ladder', 'detail' => 'Ensure per-bank exposure aligns with ₹5 Lakh DICGC cover and stagger maturities to match cash needs.'],
+                ['title' => 'Nomination & Maturity Review', 'detail' => 'Confirm bank nomination status and set auto-renewal vs. payout preference prior to maturity.'],
+            ],
+            'emi' => [
+                ['title' => 'Prepayment & Tenure Reduction', 'detail' => 'Paying 1 extra EMI/year or 5% annual prepayment significantly cuts total interest outgo.'],
+                ['title' => 'Income Tax Deduction Audit', 'detail' => 'Check Section 24(b) housing interest (₹2L Old Regime) and Section 80C principal eligibility before filing.'],
+                ['title' => 'Repo-Link Spread Benchmarking', 'detail' => 'Review current lender spread vs. external benchmark (EBLR/RLLR) for potential refinance savings.'],
+                ['title' => 'Term Insurance Protection', 'detail' => 'Ensure outstanding loan principal is covered by pure term life insurance.'],
+            ],
+            'ppf', 'epf' => [
+                ['title' => 'EEE Tax Ceiling Verification', 'detail' => 'Track ₹1.50L/yr PPF cap and ₹2.50L/yr Employee EPF+VPF interest tax-free threshold.'],
+                ['title' => 'Before-5th Deposit Timing', 'detail' => 'Deposit PPF contributions before the 5th of each month (or April 1–5 annually) to maximize interest.'],
+                ['title' => 'UAN / KYC & Nominee Check', 'detail' => 'Verify Aadhaar-PAN seeding, e-nomination, and single UAN consolidation across employers.'],
+                ['title' => 'Asset Allocation Balance', 'detail' => 'Pair sovereign debt accumulation with equity SIPs to protect long-term real purchasing power.'],
+            ],
+            'nps' => [
+                ['title' => 'Section 80CCD Tax Optimization', 'detail' => 'Verify 80CCD(1B) ₹50,000 (Old Regime) and corporate 80CCD(2) employer match (up to 14% under New Regime).'],
+                ['title' => 'Tier-1 Asset Choice Review', 'detail' => 'Review Active vs. Auto lifecycle equity allocation (up to 75%) relative to years remaining to age 60.'],
+                ['title' => 'Exit & Annuity Planning', 'detail' => 'Model 60% tax-free lump sum under Section 10(12A) vs. 40% taxable ASP annuity pension stream.'],
+                ['title' => 'PRAN Nominee Audit', 'detail' => 'Confirm Tier-1 nominee details and bank mandate prior to superannuation exit.'],
+            ],
+            'income_tax' => [
+                ['title' => 'Regime Selection Reconciliation', 'detail' => 'Compare Old vs. FY 2025-26 New Regime slabs alongside Form 16, AIS, and TIS before ITR filing.'],
+                ['title' => 'HRA & Deduction Substantiation', 'detail' => 'Retain rent receipts, landlord PAN (if rent > ₹1L/yr), and Section 80C/80D proofs for Old Regime claims.'],
+                ['title' => 'Employer 80CCD(2) Optimization', 'detail' => 'Evaluate corporate NPS routing to lower taxable salary legally under the New Tax Regime.'],
+                ['title' => 'Advance Tax & Self-Assessment', 'detail' => 'Check quarterly advance tax installments (Jun/Sep/Dec/Mar) to avoid Section 234B/234C interest.'],
+            ],
+            'tax_harvest' => [
+                ['title' => 'Oldest-Shares-First (FIFO) Execution', 'detail' => 'Redeem/switch only units held >12 months (equity) to qualify for ₹1,25,000/yr exemption under Sec 198.'],
+                ['title' => 'Exit-Load & T+1 Settlement Window', 'detail' => 'Confirm 365-day AMC exit-load expiry and execute before March 28 to settle within the current FY.'],
+                ['title' => 'Multi-PAN Household Split', 'detail' => 'Track realized LTCG separately across Self, Spouse, Parent, and HUF PANs in AIS before booking gains.'],
+                ['title' => 'Re-Deployment Discipline', 'detail' => 'Reinvest harvested proceeds into Direct Growth plans without altering target asset allocation.'],
+            ],
+            'gratuity' => [
+                ['title' => '5-Year Vesting Verification', 'detail' => 'Confirm continuous service >= 4 years 240 days (or 5 years) under Section 4(1) of the Payment of Gratuity Act.'],
+                ['title' => 'Section 10(10) Exemption Limit', 'detail' => 'Verify cumulative lifetime tax-free ceiling (₹20,00,000) across prior and current employers.'],
+                ['title' => 'Basic + DA Salary Definition', 'detail' => 'Reconcile last-drawn Basic + DA against CTC structure and employer trust rules (26-day vs. 30-day divisor).'],
+                ['title' => 'Redeployment & Retirement Roll-In', 'detail' => 'Ear-mark tax-exempt settlement directly into your Retirement Bucket 1 cash cushion or SWP corpus.'],
+            ],
+            default => $hasSwp ? [
+                ['title' => 'Sequence-of-Returns Cash Cushion', 'detail' => 'Maintain 24–36 months of upcoming SWP payouts in Liquid/Arbitrage funds to avoid selling equity in crashes.'],
+                ['title' => 'Annual Tax-Efficient SWP Drawdown', 'detail' => 'Leverage ₹1,25,000/yr equity LTCG exemption under Section 198, Income-tax Act, 2025 per PAN.'],
+                ['title' => 'Inflation Step-Up & SWR Check', 'detail' => 'Monitor annual withdrawal rate vs. portfolio return during annual review to prevent early depletion.'],
+                ['title' => 'Direct Plan & Nominee Hygiene', 'detail' => 'Verify Direct vs. Regular TER spread, bank mandate, and joint/nominee registration across folios.'],
+            ] : [
+                ['title' => 'Goal & Horizon Alignment', 'detail' => 'Confirm investment tenure, emergency cash buffer (6+ months), and term/health insurance before SIP start.'],
+                ['title' => 'Plan & Execution Hygiene', 'detail' => 'Verify KYC compliance, Direct vs. Regular plan expense ratio, and nominee registration across all folios.'],
+                ['title' => 'Annual Tax-Harvest Check (March)', 'detail' => 'Utilize the ₹1,25,000/yr equity LTCG exemption per PAN under Section 198, Income-tax Act, 2025.'],
+                ['title' => 'Appraisal Step-Up Discipline', 'detail' => 'Escalate SIP annually alongside income growth and review asset allocation once every 12 months.'],
+            ],
+        };
     }
 }

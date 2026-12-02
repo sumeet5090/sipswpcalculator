@@ -63,8 +63,16 @@ class PdfReportTemplate implements PdfTemplateInterface
      */
     public function render(array $inputs): string
     {
-        $client_name = (string) ($inputs['client_name'] ?? 'Valued Client');
-        $advisor_name = (string) ($inputs['advisor_name'] ?? 'Your Financial Advisor');
+        $client_name = trim((string) ($inputs['client_name'] ?? ''));
+        if ($client_name === '') {
+            $client_name = 'Valued Client';
+        }
+        $rawAdvisorName = trim((string) ($inputs['advisor_name'] ?? ''));
+        $advisor_name = $rawAdvisorName;
+        $has_custom_advisor = $rawAdvisorName !== ''
+            || !empty($inputs['advisor_firm'])
+            || !empty($inputs['advisor_reg_no'])
+            || !empty($inputs['advisor_contact']);
         $chart_base64 = (string) ($inputs['chart_base64'] ?? '');
         $custom_disclaimer = (string) ($inputs['custom_disclaimer'] ?? '');
 
@@ -85,11 +93,12 @@ class PdfReportTemplate implements PdfTemplateInterface
 
         if (!empty($inputs['combined_results']) && is_array($inputs['combined_results'])) {
             $table_html = $this->tableBuilder->build($inputs['combined_results'], $sym, $has_swp);
+            $years_count = max(1, count($inputs['combined_results']));
         } else {
             $table_html = (string) ($inputs['table_html'] ?? '');
+            $years_count = max(1, (int) ($inputs['years'] ?? 20) + ($has_swp ? (int) ($inputs['swp_years'] ?? 0) : 0));
         }
 
-        $years_count = max(1, (int) ($inputs['years'] ?? 20));
         $styles = $this->stylesheet->getStyles($years_count);
 
         $milestones = $this->generateMilestones($inputs);
@@ -131,10 +140,22 @@ class PdfReportTemplate implements PdfTemplateInterface
             'multiplier' => 'Wealth Multiplier',
         ], is_array($inputs['kpi_labels'] ?? null) ? $inputs['kpi_labels'] : []);
 
+        $calcType = strtolower(trim((string) ($inputs['calculator_type'] ?? 'combo')));
+        $defaultTitle = match ($calcType) {
+            'swp'     => 'Systematic Withdrawal Plan (SWP) Report',
+            'lumpsum' => 'Lumpsum Wealth Growth Report',
+            default   => 'Mutual Fund Investment Plan',
+        };
+        $defaultSubtitle = match ($calcType) {
+            'swp'     => 'Inflation-Indexed Retirement Cashflow & Longevity Analysis',
+            'lumpsum' => 'One-Time Capital Compounding & Tax Projection',
+            default   => 'Personalized Wealth Accumulation & Retirement Strategy',
+        };
+
         $proposal_title = (string) ($inputs['proposal_title'] ?? '');
         $doc_title = $proposal_title !== ''
             ? $proposal_title
-            : (string) ($inputs['doc_title'] ?? 'Mutual Fund Investment Plan');
+            : (string) ($inputs['doc_title'] ?? $defaultTitle);
 
         $isSpecializedContext = !empty($inputs['config_rows']) && is_array($inputs['config_rows']);
         $showEquityAdvisory = array_key_exists('show_equity_advisory', $inputs)
@@ -147,10 +168,14 @@ class PdfReportTemplate implements PdfTemplateInterface
         $sensitivityScenarios = is_array($inputs['sensitivity_scenarios'] ?? null)
             ? $inputs['sensitivity_scenarios']
             : [];
+        $actionPlanItems = is_array($inputs['action_plan_items'] ?? null)
+            ? $inputs['action_plan_items']
+            : $this->advisoryBuilder->getActionPlan($calcType, $has_swp);
 
         $viewData = [
             'client_name'           => $client_name,
             'advisor_name'          => $advisor_name,
+            'has_custom_advisor'    => $has_custom_advisor,
             'advisor_firm'          => $inputs['advisor_firm'] ?? null,
             'advisor_reg_no'        => $inputs['advisor_reg_no'] ?? null,
             'advisor_contact'       => $inputs['advisor_contact'] ?? null,
@@ -160,7 +185,8 @@ class PdfReportTemplate implements PdfTemplateInterface
             'review_due_date'       => date('d M Y', strtotime('+1 year')),
             'proposal_id'           => $proposal_id,
             'doc_title'             => $doc_title,
-            'doc_subtitle'          => (string) ($inputs['doc_subtitle'] ?? 'Personalized Wealth Accumulation & Retirement Strategy'),
+            'doc_subtitle'          => (string) ($inputs['doc_subtitle'] ?? $defaultSubtitle),
+            'is_pure_swp'           => $has_swp && ((int) ($inputs['years'] ?? 0) <= 0),
             'logo_base64'           => $inputs['logo_base64'] ?? null,
             'chart_base64'          => $chart_base64,
             'multiplier'            => $multiplier,
@@ -179,6 +205,7 @@ class PdfReportTemplate implements PdfTemplateInterface
             'show_equity_advisory'  => $showEquityAdvisory,
             'advisory_metrics'      => $advisoryMetrics,
             'sensitivity_scenarios' => $sensitivityScenarios,
+            'action_plan_items'     => $actionPlanItems,
         ];
 
         return $this->getViewRenderer()->render('pdf/report', $viewData);

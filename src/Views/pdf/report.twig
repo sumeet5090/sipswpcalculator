@@ -25,13 +25,15 @@
     {% include 'pdf/components/config-card.twig' %}
     {% include 'pdf/components/chart-section.twig' %}
     {% include 'pdf/components/milestones.twig' %}
-    {% include 'pdf/components/sensitivity-band.twig' %}
     <div style="page-break-before: always;"></div>
+    {% include 'pdf/components/sensitivity-band.twig' %}
     <div class="section-heading" style="margin-top: 0;">Year-by-Year Breakdown</div>
     <div class="results-table-container">
         {{ table_html|raw }}
     </div>
-    {% include 'pdf/components/review-signoff.twig' %}
-    {% include 'pdf/components/callouts-footer.twig' %}
+    <div style="page-break-inside: avoid;">
+        {% include 'pdf/components/review-signoff.twig' %}
+        {% include 'pdf/components/callouts-footer.twig' %}
+    </div>
 </body>
 </html>

@@ -13,6 +13,28 @@
                 <td>{{ row.v2 }}</td>
             </tr>
             {% endfor %}
+        {% elseif has_swp and config.years <= 0 and config.sip|replace({',': ''})|number_format == '0' %}
+            <tr>
+                <th colspan="4"><span class="phase-badge swp">Retirement SWP Parameters</span></th>
+            </tr>
+            <tr>
+                <th>Starting SWP Corpus:</th>
+                <td>{{ config.sym }}&nbsp;{{ config.lumpsum }}</td>
+                <th>Monthly SWP Payout:</th>
+                <td>{{ config.sym }}&nbsp;{{ config.swp_withdrawal }}</td>
+            </tr>
+            <tr>
+                <th>Withdrawal Horizon:</th>
+                <td>{{ config.swp_years }} Years</td>
+                <th>Annual SWP Hike:</th>
+                <td>{{ config.swp_stepup }}%</td>
+            </tr>
+            <tr>
+                <th>Expected Portfolio Return:</th>
+                <td>{{ config.swp_rate }}% p.a.</td>
+                <th>Expected Inflation:</th>
+                <td>{{ config.inflation }}% p.a.</td>
+            </tr>
         {% elseif has_swp %}
             <tr>
                 <th colspan="2"><span class="phase-badge sip">Phase 1: Accumulation (SIP)</span></th>
@@ -41,6 +63,22 @@
                 <td>{{ config.stepup }}%</td>
                 <th>SWP Return Rate:</th>
                 <td>{{ config.swp_rate }}% p.a.</td>
+            </tr>
+            <tr>
+                <th>Expected Return:</th>
+                <td>{{ config.rate }}% p.a.</td>
+                <th>Expected Inflation:</th>
+                <td>{{ config.inflation }}% p.a.</td>
+            </tr>
+        {% elseif config.sip|replace({',': ''})|number_format == '0' %}
+            <tr>
+                <th colspan="4"><span class="phase-badge sip">Lumpsum Investment Parameters</span></th>
+            </tr>
+            <tr>
+                <th>Lumpsum Investment:</th>
+                <td>{{ config.sym }}&nbsp;{{ config.lumpsum }}</td>
+                <th>Investment Horizon:</th>
+                <td>{{ config.years }} Years</td>
             </tr>
             <tr>
                 <th>Expected Return:</th>

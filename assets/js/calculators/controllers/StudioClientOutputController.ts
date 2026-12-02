@@ -213,6 +213,17 @@ export class StudioClientOutputController {
             const inflationPct = (document.getElementById('bucket-inflation-input') as HTMLInputElement | null)?.value || '6';
             const swpRatePct = (document.getElementById('swp-rate-input') as HTMLInputElement | null)?.value || '10.5';
 
+            let customDisclaimer = '';
+            try {
+                const savedProfile = localStorage.getItem(ADVISOR_PROFILE_STORAGE_KEY);
+                if (savedProfile) {
+                    const parsed = JSON.parse(savedProfile) as AdvisorProfile;
+                    customDisclaimer = parsed.customDisclaimer?.trim() || '';
+                }
+            } catch {
+                // Safe ignore
+            }
+
             const formData = new FormData();
             formData.append('calculator_type', 'swp');
             formData.append('clientName', clientName);
@@ -221,6 +232,9 @@ export class StudioClientOutputController {
             formData.append('advisorFirm', read('studio-advisor-firm', ''));
             formData.append('advisorRegNo', read('studio-advisor-reg', ''));
             formData.append('advisorContact', read('studio-advisor-contact', ''));
+            if (customDisclaimer) {
+                formData.append('customDisclaimer', customDisclaimer);
+            }
             if (this.cachedLogoBase64) {
                 formData.append('advisorLogoBase64', this.cachedLogoBase64);
             }

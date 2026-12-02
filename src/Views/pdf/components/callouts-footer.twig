@@ -1,5 +1,11 @@
 {% if has_inflation_callout %}
-<div class="purchasing-power"><strong>Cost of Living &amp; Inflation Protection</strong>In India, education and healthcare costs historically rise at <strong>~8-10% annually</strong>. Utilizing an annual SIP step-up strategy helps your capital outpace inflation, protecting your family's real purchasing power.</div>
+<div class="purchasing-power">
+    {% if is_pure_swp|default(false) %}
+        <strong>Retirement Cash Cushion &amp; Longevity Discipline</strong>Keeping 24&ndash;36 months of living withdrawals in liquid/arbitrage funds helps protect equity capital from forced redemptions during market downturns.
+    {% else %}
+        <strong>Cost of Living &amp; Inflation Protection</strong>In India, education and healthcare costs historically rise at <strong>~8-10% annually</strong>. Utilizing an annual SIP step-up strategy helps your capital outpace inflation, protecting your family's real purchasing power.
+    {% endif %}
+</div>
 {% endif %}
 <div class="disclaimer">
     <strong>Important Disclaimer &amp; Risk Disclosure</strong>
