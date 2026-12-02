@@ -170,6 +170,10 @@ class GeneratePdfActionTest extends TestCase
         $this->assertSame('ARN-189234', $capturedPayload['advisor_reg_no']);
         $this->assertSame('+91 98200 12345 | rajesh@apexwealth.in', $capturedPayload['advisor_contact']);
         $this->assertSame($validPngBase64, $capturedPayload['logo_base64']);
+        $this->assertIsArray($capturedPayload['advisory_metrics'] ?? null);
+        $this->assertNotEmpty($capturedPayload['advisory_metrics']['post_tax_corpus'] ?? '');
+        $this->assertNotEmpty($capturedPayload['advisory_metrics']['delay_cost'] ?? '');
+        $this->assertCount(3, (array) ($capturedPayload['sensitivity_scenarios'] ?? []));
     }
 
     public function testGeneratePdfRejectsSvgOrMalformedLogoDataUriGracefully(): void

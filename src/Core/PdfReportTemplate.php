@@ -17,6 +17,7 @@ class PdfReportTemplate implements PdfTemplateInterface
     private PdfReportStylesheet $stylesheet;
     private PdfReportTableBuilder $tableBuilder;
     private ?ViewRenderer $viewRenderer;
+    private PdfAdvisoryBuilder $advisoryBuilder;
 
     /**
      * @param array<int, array<string, mixed>>|null $milestoneConfig
@@ -26,13 +27,15 @@ class PdfReportTemplate implements PdfTemplateInterface
         ?array $milestoneConfig = null,
         ?PdfReportStylesheet $stylesheet = null,
         ?PdfReportTableBuilder $tableBuilder = null,
-        ?ViewRenderer $viewRenderer = null
+        ?ViewRenderer $viewRenderer = null,
+        ?PdfAdvisoryBuilder $advisoryBuilder = null
     ) {
         $this->currencyFormatter = $currencyFormatter;
         $this->milestoneConfig = $milestoneConfig;
         $this->stylesheet = $stylesheet ?? new PdfReportStylesheet();
         $this->tableBuilder = $tableBuilder ?? new PdfReportTableBuilder($this->currencyFormatter);
         $this->viewRenderer = $viewRenderer;
+        $this->advisoryBuilder = $advisoryBuilder ?? new PdfAdvisoryBuilder($this->currencyFormatter);
     }
 
     private function getViewRenderer(): ViewRenderer
@@ -133,33 +136,49 @@ class PdfReportTemplate implements PdfTemplateInterface
             ? $proposal_title
             : (string) ($inputs['doc_title'] ?? 'Mutual Fund Investment Plan');
 
+        $isSpecializedContext = !empty($inputs['config_rows']) && is_array($inputs['config_rows']);
+        $showEquityAdvisory = array_key_exists('show_equity_advisory', $inputs)
+            ? (bool) $inputs['show_equity_advisory']
+            : !$isSpecializedContext;
+
+        $advisoryMetrics = is_array($inputs['advisory_metrics'] ?? null)
+            ? $inputs['advisory_metrics']
+            : ($showEquityAdvisory ? $this->advisoryBuilder->buildFallbackFromInputs($inputs) : []);
+        $sensitivityScenarios = is_array($inputs['sensitivity_scenarios'] ?? null)
+            ? $inputs['sensitivity_scenarios']
+            : [];
+
         $viewData = [
-            'client_name' => $client_name,
-            'advisor_name' => $advisor_name,
-            'advisor_firm' => $inputs['advisor_firm'] ?? null,
-            'advisor_reg_no' => $inputs['advisor_reg_no'] ?? null,
-            'advisor_contact' => $inputs['advisor_contact'] ?? null,
-            'advisor_notes' => $inputs['advisor_notes'] ?? null,
-            'proposal_title' => $proposal_title,
-            'date_str' => date('d M Y'),
-            'proposal_id' => $proposal_id,
-            'doc_title' => $doc_title,
-            'doc_subtitle' => (string) ($inputs['doc_subtitle'] ?? 'Personalized Wealth Accumulation & Retirement Strategy'),
-            'logo_base64' => $inputs['logo_base64'] ?? null,
-            'chart_base64' => $chart_base64,
-            'multiplier' => $multiplier,
-            'has_swp' => $has_swp,
-            'styles' => $styles,
-            'table_html' => $table_html,
-            'kpis' => $kpis,
-            'kpi_labels' => $kpiLabels,
-            'config' => $configData,
-            'config_badge' => (string) ($inputs['config_badge'] ?? ''),
-            'config_rows' => is_array($inputs['config_rows'] ?? null) ? $inputs['config_rows'] : [],
-            'milestones' => $milestones,
-            'milestone_col_width' => $milestoneColWidth,
+            'client_name'           => $client_name,
+            'advisor_name'          => $advisor_name,
+            'advisor_firm'          => $inputs['advisor_firm'] ?? null,
+            'advisor_reg_no'        => $inputs['advisor_reg_no'] ?? null,
+            'advisor_contact'       => $inputs['advisor_contact'] ?? null,
+            'advisor_notes'         => $inputs['advisor_notes'] ?? null,
+            'proposal_title'        => $proposal_title,
+            'date_str'              => date('d M Y'),
+            'review_due_date'       => date('d M Y', strtotime('+1 year')),
+            'proposal_id'           => $proposal_id,
+            'doc_title'             => $doc_title,
+            'doc_subtitle'          => (string) ($inputs['doc_subtitle'] ?? 'Personalized Wealth Accumulation & Retirement Strategy'),
+            'logo_base64'           => $inputs['logo_base64'] ?? null,
+            'chart_base64'          => $chart_base64,
+            'multiplier'            => $multiplier,
+            'has_swp'               => $has_swp,
+            'styles'                => $styles,
+            'table_html'            => $table_html,
+            'kpis'                  => $kpis,
+            'kpi_labels'            => $kpiLabels,
+            'config'                => $configData,
+            'config_badge'          => (string) ($inputs['config_badge'] ?? ''),
+            'config_rows'           => is_array($inputs['config_rows'] ?? null) ? $inputs['config_rows'] : [],
+            'milestones'            => $milestones,
+            'milestone_col_width'   => $milestoneColWidth,
             'has_inflation_callout' => $hasInflationCallout,
-            'disclaimer_text' => $disclaimerText,
+            'disclaimer_text'       => $disclaimerText,
+            'show_equity_advisory'  => $showEquityAdvisory,
+            'advisory_metrics'      => $advisoryMetrics,
+            'sensitivity_scenarios' => $sensitivityScenarios,
         ];
 
         return $this->getViewRenderer()->render('pdf/report', $viewData);

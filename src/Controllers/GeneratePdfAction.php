@@ -9,6 +9,7 @@ use Core\Http\Response;
 use Core\Exceptions\RateLimitExceededException;
 use Core\InvestmentCalculator;
 use Core\InvestmentInputs;
+use Core\PdfAdvisoryBuilder;
 use Services\ConfigServiceInterface;
 use Services\FileUploadService;
 use Services\HtmlSanitizer;
@@ -117,16 +118,20 @@ class GeneratePdfAction
                 $serverInterest = max(0.0, ($serverCorpus + $serverWithdrawn) - $serverInvested);
 
                 $formatter = $this->currencyFormatter;
+                $advisoryData = (new PdfAdvisoryBuilder($formatter))->buildForCore($this->calculator, $calcInputs, $combined);
 
                 $inputs = array_merge($calcInputs->toTemplateData(), $commonMeta, [
-                    'summary_invested'  => $formatter->format($serverInvested),
-                    'summary_interest'  => $formatter->format($serverInterest),
-                    'summary_withdrawn' => $formatter->format($serverWithdrawn),
-                    'summary_corpus'    => $formatter->format($serverCorpus),
-                    'raw_invested'      => $serverInvested,
-                    'raw_corpus'        => $serverCorpus,
-                    'raw_withdrawn'     => $serverWithdrawn,
-                    'combined_results'  => $combined,
+                    'summary_invested'      => $formatter->format($serverInvested),
+                    'summary_interest'      => $formatter->format($serverInterest),
+                    'summary_withdrawn'     => $formatter->format($serverWithdrawn),
+                    'summary_corpus'        => $formatter->format($serverCorpus),
+                    'raw_invested'          => $serverInvested,
+                    'raw_corpus'            => $serverCorpus,
+                    'raw_withdrawn'         => $serverWithdrawn,
+                    'combined_results'      => $combined,
+                    'advisory_metrics'      => $advisoryData['advisory_metrics'],
+                    'sensitivity_scenarios' => $advisoryData['sensitivity_scenarios'],
+                    'show_equity_advisory'  => true,
                 ]);
             }
 

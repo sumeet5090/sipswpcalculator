@@ -1,0 +1,31 @@
+{% if sensitivity_scenarios is not empty %}
+<div class="section-heading">Return Sensitivity Corridor (&minus;2% / Base / +2% p.a.)</div>
+<table class="sensitivity-table">
+    <thead>
+        <tr>
+            <th>Scenario</th>
+            <th>Assumed Return</th>
+            <th>Total Invested</th>
+            {% if has_swp %}
+            <th>Total Withdrawn</th>
+            {% endif %}
+            <th>Ending Corpus</th>
+            <th>Post-Tax Value (Sec 198)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in sensitivity_scenarios %}
+        <tr{% if s.is_base %} class="base-row"{% endif %}>
+            <td>{{ s.label }}</td>
+            <td>{{ s.rate_label }}</td>
+            <td>{{ s.invested }}</td>
+            {% if has_swp %}
+            <td>{{ s.withdrawn }}</td>
+            {% endif %}
+            <td>{{ s.corpus }}</td>
+            <td>{{ s.post_tax }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}

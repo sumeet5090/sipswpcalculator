@@ -6,6 +6,14 @@
     <style>{{ styles|raw }}</style>
 </head>
 <body>
+    <div class="running-footer">
+        <table class="running-footer-table">
+            <tr>
+                <td style="text-align: left;">Ref: {{ proposal_id }} &bull; Prepared for {{ client_name }}{% if advisor_firm %} &bull; {{ advisor_firm }}{% endif %}</td>
+                <td style="text-align: right;">{{ date_str }} &bull; Page <span class="page-num"></span></td>
+            </tr>
+        </table>
+    </div>
     <div class="top-accent"></div>
     {% include 'pdf/components/header.twig' %}
     {% include 'pdf/components/meta-ribbon.twig' %}
@@ -13,14 +21,17 @@
         {% include 'pdf/components/advisor-notes.twig' %}
     {% endif %}
     {% include 'pdf/components/kpi-cards.twig' %}
+    {% include 'pdf/components/advisory-analytics.twig' %}
     {% include 'pdf/components/config-card.twig' %}
     {% include 'pdf/components/chart-section.twig' %}
     {% include 'pdf/components/milestones.twig' %}
+    {% include 'pdf/components/sensitivity-band.twig' %}
     <div style="page-break-before: always;"></div>
     <div class="section-heading" style="margin-top: 0;">Year-by-Year Breakdown</div>
     <div class="results-table-container">
         {{ table_html|raw }}
     </div>
+    {% include 'pdf/components/review-signoff.twig' %}
     {% include 'pdf/components/callouts-footer.twig' %}
 </body>
 </html>

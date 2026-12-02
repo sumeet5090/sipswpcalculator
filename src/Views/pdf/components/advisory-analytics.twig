@@ -1,0 +1,49 @@
+{% if show_equity_advisory and advisory_metrics is not empty %}
+<div class="advisory-container">
+    <table class="advisory-table">
+        <tr>
+            <td class="advisory-card tax" style="width: 33.3%;">
+                <div class="advisory-title">After-Tax Realization (Sec 198)</div>
+                <div class="advisory-val">{{ advisory_metrics.post_tax_corpus }}</div>
+                <div class="advisory-sub">
+                    Est. LTCG Tax: <strong>{{ advisory_metrics.ltcg_tax }}</strong><br>
+                    {{ advisory_metrics.tax_harvest_note }}
+                </div>
+            </td>
+            <td class="advisory-card inflation" style="width: 33.3%;">
+                <div class="advisory-title">Today's Purchasing Power ({{ advisory_metrics.inflation_rate }} CPI)</div>
+                <div class="advisory-val">{{ advisory_metrics.real_corpus }}</div>
+                <div class="advisory-sub">
+                    Real value after {{ advisory_metrics.total_years }} yrs<br>
+                    {% if advisory_metrics.delay_cost %}
+                        1-Year Start Delay Cost: <strong>{{ advisory_metrics.delay_cost }}</strong>
+                    {% else %}
+                        Inflation-discounted terminal wealth
+                    {% endif %}
+                </div>
+            </td>
+            {% if advisory_metrics.has_swp and advisory_metrics.swp_status %}
+            <td class="advisory-card {{ advisory_metrics.swp_status_tone == 'warning' ? 'swp-warn' : 'swp' }}" style="width: 33.3%;">
+                <div class="advisory-title">Retirement Withdrawal Check</div>
+                <div class="advisory-val">{{ advisory_metrics.swp_status }}</div>
+                <div class="advisory-sub">
+                    {% if advisory_metrics.swp_initial_rate_pct %}
+                        Initial Annual SWR: <strong>{{ advisory_metrics.swp_initial_rate_pct }}</strong><br>
+                    {% endif %}
+                    Systematic withdrawal durability check
+                </div>
+            </td>
+            {% else %}
+            <td class="advisory-card swp" style="width: 33.3%;">
+                <div class="advisory-title">Capital Efficiency &amp; Tax Room</div>
+                <div class="advisory-val">{{ multiplier }} Multiplier</div>
+                <div class="advisory-sub">
+                    &#8377;1,25,000/yr equity LTCG exempt<br>
+                    Review annually before March 31
+                </div>
+            </td>
+            {% endif %}
+        </tr>
+    </table>
+</div>
+{% endif %}

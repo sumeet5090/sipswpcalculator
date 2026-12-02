@@ -19,7 +19,7 @@ class PdfReportTableBuilder
     }
 
     /**
-     * Build clean, semantic HTML table for Dompdf rendering.
+     * Build clean, semantic HTML table for Dompdf rendering with Post-Tax column & Horizon Summary footer.
      *
      * @param array<int, array<string, mixed>> $schedule Yearly breakdown rows
      * @param string $currencySymbol
@@ -34,7 +34,7 @@ class PdfReportTableBuilder
 
         $html = '<table class="breakdown-table">';
         $html .= '<thead><tr>';
-        $html .= '<th style="text-align: left; width: 12%;">Year</th>';
+        $html .= '<th style="text-align: left; width: 11%;">Year</th>';
         $html .= '<th style="text-align: right;">Annual Invested</th>';
         $html .= '<th style="text-align: right;">Total Invested</th>';
 
@@ -45,8 +45,18 @@ class PdfReportTableBuilder
 
         $html .= '<th style="text-align: right;">Annual Gain</th>';
         $html .= '<th style="text-align: right;">Year-End Corpus</th>';
+        $html .= '<th style="text-align: right;">Post-Tax Value</th>';
         $html .= '</tr></thead>';
         $html .= '<tbody>';
+
+        $sumAnnualContrib = 0.0;
+        $sumAnnualWithdrawal = 0.0;
+        $sumAnnualInterest = 0.0;
+        $lastTotalInvested = 0.0;
+        $lastTotalWithdrawn = 0.0;
+        $lastCorpus = 0.0;
+        $lastPostTax = 0.0;
+        $renderedRows = 0;
 
         foreach ($schedule as $row) {
             $year = (int) ($row['year'] ?? 0);
@@ -60,9 +70,22 @@ class PdfReportTableBuilder
             $totalWithdrawn = (float) ($row['cumulative_withdrawals'] ?? 0);
             $annualInterest = (float) ($row['interest'] ?? 0);
             $corpus = (float) ($row['combined_total'] ?? 0);
+            $postTax = (float) ($row['post_tax_total'] ?? $corpus);
 
-            $html .= '<tr>';
-            $html .= '<td style="text-align: left; font-weight: bold; color: #0f172a;">Year ' . $year . '</td>';
+            $sumAnnualContrib += $annualContrib;
+            $sumAnnualWithdrawal += $annualWithdrawal;
+            $sumAnnualInterest += $annualInterest;
+            $lastTotalInvested = $totalInvested;
+            $lastTotalWithdrawn = $totalWithdrawn;
+            $lastCorpus = $corpus;
+            $lastPostTax = $postTax;
+            $renderedRows++;
+
+            $isSwpPhase = $hasSwp && $annualWithdrawal > 0.0 && $annualContrib <= 0.0;
+            $rowClass = $isSwpPhase ? ' class="swp-phase-row"' : '';
+
+            $html .= "<tr{$rowClass}>";
+            $html .= '<td style="text-align: left; font-weight: bold; color: #0f172a;">Year ' . $year . ($isSwpPhase ? ' <span class="swp-tag">SWP</span>' : '') . '</td>';
             $html .= '<td style="text-align: right;">' . htmlspecialchars($this->formatter->format($annualContrib)) . '</td>';
             $html .= '<td style="text-align: right;">' . htmlspecialchars($this->formatter->format($totalInvested)) . '</td>';
 
@@ -73,6 +96,24 @@ class PdfReportTableBuilder
 
             $html .= '<td style="text-align: right; color: #059669;">' . htmlspecialchars($this->formatter->format($annualInterest)) . '</td>';
             $html .= '<td style="text-align: right; font-weight: bold; color: #0f172a;">' . htmlspecialchars($this->formatter->format($corpus)) . '</td>';
+            $html .= '<td style="text-align: right; color: #4f46e5;">' . htmlspecialchars($this->formatter->format($postTax)) . '</td>';
+            $html .= '</tr>';
+        }
+
+        if ($renderedRows > 0) {
+            $html .= '<tr class="total-row">';
+            $html .= '<td style="text-align: left;">TOTAL / END</td>';
+            $html .= '<td style="text-align: right;">' . htmlspecialchars($this->formatter->format($sumAnnualContrib)) . '</td>';
+            $html .= '<td style="text-align: right;">' . htmlspecialchars($this->formatter->format($lastTotalInvested)) . '</td>';
+
+            if ($hasSwp) {
+                $html .= '<td style="text-align: right; color: #be123c;">' . htmlspecialchars($this->formatter->format($sumAnnualWithdrawal)) . '</td>';
+                $html .= '<td style="text-align: right; color: #be123c;">' . htmlspecialchars($this->formatter->format($lastTotalWithdrawn)) . '</td>';
+            }
+
+            $html .= '<td style="text-align: right; color: #047857;">' . htmlspecialchars($this->formatter->format($sumAnnualInterest)) . '</td>';
+            $html .= '<td style="text-align: right;">' . htmlspecialchars($this->formatter->format($lastCorpus)) . '</td>';
+            $html .= '<td style="text-align: right; color: #4338ca;">' . htmlspecialchars($this->formatter->format($lastPostTax)) . '</td>';
             $html .= '</tr>';
         }
 

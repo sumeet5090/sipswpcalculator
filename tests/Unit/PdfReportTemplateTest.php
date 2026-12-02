@@ -118,5 +118,51 @@ class PdfReportTemplateTest extends TestCase
         $this->assertStringContainsString('Horizon Wealth Advisory', $html);
         $this->assertStringContainsString('ARN-294810', $html);
         $this->assertStringContainsString('+91 98111 22233', $html);
+        $this->assertStringContainsString('After-Tax Realization (Sec 198)', $html);
+        $this->assertStringContainsString('Advisor Action Plan &amp; Annual Review Record', $html);
+        $this->assertStringContainsString('Client / Investor Acknowledgment:', $html);
+        $this->assertStringContainsString('running-footer', $html);
+    }
+
+    public function testRenderIncludesSensitivityCorridorAndSwpSustainabilityVerdict(): void
+    {
+        $calculator = new \Core\InvestmentCalculator();
+        $advisoryBuilder = new \Core\PdfAdvisoryBuilder(new CurrencyHelper());
+        $calcInputs = \Core\InvestmentInputs::fromValues(
+            20000.0,
+            10,
+            12.0,
+            10.0,
+            true,
+            40000.0,
+            5.0,
+            10,
+            100000.0,
+            8.0,
+            6.0
+        );
+        $combined = $calculator->calculate($calcInputs);
+        $advisoryData = $advisoryBuilder->buildForCore($calculator, $calcInputs, $combined);
+
+        $inputs = array_merge($calcInputs->toTemplateData(), [
+            'client_name'           => 'Meera Nair',
+            'advisor_name'          => 'Vikram Shah',
+            'advisor_reg_no'        => 'INA000012345',
+            'combined_results'      => $combined,
+            'advisory_metrics'      => $advisoryData['advisory_metrics'],
+            'sensitivity_scenarios' => $advisoryData['sensitivity_scenarios'],
+            'show_equity_advisory'  => true,
+        ]);
+
+        $html = $this->template->render($inputs);
+
+        $this->assertStringContainsString('Return Sensitivity Corridor', $html);
+        $this->assertStringContainsString('Conservative (-2%)', $html);
+        $this->assertStringContainsString('Base Plan', $html);
+        $this->assertStringContainsString('Optimistic (+2%)', $html);
+        $this->assertStringContainsString('Retirement Withdrawal Check', $html);
+        $this->assertStringContainsString('Sustained Full 10-Yr Horizon', $html);
+        $this->assertStringContainsString('1-Year Start Delay Cost:', $html);
+        $this->assertStringContainsString('TOTAL / END', $html);
     }
 }

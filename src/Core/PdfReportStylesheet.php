@@ -78,6 +78,34 @@ class PdfReportStylesheet
             .results-table-container td { padding: {$tablePadding}; text-align: right; border-bottom: 1px solid #e2e8f0; color: #334155; white-space: nowrap; }
             .results-table-container tr:nth-child(even) td { background-color: #f8fafc; }
             .results-table-container td:first-child { text-align: left; font-weight: bold; color: #0f172a; }
+            .results-table-container tr.swp-phase-row td { background-color: #fffbeb; }
+            .results-table-container tr.total-row td { background-color: #ecfdf5; border-top: 2px solid #059669; border-bottom: 2px solid #059669; font-weight: bold; color: #0f172a; }
+            .swp-tag { display: inline-block; background: #fef3c7; color: #92400e; font-size: 6px; padding: 1px 3px; border-radius: 3px; font-weight: bold; vertical-align: middle; margin-left: 2px; }
+            .advisory-container { width: 100%; margin: 10px 0 12px 0; page-break-inside: avoid; }
+            .advisory-table { width: 100%; border-collapse: separate; border-spacing: 6px 0; table-layout: fixed; }
+            .advisory-card { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #4f46e5; border-radius: 0 6px 6px 0; padding: 8px 10px; vertical-align: top; }
+            .advisory-card.tax { border-left-color: #4f46e5; background: #eef2ff; }
+            .advisory-card.inflation { border-left-color: #d97706; background: #fffbeb; }
+            .advisory-card.swp { border-left-color: #059669; background: #ecfdf5; }
+            .advisory-card.swp-warn { border-left-color: #e11d48; background: #fff1f2; }
+            .advisory-title { font-size: 7.5px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin-bottom: 3px; }
+            .advisory-val { font-size: 12px; font-weight: bold; color: #0f172a; margin-bottom: 2px; }
+            .advisory-sub { font-size: 7.5px; color: #475569; line-height: 1.35; }
+            .sensitivity-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px 0; font-size: 8px; page-break-inside: avoid; }
+            .sensitivity-table th { background: #f1f5f9; color: #334155; border-bottom: 1.5px solid #cbd5e1; padding: 5px 8px; text-align: right; font-weight: bold; text-transform: uppercase; font-size: 7px; letter-spacing: 0.4px; }
+            .sensitivity-table th:first-child { text-align: left; }
+            .sensitivity-table td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: right; color: #334155; }
+            .sensitivity-table td:first-child { text-align: left; font-weight: bold; color: #0f172a; }
+            .sensitivity-table tr.base-row td { background-color: #ecfdf5; font-weight: bold; color: #064e3b; }
+            .review-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-top: 12px; page-break-inside: avoid; }
+            .review-title { font-size: 8.5px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: #0f172a; margin-bottom: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+            .review-list { margin: 0 0 8px 14px; padding: 0; font-size: 8px; color: #334155; line-height: 1.45; }
+            .signoff-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+            .signoff-table td { width: 50%; padding: 6px 8px 0 0; vertical-align: bottom; font-size: 7.5px; color: #475569; }
+            .signoff-line { border-top: 1px solid #94a3b8; padding-top: 3px; margin-top: 16px; width: 90%; }
+            .running-footer { position: fixed; bottom: -16px; left: 0; right: 0; font-size: 7px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 3px; }
+            .running-footer-table { width: 100%; border-collapse: collapse; }
+            .page-num:after { content: counter(page); }
             .purchasing-power { margin-top: {$boxMargin}; padding: 10px 14px; background-color: #fffbeb; border-left: 4px solid #f59e0b; font-size: 8.5px; color: #92400e; border-radius: 0 6px 6px 0; page-break-inside: avoid; }
             .purchasing-power strong { display: block; margin-bottom: 2px; font-size: 9px; text-transform: uppercase; color: #b45309; font-weight: bold; }
             .disclaimer { margin-top: {$boxMargin}; padding: 10px 14px; background-color: #fef2f2; border-left: 4px solid #e11d48; font-size: 8px; color: #991b1b; border-radius: 0 6px 6px 0; page-break-inside: avoid; }

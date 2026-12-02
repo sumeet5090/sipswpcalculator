@@ -55,6 +55,8 @@ class PdfReportTableBuilderTest extends TestCase
         $this->assertStringContainsString('Total Invested', $html);
         $this->assertStringContainsString('Annual Gain', $html);
         $this->assertStringContainsString('Year-End Corpus', $html);
+        $this->assertStringContainsString('Post-Tax Value', $html);
+        $this->assertStringContainsString('TOTAL / END', $html);
         $this->assertStringNotContainsString('Annual Payout', $html);
     }
 
