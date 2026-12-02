@@ -168,10 +168,11 @@ const calcWb = await buildCalculatorWorkbook({
         logoBase64: TINY_PNG_DATA_URI,
     },
 });
-assert.equal(calcWb.worksheets.length, 2, 'Calculator Excel workbook must contain 2 sheets');
+assert.equal(calcWb.worksheets.length, 3, 'Calculator Excel workbook must contain 3 sheets (Summary, Schedule, What-If & Milestones)');
 const calcSummaryWs = calcWb.getWorksheet('Summary & Inputs');
 const calcScheduleWs = calcWb.getWorksheet('Yearly Cashflow Schedule');
-assert.ok(calcSummaryWs && calcScheduleWs, 'Both calculator worksheets must exist by exact name');
+const calcWhatIfWs = calcWb.getWorksheet('What-If & Milestones');
+assert.ok(calcSummaryWs && calcScheduleWs && calcWhatIfWs, 'All 3 calculator worksheets must exist by exact name');
 assert.equal(calcSummaryWs.views[0]?.showGridLines, false, 'Summary sheet must hide raw gridlines for clean card layout');
 assert.equal(calcScheduleWs.views[0]?.state, 'frozen', 'Schedule sheet must freeze header row');
 assert.equal(calcScheduleWs.views[0]?.ySplit, 4, 'Schedule sheet must freeze below Row 4 table header');
@@ -182,25 +183,44 @@ const ExcelJSRef = await loadExcelJS();
 const reloadedCalcWb = new ExcelJSRef.Workbook();
 await reloadedCalcWb.xlsx.load(calcBuf);
 const reloadedSchedule = reloadedCalcWb.getWorksheet('Yearly Cashflow Schedule');
-assert.ok(reloadedSchedule, 'Reloaded .xlsx buffer must preserve Schedule worksheet');
+const reloadedWhatIf = reloadedCalcWb.getWorksheet('What-If & Milestones');
+assert.ok(reloadedSchedule && reloadedWhatIf, 'Reloaded .xlsx buffer must preserve Schedule and What-If worksheets');
 assert.equal(reloadedSchedule.getRow(4).getCell(1).value, 'Year', 'Row 4 must hold table headers');
 const hdrFill = reloadedSchedule.getRow(4).getCell(1).fill as { fgColor?: { argb?: string } } | undefined;
 assert.equal(hdrFill?.fgColor?.argb, 'FF064E3B', 'Schedule header must retain Institutional Emerald dark fill');
+const closingFormulaVal = reloadedSchedule.getRow(5).getCell(9).value as { formula?: string } | undefined;
+assert.ok(closingFormulaVal?.formula?.includes('FV('), 'Schedule Closing Balance must be a live Excel FV() formula');
 const totalCellVal = reloadedSchedule.getRow(5 + comboResults.length).getCell(4).value as { formula?: string } | undefined;
 assert.ok(totalCellVal?.formula?.startsWith('SUM(D5:'), 'TOTAL row must carry dynamic SUM formula starting at row 5');
 
-// Specialized mode (EMI) must strip unused '—' and duplicate columns
+// Verify What-If & Milestones formulas survive serialization
+const solverCell = reloadedWhatIf.getRow(17).getCell(2).value as { formula?: string } | undefined;
+assert.ok(solverCell?.formula?.includes('-PMT('), 'Goal Solver must include live -PMT() SIP formula');
+
+// Specialized mode (EMI) must strip unused '—' and duplicate columns and provide Rate x Tenure Sensitivity
 const emiWb = await buildCalculatorWorkbook({
     calcType: 'emi',
     inputs: comboInputs,
     payload: { calculator_type: 'emi', currency_symbol: '₹', emi_principal: 5000000, emi_rate: 8.5, emi_years: 20 },
     results: comboResults.slice(0, 5),
 });
+assert.equal(emiWb.worksheets.length, 3, 'EMI workbook must contain 3 sheets including Rate x Tenure sensitivity');
 const emiSchedule = emiWb.getWorksheet('Loan Amortization Schedule');
 assert.ok(emiSchedule, 'EMI workbook must create Loan Amortization Schedule');
 assert.equal(emiSchedule.columnCount, 7, 'EMI schedule must omit unused — and duplicate columns (7 clean columns)');
+const emiCellFormula = emiSchedule.getRow(5).getCell(3).value as { formula?: string } | undefined;
+assert.ok(emiCellFormula?.formula?.includes('-PMT('), 'EMI column must use live -PMT() formula');
 
-// 6-Sheet Checkup Studio Workbook Check
+// Statutory mode (Gratuity) stays cleanly at 2 sheets
+const gratuityWb = await buildCalculatorWorkbook({
+    calcType: 'gratuity',
+    inputs: comboInputs,
+    payload: { calculator_type: 'gratuity', currency_symbol: '₹', gratuity_salary: 80000, gratuity_years: 10 },
+    results: comboResults.slice(0, 5),
+});
+assert.equal(gratuityWb.worksheets.length, 2, 'Statutory Gratuity workbook stays cleanly at 2 sheets');
+
+// 6-Sheet Interactive Checkup Studio Workbook Check
 const checkupWb = await buildCheckupWorkbook({
     summary: feeSummary,
     schemes: parsedSchemes,
@@ -210,14 +230,26 @@ const checkupWb = await buildCheckupWorkbook({
     clientName: 'Aarav Mehta',
 });
 assert.equal(checkupWb.worksheets.length, 6, 'Checkup Studio workbook must contain all 6 sheets');
+const checkupSummaryWs = checkupWb.getWorksheet('Summary');
 const feeWs = checkupWb.getWorksheet('Fund Fee Checkup');
-assert.ok(feeWs, 'Fund Fee Checkup sheet must exist');
-assert.equal(feeWs.getRow(5).getCell(4).value, 'Regular (Higher Fee)', 'First scheme plan must appear in row 5');
-const regularPlanFill = feeWs.getRow(5).getCell(4).fill as { fgColor?: { argb?: string } } | undefined;
+const taxWs = checkupWb.getWorksheet('Tax-Free Switch Plan');
+assert.ok(checkupSummaryWs && feeWs && taxWs, 'Checkup Summary, Fund Fee Checkup, and Tax-Free Switch Plan sheets must exist');
+assert.equal(feeWs.getRow(4).getCell(2).value, 0.11, 'Fund Fee Checkup row 4 must hold editable Gross Return assumption');
+assert.equal(feeWs.getRow(7).getCell(4).value, 'Regular (Higher Fee)', 'First scheme plan must appear in row 7 below assumptions strip');
+const regularPlanFill = feeWs.getRow(7).getCell(4).fill as { fgColor?: { argb?: string } } | undefined;
 assert.equal(regularPlanFill?.fgColor?.argb, 'FFFFF1F2', 'Regular plan cell must carry soft rose highlight');
+const feeDragFormula = feeWs.getRow(7).getCell(11).value as { formula?: string } | undefined;
+assert.ok(feeDragFormula?.formula?.includes('POWER('), '10Y Fee Drag must be a live POWER() formula linked to Gross Return');
+assert.equal(feeWs.getRow(7).getCell(12).dataValidation?.type, 'list', 'Switch Status column must carry Excel dropdown validation');
+assert.equal(taxWs.getRow(7).getCell(11).dataValidation?.type, 'list', 'Execution Status column must carry Excel dropdown validation');
+const summaryLinkedVal = checkupSummaryWs.getRow(9).getCell(1).value as { formula?: string } | undefined;
+assert.ok(summaryLinkedVal?.formula?.includes("'Fund Fee Checkup'!"), 'Summary KPI cards must link across sheets to Fund Fee Checkup');
+
 const checkupBuf = await checkupWb.xlsx.writeBuffer();
 const reloadedCheckupWb = new ExcelJSRef.Workbook();
 await reloadedCheckupWb.xlsx.load(checkupBuf);
 assert.equal(reloadedCheckupWb.worksheets.length, 6, 'Reloaded Checkup .xlsx buffer must retain all 6 sheets');
+const reloadedFeeWs = reloadedCheckupWb.getWorksheet('Fund Fee Checkup');
+assert.equal(reloadedFeeWs?.getRow(7).getCell(12).dataValidation?.type, 'list', 'Reloaded .xlsx must preserve Excel dropdown validations');
 
 console.log('ALL PORTFOLIO CHECKUP TS ENGINE TESTS PASSED');

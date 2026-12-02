@@ -6,12 +6,16 @@ import type { AdvisorProfile } from './PdfExportController.ts';
 import {
     EXCEL_COLORS,
     EXCEL_THEMES,
+    addCompactAssumptionsStrip,
+    addDataBarFormatting,
     addDisclosureFooter,
     addExecutiveBrandHeader,
+    addInteractiveGuideBanner,
     addKpiStrip,
     addSheetBanner,
     addStyledDataTable,
     addSummaryTableSection,
+    applyListDropdown,
     configureWorksheetPrintAndView,
     createBrandedWorkbook,
     downloadWorkbookBlob,
@@ -33,12 +37,13 @@ export interface CheckupWorkbookParams {
 }
 
 /**
- * Builds the styled 6-sheet ExcelJS workbook for /portfolio-checkup.
+ * Builds an interactive, cross-sheet formula-driven 6-sheet ExcelJS workbench for /portfolio-checkup.
  * Exported as a pure async helper so it can be unit-tested in Node without DOM dependencies.
  */
 export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
     const ExcelJSRef = await loadExcelJS();
     const currFmt = '₹#,##,##0';
+    const pctFmt = '0.00%';
     const generatedDate = new Date().toLocaleDateString('en-IN', {
         day: '2-digit',
         month: 'short',
@@ -48,11 +53,27 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
     const wb = createBrandedWorkbook(
         ExcelJSRef,
         'Portfolio, Tax & 3-Bucket Checkup Pack',
-        'CA-Ready Mutual Fund Fee, FIFO LTCG & Retirement Bucket Workbook'
+        'Interactive Mutual Fund Fee, FIFO LTCG & Retirement Bucket Workbook'
     );
 
+    // Precompute exact sheet row bounds for live cross-sheet formulas
+    const schemeFirstRow = 7; // Banner (1-3) + Assumptions Strip (4-5) + Header (6)
+    const schemeLastRow = params.schemes.length > 0 ? 6 + params.schemes.length : 6;
+    const taxFirstRow = 7;
+    const taxLastRow = params.taxPlan.recommendations.length > 0 ? 6 + params.taxPlan.recommendations.length : 6;
+    const lotFirstRow = 5; // Banner (1-3) + Header (4)
+    const lotLastRow = params.taxPlan.allLots.length > 0 ? 4 + params.taxPlan.allLots.length : 4;
+    const bucketFirstRow = 5;
+    const bucketLastRow = params.threeBucket.schedule.length > 0 ? 4 + params.threeBucket.schedule.length : 4;
+    const fdFirstRow = 7;
+    const fdLastRow = params.fdVsSwp && params.fdVsSwp.schedule.length > 0 ? 6 + params.fdVsSwp.schedule.length : 6;
+
+    const hasSchemes = params.schemes.length > 0;
+    const hasTaxRecs = params.taxPlan.recommendations.length > 0;
+    const hasFdSwp = Boolean(params.fdVsSwp && params.fdVsSwp.schedule.length > 0);
+
     // ------------------------------------------------------------------
-    // Sheet 1: Summary & Executive Overview
+    // Sheet 1: Summary & Executive Action Dashboard (Cross-Sheet Linked)
     // ------------------------------------------------------------------
     const wsSummary = wb.addWorksheet('Summary');
     configureWorksheetPrintAndView(wsSummary, {
@@ -68,7 +89,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
 
     addExecutiveBrandHeader(wb, wsSummary, {
         title: 'Portfolio, Tax & 3-Bucket Checkup Pack',
-        subtitle: 'Fee Audit  •  Oldest-Shares-First (FIFO) Tax Plan  •  Retirement Crash Cushion',
+        subtitle: 'Interactive Fee Audit  •  FIFO Tax Switch Plan  •  Retirement Crash Cushion',
         metaLine: `Generated: ${generatedDate}  •  100% Browser-Computed (Zero File Uploads, Zero Data Stored)`,
         colCount: 4,
         theme: EXCEL_THEMES.emerald,
@@ -76,24 +97,41 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         clientName: params.clientName,
     });
 
+    addInteractiveGuideBanner(
+        wsSummary,
+        'Live CA & Investor Workbench: Summary KPIs link to Sheets 2–6. Edit Gross Return, TER Gap, Tax Rate, or Switch Status dropdowns on detail tabs to model changes live.',
+        4,
+        EXCEL_THEMES.emerald
+    );
+
+    const portfolioValFormula = hasSchemes ? `SUM('Fund Fee Checkup'!G${schemeFirstRow}:G${schemeLastRow})` : '';
+    const extraFeeFormula = hasSchemes ? `SUM('Fund Fee Checkup'!J${schemeFirstRow}:J${schemeLastRow})` : '';
+    const taxSavedFormula = hasTaxRecs ? `SUM('Tax-Free Switch Plan'!I${taxFirstRow}:I${taxLastRow})` : '';
+
     const kpiCards: ExcelKpiCard[] = [
         {
             label: 'Total Portfolio Value',
-            value: params.summary.totalCorpusInr,
+            value: portfolioValFormula
+                ? { formula: portfolioValFormula, result: params.summary.totalCorpusInr }
+                : params.summary.totalCorpusInr,
             numFmt: currFmt,
             tone: 'slate',
             note: `Invested: ₹${Math.round(params.summary.totalInvestedInr).toLocaleString('en-IN')}`,
         },
         {
             label: 'Extra Annual Fee (Regular)',
-            value: params.summary.annualExtraFeeInr,
+            value: extraFeeFormula
+                ? { formula: extraFeeFormula, result: params.summary.annualExtraFeeInr }
+                : params.summary.annualExtraFeeInr,
             numFmt: currFmt,
             tone: params.summary.annualExtraFeeInr > 0 ? 'rose' : 'emerald',
             note: `10Y Impact: ₹${Math.round(params.summary.tenYearFeeImpactInr).toLocaleString('en-IN')}`,
         },
         {
             label: 'Indicative Tax Saved',
-            value: params.taxPlan.indicativeTaxSavedInr,
+            value: taxSavedFormula
+                ? { formula: taxSavedFormula, result: params.taxPlan.indicativeTaxSavedInr }
+                : params.taxPlan.indicativeTaxSavedInr,
             numFmt: currFmt,
             tone: 'emerald',
             note: `Profit Reset: ₹${Math.round(params.taxPlan.recommendedHarvestedGainInr).toLocaleString('en-IN')}`,
@@ -108,22 +146,66 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
     ];
     addKpiStrip(wsSummary, kpiCards, 4);
 
-    // Section 1: Portfolio Fee & Growth Check
+    // Section 1: Portfolio Fee & Growth Check (Cross-Sheet Linked)
     const feeRows: ExcelSummaryRow[] = [
-        { label: 'Total Portfolio Value', value: params.summary.totalCorpusInr, numFmt: currFmt, note: 'Combined current market valuation' },
-        { label: 'Total Invested Cost', value: params.summary.totalInvestedInr, numFmt: currFmt, note: 'Aggregate cost basis across folios' },
-        { label: 'Total Built-Up Profit', value: params.summary.totalProfitInr, numFmt: currFmt, note: 'Unrealized capital gains', highlight: params.summary.totalProfitInr >= 0 ? 'positive' : 'warning' },
-        { label: 'Money in Higher-Fee Regular Funds', value: params.summary.regularCorpusInr, numFmt: currFmt, note: 'Corpus carrying embedded distributor trail commission', highlight: params.summary.regularCorpusInr > 0 ? 'warning' : 'none' },
-        { label: 'Extra Annual Fund Charges (Regular)', value: params.summary.annualExtraFeeInr, numFmt: currFmt, note: 'Estimated annual TER drag vs. Direct plans', highlight: params.summary.annualExtraFeeInr > 0 ? 'warning' : 'positive' },
-        { label: '10-Year Compounded Extra Fee Impact', value: params.summary.tenYearFeeImpactInr, numFmt: currFmt, note: 'Compounded wealth foregone over 10 years', highlight: params.summary.tenYearFeeImpactInr > 0 ? 'warning' : 'none' },
+        {
+            label: 'Total Portfolio Value',
+            value: portfolioValFormula
+                ? { formula: portfolioValFormula, result: params.summary.totalCorpusInr }
+                : params.summary.totalCorpusInr,
+            numFmt: currFmt,
+            note: 'Linked to Fund Fee Checkup total current value',
+        },
+        {
+            label: 'Total Invested Cost',
+            value: hasSchemes
+                ? { formula: `SUM('Fund Fee Checkup'!F${schemeFirstRow}:F${schemeLastRow})`, result: params.summary.totalInvestedInr }
+                : params.summary.totalInvestedInr,
+            numFmt: currFmt,
+            note: 'Linked to Fund Fee Checkup total invested cost',
+        },
+        {
+            label: 'Total Built-Up Profit',
+            value: params.summary.totalProfitInr, // patched to =Val-Cost right after rows render
+            numFmt: currFmt,
+            note: 'Unrealized capital gains across folios',
+            highlight: params.summary.totalProfitInr >= 0 ? 'positive' : 'warning',
+        },
+        {
+            label: 'Money in Higher-Fee Regular Funds',
+            value: hasSchemes
+                ? { formula: `SUMIF('Fund Fee Checkup'!D${schemeFirstRow}:D${schemeLastRow},"Regular*",'Fund Fee Checkup'!G${schemeFirstRow}:G${schemeLastRow})`, result: params.summary.regularCorpusInr }
+                : params.summary.regularCorpusInr,
+            numFmt: currFmt,
+            note: 'Corpus carrying embedded distributor trail commission',
+            highlight: params.summary.regularCorpusInr > 0 ? 'warning' : 'none',
+        },
+        {
+            label: 'Extra Annual Fund Charges (Regular)',
+            value: extraFeeFormula
+                ? { formula: extraFeeFormula, result: params.summary.annualExtraFeeInr }
+                : params.summary.annualExtraFeeInr,
+            numFmt: currFmt,
+            note: 'Linked to Fund Fee Checkup TER drag',
+            highlight: params.summary.annualExtraFeeInr > 0 ? 'warning' : 'positive',
+        },
+        {
+            label: '10-Year Compounded Extra Fee Impact',
+            value: hasSchemes
+                ? { formula: `SUM('Fund Fee Checkup'!K${schemeFirstRow}:K${schemeLastRow})`, result: params.summary.tenYearFeeImpactInr }
+                : params.summary.tenYearFeeImpactInr,
+            numFmt: currFmt,
+            note: 'Compounded wealth foregone over projection horizon',
+            highlight: params.summary.tenYearFeeImpactInr > 0 ? 'warning' : 'none',
+        },
         {
             label: 'Actual Yearly Growth Rate (XIRR)',
-            value: params.summary.portfolioXirrPct !== null ? Number(params.summary.portfolioXirrPct.toFixed(2)) : 'Add purchase dates to calculate',
-            numFmt: params.summary.portfolioXirrPct !== null ? '0.00"%"' : undefined,
+            value: params.summary.portfolioXirrPct !== null ? Number((params.summary.portfolioXirrPct / 100).toFixed(4)) : 'Add purchase dates to calculate',
+            numFmt: params.summary.portfolioXirrPct !== null ? pctFmt : undefined,
             note: 'Money-weighted annualized portfolio return',
         },
     ];
-    addSummaryTableSection(wsSummary, {
+    const feeRowNums = addSummaryTableSection(wsSummary, {
         title: '1. Portfolio Fee & Actual Growth Check',
         rightTag: `${params.schemes.length} SCHEMES AUDITED`,
         headers: ['Portfolio Metric', 'Value', 'Audit Notes'],
@@ -131,13 +213,42 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         colCount: 4,
         theme: EXCEL_THEMES.emerald,
     });
+    wsSummary.getCell(`B${feeRowNums[2]}`).value = {
+        formula: `B${feeRowNums[0]}-B${feeRowNums[1]}`,
+        result: params.summary.totalProfitInr,
+    };
 
     // Section 2: Yearly Tax-Free Profit Limit Analysis
     const taxRows: ExcelSummaryRow[] = [
-        { label: 'Built-Up Long-Term Equity Gains (>12M)', value: params.taxPlan.totalEmbeddedLtcgInr, numFmt: currFmt, note: 'Eligible long-term equity capital gains' },
-        { label: 'Tax-Free Profit Already Booked This FY', value: params.taxPlan.alreadyBookedLtcgInr, numFmt: currFmt, note: 'Utilized portion of ₹1.25L annual limit' },
-        { label: 'Yearly Tax-Free Profit Limit Used', value: params.taxPlan.recommendedHarvestedGainInr, numFmt: currFmt, note: 'Recommended oldest-shares-first (FIFO) gain reset' },
-        { label: 'Indicative Tax Saved via Profit Reset (12.5% + 4% cess / 13.0% total)', value: params.taxPlan.indicativeTaxSavedInr, numFmt: currFmt, note: 'Future LTCG tax shielded permanently', highlight: 'positive' },
+        {
+            label: 'Built-Up Long-Term Equity Gains (>12M)',
+            value: params.taxPlan.totalEmbeddedLtcgInr,
+            numFmt: currFmt,
+            note: 'Eligible long-term equity capital gains',
+        },
+        {
+            label: 'Tax-Free Profit Already Booked This FY',
+            value: params.taxPlan.alreadyBookedLtcgInr,
+            numFmt: currFmt,
+            note: 'Utilized portion of ₹1.25L annual limit',
+        },
+        {
+            label: 'Yearly Tax-Free Profit Limit Used',
+            value: hasTaxRecs
+                ? { formula: `SUM('Tax-Free Switch Plan'!H${taxFirstRow}:H${taxLastRow})`, result: params.taxPlan.recommendedHarvestedGainInr }
+                : params.taxPlan.recommendedHarvestedGainInr,
+            numFmt: currFmt,
+            note: 'Linked to Tax-Free Switch Plan FIFO recommendations',
+        },
+        {
+            label: 'Indicative Tax Saved via Profit Reset (12.5% + 4% cess / 13.0% total)',
+            value: taxSavedFormula
+                ? { formula: taxSavedFormula, result: params.taxPlan.indicativeTaxSavedInr }
+                : params.taxPlan.indicativeTaxSavedInr,
+            numFmt: currFmt,
+            note: 'Linked to editable LTCG rate on Tax-Free Switch Plan tab',
+            highlight: 'positive',
+        },
     ];
     addSummaryTableSection(wsSummary, {
         title: '2. Yearly Tax-Free Profit Limit Analysis',
@@ -183,13 +294,37 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         theme: EXCEL_THEMES.amber,
     });
 
-    // Section 4: Bank FD vs. Equity SWP Post-Tax
+    // Section 4: Bank FD vs. Equity SWP Post-Tax (Cross-Sheet Linked)
     if (params.fdVsSwp) {
         const taxSavedSwp = Math.max(0, params.fdVsSwp.taxSavedWithSwpInr);
         const fdSwpRows: ExcelSummaryRow[] = [
-            { label: 'Bank FD Ending Balance', value: params.fdVsSwp.fdEndingCorpusInr, numFmt: currFmt, note: `After annual ${params.fdVsSwp.taxSlabPct}% slab + 4% cess tax`, highlight: 'warning' },
-            { label: 'Equity SWP Ending Balance', value: params.fdVsSwp.swpEndingCorpusInr, numFmt: currFmt, note: 'After ₹1.25L annual LTCG exemption', highlight: 'positive' },
-            { label: 'Total Tax Saved via Equity SWP', value: taxSavedSwp, numFmt: currFmt, note: 'Cumulative post-tax cashflow advantage', highlight: 'total' },
+            {
+                label: 'Bank FD Ending Balance',
+                value: hasFdSwp
+                    ? { formula: `'FD vs SWP Post-Tax'!C${fdLastRow}`, result: params.fdVsSwp.fdEndingCorpusInr }
+                    : params.fdVsSwp.fdEndingCorpusInr,
+                numFmt: currFmt,
+                note: `After annual ${params.fdVsSwp.taxSlabPct}% slab + 4% cess tax`,
+                highlight: 'warning',
+            },
+            {
+                label: 'Equity SWP Ending Balance',
+                value: hasFdSwp
+                    ? { formula: `'FD vs SWP Post-Tax'!E${fdLastRow}`, result: params.fdVsSwp.swpEndingCorpusInr }
+                    : params.fdVsSwp.swpEndingCorpusInr,
+                numFmt: currFmt,
+                note: 'After ₹1.25L annual LTCG exemption',
+                highlight: 'positive',
+            },
+            {
+                label: 'Total Tax Saved via Equity SWP',
+                value: hasFdSwp
+                    ? { formula: `MAX(0, SUM('FD vs SWP Post-Tax'!G${fdFirstRow}:G${fdLastRow}))`, result: taxSavedSwp }
+                    : taxSavedSwp,
+                numFmt: currFmt,
+                note: 'Cumulative post-tax cashflow advantage',
+                highlight: 'total',
+            },
         ];
         addSummaryTableSection(wsSummary, {
             title: `4. Bank FD (${params.fdVsSwp.taxSlabPct}% Slab) vs. Equity SWP Post-Tax`,
@@ -211,42 +346,62 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
     );
 
     // ------------------------------------------------------------------
-    // Sheet 2: Fund Fee Checkup
+    // Sheet 2: Fund Fee Checkup (Editable Assumptions + Switch Checklist)
     // ------------------------------------------------------------------
     const wsSchemes = wb.addWorksheet('Fund Fee Checkup');
     addSheetBanner(wsSchemes, {
         title: 'Fund Fee & Actual Yearly Growth Checkup',
-        subtitle: `${params.schemes.length} Schemes Audited  •  Direct vs. Regular Expense Drag`,
-        colCount: 10,
+        subtitle: `${params.schemes.length} Schemes Audited  •  Edit Gross Return, Horizon, or TER Gap %`,
+        colCount: 12,
         theme: EXCEL_THEMES.emerald,
         advisorProfile: params.advisorProfile,
     });
+    const schemeAssump = addCompactAssumptionsStrip(
+        wsSchemes,
+        [
+            { label: 'Gross Return:', value: 0.11, numFmt: pctFmt, editable: true },
+            { label: 'Horizon (Yrs):', value: 10, numFmt: '0" yrs"', editable: true },
+        ],
+        12
+    );
+    const grossRetRef = schemeAssump[0] ?? '$B$4';
+    const horizonRef = schemeAssump[1] ?? '$D$4';
 
     const schemeColumns: ExcelTableColumn[] = [
         { header: 'Family Member / PAN', key: 'owner', width: 20, align: 'left' },
-        { header: 'Mutual Fund Scheme', key: 'scheme', width: 42, align: 'left' },
-        { header: 'Folio', key: 'folio', width: 16, align: 'left' },
+        { header: 'Mutual Fund Scheme', key: 'scheme', width: 40, align: 'left' },
+        { header: 'Folio', key: 'folio', width: 15, align: 'left' },
         { header: 'Plan Type', key: 'plan', width: 21, align: 'center' },
         { header: 'Asset Type', key: 'asset', width: 12, align: 'center' },
         { header: 'Invested Cost (₹)', key: 'cost', width: 18, align: 'right', numFmt: currFmt },
         { header: 'Current Value (₹)', key: 'value', width: 18, align: 'right', numFmt: currFmt },
-        { header: 'Actual Yearly Growth (%)', key: 'xirr', width: 22, align: 'right', numFmt: '0.0"%"' },
-        { header: 'Extra Annual Fee (₹/yr)', key: 'annualFee', width: 22, align: 'right', numFmt: currFmt },
-        { header: '10Y Compounded Fee Drag (₹)', key: 'dragFee', width: 26, align: 'right', numFmt: currFmt },
+        { header: 'Actual Yearly Growth (%)', key: 'xirr', width: 20, align: 'right', numFmt: pctFmt },
+        { header: 'TER Gap (%)', key: 'terGap', width: 14, align: 'right', numFmt: pctFmt },
+        { header: 'Extra Annual Fee (₹/yr)', key: 'annualFee', width: 21, align: 'right', numFmt: currFmt },
+        { header: '10Y Compounded Fee Drag (₹)', key: 'dragFee', width: 25, align: 'right', numFmt: currFmt },
+        { header: 'Switch Status', key: 'status', width: 18, align: 'center' },
     ];
-    const schemeRows: ExcelCellValue[][] = params.schemes.map((s) => [
-        s.ownerLabel || 'Primary Holder',
-        s.fundName,
-        s.folio,
-        s.plan === 'regular' ? 'Regular (Higher Fee)' : 'Direct (Low Fee)',
-        s.category.toUpperCase(),
-        s.investedCost,
-        s.currentValue,
-        s.xirrPct !== null ? Number(s.xirrPct.toFixed(1)) : 'N/A',
-        s.annualExtraFeeInr,
-        s.horizonExtraFeeInr,
-    ]);
-    const schemeLastRow = 4 + schemeRows.length;
+    const schemeRows: ExcelCellValue[][] = params.schemes.map((s, idx) => {
+        const r = schemeFirstRow + idx;
+        const terGapDec = s.plan === 'regular' ? Number((s.regularErGapPct / 100).toFixed(4)) : 0;
+        return [
+            s.ownerLabel || 'Primary Holder',
+            s.fundName,
+            s.folio,
+            s.plan === 'regular' ? 'Regular (Higher Fee)' : 'Direct (Low Fee)',
+            s.category.toUpperCase(),
+            s.investedCost,
+            s.currentValue,
+            s.xirrPct !== null ? Number((s.xirrPct / 100).toFixed(4)) : 'N/A',
+            terGapDec,
+            { formula: `ROUND(G${r}*I${r}, 0)`, result: s.annualExtraFeeInr },
+            {
+                formula: `MAX(0, ROUND(G${r}*(POWER(1+${grossRetRef}, ${horizonRef})-POWER(MAX(0.01, ${grossRetRef}-I${r}), ${horizonRef})), 0))`,
+                result: s.horizonExtraFeeInr,
+            },
+            s.plan === 'regular' ? 'Pending' : 'Already Direct',
+        ];
+    });
     const schemeTotalRow: ExcelCellValue[] | undefined = schemeRows.length > 0
         ? [
             'TOTAL',
@@ -254,11 +409,13 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             '',
             '',
             '',
-            { formula: `SUM(F5:F${schemeLastRow})` },
-            { formula: `SUM(G5:G${schemeLastRow})` },
+            { formula: `SUM(F${schemeFirstRow}:F${schemeLastRow})` },
+            { formula: `SUM(G${schemeFirstRow}:G${schemeLastRow})` },
             '',
-            { formula: `SUM(I5:I${schemeLastRow})` },
-            { formula: `SUM(J5:J${schemeLastRow})` },
+            '',
+            { formula: `SUM(J${schemeFirstRow}:J${schemeLastRow})` },
+            { formula: `SUM(K${schemeFirstRow}:K${schemeLastRow})` },
+            '',
         ]
         : undefined;
 
@@ -282,27 +439,45 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
                     color: { argb: isRegular ? EXCEL_COLORS.rose700 : EXCEL_COLORS.emerald700 },
                 };
             }
-            if ((colIdx === 8 || colIdx === 9) && typeof val === 'number' && val > 0) {
+            if (colIdx === 8) {
+                cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: EXCEL_COLORS.inputBg } };
+                cell.font = { name: 'Calibri', size: 9.5, bold: true, color: { argb: EXCEL_COLORS.inputText } };
+            }
+            if (colIdx === 9 || colIdx === 10) {
                 cell.font = { name: 'Calibri', size: 9.5, bold: true, color: { argb: EXCEL_COLORS.rose700 } };
             }
         },
     });
+    if (hasSchemes) {
+        applyListDropdown(wsSchemes, 12, schemeFirstRow, schemeLastRow, 'Pending,Switched,Hold,Already Direct', 'Switch Status', 'Track Direct-plan transition');
+        addDataBarFormatting(wsSchemes, `G${schemeFirstRow}:G${schemeLastRow}`, 1);
+        addDataBarFormatting(wsSchemes, `K${schemeFirstRow}:K${schemeLastRow}`, 2);
+    }
 
     // ------------------------------------------------------------------
-    // Sheet 3: Tax-Free Switch Plan (Oldest Shares First / FIFO)
+    // Sheet 3: Tax-Free Switch Plan (Editable LTCG Rate + Action Dropdown)
     // ------------------------------------------------------------------
     const wsTax = wb.addWorksheet('Tax-Free Switch Plan');
     addSheetBanner(wsTax, {
         title: 'Oldest-Shares-First (FIFO) Tax-Free Switch Action Plan',
-        subtitle: 'Section 198, Income-tax Act, 2025 (₹1.25L Annual Exemption)',
-        colCount: 10,
+        subtitle: 'Section 198, Income-tax Act, 2025  •  Live Tax Rate & Execution Tracker',
+        colCount: 11,
         theme: EXCEL_THEMES.indigo,
         advisorProfile: params.advisorProfile,
     });
+    const taxAssump = addCompactAssumptionsStrip(
+        wsTax,
+        [
+            { label: 'LTCG Tax + Cess:', value: 0.13, numFmt: pctFmt, editable: true },
+            { label: 'Limit / PAN:', value: 125000, numFmt: currFmt, editable: true },
+        ],
+        11
+    );
+    const ltcgRateRef = taxAssump[0] ?? '$B$4';
 
     const taxColumns: ExcelTableColumn[] = [
         { header: 'Family Member / PAN', key: 'owner', width: 20, align: 'left' },
-        { header: 'Mutual Fund Scheme', key: 'scheme', width: 40, align: 'left' },
+        { header: 'Mutual Fund Scheme', key: 'scheme', width: 38, align: 'left' },
         { header: 'Folio', key: 'folio', width: 15, align: 'left' },
         { header: 'Purchase Date (Oldest First)', key: 'date', width: 24, align: 'center' },
         { header: 'Days Held', key: 'days', width: 12, align: 'center', numFmt: '0' },
@@ -311,20 +486,24 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         { header: 'Tax-Free Profit Booked (₹)', key: 'gain', width: 24, align: 'right', numFmt: currFmt },
         { header: 'Indicative Tax Saved (₹)', key: 'saved', width: 22, align: 'right', numFmt: currFmt },
         { header: 'Exit-Load Caution (<380 Days)', key: 'caution', width: 26, align: 'center' },
+        { header: 'Execution Status', key: 'status', width: 18, align: 'center' },
     ];
-    const taxSheetRows: ExcelCellValue[][] = params.taxPlan.recommendations.map((rec) => [
-        rec.ownerLabel,
-        rec.fundName,
-        rec.folio,
-        rec.purchaseDate,
-        rec.holdingDays,
-        rec.switchUnits,
-        rec.switchAmountInr,
-        rec.harvestedGainInr,
-        rec.taxSavedInr,
-        rec.nearExitLoadRisk ? 'Check exit load window' : 'OK (>12 months)',
-    ]);
-    const taxLastRow = 4 + taxSheetRows.length;
+    const taxSheetRows: ExcelCellValue[][] = params.taxPlan.recommendations.map((rec, idx) => {
+        const r = taxFirstRow + idx;
+        return [
+            rec.ownerLabel,
+            rec.fundName,
+            rec.folio,
+            rec.purchaseDate,
+            rec.holdingDays,
+            rec.switchUnits,
+            rec.switchAmountInr,
+            rec.harvestedGainInr,
+            { formula: `ROUND(H${r}*${ltcgRateRef}, 0)`, result: rec.taxSavedInr },
+            rec.nearExitLoadRisk ? 'Check exit load window' : 'OK (>12 months)',
+            'To Execute',
+        ];
+    });
     const taxTotalRow: ExcelCellValue[] | undefined = taxSheetRows.length > 0
         ? [
             'TOTAL',
@@ -333,9 +512,10 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             '',
             '',
             '',
-            { formula: `SUM(G5:G${taxLastRow})` },
-            { formula: `SUM(H5:H${taxLastRow})` },
-            { formula: `SUM(I5:I${taxLastRow})` },
+            { formula: `SUM(G${taxFirstRow}:G${taxLastRow})` },
+            { formula: `SUM(H${taxFirstRow}:H${taxLastRow})` },
+            { formula: `SUM(I${taxFirstRow}:I${taxLastRow})` },
+            '',
             '',
         ]
         : undefined;
@@ -345,12 +525,12 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         rows: taxSheetRows,
         totalRow: taxTotalRow,
         theme: EXCEL_THEMES.indigo,
-        cellStyler: (_rowIdx, colIdx, val, cell) => {
-            if (colIdx === 8 && typeof val === 'number' && val > 0) {
+        cellStyler: (_rowIdx, colIdx, _val, cell) => {
+            if (colIdx === 8) {
                 cell.font = { name: 'Calibri', size: 9.5, bold: true, color: { argb: EXCEL_COLORS.emerald700 } };
             }
-            if (colIdx === 9 && typeof val === 'string') {
-                const isWarn = val.startsWith('Check');
+            if (colIdx === 9 && typeof _val === 'string') {
+                const isWarn = _val.startsWith('Check');
                 cell.fill = {
                     type: 'pattern',
                     pattern: 'solid',
@@ -365,22 +545,26 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             }
         },
     });
+    if (hasTaxRecs) {
+        applyListDropdown(wsTax, 11, taxFirstRow, taxLastRow, 'To Execute,Executed,Skipped', 'Execution Status', 'Track March 31 tax-harvest trades');
+        addDataBarFormatting(wsTax, `H${taxFirstRow}:H${taxLastRow}`, 1);
+    }
 
     // ------------------------------------------------------------------
-    // Sheet 4: Oldest Shares First Lots (Complete FIFO Ledger)
+    // Sheet 4: Oldest Shares First Lots (Live Gain & Gain % Formulas)
     // ------------------------------------------------------------------
     const wsLots = wb.addWorksheet('Oldest Shares First Lots');
     addSheetBanner(wsLots, {
         title: 'Complete Oldest-Shares-First (FIFO) Purchase Lots Ledger',
-        subtitle: `${params.taxPlan.allLots.length} Active Unit Lots`,
-        colCount: 10,
+        subtitle: `${params.taxPlan.allLots.length} Active Unit Lots  •  Live Profit/Loss & Return %`,
+        colCount: 11,
         theme: EXCEL_THEMES.indigo,
         advisorProfile: params.advisorProfile,
     });
 
     const lotColumns: ExcelTableColumn[] = [
         { header: 'Family Member / PAN', key: 'owner', width: 20, align: 'left' },
-        { header: 'Fund Name', key: 'fund', width: 38, align: 'left' },
+        { header: 'Fund Name', key: 'fund', width: 36, align: 'left' },
         { header: 'Purchase Date', key: 'date', width: 15, align: 'center' },
         { header: 'Category', key: 'cat', width: 12, align: 'center' },
         { header: 'Days Held', key: 'days', width: 12, align: 'center', numFmt: '0' },
@@ -389,20 +573,24 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         { header: 'Cost Value (₹)', key: 'cost', width: 18, align: 'right', numFmt: currFmt },
         { header: 'Current Value (₹)', key: 'curr', width: 18, align: 'right', numFmt: currFmt },
         { header: 'Profit / Loss (₹)', key: 'gain', width: 18, align: 'right', numFmt: currFmt },
+        { header: 'Gain (%)', key: 'gainPct', width: 14, align: 'right', numFmt: pctFmt },
     ];
-    const lotRows: ExcelCellValue[][] = params.taxPlan.allLots.map((l) => [
-        l.ownerLabel || 'Primary Holder',
-        l.fundName,
-        l.purchaseDate,
-        l.category.toUpperCase(),
-        l.holdingDays,
-        l.isLongTerm ? 'Long-Term (>12M)' : 'Short-Term (<=12M)',
-        l.units,
-        l.costValue,
-        l.currentValue,
-        l.gainInr,
-    ]);
-    const lotLastRow = 4 + lotRows.length;
+    const lotRows: ExcelCellValue[][] = params.taxPlan.allLots.map((l, idx) => {
+        const r = lotFirstRow + idx;
+        return [
+            l.ownerLabel || 'Primary Holder',
+            l.fundName,
+            l.purchaseDate,
+            l.category.toUpperCase(),
+            l.holdingDays,
+            l.isLongTerm ? 'Long-Term (>12M)' : 'Short-Term (<=12M)',
+            l.units,
+            l.costValue,
+            l.currentValue,
+            { formula: `I${r}-H${r}`, result: l.gainInr },
+            { formula: `IF(H${r}>0, (I${r}-H${r})/H${r}, 0)`, result: l.costValue > 0 ? l.gainInr / l.costValue : 0 },
+        ];
+    });
     const lotTotalRow: ExcelCellValue[] | undefined = lotRows.length > 0
         ? [
             'TOTAL',
@@ -412,9 +600,10 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             '',
             '',
             '',
-            { formula: `SUM(H5:H${lotLastRow})` },
-            { formula: `SUM(I5:I${lotLastRow})` },
-            { formula: `SUM(J5:J${lotLastRow})` },
+            { formula: `SUM(H${lotFirstRow}:H${lotLastRow})` },
+            { formula: `SUM(I${lotFirstRow}:I${lotLastRow})` },
+            { formula: `SUM(J${lotFirstRow}:J${lotLastRow})` },
+            { formula: `IF(H${lotLastRow + 1}>0, J${lotLastRow + 1}/H${lotLastRow + 1}, 0)` },
         ]
         : undefined;
 
@@ -423,7 +612,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         rows: lotRows,
         totalRow: lotTotalRow,
         theme: EXCEL_THEMES.indigo,
-        cellStyler: (_rowIdx, colIdx, val, cell) => {
+        cellStyler: (rowIdx, colIdx, val, cell) => {
             if (colIdx === 5 && typeof val === 'string') {
                 const isLtcg = val.startsWith('Long-Term');
                 cell.fill = {
@@ -438,12 +627,14 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
                     color: { argb: isLtcg ? EXCEL_COLORS.emerald700 : EXCEL_COLORS.amber800 },
                 };
             }
-            if (colIdx === 9 && typeof val === 'number') {
+            if (colIdx === 9) {
+                const lot = params.taxPlan.allLots[rowIdx];
+                const isGain = (lot?.gainInr ?? 0) >= 0;
                 cell.font = {
                     name: 'Calibri',
                     size: 9.5,
                     bold: true,
-                    color: { argb: val >= 0 ? EXCEL_COLORS.emerald700 : EXCEL_COLORS.rose700 },
+                    color: { argb: isGain ? EXCEL_COLORS.emerald700 : EXCEL_COLORS.rose700 },
                 };
             }
         },
@@ -468,7 +659,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         { header: 'Bucket 2: Stability Debt (₹)', key: 'b2', width: 24, align: 'right', numFmt: currFmt },
         { header: 'Bucket 3: Equity Growth (₹)', key: 'b3', width: 24, align: 'right', numFmt: currFmt },
         { header: 'Total Portfolio End (₹)', key: 'tot', width: 22, align: 'right', numFmt: currFmt },
-        { header: 'Equity Return (%)', key: 'ret', width: 18, align: 'right', numFmt: '0.0"%"' },
+        { header: 'Equity Return (%)', key: 'ret', width: 18, align: 'right', numFmt: '0.0%' },
         { header: 'Rule Action', key: 'note', width: 46, align: 'left' },
     ];
     const bucketSheetRows: ExcelCellValue[][] = params.threeBucket.schedule.map((row) => [
@@ -478,14 +669,13 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         row.bucket2EndInr,
         row.bucket3EndInr,
         row.totalPortfolioEndInr,
-        Number(row.equityReturnAppliedPct.toFixed(1)),
+        Number((row.equityReturnAppliedPct / 100).toFixed(4)),
         row.actionNote,
     ]);
-    const bucketLastRow = 4 + bucketSheetRows.length;
     const bucketTotalRow: ExcelCellValue[] | undefined = bucketSheetRows.length > 0
         ? [
             'TOTAL',
-            { formula: `SUM(B5:B${bucketLastRow})` },
+            { formula: `SUM(B${bucketFirstRow}:B${bucketLastRow})` },
             { formula: `C${bucketLastRow}` },
             { formula: `D${bucketLastRow}` },
             { formula: `E${bucketLastRow}` },
@@ -507,6 +697,9 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             }
         },
     });
+    if (bucketSheetRows.length > 1) {
+        addDataBarFormatting(wsBucket, `F${bucketFirstRow}:F${bucketLastRow}`, 1);
+    }
 
     // ------------------------------------------------------------------
     // Sheet 6: Bank FD vs. Equity SWP Post-Tax Comparison
@@ -516,36 +709,50 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
         addSheetBanner(wsFdSwp, {
             title: `Bank FD (${params.fdVsSwp.taxSlabPct}% Slab) vs. Equity SWP Post-Tax Comparison`,
             subtitle: `Tax Saved via Equity SWP: ₹${Math.round(Math.max(0, params.fdVsSwp.taxSavedWithSwpInr)).toLocaleString('en-IN')}`,
-            colCount: 6,
+            colCount: 7,
             theme: EXCEL_THEMES.indigo,
             advisorProfile: params.advisorProfile,
         });
+        addCompactAssumptionsStrip(
+            wsFdSwp,
+            [
+                { label: 'Income Tax Slab:', value: params.fdVsSwp.taxSlabPct / 100, numFmt: '0.0%', editable: true },
+                { label: 'Effective (+4% Cess):', value: { formula: 'B4*1.04', result: (params.fdVsSwp.taxSlabPct / 100) * 1.04 }, numFmt: pctFmt, editable: false },
+                { label: 'FD Rate (Annual):', value: params.fdVsSwp.fdRatePct / 100, numFmt: pctFmt, editable: true },
+            ],
+            7
+        );
 
         const fdColumns: ExcelTableColumn[] = [
             { header: 'Year', key: 'year', width: 9, align: 'center', numFmt: '0' },
             { header: 'Annual Withdrawal (₹)', key: 'wd', width: 22, align: 'right', numFmt: currFmt },
-            { header: `Bank FD Balance After ${params.fdVsSwp.taxSlabPct}% Slab Tax (₹)`, key: 'fdBal', width: 32, align: 'right', numFmt: currFmt },
+            { header: `Bank FD Balance After ${params.fdVsSwp.taxSlabPct}% Slab Tax (₹)`, key: 'fdBal', width: 30, align: 'right', numFmt: currFmt },
             { header: 'Bank FD Annual Tax (₹)', key: 'fdTax', width: 22, align: 'right', numFmt: currFmt },
             { header: 'Equity SWP Balance After LTCG (₹)', key: 'swpBal', width: 30, align: 'right', numFmt: currFmt },
-            { header: 'Equity SWP Annual LTCG Tax (₹)', key: 'swpTax', width: 28, align: 'right', numFmt: currFmt },
+            { header: 'Equity SWP Annual LTCG Tax (₹)', key: 'swpTax', width: 26, align: 'right', numFmt: currFmt },
+            { header: 'Annual Tax Saved by SWP (₹)', key: 'taxSaved', width: 25, align: 'right', numFmt: currFmt },
         ];
-        const fdRows: ExcelCellValue[][] = params.fdVsSwp.schedule.map((row) => [
-            row.year,
-            row.annualWithdrawalInr,
-            row.fdEndInr,
-            row.fdAnnualTaxInr,
-            row.swpEndInr,
-            row.swpAnnualTaxInr,
-        ]);
-        const fdLastRow = 4 + fdRows.length;
+        const fdRows: ExcelCellValue[][] = params.fdVsSwp.schedule.map((row, idx) => {
+            const r = fdFirstRow + idx;
+            return [
+                row.year,
+                row.annualWithdrawalInr,
+                row.fdEndInr,
+                row.fdAnnualTaxInr,
+                row.swpEndInr,
+                row.swpAnnualTaxInr,
+                { formula: `D${r}-F${r}`, result: Math.round(row.fdAnnualTaxInr - row.swpAnnualTaxInr) },
+            ];
+        });
         const fdTotalRow: ExcelCellValue[] | undefined = fdRows.length > 0
             ? [
                 'TOTAL',
-                { formula: `SUM(B5:B${fdLastRow})` },
+                { formula: `SUM(B${fdFirstRow}:B${fdLastRow})` },
                 { formula: `C${fdLastRow}` },
-                { formula: `SUM(D5:D${fdLastRow})` },
+                { formula: `SUM(D${fdFirstRow}:D${fdLastRow})` },
                 { formula: `E${fdLastRow}` },
-                { formula: `SUM(F5:F${fdLastRow})` },
+                { formula: `SUM(F${fdFirstRow}:F${fdLastRow})` },
+                { formula: `SUM(G${fdFirstRow}:G${fdLastRow})` },
             ]
             : undefined;
 
@@ -554,15 +761,18 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             rows: fdRows,
             totalRow: fdTotalRow,
             theme: EXCEL_THEMES.indigo,
-            cellStyler: (_rowIdx, colIdx, val, cell) => {
-                if (colIdx === 3 && typeof val === 'number' && val > 0) {
+            cellStyler: (_rowIdx, colIdx, _val, cell) => {
+                if (colIdx === 3) {
                     cell.font = { name: 'Calibri', size: 9.5, color: { argb: EXCEL_COLORS.rose700 } };
                 }
-                if (colIdx === 4 && typeof val === 'number' && val > 0) {
+                if (colIdx === 4 || colIdx === 6) {
                     cell.font = { name: 'Calibri', size: 9.5, bold: true, color: { argb: EXCEL_COLORS.emerald700 } };
                 }
             },
         });
+        if (fdRows.length > 1) {
+            addDataBarFormatting(wsFdSwp, `E${fdFirstRow}:E${fdLastRow}`, 1);
+        }
     }
 
     return wb;
