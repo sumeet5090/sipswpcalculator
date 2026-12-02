@@ -9,7 +9,7 @@ export const GLOSSARY_TERMS: Record<string, GlossaryTerm> = {
     cagr: {
         term: 'cagr',
         title: 'Compound Annual Growth Rate (CAGR)',
-        description: 'The annualized rate of return that represents the geometric progression ratio of an investment over multiple years.',
+        description: 'The annualised rate of return that represents the geometric progression ratio of an investment over multiple years.',
         example: 'A ₹10 Lakh corpus growing to ₹31 Lakh in 10 years represents a 12% CAGR.'
     },
     xirr: {

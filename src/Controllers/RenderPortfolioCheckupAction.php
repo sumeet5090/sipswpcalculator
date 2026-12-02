@@ -49,30 +49,30 @@ class RenderPortfolioCheckupAction
         );
 
         $softwareSchema = $this->schemaHelper->getSoftwareApplication(
-            'Portfolio & Fee Checkup Studio — CAS PDF & Tax Excel Analyzer',
+            'Portfolio & Fee Check-up — CAS PDF & Tax Excel Analyser',
             $description,
             $canonical,
             'FinanceApplication',
             [
-                'applicationSubCategory' => 'Mutual Fund CAS Parser & Capital Gains Analyzer',
+                'applicationSubCategory' => 'Mutual Fund CAS Statement & Capital Gains Analyser',
                 'availableOnDevice' => ['Desktop', 'Mobile', 'Tablet'],
                 'audience' => [
                     '@type' => 'Audience',
                     'audienceType' => 'Indian Mutual Fund Investors, Chartered Accountants, SEBI RIAs, AMFI MFDs',
                 ],
                 'featureList' => [
-                    'Private CAMS & KFintech CAS PDF checkup directly on your device',
+                    'Private CAMS & KFintech CAS PDF check-up directly on your device',
                     'Multi-PAN Family Household CAS merge (Self, Spouse, Parent, HUF)',
                     'Oldest-Shares-First (FIFO) Section 198 / 112A March 31 tax-harvest Excel export',
                     '3-Year Market Crash Safety Plan & Bank FD vs Equity SWP post-tax comparison',
-                    'White-label client Checkup Brief PDF with saved SEBI INA / AMFI ARN branding',
+                    'Branded client Check-up Brief PDF with saved SEBI INA / AMFI ARN branding',
                 ],
             ]
         );
 
         $howToSchema = $this->schemaHelper->getHowTo(
-            'How to Run a Private CAS PDF & Tax-Harvest Checkup on Your Device',
-            'Analyze CAMS/KFintech mutual fund statements, Regular-plan fees, and ₹1.25L yearly tax-free limits without uploading your file.',
+            'How to Run a Private CAS PDF & Tax-Harvest Check-up on Your Device',
+            'Analyse CAMS/KFintech mutual fund statements, Regular-plan fees, and ₹1.25L yearly tax-free limits without uploading your file.',
             [
                 [
                     'name' => 'Open Your CAMS or KFintech CAS PDF',
@@ -96,7 +96,7 @@ class RenderPortfolioCheckupAction
             'Is my mutual fund CAS PDF uploaded to any server?' => 'No. Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).',
             'How is the yearly tax-free profit limit calculated?' => 'Long-term equity mutual fund gains held over 12 months receive an annual tax-free exemption up to ₹1,25,000 per financial year per PAN holder, with excess gains modeled at 12.5% plus 4% cess (13.0% effective) under Section 198 of the Income-tax Act, 2025 (formerly Section 112A).',
             'What is a 3-Year Cash Cushion in retirement withdrawal planning?' => 'Keeping 36 months of upcoming living withdrawals in safe liquid or arbitrage funds helps prevent selling equity mutual funds at a loss during market crashes.',
-            'Can CAs and SEBI RIAs merge multiple family PAN CAS statements cleanly?' => 'Yes. Enable Multi-PAN Household merge to combine Self, Spouse, Parent, and HUF statements. Checkup Studio tracks each member separately in Excel and assigns each holder their own ₹1,25,000 annual equity LTCG limit.',
+            'Can CAs and SEBI RIAs merge multiple family PAN CAS statements cleanly?' => 'Yes. Enable Multi-PAN Household merge to combine Self, Spouse, Parent, and HUF statements. Portfolio Check-up tracks each member separately in Excel and assigns each holder their own ₹1,25,000 annual equity LTCG limit.',
         ]);
 
         return Response::html($this->viewRenderer->render('pages/portfolio-checkup', [

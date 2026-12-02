@@ -215,7 +215,7 @@ class HomeSchemaBuilder
                 [
                     "@type" => "HowToStep",
                     "position" => 3,
-                    "name" => "Analyze Results and Export Reports",
+                    "name" => "Analyse Results and Export Reports",
                     "text" => "View the interactive growth chart and export results.",
                     "url" => $baseUrl . "/#yearly-breakdown"
                 ]

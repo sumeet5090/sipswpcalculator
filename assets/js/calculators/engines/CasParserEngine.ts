@@ -374,13 +374,13 @@ export class CasParserEngine {
 
     public static async warmOfflineEngines(): Promise<boolean> {
         try {
-            const [, workerModule] = await Promise.all([
+            await Promise.all([
                 import('pdfjs-dist'),
-                import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
                 import('exceljs'),
             ]);
-            const workerUrl = normalizeWorkerUrl(workerModule.default);
-            if (typeof fetch === 'function') {
+            const workerModule = await import('pdfjs-dist/build/pdf.worker.min.mjs?url').catch(() => null);
+            if (workerModule?.default && typeof fetch === 'function') {
+                const workerUrl = normalizeWorkerUrl(workerModule.default);
                 await fetch(workerUrl, { cache: 'force-cache' }).catch(() => null);
             }
             return true;

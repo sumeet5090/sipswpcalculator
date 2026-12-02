@@ -26,7 +26,7 @@
     {{ inputs.renderInputRangePair({
         'id': 'tax_invested_cost',
         'label': 'Original Purchase Cost (Cost Basis)',
-        'tooltip': 'Total actual capital invested to acquire the units. Unrealized gain = Current Value minus Purchase Cost.',
+        'tooltip': 'Total actual capital invested to acquire the units. Unrealised gain = Current Value minus Purchase Cost.',
         'min': calc_config.tax_invested_cost.min|default(50000),
         'max': calc_config.tax_invested_cost.max|default(100000000),
         'slider_max': calc_config.tax_invested_cost.slider_max|default(20000000),

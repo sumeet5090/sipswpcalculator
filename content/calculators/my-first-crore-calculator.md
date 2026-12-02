@@ -48,9 +48,9 @@ Notice the staggering asymmetry:
 
 ## How Much Monthly SIP is Required to Build ₹1 Crore?
 
-The exact monthly deposit needed to reach ₹1,00,00,000 depends fundamentally on two variables: your **time horizon** and your portfolio's **expected annualized rate of return (CAGR)**. 
+The exact monthly deposit needed to reach ₹1,00,00,000 depends fundamentally on two variables: your **time horizon** and your portfolio's **expected annualised rate of return (CAGR)**. 
 
-The formula used by our calculator to reverse-solve the required monthly installment ($P$) is derived from the annuity-due equation:
+The formula used by our calculator to reverse-solve the required monthly instalment ($P$) is derived from the annuity-due equation:
 
 $$ P = \frac{\text{Target Corpus} \times r}{(1 + r) \times \left[ (1 + r)^n - 1 \right]} $$
 
@@ -71,7 +71,7 @@ Below is the definitive reference matrix showing the exact monthly SIP required 
 | **30 Years** | ₹4,387 / month | **₹2,833 / month** | ₹1,800 / month | ₹1,427 / month |
 
 ### Crucial Strategic Insights from the Matrix
-* **How to Reach ₹1 Crore in 5 Years:** Reaching ₹1 Crore in just 60 months requires an aggressive flat SIP of **₹1,21,232/month** at 12% CAGR. You contribute ₹72.74 Lakhs from your pocket, while compounding generates the remaining ₹27.26 Lakhs. If you utilize a 10% annual Step-Up SIP, you can start with **₹1,01,567/month** in Year 1, stepping up each year as your salary or business revenues grow.
+* **How to Reach ₹1 Crore in 5 Years:** Reaching ₹1 Crore in just 60 months requires an aggressive flat SIP of **₹1,21,232/month** at 12% CAGR. You contribute ₹72.74 Lakhs from your pocket, while compounding generates the remaining ₹27.26 Lakhs. If you utilise a 10% annual Step-Up SIP, you can start with **₹1,01,567/month** in Year 1, stepping up each year as your salary or business revenues grow.
 * **The 10-Year to 20-Year Horizon Halving:** If you invest over 10 years at 12% CAGR, you need **₹43,041 every single month** (total investment: ₹51.64 Lakhs). By doubling your horizon to 20 years, your required monthly commitment drops by **76.7% to just ₹10,009/month** (total investment: ₹24.02 Lakhs). Giving compounding an extra decade cuts your required out-of-pocket capital by more than half while producing the exact same ₹1 Crore.
 * **The ₹5,000/Month Sweet Spot:** For fresh graduates starting their career at age 22, investing just **₹5,270 per month** in a low-cost Nifty 50 Index Fund or Flexi-Cap Fund compounds into ₹1,00,00,000 by age 47—even if the investment amount is never increased by a single rupee.
 
@@ -157,7 +157,7 @@ Indian mutual fund advisors frequently cite two classic benchmark frameworks to 
 
 ## Strategic Asset Allocation & Fund Selection Framework
 
-To achieve an annualized return of 12% to 14% over a 5 to 20 year horizon without taking uncalculated risks, your portfolio must be structured according to clear SEBI-categorized mutual fund building blocks:
+To achieve an annualised return of 12% to 14% over a 5 to 20 year horizon without taking uncalculated risks, your portfolio must be structured according to clear SEBI-categorized mutual fund building blocks:
 
 ### Recommended Portfolio Allocation by Investment Horizon
 
@@ -212,9 +212,9 @@ If you were to redeem the entire ₹1 Crore in a single financial year:
 3. **LTCG Tax @ 12.5%:** ₹63,75,000 × 0.125 = **₹7,96,875**.
 4. **Health & Education Cess (4%):** ₹7,96,875 × 0.04 = **₹31,875**.
 5. **Total Tax Payable:** **₹8,28,750**.
-6. **Net Realized Post-Tax Wealth:** **₹91,71,250**.
+6. **Net Realised Post-Tax Wealth:** **₹91,71,250**.
 
-### Tax Optimization Tip: Systematic Withdrawal Plan (SWP)
+### Tax Optimisation Tip: Systematic Withdrawal Plan (SWP)
 Instead of redeeming your entire ₹1 Crore in one lump sum and paying over ₹8.28 Lakhs in capital gains tax, transition your corpus to a **Systematic Withdrawal Plan (SWP)**. In an SWP, each monthly withdrawal consists partly of original principal and partly of capital gains. By spreading redemptions across multiple financial years, you exploit the **₹1.25 Lakh annual tax-free LTCG exemption** every single year, drastically reducing your lifetime tax burden to near zero.
 
 ---
@@ -264,13 +264,13 @@ At a **12% CAGR**, a monthly SIP of **₹19,819** will accumulate ₹1 Crore in 
 Yes! With a flat monthly SIP of **₹5,000**, you will cross ₹1 Crore in **Year 26** (`₹1.08 Crore`, on ₹15.6 Lakhs invested) at a 12% CAGR. However, if you apply a **10% annual step-up** to your ₹5,000 SIP, you reach **₹99.44 Lakhs at Year 20** and cross **₹1 Crore in Year 21** (`₹1.16 Crore`)—shaving **5 full years** off your timeline!
 
 ### Is a 12% return realistic for equity mutual funds in India?
-Yes. Over rolling 10, 15, and 20-year periods, the Indian equity benchmark index (Nifty 50 TRI) has historically delivered annualized returns between 12% and 14%. While short-term returns fluctuate significantly year to year, a 12% CAGR expectation is a standard, realistic benchmark for long-term Indian mutual fund financial planning.
+Yes. Over rolling 10, 15, and 20-year periods, the Indian equity benchmark index (Nifty 50 TRI) has historically delivered annualised returns between 12% and 14%. While short-term returns fluctuate significantly year to year, a 12% CAGR expectation is a standard, realistic benchmark for long-term Indian mutual fund financial planning.
 
 ### What is the 15x15x15 rule in mutual funds?
-The 15x15x15 rule states that investing **₹15,000 per month** for **15 years** at an annualized return of **15%** results in a final wealth corpus of **₹1.01 Crore**. Your total investment of ₹27 Lakhs generates over ₹74.5 Lakhs in compound growth.
+The 15x15x15 rule states that investing **₹15,000 per month** for **15 years** at an annualised return of **15%** results in a final wealth corpus of **₹1.01 Crore**. Your total investment of ₹27 Lakhs generates over ₹74.5 Lakhs in compound growth.
 
 ### How much tax will I pay when I withdraw ₹1 Crore from mutual funds?
-Under Section 112A of the Income Tax Act (Finance No. 2 Act, 2024), Long-Term Capital Gains (LTCG) on equity mutual funds held for over 12 months are exempt up to **₹1,25,000 per financial year**. Any gains above this exemption are taxed at a **12.5% base rate (13.0% effective inclusive of 4% Health & Education Cess)**. If you withdraw the entire ₹1 Crore in one lump sum on an initial investment of ₹35 Lakhs, your tax will be **₹8,28,750** (~₹8.29 Lakhs). If you withdraw gradually using an SWP across multiple financial years, you can utilize the ₹1.25 Lakh exemption every year to significantly lower your total tax liability.
+Under Section 112A of the Income Tax Act (Finance No. 2 Act, 2024), Long-Term Capital Gains (LTCG) on equity mutual funds held for over 12 months are exempt up to **₹1,25,000 per financial year**. Any gains above this exemption are taxed at a **12.5% base rate (13.0% effective inclusive of 4% Health & Education Cess)**. If you withdraw the entire ₹1 Crore in one lump sum on an initial investment of ₹35 Lakhs, your tax will be **₹8,28,750** (~₹8.29 Lakhs). If you withdraw gradually using an SWP across multiple financial years, you can utilise the ₹1.25 Lakh exemption every year to significantly lower your total tax liability.
 
 ### What should I do after reaching my first ₹1 Crore?
 Once you hit your first ₹1 Crore milestone:

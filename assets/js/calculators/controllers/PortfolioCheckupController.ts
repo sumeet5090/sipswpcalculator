@@ -528,6 +528,13 @@ export class PortfolioCheckupController {
         const preloadBtn = document.getElementById('checkup-preload-offline-btn') as HTMLButtonElement | null;
         let enginesWarmed = false;
 
+        const ensureRetryButtonHidden = () => {
+            if (!preloadBtn) return;
+            preloadBtn.hidden = true;
+            preloadBtn.classList.add('hidden');
+            preloadBtn.style.display = 'none';
+        };
+
         const refreshOnlinePill = () => {
             if (!pill) return;
             const online = typeof navigator === 'undefined' ? true : navigator.onLine;
@@ -538,12 +545,20 @@ export class PortfolioCheckupController {
                     ? 'Ready on Your Device (Works With Wi-Fi Off)'
                     : 'Stays on Your Device');
             pill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${label}</span>`;
+            if (!online || enginesWarmed) {
+                ensureRetryButtonHidden();
+            }
         };
 
+        ensureRetryButtonHidden();
         window.addEventListener('online', refreshOnlinePill);
         window.addEventListener('offline', refreshOnlinePill);
 
         const runWarmup = async () => {
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+                ensureRetryButtonHidden();
+                return;
+            }
             if (preloadBtn) {
                 preloadBtn.disabled = true;
                 preloadBtn.textContent = 'Preparing tools...';
@@ -554,12 +569,12 @@ export class PortfolioCheckupController {
             if (preloadBtn) {
                 preloadBtn.disabled = false;
                 if (ok || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
-                    preloadBtn.hidden = true;
-                    preloadBtn.classList.add('hidden');
+                    ensureRetryButtonHidden();
                 } else {
                     preloadBtn.textContent = 'Retry Offline Setup';
                     preloadBtn.hidden = false;
                     preloadBtn.classList.remove('hidden');
+                    preloadBtn.style.display = '';
                 }
             }
         };
@@ -645,21 +660,21 @@ export class PortfolioCheckupController {
             if (el) el.textContent = val;
         };
 
-        setTxt('checkup-total-corpus', this.formatter.formatDynamic(this.summary.totalCorpusInr));
-        setTxt('checkup-total-profit', `Built-up profit: ${this.formatter.formatDynamic(this.summary.totalProfitInr)}`);
+        setTxt('checkup-total-corpus', this.formatter.formatExactUnderLakh(this.summary.totalCorpusInr));
+        setTxt('checkup-total-profit', `Unrealised Gain: ${this.formatter.formatExactUnderLakh(this.summary.totalProfitInr)}`);
 
-        setTxt('checkup-extra-fee', this.summary.annualExtraFeeInr > 0 ? `-${this.formatter.formatDynamic(this.summary.annualExtraFeeInr)}/yr` : '₹0/yr');
+        setTxt('checkup-extra-fee', this.summary.annualExtraFeeInr > 0 ? `-${this.formatter.formatExactUnderLakh(this.summary.annualExtraFeeInr)}/yr` : '₹0/yr');
         setTxt(
             'checkup-extra-fee-sub',
             this.summary.annualExtraFeeInr > 0
-                ? `10Y compounded impact: ${this.formatter.formatDynamic(this.summary.tenYearFeeImpactInr)}`
+                ? `10Y compounded impact: ${this.formatter.formatExactUnderLakh(this.summary.tenYearFeeImpactInr)}`
                 : 'All tracked funds are Direct plans'
         );
 
-        setTxt('checkup-tax-saved', `+${this.formatter.formatDynamic(this.taxPlan.indicativeTaxSavedInr)}`);
+        setTxt('checkup-tax-saved', `+${this.formatter.formatExactUnderLakh(this.taxPlan.indicativeTaxSavedInr)}`);
         setTxt(
             'checkup-tax-saved-sub',
-            `On ${this.formatter.formatDynamic(this.taxPlan.recommendedHarvestedGainInr)} profit reset (${this.includeCess ? '12.5% + 4% cess / 13.0% total' : '12.5% base rate, no cess'} above ₹1.25L/yr)`
+            `On ${this.formatter.formatExactUnderLakh(this.taxPlan.recommendedHarvestedGainInr)} LTCG harvested (${this.includeCess ? '12.5% + 4% cess / 13.0% total' : '12.5% base rate, no cess'} above ₹1.25L/yr)`
         );
 
         setTxt('checkup-xirr-val', XirrEngine.formatPct(this.summary.portfolioXirrPct));
@@ -698,10 +713,10 @@ export class PortfolioCheckupController {
 
             const tdValue = document.createElement('td');
             tdValue.className = 'py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-bold text-slate-900 whitespace-nowrap';
-            tdValue.textContent = this.formatter.formatDynamic(s.currentValue);
+            tdValue.textContent = this.formatter.formatExactUnderLakh(s.currentValue);
             const tdProfit = document.createElement('div');
             tdProfit.className = `text-micro ${profit >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
-            tdProfit.textContent = `${profit >= 0 ? '+' : ''}${this.formatter.formatDynamic(profit)} gain`;
+            tdProfit.textContent = `${profit >= 0 ? '+' : ''}${this.formatter.formatExactUnderLakh(profit)} gain`;
             tdValue.appendChild(tdProfit);
 
             const tdXirr = document.createElement('td');
@@ -711,7 +726,7 @@ export class PortfolioCheckupController {
             const tdFee = document.createElement('td');
             tdFee.className = `py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-extrabold whitespace-nowrap ${s.annualExtraFeeInr > 0 ? 'text-amber-900' : 'text-emerald-800'}`;
             tdFee.textContent = s.annualExtraFeeInr > 0
-                ? `-${this.formatter.formatDynamic(s.annualExtraFeeInr)}/yr`
+                ? `-${this.formatter.formatExactUnderLakh(s.annualExtraFeeInr)}/yr`
                 : '₹0/yr';
 
             const tdAction = document.createElement('td');
@@ -734,16 +749,16 @@ export class PortfolioCheckupController {
             if (el) el.textContent = val;
         };
 
-        setTxt('tax-embedded-ltcg', this.formatter.formatDynamic(this.taxPlan.totalEmbeddedLtcgInr));
-        setTxt('tax-harvest-amount', this.formatter.formatDynamic(this.taxPlan.recommendedSwitchAmountInr));
-        setTxt('tax-harvest-gain', this.formatter.formatDynamic(this.taxPlan.recommendedHarvestedGainInr));
-        setTxt('tax-harvest-saved', this.formatter.formatDynamic(this.taxPlan.indicativeTaxSavedInr));
+        setTxt('tax-embedded-ltcg', this.formatter.formatExactUnderLakh(this.taxPlan.totalEmbeddedLtcgInr));
+        setTxt('tax-harvest-amount', this.formatter.formatExactUnderLakh(this.taxPlan.recommendedSwitchAmountInr));
+        setTxt('tax-harvest-gain', this.formatter.formatExactUnderLakh(this.taxPlan.recommendedHarvestedGainInr));
+        setTxt('tax-harvest-saved', this.formatter.formatExactUnderLakh(this.taxPlan.indicativeTaxSavedInr));
 
         const ownerStrip = document.getElementById('tax-owner-breakdown-strip');
         if (ownerStrip) {
             if (this.taxPlan.ownerBreakdown.length > 1) {
                 ownerStrip.textContent = `Household Tax-Free Limits: ${this.taxPlan.ownerBreakdown.map(
-                    (o) => `${o.ownerLabel}: ${this.formatter.formatDynamic(o.harvestedGainInr)} / ${this.formatter.formatDynamic(o.limitInr)}`
+                    (o) => `${o.ownerLabel}: ${this.formatter.formatExactUnderLakh(o.harvestedGainInr)} / ${this.formatter.formatExactUnderLakh(o.limitInr)}`
                 ).join('  •  ')}`;
                 ownerStrip.classList.remove('hidden');
             } else {
@@ -755,7 +770,7 @@ export class PortfolioCheckupController {
         if (upcomingEl) {
             if (this.taxPlan.upcomingLongTermLots.length > 0) {
                 const nextLot = this.taxPlan.upcomingLongTermLots[0];
-                upcomingEl.textContent = `Heads up: "${nextLot.fundName}" has a lot only ${nextLot.daysRemainingToLtcg} days away from crossing 12 months (+${this.formatter.formatDynamic(nextLot.currentGainInr)} profit becomes eligible for the ₹1.25L tax-free limit).`;
+                upcomingEl.textContent = `Heads up: "${nextLot.fundName}" has a lot only ${nextLot.daysRemainingToLtcg} days away from crossing 12 months (+${this.formatter.formatExactUnderLakh(nextLot.currentGainInr)} gain becomes eligible for the ₹1.25L tax-free limit).`;
                 upcomingEl.classList.remove('hidden');
             } else {
                 upcomingEl.classList.add('hidden');
@@ -796,15 +811,15 @@ export class PortfolioCheckupController {
 
             const tdSwitch = document.createElement('td');
             tdSwitch.className = 'py-2 px-3 text-right text-ui-xs font-financial-mono font-bold text-slate-900';
-            tdSwitch.textContent = this.formatter.formatDynamic(rec.switchAmountInr);
+            tdSwitch.textContent = this.formatter.formatExactUnderLakh(rec.switchAmountInr);
 
             const tdGain = document.createElement('td');
             tdGain.className = 'py-2 px-3 text-right text-ui-xs font-financial-mono font-bold text-emerald-800';
-            tdGain.textContent = `+${this.formatter.formatDynamic(rec.harvestedGainInr)}`;
+            tdGain.textContent = `+${this.formatter.formatExactUnderLakh(rec.harvestedGainInr)}`;
 
             const tdSaved = document.createElement('td');
             tdSaved.className = 'py-2 px-3 text-right text-ui-xs font-financial-mono font-extrabold text-emerald-900';
-            tdSaved.textContent = this.formatter.formatDynamic(rec.taxSavedInr);
+            tdSaved.textContent = this.formatter.formatExactUnderLakh(rec.taxSavedInr);
 
             tr.append(tdFund, tdUnits, tdSwitch, tdGain, tdSaved);
             tbody.appendChild(tr);
@@ -823,7 +838,7 @@ export class PortfolioCheckupController {
         setTxt('bucket1-share', `${b.bucket1SharePct.toFixed(1)}% of corpus`);
         setTxt(
             'bucket1-sub',
-            `${Math.round(b.monthsSafeCashCushion)} months × ${this.formatter.formatDynamic(b.initialMonthlyWithdrawalInr)}/mo kept safe in Liquid / Arbitrage funds`
+            `${Math.round(b.monthsSafeCashCushion)} months × ${this.formatter.formatExactUnderLakh(b.initialMonthlyWithdrawalInr)}/mo kept safe in Liquid / Arbitrage funds`
         );
         setTxt('bucket2-amount', this.formatter.formatDynamic(b.bucket2InitialInr));
         setTxt('bucket2-share', `${b.bucket2SharePct.toFixed(1)}% of corpus`);
@@ -896,8 +911,8 @@ export class PortfolioCheckupController {
         setTxt(
             'fd-swp-verdict',
             res.wealthAdvantageInr >= 0
-                ? `Equity SWP Advantage: ${this.formatter.formatDynamic(res.wealthAdvantageInr)} more ending corpus & ${this.formatter.formatDynamic(Math.max(0, res.taxSavedWithSwpInr))} lower tax vs. Bank FD at the ${res.taxSlabPct}% slab.`
-                : `At these inputs, Bank FD preserves ${this.formatter.formatDynamic(Math.abs(res.wealthAdvantageInr))} more ending corpus.`
+                ? `Equity SWP Advantage: ${this.formatter.formatExactUnderLakh(res.wealthAdvantageInr)} more ending corpus & ${this.formatter.formatExactUnderLakh(Math.max(0, res.taxSavedWithSwpInr))} lower tax vs. Bank FD at the ${res.taxSlabPct}% slab.`
+                : `At these inputs, Bank FD preserves ${this.formatter.formatExactUnderLakh(Math.abs(res.wealthAdvantageInr))} more ending corpus.`
         );
     }
 

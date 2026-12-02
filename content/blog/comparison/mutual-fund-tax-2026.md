@@ -147,7 +147,7 @@ date: "January 2026"
 
 <h2 id="fifo-method">The FIFO Method: How SIP Redemptions Are Taxed</h2>
 
-<p>If you invest via SIP (Systematic Investment Plan), each monthly installment is treated as a <strong>separate purchase</strong> with its own 12-month clock. When you redeem, units are sold on a <strong>First-In-First-Out (FIFO)</strong> basis — your oldest units are sold first.</p>
+<p>If you invest via SIP (Systematic Investment Plan), each monthly instalment is treated as a <strong>separate purchase</strong> with its own 12-month clock. When you redeem, units are sold on a <strong>First-In-First-Out (FIFO)</strong> basis — your oldest units are sold first.</p>
 
 <h3 id="fifo-example">Worked Example: SIP FIFO in Action</h3>
 
@@ -244,7 +244,7 @@ date: "January 2026"
 <h3 id="how-harvesting-works">How It Works (Step-by-Step)</h3>
 
 <ol>
-    <li><strong>Near year-end (January–March),</strong> calculate your unrealized long-term gains across all equity mutual funds.</li>
+    <li><strong>Near year-end (January–March),</strong> calculate your unrealised long-term gains across all equity mutual funds.</li>
     <li><strong>Redeem units</strong> worth up to ₹1.25 lakh in gains. Since this is within the exemption, you pay <strong>zero tax</strong>.</li>
     <li><strong>Immediately reinvest</strong> the full redemption amount into the same or a similar fund.</li>
     <li><strong>Result:</strong> Your cost basis has been "reset" upward. Future gains are calculated from the higher reinvestment price, reducing your future LTCG liability.</li>

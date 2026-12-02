@@ -35,21 +35,21 @@ $$FV = P \times \left[ \frac{(1 + i)^n - 1}{i} \right] \times (1 + i)$$
 
 Where:
 * **FV** = Future Value (the terminal maturity corpus at the end of the investment tenure).
-* **P** = Fixed investment installment deposited at each interval (e.g., ₹10,000 per month).
+* **P** = Fixed investment instalment deposited at each interval (e.g., ₹10,000 per month).
 * **i** = Periodic rate of return, calculated as:
   $$i = \frac{\text{Annual Expected Return Rate (in decimal)}}{12}$$
   *(For instance, an expected annual CAGR of 12% equates to $i = \frac{0.12}{12} = 0.01$ per month).*
-* **n** = Total number of installments deployed over the tenure:
+* **n** = Total number of instalments deployed over the tenure:
   $$n = \text{Tenure in Years} \times 12$$
 
 ### The Annuity Due Multiplier: Why $\times (1 + i)$ Matters
 
-Standard financial literature often presents the basic annuity formula without the trailing $(1 + i)$ factor. However, because SIP installments in Indian mutual funds are deducted and allocated into units on the SIP transaction date (at the beginning of each monthly cycle), each installment compounds for that immediate month before the subsequent installment is debited. 
+Standard financial literature often presents the basic annuity formula without the trailing $(1 + i)$ factor. However, because SIP instalments in Indian mutual funds are deducted and allocated into units on the SIP transaction date (at the beginning of each monthly cycle), each instalment compounds for that immediate month before the subsequent instalment is debited. 
 
 The factor $(1 + i)$ credits this initial monthly compounding window, ensuring complete computational parity with the official calculation standards published by the **Association of Mutual Funds in India (AMFI)**.
 
 ```
-Monthly Installment (P)
+Monthly Instalment (P)
         │
         ▼
    [ Month 1 ] ──► Compounded for n months      ──► P × (1 + i)^n
@@ -69,8 +69,8 @@ Monthly Installment (P)
 The most profound structural advantage of a SIP over a lump-sum allocation is **Rupee Cost Averaging (RCA)**. Equity markets do not move in linear upward trajectories; they experience cyclical expansions, steep corrections, and extended phases of sideways consolidation.
 
 When an investor commits a static rupee amount each month, the number of mutual fund units purchased fluctuates inversely with the Net Asset Value (NAV) of the scheme:
-* When the market crashes and NAV falls, the fixed SIP installment buys **more units**.
-* When the market rallies and NAV rises, the fixed SIP installment buys **fewer units**.
+* When the market crashes and NAV falls, the fixed SIP instalment buys **more units**.
+* When the market rallies and NAV rises, the fixed SIP instalment buys **fewer units**.
 
 ### Empirical Demonstration: Volatile Market vs. Static Investment
 
@@ -122,7 +122,7 @@ For a ₹10,000 monthly SIP running for 30 years:
 
 ## 4. SEBI Mutual Fund Categories & Realistic Return Benchmarks (2026)
 
-When configuring your expected rate of return in our SIP calculator, choosing an evidence-based CAGR is essential. Projecting unrealistic returns (such as 20% or 25% annualized over multiple decades) leads to dangerous planning deficits.
+When configuring your expected rate of return in our SIP calculator, choosing an evidence-based CAGR is essential. Projecting unrealistic returns (such as 20% or 25% annualised over multiple decades) leads to dangerous planning deficits.
 
 Under SEBI guidelines, mutual funds in India are segmented into distinct asset classes with historical rolling return profiles:
 
@@ -147,7 +147,7 @@ A major flaw in traditional financial planning is assuming a constant, flat SIP 
 Furthermore, retail inflation in India typically averages **5.5% to 6.5% annually**. A flat ₹10,000 monthly SIP loses roughly half of its real purchasing power every 11 to 12 years.
 
 ### The Step-Up (Top-Up) Solution
-A **Step-Up SIP** automatically increments your monthly installment by a fixed percentage (e.g., 10%) or a fixed rupee sum (e.g., ₹1,000) every 12 months. This matches your investment growth with your career increments.
+A **Step-Up SIP** automatically increments your monthly instalment by a fixed percentage (e.g., 10%) or a fixed rupee sum (e.g., ₹1,000) every 12 months. This matches your investment growth with your career increments.
 
 ### Comparison Table: ₹10,000 Starting Monthly SIP @ 12% CAGR over 20 Years
 
@@ -204,7 +204,7 @@ When you redeem your accumulated mutual fund units, your returns are classified 
 
 Unlike a lump-sum investment where the entire portfolio shares a single acquisition date, a SIP generates dozens or hundreds of individual purchase dates. Under Indian tax law, redemptions are evaluated strictly on a **First-In, First-Out (FIFO)** basis:
 * The oldest mutual fund units purchased in your scheme are considered redeemed first.
-* If you have been executing a monthly SIP for 5 years and redeem 20% of your accumulated units, those units correspond to the installments made in Years 1 and 2.
+* If you have been executing a monthly SIP for 5 years and redeem 20% of your accumulated units, those units correspond to the instalments made in Years 1 and 2.
 * Because those specific units were purchased over 12 months prior, they qualify for the preferential **12.5% LTCG tax rate**, rather than the higher 20% STCG rate.
 
 ### Annual LTCG Tax Harvesting Strategy
@@ -214,7 +214,7 @@ Section 112A provides an **annual tax exemption of up to ₹1.25 Lakh** on long-
 
 ## 7. Psychological Traps That Destroy SIP Returns
 
-Empirical data published by mutual fund registrars (CAMS and KFintech) consistently reveals a startling paradox: **the average investor's realized portfolio return is 3% to 5% lower than the fund's published benchmark return.** This performance drag is driven entirely by behavioral errors:
+Empirical data published by mutual fund registrars (CAMS and KFintech) consistently reveals a startling paradox: **the average investor's realised portfolio return is 3% to 5% lower than the fund's published benchmark return.** This performance drag is driven entirely by behavioral errors:
 
 ### Trap 1: Stopping SIPs During Market Crashes
 When indices experience steep 20% to 30% corrections, panicked investors frequently cancel active SIP mandates to "protect capital." In reality, pausing or stopping a SIP during a crash subverts the very mathematical foundation of Rupee Cost Averaging. You stop buying precisely when units are selling at a steep discount.
@@ -245,13 +245,13 @@ Direct plans are purchased directly from the mutual fund company (via the AMC po
 An OTM is a one-time banking authorization registered with the National Payments Corporation of India (NPCI) via Net Banking or Debit Card. It permits mutual fund houses to automatically debit your verified bank account on your chosen SIP date without requiring manual OTP authorization each month.
 
 ### Is SIP money locked in for a specific duration?
-No, except for **ELSS (Equity Linked Savings Scheme)** tax-saving funds, which carry a statutory **3-year lock-in period** from the date of *each individual installment*. In standard open-ended equity, hybrid, or debt funds, you can redeem any part of your accumulated units at any time (subject to applicable exit loads if redeemed within 1 year).
+No, except for **ELSS (Equity Linked Savings Scheme)** tax-saving funds, which carry a statutory **3-year lock-in period** from the date of *each individual instalment*. In standard open-ended equity, hybrid, or debt funds, you can redeem any part of your accumulated units at any time (subject to applicable exit loads if redeemed within 1 year).
 
-### What happens if an installment bounces due to insufficient funds?
-Mutual fund houses do not levy penalties if a SIP installment fails due to insufficient bank balance. However, your commercial bank may charge an ECS/NACH mandate bounce penalty (typically ₹250 to ₹500). If three consecutive monthly installments bounce, the AMC will automatically terminate the SIP mandate, but your existing invested corpus remains intact.
+### What happens if an instalment bounces due to insufficient funds?
+Mutual fund houses do not levy penalties if a SIP instalment fails due to insufficient bank balance. However, your commercial bank may charge an ECS/NACH mandate bounce penalty (typically ₹250 to ₹500). If three consecutive monthly instalments bounce, the AMC will automatically terminate the SIP mandate, but your existing invested corpus remains intact.
 
 ### Does the specific date of the month (e.g., 1st vs 15th vs 28th) impact SIP returns?
-Numerous historical backtests over 25 years of S&P BSE Sensex and Nifty 50 data show that **the choice of SIP date has zero statistically meaningful impact on 10-year or 20-year returns**. The difference between investing on the 1st, 10th, or 25th of the month is less than 0.1% annualized. Align your SIP date with 1 to 3 days after your salary credit date to maintain cash-flow discipline.
+Numerous historical backtests over 25 years of S&P BSE Sensex and Nifty 50 data show that **the choice of SIP date has zero statistically meaningful impact on 10-year or 20-year returns**. The difference between investing on the 1st, 10th, or 25th of the month is less than 0.1% annualised. Align your SIP date with 1 to 3 days after your salary credit date to maintain cash-flow discipline.
 
 ### Can I transition my accumulated SIP wealth into regular income during retirement?
 Yes. Once you reach your target wealth goal or retirement age, you can transition from accumulation mode (SIP) to income mode using a **Systematic Withdrawal Plan (SWP)**. An SWP redeems a fixed monthly sum from your corpus for regular living expenses while leaving the remaining balance invested to continue compounding. Use our [SWP Calculator](/swp-calculator) to model this exact transition.
@@ -267,7 +267,7 @@ Yes. Once you reach your target wealth goal or retirement age, you can transitio
 <li><a href="/my-first-crore-calculator" class="text-emerald-700 hover:underline font-semibold">1 Crore SIP Calculator</a> — Discover the exact monthly SIP required to reach ₹1 Crore</li>
 <li><a href="/lumpsum-calculator" class="text-emerald-700 hover:underline font-semibold">Lumpsum Calculator</a> — Compare SIP growth against one-time capital compounding</li>
 <li><a href="/compound-interest-calculator" class="text-emerald-700 hover:underline font-semibold">Compound Interest Calculator</a> — Model compounding frequency across daily, monthly &amp; annual periods</li>
-<li><a href="/cagr-calculator" class="text-emerald-700 hover:underline font-semibold">CAGR Calculator</a> — Calculate annualized compound returns across mutual funds and stocks</li>
+<li><a href="/cagr-calculator" class="text-emerald-700 hover:underline font-semibold">CAGR Calculator</a> — Calculate annualised compound returns across mutual funds and stocks</li>
 <li><a href="/resource/comparison/mutual-fund-tax-2026" class="text-emerald-700 hover:underline font-semibold">Mutual Fund Tax Rules 2026</a> — Master Section 112A LTCG, STCG, and tax harvesting strategies</li>
 <li><a href="/" class="text-emerald-700 hover:underline font-semibold">Dual SIP &amp; SWP Planner</a> — Simulate your complete financial accumulation and withdrawal journey together</li>
 </ul>

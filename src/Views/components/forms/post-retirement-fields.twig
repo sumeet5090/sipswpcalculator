@@ -145,7 +145,7 @@
                 <span>Returns, Inflation & Longevity</span>
             </span>
             <span class="text-micro font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
-                3-Bucket Modeling
+                3-Bucket Strategy
             </span>
         </div>
 
@@ -154,7 +154,7 @@
             {{ inputs.renderInputRangePair({
                 'id': 'post_ret_return',
                 'label': 'Expected Return (p.a.)',
-                'tooltip': 'Expected annualized blended return across your 3-bucket retirement portfolio (Liquid, Conservative Hybrid, and Flexi-Cap Equity). Recommended: 7.5%–9.0%.',
+                'tooltip': 'Expected annualised blended return across your 3-bucket retirement portfolio (Liquid, Conservative Hybrid, and Flexi-Cap Equity). Recommended: 7.5%–9.0%.',
                 'min': calc_config.post_ret_return.min|default(4.0),
                 'max': calc_config.post_ret_return.max|default(14.0),
                 'slider_max': calc_config.post_ret_return.slider_max|default(14.0),

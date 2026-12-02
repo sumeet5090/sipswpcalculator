@@ -196,7 +196,7 @@ class SchemaFactory
                 [
                     "@type" => "HowToStep",
                     "position" => 2,
-                    "name" => "Analyze Compounding Visualizations",
+                    "name" => "Analyse Compounding Projections",
                     "text" => "Review projected returns, wealth accumulation milestones, and capital distributions in the real-time interactive chart.",
                     "url" => $url . "#results-section"
                 ],

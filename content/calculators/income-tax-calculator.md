@@ -50,4 +50,4 @@ If you live in rented accommodation and opt for the **Old Tax Regime**, your tax
 
 Once you identify the winning tax regime:
 - Invest your annual tax savings directly into an equity mutual fund via our [Monthly SIP Calculator](/sip-calculator) or [Step-Up SIP Calculator](/sip-step-up-calculator).
-- Structure tax-efficient employer contributions via [EPF & VPF](/epf-calculator) and [NPS Section 80CCD(2)](/nps-calculator), and optimize mutual fund exits with our [Section 112A LTCG Tax-Harvesting Studio](/ltcg-tax-calculator).
+- Structure tax-efficient employer contributions via [EPF & VPF](/epf-calculator) and [NPS Section 80CCD(2)](/nps-calculator), and optimise mutual fund exits with our [Section 112A LTCG Tax-Harvesting Planner](/ltcg-tax-calculator).

@@ -7,6 +7,7 @@ import { FdVsSwpEngine } from '../assets/js/calculators/engines/FdVsSwpEngine.ts
 import { MathEngine } from '../assets/js/calculators/MathEngine.ts';
 import { buildCalculatorWorkbook } from '../assets/js/calculators/helpers/CalculatorExcelBuilder.ts';
 import { buildCheckupWorkbook } from '../assets/js/calculators/controllers/CheckupExcelExporter.ts';
+import { CurrencyFormatter } from '../assets/js/calculators/CurrencyHelper.ts';
 import { loadExcelJS } from '../assets/js/calculators/helpers/ExcelWorkbookDesigner.ts';
 
 // 1. XirrEngine Exact Compounding Check (~12.0% annualized over 2 years)
@@ -251,5 +252,12 @@ await reloadedCheckupWb.xlsx.load(checkupBuf);
 assert.equal(reloadedCheckupWb.worksheets.length, 6, 'Reloaded Checkup .xlsx buffer must retain all 6 sheets');
 const reloadedFeeWs = reloadedCheckupWb.getWorksheet('Fund Fee Checkup');
 assert.equal(reloadedFeeWs?.getRow(7).getCell(12).dataValidation?.type, 'list', 'Reloaded .xlsx must preserve Excel dropdown validations');
+
+// 8. Sub-lakh Indian Rupee Exact Formatting Verification
+const inrFormatter = new CurrencyFormatter('en-IN', 'INR', '₹');
+assert.equal(inrFormatter.formatExactUnderLakh(49000), '₹49,000', 'Sub-lakh values must use exact Indian comma formatting');
+assert.equal(inrFormatter.formatExactUnderLakh(16250), '₹16,250', 'Tax savings below ₹1 Lakh must avoid ₹16.3k rounding');
+assert.equal(inrFormatter.formatExactUnderLakh(-49025), '-₹49,025', 'Negative sub-lakh values must retain exact comma notation');
+assert.equal(inrFormatter.formatExactUnderLakh(7039000), '₹70.39 Lakh', 'Values >= ₹1 Lakh must format in Lakh notation');
 
 console.log('ALL PORTFOLIO CHECKUP TS ENGINE TESTS PASSED');

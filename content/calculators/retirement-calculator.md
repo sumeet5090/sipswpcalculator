@@ -63,7 +63,7 @@ Where $B_t$ is the closing corpus at month $t$, $r_{\text{ret}}$ is the monthly 
 How much money do you actually need to retire in India? To avoid outliving your savings, your retirement corpus must support your monthly living expenses across a 30-year post-retirement horizon while compounding against persistent inflation.
 
 ### The Real Rate of Return ($r_{\text{real}}$)
-Because your corpus generates investment returns while inflation simultaneously increases your living expenses, calculations must utilize the **Fisher Real Rate of Return**:
+Because your corpus generates investment returns while inflation simultaneously increases your living expenses, calculations must utilise the **Fisher Real Rate of Return**:
 
 $$ r_{\text{real}} = \frac{1 + r}{1 + i} - 1 $$
 
@@ -187,7 +187,7 @@ When you withdraw ₹1,00,000 from a bank FD, you pay up to 30% tax on the entir
 
 In contrast, when you initiate a **₹1,00,000 monthly SWP** from a mutual fund, each redemption consists of two parts:
 1. **Return of Principal Capital (e.g., ₹70,000):** 100% Tax-Free.
-2. **Realized Capital Gain (e.g., ₹30,000):** Subject to Section 112A.
+2. **Realised Capital Gain (e.g., ₹30,000):** Subject to Section 112A.
 
 Because only ₹30,000 of your ₹1,00,000 withdrawal is taxable gain, and you enjoy a **₹1,25,000 annual tax-free LTCG exemption**, an Indian retiree can withdraw between **₹6 Lakhs to ₹10 Lakhs annually via SWP with virtually zero income tax liability!**
 

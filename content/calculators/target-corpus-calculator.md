@@ -1,7 +1,7 @@
 ---
 og_image: "/assets/og/og-target-corpus-calculator.jpg"
 title: "Goal SIP & Target Corpus Calculator (Free Excel & Step-Up)"
-subtitle: "Find the exact monthly SIP needed to reach any target corpus (₹25L, ₹50L, ₹1 Cr, ₹5 Cr). Reverse-engineer your investment goals with annual step-up optimization."
+subtitle: "Find the exact monthly SIP needed to reach any target corpus (₹25L, ₹50L, ₹1 Cr, ₹5 Cr). Reverse-engineer your investment goals with annual step-up optimisation."
 meta_desc: "Find the exact monthly SIP to reach ₹25L, ₹50L, ₹1 Cr or ₹5 Cr. Model 10% step-up compounding, 2026 LTCG tax & download free .xlsx Excel & PDF reports."
 keywords: "target corpus calculator, goal sip calculator, required sip calculator, sip for child education, child education sip calculator, how much sip for target, sip goal planner, financial goal calculator india"
 schema_name: "Target Corpus Calculator — Goal SIP Calculator India"
@@ -29,13 +29,13 @@ $$ FV = P \times \frac{(1 + r)^n - 1}{r} \times (1 + r) $$
 
 Where:
 * **$FV$**: Target Corpus (the desired maturity sum).
-* **$P$**: Monthly SIP installment required.
+* **$P$**: Monthly SIP instalment required.
 * **$r$**: Effective monthly rate of return, calculated as $\frac{\text{Annual Rate (in \%)}}{12 \times 100}$.
 * **$n$**: Total number of monthly compounding periods ($\text{Tenure in Years} \times 12$).
 
 ### Algebraic Inversion for Required Monthly SIP ($P$)
 
-By isolating the installment term $P$, we obtain the closed-form inverse equation:
+By isolating the instalment term $P$, we obtain the closed-form inverse equation:
 
 $$ P = \frac{FV \times r}{(1 + r) \times \left[ (1 + r)^n - 1 \right]} $$
 
@@ -46,7 +46,7 @@ $$ FV = \sum_{y=1}^{Y} \left[ P_y \times \sum_{m=1}^{12} (1 + r)^{12(Y - y) + (1
 
 Where $P_y = P_1 \times (1 + s)^{y-1}$ and $s$ is the annual step-up rate. 
 
-Because solving for the starting installment $P_1$ cannot be expressed as a simple single-variable fraction, our calculation engine employs a **Binary Search Convergence Protocol**. The algorithm establishes bounds $[P_{\min} = 1, P_{\max} = FV]$, iteratively calculating projected returns with floating-point precision until the difference between the modeled future value and your target corpus is less than **₹0.01 (1 paisa)**. This zero-latency computation happens entirely in your local browser runtime.
+Because solving for the starting instalment $P_1$ cannot be expressed as a simple single-variable fraction, our calculation engine employs a **Binary Search Convergence Protocol**. The algorithm establishes bounds $[P_{\min} = 1, P_{\max} = FV]$, iteratively calculating projected returns with floating-point precision until the difference between the modeled future value and your target corpus is less than **₹0.01 (1 paisa)**. This zero-latency computation happens entirely in your local browser runtime.
 
 ---
 
@@ -79,7 +79,7 @@ Market returns are not static. To ensure your goal planning remains resilient un
 
 ---
 
-## The Goal Categorization & Time-Horizon Framework
+## The Goal Categorisation & Time-Horizon Framework
 
 Not all financial goals should be funded through the same asset class. Attempting to accumulate a 2-year goal through aggressive equity mutual funds introduces catastrophic volatility risk, while parking a 15-year goal in fixed deposits guarantees negative real returns after taxes and inflation.
 
@@ -162,7 +162,7 @@ The matrix below outlines the exact monthly SIP required to build education corp
 
 ---
 
-## Step-Up Optimization: Slashing Your Starting SIP Commitment
+## Step-Up Optimisation: Slashing Your Starting SIP Commitment
 
 If the required monthly deposit for your financial goal exceeds your current disposable surplus, do not compromise on the target amount or push back your timeline. Instead, activate the **Annual Step-Up (Top-Up)** feature.
 
@@ -263,7 +263,7 @@ For example, if you accumulate **₹1,00,00,000** over 15 years with a total con
 A Target Corpus Calculator is a goal-seek financial tool that reverse-engineers the exact monthly Systematic Investment Plan (SIP) required to accumulate a predetermined financial sum (such as ₹25 Lakh, ₹50 Lakh, or ₹1 Crore) over a specified time horizon and expected rate of return.
 
 ### How does the calculator solve for the required SIP when step-up is enabled?
-When an annual step-up percentage is applied, contributions increase dynamically every 12 months, creating a piecewise compounding equation that cannot be solved with a simple fraction. Our engine uses an iterative **binary search algorithm** that tests candidate installment amounts until it converges on the starting monthly SIP with precision down to ₹0.01.
+When an annual step-up percentage is applied, contributions increase dynamically every 12 months, creating a piecewise compounding equation that cannot be solved with a simple fraction. Our engine uses an iterative **binary search algorithm** that tests candidate instalment amounts until it converges on the starting monthly SIP with precision down to ₹0.01.
 
 ### How much SIP is required to build a target corpus of ₹50 Lakhs in 10 years?
 At an assumed average return of **12% CAGR** from equity mutual funds, you need a monthly SIP of **₹21,520** for 10 years. Total personal investment will be ₹25,82,400, and compounding returns will add ₹24,17,537. If you use a **10% annual step-up**, your starting investment drops to **₹14,818/month**.
@@ -272,7 +272,7 @@ At an assumed average return of **12% CAGR** from equity mutual funds, you need 
 Yes, absolutely. Inflation continuously reduces purchasing power over time. If a child's college education costs ₹25 Lakhs today, at 10% annual education inflation, the same degree will cost over **₹64.8 Lakhs in 10 years**. Always input the **future inflated cost** into the calculator rather than today's price tag.
 
 ### What rate of return should I assume for a 5-year target corpus?
-For a 5-year horizon, assuming an aggressive 14%–15% return is dangerous because equity markets can experience multi-year consolidation phases. A prudent, conservative assumption for a 5-year timeline is **10% to 11% CAGR**, utilizing a balanced advantage or large-cap oriented mutual fund portfolio.
+For a 5-year horizon, assuming an aggressive 14%–15% return is dangerous because equity markets can experience multi-year consolidation phases. A prudent, conservative assumption for a 5-year timeline is **10% to 11% CAGR**, utilising a balanced advantage or large-cap oriented mutual fund portfolio.
 
 ### How does Section 112A capital gains tax affect my target corpus?
 Under Section 112A of the Income Tax Act (Finance No. 2 Act, 2024), long-term capital gains on equity mutual funds held for over 12 months are taxed at a **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding **₹1,25,000 per financial year**. To ensure you receive your full target amount in hand after redemption, you should increase your target corpus by approximately 7% to 9% to cover future tax liabilities.

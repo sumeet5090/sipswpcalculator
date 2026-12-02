@@ -384,7 +384,7 @@ export class ShareController {
             }
         }
         
-        const text = `${planSummary}\n\n👉 View, test, or customize this exact calculation here:\n${shareUrl}`;
+        const text = `${planSummary}\n\n👉 View, test, or customise this exact calculation here:\n${shareUrl}`;
         const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
         if (typeof window !== 'undefined') {
             window.open(whatsappUrl, '_blank', 'noopener,noreferrer');

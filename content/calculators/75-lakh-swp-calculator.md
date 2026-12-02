@@ -20,7 +20,7 @@ Accumulating a **₹75 Lakh corpus** is the defining financial milestone for upp
 
 The central planning question for every investor with a ₹75 Lakh portfolio is: *"How much monthly pension can ₹75 Lakh safely provide without running out of money before life ends?"*
 
-This **75 Lakh SWP Calculator** models month-by-month cash flows, compound growth, and portfolio longevity. Pre-calibrated to a **₹75 Lakh starting wealth** and an annualized **7.80% withdrawal benchmark (₹48,750/month)**, this tool lets you stress-test flat withdrawals, inflation step-ups, and post-tax net take-home income.
+This **75 Lakh SWP Calculator** models month-by-month cash flows, compound growth, and portfolio longevity. Pre-calibrated to a **₹75 Lakh starting wealth** and an annualised **7.80% withdrawal benchmark (₹48,750/month)**, this tool lets you stress-test flat withdrawals, inflation step-ups, and post-tax net take-home income.
 
 For different corpus sizes, test our [50 Lakh SWP Calculator](/50-lakh-swp-calculator), [1 Crore SWP Calculator](/1-crore-swp-calculator), [2 Crore SWP Calculator](/2-crore-swp-calculator), or design custom payouts on our [Custom SWP Calculator](/swp-calculator).
 
@@ -66,7 +66,7 @@ The benchmark matrix below illustrates how a ₹75 Lakh portfolio performs at an
 
 > [!IMPORTANT]
 > **Nominal Longevity vs. Real Purchasing Power (The Inflation Reality Check):**
-> A 7.80% annualized withdrawal (₹48,750/month on ₹75 Lakh) is mathematically sustainable in **nominal terms**—meaning your rupee capital balance stays intact at an 8% portfolio return if monthly withdrawals stay flat. However, with Indian consumer inflation averaging 5% to 6%, a flat ₹48,750/month in Year 15 will buy only what ~₹22,500 buys today.
+> A 7.80% annualised withdrawal (₹48,750/month on ₹75 Lakh) is mathematically sustainable in **nominal terms**—meaning your rupee capital balance stays intact at an 8% portfolio return if monthly withdrawals stay flat. However, with Indian consumer inflation averaging 5% to 6%, a flat ₹48,750/month in Year 15 will buy only what ~₹22,500 buys today.
 >
 > If you demand **constant real purchasing power** with a 5% annual step-up to match inflation, an initial 7.8% withdrawal will exhaust the portfolio by **Year 20**. For a full 30-year inflation-indexed pension, financial planners recommend the **4.8% SWR rule** (starting at **₹30,000/month**), or using the 3-Bucket asset allocation model below to boost equity growth.
 
@@ -125,4 +125,4 @@ To protect your ₹75 Lakh corpus from market downturns (Sequence of Returns Ris
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-Use the interactive calculator above to simulate your customized retirement withdrawal plan and download the complete amortization schedule as an Excel model.
+Use the interactive calculator above to simulate your customised retirement withdrawal plan and download the complete amortization schedule as an Excel model.

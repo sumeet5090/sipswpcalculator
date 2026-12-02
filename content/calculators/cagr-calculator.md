@@ -1,11 +1,11 @@
 ---
 og_image: "/assets/og/og-cagr-calculator.jpg"
-title: "CAGR Calculator India — Annualized Growth Rate (Free Excel)"
+title: "CAGR Calculator India — Annualised Growth Rate (Free Excel)"
 h1: "CAGR Calculator India"
 subtitle: "Calculate Compound Annual Growth Rate (CAGR) for mutual funds, stocks, and real estate in India. Free calculator with multiplier breakdowns & downloadable Excel."
-meta_desc: "Calculate exact CAGR, absolute returns & annualized growth for mutual funds, stocks, and property. Free yearly growth schedule with instant Excel & PDF export."
-keywords: "cagr calculator, cagr calculator india, sip cagr calculator, calculate cagr of sip, compound annual growth rate, mutual fund cagr, annualized return calculator"
-schema_name: "CAGR Calculator India — Annualized Return Planner"
+meta_desc: "Calculate exact CAGR, absolute returns & annualised growth for mutual funds, stocks, and property. Free yearly growth schedule with instant Excel & PDF export."
+keywords: "cagr calculator, cagr calculator india, sip cagr calculator, calculate cagr of sip, compound annual growth rate, mutual fund cagr, annualised return calculator"
+schema_name: "CAGR Calculator India — Annualised Return Planner"
 seo_category: "growth"
 type: "calculator"
 date: "2026-09-01"
@@ -16,11 +16,11 @@ updated_at: "2026-11-22"
 
 ## What is CAGR (Compound Annual Growth Rate)?
 
-> **Direct Answer (BLUF):** **CAGR (Compound Annual Growth Rate)** measures the mean annual growth rate of an investment over multiple years, smoothing out market volatility: $\text{CAGR} = (V_{\text{final}} / V_{\text{begin}})^{1/t} - 1$. For example, ₹10 Lakhs growing into ₹25 Lakhs over 8 years yields a **12.14% CAGR**, aligning closely with India's equity benchmark (Nifty 50 TRI ~12.5%). Use the interactive calculator and downloadable Excel below to compute exact annualized returns, wealth multipliers, and inflation-discounted gains.
+> **Direct Answer (BLUF):** **CAGR (Compound Annual Growth Rate)** measures the mean annual growth rate of an investment over multiple years, smoothing out market volatility: $\text{CAGR} = (V_{\text{final}} / V_{\text{begin}})^{1/t} - 1$. For example, ₹10 Lakhs growing into ₹25 Lakhs over 8 years yields a **12.14% CAGR**, aligning closely with India's equity benchmark (Nifty 50 TRI ~12.5%). Use the interactive calculator and downloadable Excel below to compute exact annualised returns, wealth multipliers, and inflation-discounted gains.
 
-**Compound Annual Growth Rate (CAGR)** is the geometric mean annualized growth rate of an investment over a designated holding period longer than one year. It represents the hypothetical constant annual rate at which an investment would have grown if it compounded at a steady, uninterrupted pace from its initial purchase value to its final redemption balance.
+**Compound Annual Growth Rate (CAGR)** is the geometric mean annualised growth rate of an investment over a designated holding period longer than one year. It represents the hypothetical constant annual rate at which an investment would have grown if it compounded at a steady, uninterrupted pace from its initial purchase value to its final redemption balance.
 
-In real-world financial markets—especially Indian equities and mutual funds—annual returns are never steady. A fund may surge +35% in one fiscal year, crash -18% the next, and climb +14% the year after. CAGR smooths out this intermediate market volatility, providing investors with a standardized, annualized percentage that allows for an objective, "apples-to-apples" comparison across diverse asset classes like mutual funds, direct stocks, fixed deposits, gold, and real estate.
+In real-world financial markets—especially Indian equities and mutual funds—annual returns are never steady. A fund may surge +35% in one fiscal year, crash -18% the next, and climb +14% the year after. CAGR smooths out this intermediate market volatility, providing investors with a standardized, annualised percentage that allows for an objective, "apples-to-apples" comparison across diverse asset classes like mutual funds, direct stocks, fixed deposits, gold, and real estate.
 
 ---
 
@@ -57,14 +57,14 @@ $$\mathbf{V_{\text{final}} = V_{\text{begin}} \times (1 + \text{CAGR})^t}$$
 
 ---
 
-## CAGR vs. Absolute Return vs. Annualized Return vs. XIRR
+## CAGR vs. Absolute Return vs. Annualised Return vs. XIRR
 
 Investors frequently confuse various return metrics reported on mutual fund fact sheets and demat platforms. Choosing the wrong metric distorts investment performance:
 
 | Return Metric | Primary Application | Incorporates Time Factor? | Handles Multiple Cashflows? | Reinvestment Assumption? |
 | :--- | :--- | :--- | :--- | :--- |
 | **Absolute Return** | Single lumpsum under 1 year | ❌ No | ❌ No | ❌ No |
-| **Simple Annualized Return** | Linear extrapolation for < 1 year | ⚠️ Linear only | ❌ No | ❌ No |
+| **Simple Annualised Return** | Linear extrapolation for < 1 year | ⚠️ Linear only | ❌ No | ❌ No |
 | **CAGR** | Single lumpsum held > 1 year | ✅ Geometric (True) | ❌ No (Point-to-point only) | ✅ Yes |
 | **XIRR (Extended IRR)** | Systematic Investment Plans (SIP) & SWP | ✅ Exact daily cashflow | ✅ Yes (Multiple dates) | ✅ Yes |
 
@@ -82,7 +82,7 @@ A **100% absolute return** sounds impressive. However, its true wealth-building 
 *   **100% gain over 20 years:** $\text{CAGR} = \mathbf{3.53\%}$ (Massive loss of real purchasing power)
 
 ### 2. XIRR (Extended Internal Rate of Return)
-CAGR only works for a **single point-to-point transaction** (one deposit in, one redemption out). If you invest via a monthly SIP, receive annual dividends, or execute partial redemptions (SWP), CAGR is mathematically invalid. For multi-date transactions, **XIRR** is the required standard because it calculates an annualized discount rate that equates the net present value of all inflows and outflows to zero.
+CAGR only works for a **single point-to-point transaction** (one deposit in, one redemption out). If you invest via a monthly SIP, receive annual dividends, or execute partial redemptions (SWP), CAGR is mathematically invalid. For multi-date transactions, **XIRR** is the required standard because it calculates an annualised discount rate that equates the net present value of all inflows and outflows to zero.
 
 ---
 
@@ -103,7 +103,7 @@ The arithmetic average implies that you broke even.
 You started with ₹1,00,000 and ended with ₹75,000 over 2 years.
 $$\text{CAGR} = \left(\frac{75,000}{1,00,000}\right)^{\frac{1}{2}} - 1 = \sqrt{0.75} - 1 = 0.866 - 1 = \mathbf{-13.4\%}$$
 
-You suffered an actual annualized loss of **-13.4% per year**. To recover from a -50% drawdown, you do not need a +50% gain—you need a **+100% gain** just to get back to your original ₹1,00,000. 
+You suffered an actual annualised loss of **-13.4% per year**. To recover from a -50% drawdown, you do not need a +50% gain—you need a **+100% gain** just to get back to your original ₹1,00,000. 
 
 Because CAGR measures the geometric mean, it captures this mathematical drag caused by downside volatility. Portfolios with lower volatility and smaller drawdowns compound wealth substantially faster than volatile portfolios with identical arithmetic average returns.
 
@@ -159,7 +159,7 @@ By averaging hundreds of overlapping CAGR data points, rolling returns eliminate
 #### Calculation:
 $$\text{CAGR} = \left(\frac{1,45,00,000}{65,00,000}\right)^{\frac{1}{10}} - 1 = (2.2307)^{0.10} - 1 = 1.0835 - 1 = \mathbf{8.35\%}$$
 
-**Analysis:** While doubling money from ₹65 Lakh to ₹1.45 Crore sounds lucrative in social conversations, the true compound rate was **8.35% p.a.** When you deduct annual property taxes, maintenance society fees, and the new 12.5% capital gains tax without indexation, the net realized yield drops to ~7.1%—equivalent to a passive Public Provident Fund.
+**Analysis:** While doubling money from ₹65 Lakh to ₹1.45 Crore sounds lucrative in social conversations, the true compound rate was **8.35% p.a.** When you deduct annual property taxes, maintenance society fees, and the new 12.5% capital gains tax without indexation, the net realised yield drops to ~7.1%—equivalent to a passive Public Provident Fund.
 
 ### Case Study 2: Nifty 50 Index Fund Lumpsum Investment
 *   **Initial Investment (October 2017):** ₹5,00,000.
@@ -220,7 +220,7 @@ While CAGR is an indispensable benchmark, sophisticated investors must recognize
 
 ## Related Calculators & Investment Tools
 
-Planning your next move after analyzing CAGR? These tools complement your annualized return analysis:
+Planning your next move after analysing CAGR? These tools complement your annualised return analysis:
 
 * [SIP Calculator](/sip-calculator) — Project future mutual fund returns with monthly step-up compounding and compare against your CAGR benchmark
 * [Lumpsum Calculator](/lumpsum-calculator) — Model one-time capital deployment growth and calculate the CAGR equivalent of your lumpsum investment

@@ -13,13 +13,13 @@ updated_at: "2026-11-12"
 
 ---
 
-## What is an Equated Monthly Installment (EMI)?
+## What is an Equated Monthly Instalment (EMI)?
 
-> **Direct Answer (BLUF):** An **EMI (Equated Monthly Installment)** is a fixed monthly payment covering both loan principal and compound interest calculated on a reducing balance basis. For an Indian Home Loan of **₹50 Lakhs at 8.5% p.a. for 20 years**, your monthly EMI is **₹43,391**, resulting in total interest paid of **₹54.14 Lakhs** (surpassing the original loan amount!). Prepaying just **1 extra EMI per year** or increasing your EMI by 5% annually reduces your loan tenure from 20 years down to under 16 years, saving over ₹12 Lakhs in interest.
+> **Direct Answer (BLUF):** An **EMI (Equated Monthly Instalment)** is a fixed monthly payment covering both loan principal and compound interest calculated on a reducing balance basis. For an Indian Home Loan of **₹50 Lakhs at 8.5% p.a. for 20 years**, your monthly EMI is **₹43,391**, resulting in total interest paid of **₹54.14 Lakhs** (surpassing the original loan amount!). Prepaying just **1 extra EMI per year** or increasing your EMI by 5% annually reduces your loan tenure from 20 years down to under 16 years, saving over ₹12 Lakhs in interest.
 
-An **Equated Monthly Installment (EMI)** is a structured, fixed monthly cash outflow paid by a borrower to a financial institution (commercial bank, housing finance company, or NBFC) on a designated day of each calendar month. The EMI structure is engineered to systematically amortize both the **loan principal** and the **accrued compound interest** over an agreed duration, bringing the outstanding balance to exactly zero upon the final installment.
+An **Equated Monthly Instalment (EMI)** is a structured, fixed monthly cash outflow paid by a borrower to a financial institution (commercial bank, housing finance company, or NBFC) on a designated day of each calendar month. The EMI structure is engineered to systematically amortize both the **loan principal** and the **accrued compound interest** over an agreed duration, bringing the outstanding balance to exactly zero upon the final instalment.
 
-In long-tenure borrowings—such as 20 or 30-year Indian Home Loans—the internal composition of an EMI changes dramatically over time. During the initial years of the loan, the vast majority (often 75% to 85%) of each monthly installment services the accrued interest burden, with only a negligible fraction reducing the actual principal balance. Only in the latter half of the tenure does the principal amortization component aggressively take over.
+In long-tenure borrowings—such as 20 or 30-year Indian Home Loans—the internal composition of an EMI changes dramatically over time. During the initial years of the loan, the vast majority (often 75% to 85%) of each monthly instalment services the accrued interest burden, with only a negligible fraction reducing the actual principal balance. Only in the latter half of the tenure does the principal amortization component aggressively take over.
 
 ---
 
@@ -30,7 +30,7 @@ All retail banks and housing finance corporations in India (SBI, HDFC Bank, ICIC
 $$\mathbf{E = P \cdot r \cdot \frac{(1+r)^n}{(1+r)^n - 1}}$$
 
 Where:
-*   **$E$** = Equated Monthly Installment (EMI amount payable each month).
+*   **$E$** = Equated Monthly Instalment (EMI amount payable each month).
 *   **$P$** = Principal loan amount borrowed.
 *   **$r$** = Monthly periodic interest rate, calculated by dividing the annual nominal interest rate by 12 months and 100:
     $$r = \frac{\text{Annual Interest Rate (APR)}}{12 \times 100}$$
@@ -154,7 +154,7 @@ Under the Indian Income Tax Act, home loans provide structured tax deductions, t
 *   **Lock-in Clause:** The property must not be sold within 5 years of possession; otherwise, all claimed deductions are reversed and added back to taxable income.
 *   **Applicability:** Available exclusively under the **Old Tax Regime**.
 
-### 3. Joint Home Loan Optimization Strategy
+### 3. Joint Home Loan Optimisation Strategy
 If you purchase a property jointly with your working spouse or parents and both are co-borrowers:
 *   Each co-borrower can independently claim up to **₹2,00,000 under Section 24(b)** for interest (Total: **₹4,00,000 deduction**).
 *   Each co-borrower can independently claim up to **₹1,50,000 under Section 80C** for principal (Total: **₹3,00,000 deduction**).

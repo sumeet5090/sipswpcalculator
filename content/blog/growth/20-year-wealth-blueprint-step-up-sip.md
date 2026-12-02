@@ -136,7 +136,7 @@ date: "February 2026"
 
 <h2 id="inflation-defense">Step-Up SIP as Inflation Defense</h2>
 
-<p>Inflation is the silent thief of wealth. At 6% inflation, ₹1 crore in 20 years is worth only about <strong>₹31 lakh in today's purchasing power</strong>. A flat SIP's ₹1 crore corpus sounds impressive until you realize it buys only one-third of what ₹1 crore buys today.</p>
+<p>Inflation is the silent thief of wealth. At 6% inflation, ₹1 crore in 20 years is worth only about <strong>₹31 lakh in today's purchasing power</strong>. A flat SIP's ₹1 crore corpus sounds impressive until you realise it buys only one-third of what ₹1 crore buys today.</p>
 
 <p>A step-up SIP combats this directly by growing your investment faster than inflation:</p>
 
@@ -194,7 +194,7 @@ date: "February 2026"
         <tbody class="bg-white divide-y divide-slate-100">
             <tr><td class="px-5 py-4 font-bold">Salaried, stable income growth</td><td class="px-5 py-4 text-right font-bold text-indigo-600">10%</td><td class="px-5 py-4">Matches typical annual salary increment in India (8-12%)</td></tr>
             <tr class="bg-slate-50/30"><td class="px-5 py-4 font-bold">Business owner, variable income</td><td class="px-5 py-4 text-right font-bold text-indigo-600">5-7%</td><td class="px-5 py-4">Lower step-up ensures sustainability in bad business years</td></tr>
-            <tr><td class="px-5 py-4 font-bold">Young professional (22-28), fast growth</td><td class="px-5 py-4 text-right font-bold text-indigo-600">15%</td><td class="px-5 py-4">Early career salary jumps are often 15-25%. Maximize early.</td></tr>
+            <tr><td class="px-5 py-4 font-bold">Young professional (22-28), fast growth</td><td class="px-5 py-4 text-right font-bold text-indigo-600">15%</td><td class="px-5 py-4">Early career salary jumps are often 15-25%. Maximise early.</td></tr>
             <tr class="bg-slate-50/30"><td class="px-5 py-4 font-bold">Late starter (40+), catching up</td><td class="px-5 py-4 text-right font-bold text-indigo-600">10-15%</td><td class="px-5 py-4">Aggressive step-up to compensate for fewer compounding years</td></tr>
             <tr><td class="px-5 py-4 font-bold">US/UK investor</td><td class="px-5 py-4 text-right font-bold text-indigo-600">5-7%</td><td class="px-5 py-4">Western salary increments are typically 3-5%. Lower inflation too.</td></tr>
         </tbody>

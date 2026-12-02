@@ -18,15 +18,15 @@ updated_at: "2026-11-22"
 
 Investing **₹50,000 per month** through a Systematic Investment Plan (SIP) is the gold standard wealth accumulation vehicle for high-earning tech professionals, medical specialists, corporate directors, and successful business entrepreneurs in India. A ₹50,000 monthly commitment represents ₹6.00 Lakhs of disciplined annual capital injection into high-growth equity assets.
 
-At an annualized equity return of **12% CAGR** (consistent with the long-term historical trajectory of the Nifty 50 and Nifty 500 indices), a flat ₹50,000 monthly SIP crosses the **₹1 Crore milestone in just 9.2 years** and scales past **₹5 Crores in 20 years**. When combined with a **10% annual step-up**, this exact same starting commitment hits **₹1 Crore in 7.8 years**, crosses **₹5 Crores in 15.8 years**, and produces a multi-generational legacy of **₹21.38 Crores** (`₹21,37,77,306`) in 25 years!
+At an annualised equity return of **12% CAGR** (consistent with the long-term historical trajectory of the Nifty 50 and Nifty 500 indices), a flat ₹50,000 monthly SIP crosses the **₹1 Crore milestone in just 9.2 years** and scales past **₹5 Crores in 20 years**. When combined with a **10% annual step-up**, this exact same starting commitment hits **₹1 Crore in 7.8 years**, crosses **₹5 Crores in 15.8 years**, and produces a multi-generational legacy of **₹21.38 Crores** (`₹21,37,77,306`) in 25 years!
 
-Looking for alternative installment budgets? Explore our [₹10,000 Monthly SIP Plan](/sip-10000-per-month), [₹25,000 Monthly SIP Plan](/sip-25000-per-month), or model your personalized wealth target on our [Custom SIP Calculator](/sip-calculator).
+Looking for alternative instalment budgets? Explore our [₹10,000 Monthly SIP Plan](/sip-10000-per-month), [₹25,000 Monthly SIP Plan](/sip-25000-per-month), or model your personalised wealth target on our [Custom SIP Calculator](/sip-calculator).
 
 ---
 
 ## 1. Executive Summary: What ₹50,000 Per Month Builds Across Horizons
 
-To evaluate the mathematical trajectory of a ₹50,000 monthly investment, examine the projected corpus across key multi-year horizons assuming a standard **12% annualized return**:
+To evaluate the mathematical trajectory of a ₹50,000 monthly investment, examine the projected corpus across key multi-year horizons assuming a standard **12% annualised return**:
 
 | Time Horizon | Flat Monthly SIP | Total Capital Invested | Pure Compound Interest | 10% Step-Up Final Value | Total Invested (Step-Up) | Interest (Step-Up) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -51,7 +51,7 @@ Here is how your monthly contributions evolve over time:
 - **Year 10:** ₹1,17,897 / month
 - **Year 15:** ₹1,89,875 / month
 
-By synchronizing your investment installments with annual career salary increments, variable bonuses, and stock options, you turn compounding into a generational wealth accelerator.
+By synchronizing your investment instalments with annual career salary increments, variable bonuses, and stock options, you turn compounding into a generational wealth accelerator.
 
 ---
 
@@ -104,5 +104,5 @@ Mutual fund redemptions are governed by the statutory capital gains framework up
 
 - **Holding Period:** Greater than 12 months qualifies as Long-Term Capital Gains (LTCG).
 - **LTCG Tax Rate:** Flat **12.5% base rate (13.0% effective with 4% cess)** on cumulative net gains exceeding **₹1.25 Lakh per financial year**.
-- **Tax Harvesting Strategy:** Annually redeeming and immediately reinvesting up to ₹1.25 Lakh of long-term gains utilizes your statutory exemption limit, resetting your cost basis and saving up to ₹16,250 in taxes each financial year.
+- **Tax Harvesting Strategy:** Annually redeeming and immediately reinvesting up to ₹1.25 Lakh of long-term gains utilises your statutory exemption limit, resetting your cost basis and saving up to ₹16,250 in taxes each financial year.
 - **Retirement Decumulation:** Upon retirement, transition your corpus into a [Systematic Withdrawal Plan (SWP)](/swp-calculator) or [1 Crore SWP](/1-crore-swp-calculator) to draw tax-advantaged monthly cash flows.

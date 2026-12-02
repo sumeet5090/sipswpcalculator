@@ -15,7 +15,7 @@ updated_at: "2026-11-24"
 
 ---
 
-> **Direct Answer (BLUF):** The **National Pension System (NPS)** is a government-sponsored, PFRDA-regulated voluntary retirement vehicle that compounds wealth at institutional low costs (fund management fees under 0.09%). Investing **₹5,000/month** from **Age 30 to Age 60** at an expected **10% annualized return** accumulates a total maturity corpus of **₹1.14 Crores** (₹18 Lakhs invested + ₹95.97 Lakhs compounding gains). Under Section 10(12A) of the Income Tax Act, you can withdraw **60% (₹68.38 Lakhs) as a 100% tax-free lump sum**. The remaining **40% (₹45.59 Lakhs)** purchases an annuity generating a lifelong pension of approximately **₹22,793/month** at a 6% annuity yield!
+> **Direct Answer (BLUF):** The **National Pension System (NPS)** is a government-sponsored, PFRDA-regulated voluntary retirement vehicle that compounds wealth at institutional low costs (fund management fees under 0.09%). Investing **₹5,000/month** from **Age 30 to Age 60** at an expected **10% annualised return** accumulates a total maturity corpus of **₹1.14 Crores** (₹18 Lakhs invested + ₹95.97 Lakhs compounding gains). Under Section 10(12A) of the Income Tax Act, you can withdraw **60% (₹68.38 Lakhs) as a 100% tax-free lump sum**. The remaining **40% (₹45.59 Lakhs)** purchases an annuity generating a lifelong pension of approximately **₹22,793/month** at a 6% annuity yield!
 
 The National Pension System (NPS) is one of India's most powerful retirement accumulation engines. Regulated by the Pension Fund Regulatory and Development Authority (**PFRDA**), NPS combines equity and debt exposure with unmatched tax efficiency across both accumulation and withdrawal phases.
 

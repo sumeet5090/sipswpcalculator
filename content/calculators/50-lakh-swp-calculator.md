@@ -36,7 +36,7 @@ Where:
 - **$W_m$** = Monthly cash payout withdrawn at month $m$
 
 ### The Golden Rule of Perpetual SWP
-If your annualized withdrawal rate is equal to or less than your portfolio's net compounding return ($W_{\text{annual}} \le r$), **your principal corpus never depletes**. At an 8% expected portfolio return on ₹50 Lakh:
+If your annualised withdrawal rate is equal to or less than your portfolio's net compounding return ($W_{\text{annual}} \le r$), **your principal corpus never depletes**. At an 8% expected portfolio return on ₹50 Lakh:
 - $8\% \times \text{₹50,00,000} = \text{₹4,00,000 / year} = \text{₹33,333 / month}$.
 - Withdrawing ₹30,000 to ₹33,333 per month allows you to withdraw cash indefinitely without touching the original ₹50 Lakh principal!
 
@@ -63,7 +63,7 @@ The benchmark matrix below illustrates how a ₹50 Lakh portfolio performs at an
 
 > [!IMPORTANT]
 > **Nominal Longevity vs. Real Purchasing Power (The Inflation Reality Check):**
-> A 7.8% annualized withdrawal (₹32,500/month on ₹50 Lakh) is mathematically sustainable in **nominal terms**—meaning your rupee capital balance stays intact at an 8% portfolio return if your monthly withdrawal stays flat. However, with Indian consumer inflation averaging 5% to 6%, a flat ₹32,500/month in Year 15 will buy only what ~₹15,000 buys today.
+> A 7.8% annualised withdrawal (₹32,500/month on ₹50 Lakh) is mathematically sustainable in **nominal terms**—meaning your rupee capital balance stays intact at an 8% portfolio return if your monthly withdrawal stays flat. However, with Indian consumer inflation averaging 5% to 6%, a flat ₹32,500/month in Year 15 will buy only what ~₹15,000 buys today.
 >
 > If you demand **constant real purchasing power** with a 5% annual step-up to match inflation, an initial 7.8% withdrawal will exhaust the portfolio by **Year 17**. For a full 30-year inflation-indexed pension, financial planners recommend the **4.8% SWR rule** (starting at **₹20,000/month**), or using the 3-Bucket asset allocation model below to boost equity growth.
 
@@ -130,4 +130,4 @@ To ensure steady monthly cash flow without being forced to sell equity units dur
 Withdrawing ₹50,000 per month represents an unsustainable **12.0% annual withdrawal rate**. At that pace, even with an 8% portfolio return, the entire ₹50 Lakh corpus will be completely depleted in approximately **13 years**. For a sustainable pension, keep withdrawals to ₹30,000 to ₹33,000/month, or explore our [₹1 Crore SWP Calculator](/1-crore-swp-calculator) to support higher lifestyle expenses.
 
 ### How does TDS apply to mutual fund SWP payouts?
-For resident Indian individuals, mutual funds do **not** deduct TDS on capital gains from SWP redemptions (unlike Bank FDs where TDS is deducted under Section 194A at 10%). You report your capital gains at the end of the financial year and pay applicable Section 112A taxes via advance tax installments.
+For resident Indian individuals, mutual funds do **not** deduct TDS on capital gains from SWP redemptions (unlike Bank FDs where TDS is deducted under Section 194A at 10%). You report your capital gains at the end of the financial year and pay applicable Section 112A taxes via advance tax instalments.

@@ -165,7 +165,7 @@
         {
             "href": "/sip-calculator",
             "title": "SIP Calculator",
-            "description": "Simulate returns and interest growth for flexible monthly investment installments."
+            "description": "Simulate returns and interest growth for flexible monthly investment instalments."
         },
         {
             "href": "/swp-calculator",
@@ -209,7 +209,7 @@
         {
             "href": "/cagr-calculator",
             "title": "CAGR Calculator",
-            "description": "Calculate the exact annualized compound growth rate delivered by your investment portfolio."
+            "description": "Calculate the exact annualised compound growth rate delivered by your investment portfolio."
         },
         {
             "href": "/inflation-calculator",
@@ -297,7 +297,7 @@
         {
             "href": "/compound-interest-calculator",
             "title": "Compound Interest Calculator",
-            "description": "Analyze how annual compounding in PPF accelerates wealth accumulation over 15 to 30 year horizons."
+            "description": "Analyse how annual compounding in PPF accelerates wealth accumulation over 15 to 30 year horizons."
         },
         {
             "href": "/retirement-calculator",

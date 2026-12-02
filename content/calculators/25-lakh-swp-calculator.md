@@ -36,7 +36,7 @@ Where:
 - **$W_m$** = Monthly cash payout withdrawn at month $m$
 
 ### The Golden Rule of Perpetual SWP
-If your annualized withdrawal rate is equal to or less than your portfolio's net compounding return ($W_{\text{annual}} \le r$), **your principal corpus never depletes**. At an 8% expected portfolio return on ₹25 Lakh:
+If your annualised withdrawal rate is equal to or less than your portfolio's net compounding return ($W_{\text{annual}} \le r$), **your principal corpus never depletes**. At an 8% expected portfolio return on ₹25 Lakh:
 - $8\% \times \text{₹25,00,000} = \text{₹2,00,000 / year} = \text{₹16,667 / month}$.
 - Withdrawing ₹15,000 to ₹16,667 per month allows you to withdraw cash indefinitely without touching the original ₹25 Lakh principal!
 
@@ -64,7 +64,7 @@ The benchmark matrix below illustrates how a ₹25 Lakh portfolio performs at an
 
 > [!IMPORTANT]
 > **Nominal Longevity vs. Real Purchasing Power (The Inflation Reality Check):**
-> A 7.8% annualized withdrawal (₹16,250/month on ₹25 Lakh) is mathematically sustainable in **nominal terms**—meaning your rupee capital balance stays intact at an 8% portfolio return if your monthly withdrawal stays flat. However, with Indian consumer inflation averaging 5% to 6%, a flat ₹16,250/month in Year 15 will buy only what ~₹7,500 buys today.
+> A 7.8% annualised withdrawal (₹16,250/month on ₹25 Lakh) is mathematically sustainable in **nominal terms**—meaning your rupee capital balance stays intact at an 8% portfolio return if your monthly withdrawal stays flat. However, with Indian consumer inflation averaging 5% to 6%, a flat ₹16,250/month in Year 15 will buy only what ~₹7,500 buys today.
 >
 > If you demand **constant real purchasing power** with a 5% annual step-up to match inflation, an initial 7.8% withdrawal will exhaust the portfolio by **Year 17**. For a full 30-year inflation-indexed pension, financial planners recommend the **4.8% SWR rule** (starting at **₹10,000/month**), or using the 3-Bucket asset allocation model below to boost equity growth.
 

@@ -33,7 +33,7 @@ The most critical operational rule governing PPF returns—and one frequently mi
 1. **Depositing on or before the 5th:** If you transfer funds into your PPF account on the 1st, 2nd, 3rd, 4th, or 5th of a month, that newly deposited sum is included in that month's interest calculation.
 2. **Depositing on or after the 6th:** If your deposit clears on the 6th or later, that capital **earns zero interest for the entire calendar month**. It only begins generating returns from the following month.
 
-### The "April 1st to 5th" Wealth Optimization Hack
+### The "April 1st to 5th" Wealth Optimisation Hack
 For investors contributing the maximum statutory cap of **₹1,50,000 per financial year**, depositing the entire lump sum between **April 1st and April 5th** unlocks an entire 12 months of compounding interest on that year's contribution.
 
 #### The Cost of Delay (₹1.5 Lakh Annual Contribution over 15 Years):
@@ -70,13 +70,13 @@ The new closing balance then becomes the interest-earning base ($B_{\text{openin
 
 ## Statutory Scheme Rules & Contribution Limits
 
-To optimize a PPF account, investors must navigate specific statutory parameters set by the Government of India:
+To optimise a PPF account, investors must navigate specific statutory parameters set by the Government of India:
 
 | Parameter | Statutory Requirement / Restriction |
 | :--- | :--- |
 | **Minimum Annual Deposit** | **₹500** per financial year |
 | **Maximum Annual Deposit** | **₹1,50,000** per financial year (combined self + minor accounts) |
-| **Deposit Installment Limit** | Up to **12 installments per year** or as a single lump sum |
+| **Deposit Instalment Limit** | Up to **12 instalments per year** or as a single lump sum |
 | **Statutory Lock-in Period** | **15 Full Financial Years** (excluding the initial year of opening) |
 | **Account Extension** | Unlimited extensions in **blocks of 5 years** |
 | **Eligibility** | Resident Indian individuals (NRIs cannot open new PPF accounts) |
@@ -217,8 +217,8 @@ Even in cases of personal insolvency, bankruptcy, or business financial distress
 1. **Yearly Deposit Amount (₹):** Enter your anticipated annual contribution (between ₹500 and the statutory cap of ₹1,50,000).
 2. **Interest Rate (%):** Pre-filled with the official Ministry of Finance rate (**7.1% p.a.**). Adjust if modeling historical or prospective rate scenarios.
 3. **Tenure (Years):** Select the baseline 15-year statutory period or extended blocks (20, 25, 30, or 35 years).
-4. **Deposit Timing:** Select whether contributions are made as a lump sum in April (maximizing 12 months interest) or spread monthly throughout the year.
-5. **Analyze the Results:** Review your total capital invested, total accumulated interest, final tax-free maturity corpus, and inspect the complete year-by-year **Statutory Ledger**.
+4. **Deposit Timing:** Select whether contributions are made as a lump sum in April (maximising 12 months interest) or spread monthly throughout the year.
+5. **Analyse the Results:** Review your total capital invested, total accumulated interest, final tax-free maturity corpus, and inspect the complete year-by-year **Statutory Ledger**.
 
 ---
 

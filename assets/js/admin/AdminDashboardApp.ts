@@ -115,7 +115,7 @@ export class AdminDashboardApp {
             });
         }
 
-        // 3. Checkup Studio & Advisor Funnel (Horizontal Bar)
+        // 3. Portfolio Check-up & Advisor Funnel (Horizontal Bar)
         const studioFunnelEl = document.getElementById('studioFunnelChart') as HTMLCanvasElement | null;
         if (studioFunnelEl) {
             new Chart(studioFunnelEl, {

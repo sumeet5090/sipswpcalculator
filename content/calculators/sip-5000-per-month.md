@@ -15,17 +15,17 @@ updated_at: "2026-11-22"
 
 > **Direct Answer (BLUF):** A **₹5,000 monthly SIP** compounding at a 12% equity CAGR builds a corpus of **₹4.12 Lakhs in 5 years**, **₹11.62 Lakhs in 10 years**, **₹49.96 Lakhs in 20 years**, and **₹94.88 Lakhs in 25 years** (on ₹15 Lakhs invested). Activating a **10% annual step-up** (+₹500/mo in Year 2, scaling annually) accelerates your wealth dramatically to **₹16.87 Lakhs in 10 years**, **₹99.44 Lakhs in 20 years**, and **₹2.14 Crores in 25 years**.
 
-Investing **₹5,000 per month** through a Systematic Investment Plan (SIP) is the most widely adopted entry point for salaried professionals, young graduates, and first-time investors in India. While ₹5,000 may seem modest in the context of daily living expenses, disciplined monthly compounding over 10, 15, 20, or 25 years transforms this accessible installment into substantial personal wealth.
+Investing **₹5,000 per month** through a Systematic Investment Plan (SIP) is the most widely adopted entry point for salaried professionals, young graduates, and first-time investors in India. While ₹5,000 may seem modest in the context of daily living expenses, disciplined monthly compounding over 10, 15, 20, or 25 years transforms this accessible instalment into substantial personal wealth.
 
-At an annualized return of **12% CAGR** (the historical long-term average of the Nifty 50 TRI index), a ₹5,000 monthly investment accumulates to **₹11.62 Lakhs in 10 years**, **₹49.96 Lakhs in 20 years**, and crosses **₹1.08 Crore in Year 26**. Furthermore, by adding a simple **10% annual step-up** (increasing your monthly investment by ₹500 in year two, ₹550 in year three, and so forth), that same ₹5,000 starting SIP grows to **₹2.14 Crores** (`₹2,13,77,731`) in 25 years!
+At an annualised return of **12% CAGR** (the historical long-term average of the Nifty 50 TRI index), a ₹5,000 monthly investment accumulates to **₹11.62 Lakhs in 10 years**, **₹49.96 Lakhs in 20 years**, and crosses **₹1.08 Crore in Year 26**. Furthermore, by adding a simple **10% annual step-up** (increasing your monthly investment by ₹500 in year two, ₹550 in year three, and so forth), that same ₹5,000 starting SIP grows to **₹2.14 Crores** (`₹2,13,77,731`) in 25 years!
 
-This comprehensive guide analyzes the exact math of a **₹5,000 per month SIP**. Looking to invest a different amount? Use our [Custom SIP Calculator](/sip-calculator) to simulate returns for any monthly contribution. Use the interactive calculator above to simulate your customized returns across various tenures, compare flat versus step-up contributions, analyze post-tax net realizations under **Section 112A** (12.5% base LTCG rate; **13.0% effective** with 4% cess above ₹1.25 Lakh annual exemption), and explore optimal portfolio allocations designed specifically for a ₹5,000 monthly budget.
+This comprehensive guide analyses the exact math of a **₹5,000 per month SIP**. Looking to invest a different amount? Use our [Custom SIP Calculator](/sip-calculator) to simulate returns for any monthly contribution. Use the interactive calculator above to simulate your customised returns across various tenures, compare flat versus step-up contributions, analyse post-tax net realizations under **Section 112A** (12.5% base LTCG rate; **13.0% effective** with 4% cess above ₹1.25 Lakh annual exemption), and explore optimal portfolio allocations designed specifically for a ₹5,000 monthly budget.
 
 ---
 
 ## 1. Executive Summary: What ₹5,000 Per Month Accumulates Across Horizons
 
-To visualize the compounding trajectory of a ₹5,000 monthly SIP, examine the projected corpus across standard investment horizons assuming a **12% annualized return**:
+To visualize the compounding trajectory of a ₹5,000 monthly SIP, examine the projected corpus across standard investment horizons assuming a **12% annualised return**:
 
 ```
 ₹5,000/Month SIP Wealth Progression (@ 12% CAGR):
@@ -47,7 +47,7 @@ This is the mathematical reality of exponential compounding: **the greatest weal
 
 ## 2. Comprehensive Return Matrix: ₹5,000/Month Across Return Scenarios
 
-Mutual fund returns vary across market cycles and asset classes. Below is the complete reference matrix showing the exact maturity value of a **₹5,000 monthly SIP** across four realistic annualized return benchmarks:
+Mutual fund returns vary across market cycles and asset classes. Below is the complete reference matrix showing the exact maturity value of a **₹5,000 monthly SIP** across four realistic annualised return benchmarks:
 
 | Horizon (Years) | Total Capital Invested | Conservative Debt/Hybrid (10% CAGR) | Diversified Equity (12% CAGR) | Mid-Cap Growth (14% CAGR) | Small-Cap Alpha (15% CAGR) |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -114,7 +114,7 @@ Financial planners recommend a clean, high-conviction **2-Fund Core & Satellite 
 
 ### Why This Allocation Works:
 1. **Fund 1: Flexi-Cap Fund (₹3,500/month):** Flexi-cap schemes (such as Parag Parikh Flexi Cap, HDFC Flexi Cap, or PPFAS) provide stability by investing heavily in large bluechip companies (HDFC Bank, ICICI Bank, Reliance, Infosys) while retaining the flexibility to deploy into mid-caps or international equities when valuations are attractive.
-2. **Fund 2: Mid-Cap Fund (₹1,500/month):** Mid-cap funds (such as Motilal Oswal Midcap or Kotak Emerging Equity) invest in India's fastest-growing mid-sized companies. Over a 10 to 15-year horizon, mid-caps historically generate 2% to 3% higher annualized returns than large-cap benchmarks, boosting your overall portfolio CAGR toward 13% to 14%.
+2. **Fund 2: Mid-Cap Fund (₹1,500/month):** Mid-cap funds (such as Motilal Oswal Midcap or Kotak Emerging Equity) invest in India's fastest-growing mid-sized companies. Over a 10 to 15-year horizon, mid-caps historically generate 2% to 3% higher annualised returns than large-cap benchmarks, boosting your overall portfolio CAGR toward 13% to 14%.
 
 ---
 

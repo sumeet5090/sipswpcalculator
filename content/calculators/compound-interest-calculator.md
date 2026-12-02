@@ -89,7 +89,7 @@ $$\mathbf{\text{EAR} = \left(1 + \frac{r}{n}\right)^n - 1}$$
 
 ### Nominal vs Effective Rate Matrix (7.50% Nominal Rate)
 
-The table below demonstrates how an advertised rate of **7.50% p.a.** produces distinct realized yields depending on the compounding frequency:
+The table below demonstrates how an advertised rate of **7.50% p.a.** produces distinct realised yields depending on the compounding frequency:
 
 | Compounding Frequency | Frequency per Year ($n$) | Nominal Rate | Effective Annual Rate (EAR) | Extra Yield on ₹10 Lakh |
 | :--- | :--- | :--- | :--- | :--- |
@@ -105,7 +105,7 @@ For large portfolios, the delta between annual and quarterly compounding accumul
 
 ## Mental Math Shortcuts: The Rules of 72, 114, and 144
 
-You do not always need a financial calculator to project investment trajectories. Veteran investors utilize logarithmic mental shortcuts to gauge wealth multiplication timelines:
+You do not always need a financial calculator to project investment trajectories. Veteran investors utilise logarithmic mental shortcuts to gauge wealth multiplication timelines:
 
 ### 1. The Rule of 72: Estimating Doubling Time ($2\times$)
 Divide the number 72 by the expected annual compound return percentage to calculate the approximate number of years required to double your principal:
@@ -135,7 +135,7 @@ $$\mathbf{\text{Years to Quadruple} \approx \frac{144}{\text{Annual Return Rate 
 
 ## Master Compounding Schedule: ₹10,00,000 at 12% p.a. Across 30 Years
 
-To visualize the compounding "hockey-stick" curve, examine how a lump sum investment of **₹10 Lakh** grows at a **12% annualized return** across annual, quarterly, and monthly compounding frequencies:
+To visualize the compounding "hockey-stick" curve, examine how a lump sum investment of **₹10 Lakh** grows at a **12% annualised return** across annual, quarterly, and monthly compounding frequencies:
 
 | Horizon | Total Invested | Annual Compounding ($n=1$) | Quarterly Compounding ($n=4$) | Monthly Compounding ($n=12$) | Multiplier ($n=12$) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -189,7 +189,7 @@ Consider two investors starting with ₹10,00,000, both earning 8% p.a. in the 3
 
 *   **Investor A (Fixed Deposit with Annual Tax Extraction):**
     *   Gross Nominal Return: 8.0% p.a.
-    *   Post-Tax Realized Annual Return: $8.0\% \times (1 - 0.312) = \mathbf{5.504\%}$
+    *   Post-Tax Realised Annual Return: $8.0\% \times (1 - 0.312) = \mathbf{5.504\%}$
     *   Corpus after 20 Years: $10,00,000 \times (1 + 0.05504)^{20} = \mathbf{₹29,17,757}$
 
 *   **Investor B (Growth Mutual Fund with Tax-Deferred Compounding):**
@@ -255,10 +255,10 @@ Even though Varun invested **nearly three times more capital** (₹33.6L vs ₹1
 ## How to Use This Compound Interest Calculator
 
 1. **Initial Investment (Principal):** Input the lump sum capital you intend to commit initially.
-2. **Expected Annual Return (%):** Enter your anticipated annualized return based on your target asset class (e.g., 6.5%–7.5% for Bank FDs, 7.1% for PPF, 12%–14% for diversified equity mutual funds).
+2. **Expected Annual Return (%):** Enter your anticipated annualised return based on your target asset class (e.g., 6.5%–7.5% for Bank FDs, 7.1% for PPF, 12%–14% for diversified equity mutual funds).
 3. **Time Period (Years):** Choose an investment horizon. For meaningful compounding, model horizons of 10 to 30 years.
 4. **Compounding Frequency:** Select Annual, Half-Yearly, Quarterly, or Monthly compounding depending on your instrument.
-5. **Analyze the Projections:** Review the interactive growth trajectory chart, check your Effective Annual Rate (EAR), verify your Rule of 72 doubling threshold, and inspect the yearly wealth ledger.
+5. **Analyse the Projections:** Review the interactive growth trajectory chart, check your Effective Annual Rate (EAR), verify your Rule of 72 doubling threshold, and inspect the yearly wealth ledger.
 
 ---
 
@@ -266,7 +266,7 @@ Even though Varun invested **nearly three times more capital** (₹33.6L vs ₹1
 
 Explore more ways to model compounding and investment growth:
 
-* [CAGR Calculator](/cagr-calculator) — Calculate the annualized compound growth rate of any investment and compare performance across asset classes
+* [CAGR Calculator](/cagr-calculator) — Calculate the annualised compound growth rate of any investment and compare performance across asset classes
 * [FD Calculator](/fd-calculator) — Calculate bank fixed deposit quarterly compounding returns with TDS estimation and senior citizen rate bonuses
 * [PPF Calculator](/ppf-calculator) — Model tax-free Public Provident Fund compounding over 15 to 35 year horizons with Section 80C deductions
 * [Lumpsum Calculator](/lumpsum-calculator) — Compare one-time mutual fund investment growth against periodic compounding scenarios

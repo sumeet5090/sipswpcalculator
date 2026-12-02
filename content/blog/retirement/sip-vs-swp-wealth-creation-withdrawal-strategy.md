@@ -47,7 +47,7 @@ date: "February 2026"
     </div>
 </div>
 
-<p>The mistake most investors make is treating these as separate, independent problems. They optimize SIP in their 30s, then panic about SWP in their 50s. <strong>The best investors plan both phases simultaneously from Day 1.</strong></p>
+<p>The mistake most investors make is treating these as separate, independent problems. They optimise SIP in their 30s, then panic about SWP in their 50s. <strong>The best investors plan both phases simultaneously from Day 1.</strong></p>
 
 <h2 id="sip-explained">SIP: The Accumulation Engine</h2>
 

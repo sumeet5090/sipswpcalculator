@@ -149,7 +149,7 @@ class PdfReportTemplate implements PdfTemplateInterface
         $defaultSubtitle = match ($calcType) {
             'swp'     => 'Inflation-Indexed Retirement Cashflow & Longevity Analysis',
             'lumpsum' => 'One-Time Capital Compounding & Tax Projection',
-            default   => 'Personalized Wealth Accumulation & Retirement Strategy',
+            default   => 'Personalised Wealth Accumulation & Retirement Strategy',
         };
 
         $proposal_title = (string) ($inputs['proposal_title'] ?? '');

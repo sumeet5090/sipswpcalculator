@@ -134,7 +134,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
                 : params.taxPlan.indicativeTaxSavedInr,
             numFmt: currFmt,
             tone: 'emerald',
-            note: `Profit Reset: ₹${Math.round(params.taxPlan.recommendedHarvestedGainInr).toLocaleString('en-IN')}`,
+            note: `Harvested Gain: ₹${Math.round(params.taxPlan.recommendedHarvestedGainInr).toLocaleString('en-IN')}`,
         },
         {
             label: 'Crash Plan Survival',
@@ -165,10 +165,10 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             note: 'Linked to Fund Fee Checkup total invested cost',
         },
         {
-            label: 'Total Built-Up Profit',
+            label: 'Total Unrealised Gain',
             value: params.summary.totalProfitInr, // patched to =Val-Cost right after rows render
             numFmt: currFmt,
-            note: 'Unrealized capital gains across folios',
+            note: 'Unrealised capital gains across folios',
             highlight: params.summary.totalProfitInr >= 0 ? 'positive' : 'warning',
         },
         {
@@ -202,7 +202,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             label: 'Actual Yearly Growth Rate (XIRR)',
             value: params.summary.portfolioXirrPct !== null ? Number((params.summary.portfolioXirrPct / 100).toFixed(4)) : 'Add purchase dates to calculate',
             numFmt: params.summary.portfolioXirrPct !== null ? pctFmt : undefined,
-            note: 'Money-weighted annualized portfolio return',
+            note: 'Money-weighted annualised portfolio return',
         },
     ];
     const feeRowNums = addSummaryTableSection(wsSummary, {
@@ -221,19 +221,19 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
     // Section 2: Yearly Tax-Free Profit Limit Analysis
     const taxRows: ExcelSummaryRow[] = [
         {
-            label: 'Built-Up Long-Term Equity Gains (>12M)',
+            label: 'Unrealised Long-Term Equity Gains (>12M)',
             value: params.taxPlan.totalEmbeddedLtcgInr,
             numFmt: currFmt,
             note: 'Eligible long-term equity capital gains',
         },
         {
-            label: 'Tax-Free Profit Already Booked This FY',
+            label: 'LTCG Already Booked This FY',
             value: params.taxPlan.alreadyBookedLtcgInr,
             numFmt: currFmt,
-            note: 'Utilized portion of ₹1.25L annual limit',
+            note: 'Utilised portion of ₹1.25L annual exemption',
         },
         {
-            label: 'Yearly Tax-Free Profit Limit Used',
+            label: 'Yearly Tax-Free LTCG Exemption Used',
             value: hasTaxRecs
                 ? { formula: `SUM('Tax-Free Switch Plan'!H${taxFirstRow}:H${taxLastRow})`, result: params.taxPlan.recommendedHarvestedGainInr }
                 : params.taxPlan.recommendedHarvestedGainInr,
@@ -241,7 +241,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             note: 'Linked to Tax-Free Switch Plan FIFO recommendations',
         },
         {
-            label: 'Indicative Tax Saved via Profit Reset (12.5% + 4% cess / 13.0% total)',
+            label: 'Indicative Tax Saved via LTCG Tax Harvesting (12.5% + 4% cess / 13.0% total)',
             value: taxSavedFormula
                 ? { formula: taxSavedFormula, result: params.taxPlan.indicativeTaxSavedInr }
                 : params.taxPlan.indicativeTaxSavedInr,
@@ -264,7 +264,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
             label: `${o.ownerLabel} (Limit: ₹${o.limitInr.toLocaleString('en-IN')})`,
             value: o.harvestedGainInr,
             numFmt: currFmt,
-            note: 'Individual PAN ₹1.25L exemption utilized',
+            note: 'Individual PAN ₹1.25L exemption utilised',
             highlight: 'positive',
         }));
         addSummaryTableSection(wsSummary, {
@@ -339,7 +339,7 @@ export async function buildCheckupWorkbook(params: CheckupWorkbookParams) {
     addDisclosureFooter(
         wsSummary,
         [
-            'Disclosure: Indicative planning model only—not personalized tax or investment advice. Verify with your CA before transacting.',
+            'Disclosure: Indicative planning model only—not personalised tax or investment advice. Verify with your CA before transacting.',
             'Prepared via sipswpcalculator.com/portfolio-checkup',
         ],
         4

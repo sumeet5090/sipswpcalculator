@@ -57,7 +57,7 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('WebPage', $html);
         $this->assertStringContainsString('HowTo', $html);
         $this->assertStringContainsString('FAQPage', $html);
-        $this->assertStringContainsString('Checkup Studio Questions &amp; Methodology', $html);
+        $this->assertStringContainsString('Portfolio Check-up Questions &amp; Methodology', $html);
     }
 
     public function testStudioDirectHandoffOfflineSupportAndLightModeCompliance(): void
@@ -82,9 +82,9 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertFileDoesNotExist(__DIR__ . '/../../src/Views/components/pro-dossier-preview-modal.twig');
         $this->assertStringNotContainsString('pro-dossier-preview-modal.twig', $baseTwig);
         $this->assertStringNotContainsString('id="chart-pro-dossier-btn"', $chartTwig);
-        $this->assertStringContainsString('Checkup Studio', $sidebarTwig);
-        $this->assertStringContainsString('Checkup Studio', $headerTwig);
-        $this->assertStringContainsString('Checkup Studio', $baseTwig);
+        $this->assertStringContainsString('Portfolio Check-up', $sidebarTwig);
+        $this->assertStringContainsString('Portfolio Check-up', $headerTwig);
+        $this->assertStringContainsString('Portfolio Check-up', $baseTwig);
         $this->assertStringContainsString('/portfolio-checkup#advisor', $pdfModalTwig);
         $this->assertStringContainsString('/portfolio-checkup#advisor', $embedModalTwig);
 
@@ -125,7 +125,7 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('HowTo', $html);
         $this->assertStringContainsString('FAQPage', $html);
         $this->assertStringContainsString('DPDP Act 2023', $html);
-        $this->assertStringContainsString('Exact computation standards inside Checkup Studio', $html);
+        $this->assertStringContainsString('Exact computation standards inside Portfolio Check-up', $html);
         $this->assertStringContainsString('Free SEBI RIA, CA &amp; MFD Tools', $html);
 
         $advisorsTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pages/for-advisors.twig');
@@ -156,7 +156,7 @@ final class PortfolioCheckupTest extends TestCase
 
         $this->assertStringContainsString('components/studio-tools-strip.twig', $homeTwig);
         $this->assertStringContainsString('components/studio-tools-strip.twig', $guideTwig);
-        $this->assertStringContainsString('Free CAS PDF &amp; Advisor Studio', $homeTwig);
+        $this->assertStringContainsString('Free CAS PDF &amp; Advisor Tools', $homeTwig);
         $this->assertStringContainsString('Portfolio Audit &amp; Advisor Suite', $headerTwig);
 
         $pageTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pages/portfolio-checkup.twig');

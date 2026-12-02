@@ -17,15 +17,15 @@ updated_at: "2026-11-22"
 
 A **₹10,000 per month** Systematic Investment Plan (SIP) represents the premier wealth accumulation benchmark for mid-career professionals, dual-income couples, and tech workers in India. In Indian financial planning, investing ₹10,000 every month is widely regarded as the **gateway to generational financial independence**. 
 
-At an expected annualized return of **12% CAGR** (consistent with the 25-year historical performance of the Nifty 50 TRI index), a ₹10,000 monthly investment accumulates to **₹23.23 Lakhs in 10 years**, crosses **₹50.46 Lakhs in 15 years**, and reaches **₹99.91 Lakhs (~₹1 Crore) in Year 20**. Furthermore, by activating a modest **10% annual step-up** (increasing your investment by ₹1,000/month in Year 2 to reflect salary increments), that exact same starting SIP expands into **₹4.28 Crores over 25 years**!
+At an expected annualised return of **12% CAGR** (consistent with the 25-year historical performance of the Nifty 50 TRI index), a ₹10,000 monthly investment accumulates to **₹23.23 Lakhs in 10 years**, crosses **₹50.46 Lakhs in 15 years**, and reaches **₹99.91 Lakhs (~₹1 Crore) in Year 20**. Furthermore, by activating a modest **10% annual step-up** (increasing your investment by ₹1,000/month in Year 2 to reflect salary increments), that exact same starting SIP expands into **₹4.28 Crores over 25 years**!
 
-This comprehensive planning guide breaks down the mathematics, milestone roadmaps, tax considerations under **Section 112A** (12.5% base LTCG rate; **13.0% effective** inclusive of 4% health & education cess above ₹1.25 Lakh annual exemption), and portfolio allocation architectures for a **₹10,000 per month SIP**. If your investible surplus differs from ₹10,000, use our [Custom SIP Calculator](/sip-calculator) to simulate any arbitrary monthly installment. Use the interactive calculator above to test your custom tenure, evaluate flat versus stepped contributions, and review inflation-adjusted real purchasing power.
+This comprehensive planning guide breaks down the mathematics, milestone roadmaps, tax considerations under **Section 112A** (12.5% base LTCG rate; **13.0% effective** inclusive of 4% health & education cess above ₹1.25 Lakh annual exemption), and portfolio allocation architectures for a **₹10,000 per month SIP**. If your investible surplus differs from ₹10,000, use our [Custom SIP Calculator](/sip-calculator) to simulate any arbitrary monthly instalment. Use the interactive calculator above to test your custom tenure, evaluate flat versus stepped contributions, and review inflation-adjusted real purchasing power.
 
 ---
 
 ## 1. Executive Summary: What ₹10,000 Per Month Builds Across Horizons
 
-To appreciate the compounding velocity of a ₹10,000 monthly investment, review the progression milestones assuming a standard **12% annualized return**:
+To appreciate the compounding velocity of a ₹10,000 monthly investment, review the progression milestones assuming a standard **12% annualised return**:
 
 ```
 ₹10,000/Month SIP Compounding Trajectory (@ 12% CAGR):
@@ -139,7 +139,7 @@ Under the revised Section 112A provisions of the Indian Income Tax Act (Finance 
 * **Final Net Take-Home Wealth in Bank:** **₹90,20,837**
 
 ### Tax Harvesting Tip:
-By utilizing **Tax Loss Harvesting** and redeeming up to ₹1.25 Lakhs of capital gains each year during market consolidations and immediately reinvesting, you can reset your acquisition cost basis and legally save up to ₹2.5 to ₹4 Lakhs in cumulative taxes over a 20-year horizon!
+By utilising **Tax Loss Harvesting** and redeeming up to ₹1.25 Lakhs of capital gains each year during market consolidations and immediately reinvesting, you can reset your acquisition cost basis and legally save up to ₹2.5 to ₹4 Lakhs in cumulative taxes over a 20-year horizon!
 
 ---
 
@@ -167,7 +167,7 @@ To ensure your future wealth preserves the full purchasing power of a ₹1 Crore
 1. **Select Direct Plans Only:** Always choose the **Direct-Growth** option. Over 20 years on a ₹10,000/month SIP, direct plans yield **₹12 to ₹18 Lakhs in extra wealth** compared to regular plans burdened by distributor commissions.
 2. **Automate e-Mandates for the 1st to 5th of Every Month:** Ensure your SIP debits directly from your bank account right after salary credit to institutionalize savings discipline.
 3. **Automate an Annual 10% Step-Up:** Lock in an automated top-up instruction on your investment dashboard so your SIP automatically increases by ₹1,000 each year.
-4. **Never Stop SIPs During Market Drawdowns:** When market corrections occur, remember that your ₹10,000 installment is purchasing more mutual fund units at discounted valuations. Stay invested through market cycles.
+4. **Never Stop SIPs During Market Drawdowns:** When market corrections occur, remember that your ₹10,000 instalment is purchasing more mutual fund units at discounted valuations. Stay invested through market cycles.
 
 ---
 

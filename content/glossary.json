@@ -3,7 +3,7 @@
         "id": "advance-tax",
         "category": "Taxation",
         "q": "Advance Tax",
-        "a": "Income tax paid in installments during the financial year as income is earned, mandatory if total annual tax liability after TDS exceeds ₹10,000 in India."
+        "a": "Income tax paid in instalments during the financial year as income is earned, mandatory if total annual tax liability after TDS exceeds ₹10,000 in India."
     },
     {
         "id": "aif",
@@ -99,7 +99,7 @@
         "id": "cagr",
         "category": "Advanced Metrics",
         "q": "CAGR (Compound Annual Growth Rate)",
-        "a": "The annualized geometric growth rate of an investment over a multi-year horizon, assuming profits are continuously reinvested."
+        "a": "The annualised geometric growth rate of an investment over a multi-year horizon, assuming profits are continuously reinvested."
     },
     {
         "id": "capital-gains-bonds",
@@ -393,7 +393,7 @@
         "id": "growth-option",
         "category": "Investment Basics",
         "q": "Growth Option",
-        "a": "A scheme plan option where realized profits and capital gains remain within the fund to compound, increasing NAV instead of paying dividends."
+        "a": "A scheme plan option where realised profits and capital gains remain within the fund to compound, increasing NAV instead of paying dividends."
     },
     {
         "id": "herd-mentality",
@@ -675,7 +675,7 @@
         "id": "pms",
         "category": "Fund Types",
         "q": "PMS (Portfolio Management Services)",
-        "a": "A customized investment service regulated by SEBI for High Net Worth Individuals (HNIs) with a minimum investment requirement of ₹50 Lakh."
+        "a": "A customised investment service regulated by SEBI for High Net Worth Individuals (HNIs) with a minimum investment requirement of ₹50 Lakh."
     },
     {
         "id": "portfolio-overlap",
@@ -705,7 +705,7 @@
         "id": "real-rate-of-return",
         "category": "Retirement & Withdrawal",
         "q": "Real Rate of Return",
-        "a": "The net annualized return on an investment after subtracting prevailing inflation rates and income taxes."
+        "a": "The net annualised return on an investment after subtracting prevailing inflation rates and income taxes."
     },
     {
         "id": "rebate-87a",
@@ -933,7 +933,7 @@
         "id": "swr",
         "category": "Retirement & Withdrawal",
         "q": "Safe Withdrawal Rate (SWR)",
-        "a": "The maximum annual withdrawal percentage from a retirement corpus that minimizes the risk of running out of money."
+        "a": "The maximum annual withdrawal percentage from a retirement corpus that minimises the risk of running out of money."
     },
     {
         "id": "t-plus-1-settlement",
@@ -945,7 +945,7 @@
         "id": "ter",
         "category": "Fees & Charges",
         "q": "Total Expense Ratio (TER)",
-        "a": "The total annualized cost of operating and managing a mutual fund scheme, capped by SEBI based on scheme asset slabs."
+        "a": "The total annualised cost of operating and managing a mutual fund scheme, capped by SEBI based on scheme asset slabs."
     },
     {
         "id": "tracking-error",
@@ -1023,7 +1023,7 @@
         "id": "yield-to-maturity",
         "category": "Advanced Metrics",
         "q": "Yield to Maturity (YTM)",
-        "a": "The total anticipated annualized return on a bond fund if all underlying bonds are held until maturity and coupon payments are reinvested."
+        "a": "The total anticipated annualised return on a bond fund if all underlying bonds are held until maturity and coupon payments are reinvested."
     },
     {
         "id": "zero-coupon-bond",

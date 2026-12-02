@@ -96,15 +96,15 @@
     <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">2. Growth, Attribution &amp; Product Funnels</h2>
 </div>
 
-<!-- Checkup Studio & Export Funnel Traction Summary Card -->
+<!-- Portfolio Check-up & Export Funnel Traction Summary Card -->
 <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat mb-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
         <div>
-            <h3 class="text-base font-bold text-slate-900">Checkup Studio &amp; Export Funnel</h3>
+            <h3 class="text-base font-bold text-slate-900">Portfolio Check-up &amp; Export Funnel</h3>
             <p class="text-xs text-slate-500 mt-0.5">Raw traction counts and (n / N) conversion ratios across CAS loads, .xlsx workbooks, branded PDFs, and embeds</p>
         </div>
         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-micro font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 self-start sm:self-center">
-            {{ funnelSummary.forAdvisorsVisit }} /for-advisors · {{ funnelSummary.checkupOpen }} Studio Opens
+            {{ funnelSummary.forAdvisorsVisit }} /for-advisors · {{ funnelSummary.checkupOpen }} Check-up Opens
         </span>
     </div>
 
@@ -169,8 +169,8 @@
     } %}
 
     {% include 'admin/components/chart_card.twig' with {
-        title: 'Checkup Studio & Advisor Funnel',
-        description: 'Zero-PII conversion stages across /for-advisors and /portfolio-checkup (browser-only CAS parsing & exports).',
+        title: 'Portfolio Check-up & Advisor Funnel',
+        description: 'Zero-PII conversion stages across /for-advisors and /portfolio-checkup (CAS check-up & exports).',
         canvas_id: 'studioFunnelChart'
     } %}
 
@@ -222,7 +222,7 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
     {% include 'admin/components/chart_card.twig' with {
         title: 'Device Form Factor',
-        description: 'Mobile vs Desktop usage split. Guides UX optimization priorities.',
+        description: 'Mobile vs Desktop usage split. Guides UX optimisation priorities.',
         canvas_id: 'deviceChart'
     } %}
 
@@ -448,7 +448,7 @@
     <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
             <h3 class="text-base font-bold text-slate-900">Recent Anonymized Activity</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Latest 15 calculation &amp; Checkup Studio funnel events (IST · zero PII)</p>
+            <p class="text-xs text-slate-500 mt-0.5">Latest 15 calculation &amp; Portfolio Check-up funnel events (IST · zero PII)</p>
         </div>
     </div>
     {% if recentActivity is not empty %}

@@ -28,7 +28,7 @@ For other investment tiers, explore our [₹50k/mo SIP Accelerator](/sip-50000-p
 
 ## 1. Multi-Decade Wealth Compounding Schedule: Flat vs. 10% Step-Up
 
-The table below illustrates how a **₹1 Lakh monthly SIP** compounds at a benchmark **12% annualized return** across 5 to 25-year horizons, comparing a flat unchanging SIP against a 10% annual step-up:
+The table below illustrates how a **₹1 Lakh monthly SIP** compounds at a benchmark **12% annualised return** across 5 to 25-year horizons, comparing a flat unchanging SIP against a 10% annual step-up:
 
 | Horizon | Strategy | Total Amount Invested | Estimated Capital Gains | Total Future Wealth | Net Wealth Multiplier |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -70,7 +70,7 @@ As your income, bonuses, and business revenue expand, stepping up your monthly c
 └─────────┴───────────────────┴────────────────────┴─────────────────────┘
 ```
 
-By Year 10, your monthly installment increases to **₹2.36 Lakhs/month**, while your accumulated corpus reaches **₹3.37 Crores** (vs ₹2.32 Crores on a flat schedule)—an incremental wealth bonus of **+₹1.05 Crores**.
+By Year 10, your monthly instalment increases to **₹2.36 Lakhs/month**, while your accumulated corpus reaches **₹3.37 Crores** (vs ₹2.32 Crores on a flat schedule)—an incremental wealth bonus of **+₹1.05 Crores**.
 
 ---
 

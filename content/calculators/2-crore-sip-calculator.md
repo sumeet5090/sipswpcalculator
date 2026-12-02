@@ -24,13 +24,13 @@ This **2 Crore SIP Calculator** is built as a zero-latency **Goal-Seek Engine**.
 
 ## The Mathematics of Reaching ₹2 Crores: Compounding Mechanics
 
-To calculate the required monthly installment ($P$) to achieve a future value ($FV = \text{₹2,00,00,000}$), financial engineers solve the standard future value annuity equation via inverse iteration:
+To calculate the required monthly instalment ($P$) to achieve a future value ($FV = \text{₹2,00,00,000}$), financial engineers solve the standard future value annuity equation via inverse iteration:
 
 $$ FV = P \times \left[ \frac{(1 + r)^n - 1}{r} \right] \times (1 + r) $$
 
 Where:
 - **$FV$** = Target Corpus ($\text{₹2,00,00,000}$)
-- **$P$** = Monthly SIP installment
+- **$P$** = Monthly SIP instalment
 - **$r$** = Monthly expected rate of return ($\text{Annual CAGR} \div 12$)
 - **$n$** = Total number of compounding months ($\text{Years} \times 12$)
 
@@ -100,4 +100,4 @@ For a 10 to 15-year horizon, financial planners recommend a disciplined equity p
 - **Mid-Cap / Small-Cap Fund:** 20% (alpha generation and compounding kicker)
 
 ### How is the ₹2 Crore corpus taxed upon withdrawal?
-Equity mutual fund holdings held for longer than 12 months qualify as Long-Term Capital Assets under **Section 112A**. Gains up to ₹1.25 Lakh per financial year are completely tax-exempt. Gains exceeding ₹1.25 Lakh are taxed at **12.5% base rate (13.0% effective inclusive of 4% health & education cess)**. Staggering redemptions via an SWP spreads gains across multiple financial years, maximizing tax exemptions.
+Equity mutual fund holdings held for longer than 12 months qualify as Long-Term Capital Assets under **Section 112A**. Gains up to ₹1.25 Lakh per financial year are completely tax-exempt. Gains exceeding ₹1.25 Lakh are taxed at **12.5% base rate (13.0% effective inclusive of 4% health & education cess)**. Staggering redemptions via an SWP spreads gains across multiple financial years, maximising tax exemptions.

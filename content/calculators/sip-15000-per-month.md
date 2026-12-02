@@ -18,15 +18,15 @@ updated_at: "2026-11-22"
 
 Investing **₹15,000 per month** through a Systematic Investment Plan (SIP) represents the premier wealth accumulation sweet spot for mid-career professionals, young couples, and tech specialists in India. At ₹15,000 per month, you are committing ₹1.80 Lakhs annually into equity mutual funds—a disciplined allocation that compounds into multi-crore financial freedom.
 
-At an annualized return of **12% CAGR** (consistent with the 25-year historical average of the Nifty 50 TRI), a flat ₹15,000 monthly investment crosses the **₹1 Crore mark in Year 17.5**. However, by pairing your SIP with a disciplined **10% annual step-up** to match your annual corporate appraisals and salary bonuses, you hit **₹1 Crore in Year 13.8** (saving 3.7 full years!), cross **₹2 Crores in Year 17.5**, and reach an astonishing **₹6.41 Crores** (`₹6,41,33,192`) in 25 years!
+At an annualised return of **12% CAGR** (consistent with the 25-year historical average of the Nifty 50 TRI), a flat ₹15,000 monthly investment crosses the **₹1 Crore mark in Year 17.5**. However, by pairing your SIP with a disciplined **10% annual step-up** to match your annual corporate appraisals and salary bonuses, you hit **₹1 Crore in Year 13.8** (saving 3.7 full years!), cross **₹2 Crores in Year 17.5**, and reach an astonishing **₹6.41 Crores** (`₹6,41,33,192`) in 25 years!
 
-Looking for different monthly budgets? Explore our [₹10,000 Monthly SIP Plan](/sip-10000-per-month), [₹20,000 Monthly SIP Plan](/sip-20000-per-month), [₹25,000 Monthly SIP Plan](/sip-25000-per-month), or model your personalized wealth roadmap on our [Custom SIP Calculator](/sip-calculator).
+Looking for different monthly budgets? Explore our [₹10,000 Monthly SIP Plan](/sip-10000-per-month), [₹20,000 Monthly SIP Plan](/sip-20000-per-month), [₹25,000 Monthly SIP Plan](/sip-25000-per-month), or model your personalised wealth roadmap on our [Custom SIP Calculator](/sip-calculator).
 
 ---
 
 ## 1. Executive Summary: What ₹15,000 Per Month Builds Across Horizons
 
-To visualize the compounding velocity of a ₹15,000 monthly investment, examine the projected corpus across multi-year horizons assuming a standard **12% annualized return**:
+To visualize the compounding velocity of a ₹15,000 monthly investment, examine the projected corpus across multi-year horizons assuming a standard **12% annualised return**:
 
 | Time Horizon | Flat Monthly SIP | Total Capital Invested | Pure Compound Interest | 10% Step-Up Final Value | Total Invested (Step-Up) | Interest (Step-Up) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -42,7 +42,7 @@ To visualize the compounding velocity of a ₹15,000 monthly investment, examine
 
 ## 2. The 10% Step-Up Multiplier: Why Flat SIPs Leave Crores Behind
 
-Most salaried professionals make the mistake of leaving their SIP installment static for years. While a flat ₹15,000/month builds a respectable ₹1.50 Crores over 20 years, an annual step-up of 10% nearly **doubles your terminal wealth to ₹2.98 Crores**—generating an extra **₹1.48 Crores** of net wealth!
+Most salaried professionals make the mistake of leaving their SIP instalment static for years. While a flat ₹15,000/month builds a respectable ₹1.50 Crores over 20 years, an annual step-up of 10% nearly **doubles your terminal wealth to ₹2.98 Crores**—generating an extra **₹1.48 Crores** of net wealth!
 
 Here is how the cash flows scale over time:
 - **Year 1:** ₹15,000 / month (₹1.80 Lakhs/yr)
@@ -97,5 +97,5 @@ Mutual fund redemptions are governed by the statutory capital gains framework up
 
 - **Holding Period:** Greater than 12 months qualifies as Long-Term Capital Gains (LTCG).
 - **LTCG Tax Rate:** Flat **12.5% base rate (13.0% effective with 4% cess)** on cumulative net gains exceeding **₹1.25 Lakh per financial year**.
-- **Tax Harvesting Strategy:** Annually redeeming and immediately reinvesting up to ₹1.25 Lakh of long-term gains utilizes your statutory exemption limit, resetting your cost basis and saving up to ₹16,250 in taxes each financial year.
+- **Tax Harvesting Strategy:** Annually redeeming and immediately reinvesting up to ₹1.25 Lakh of long-term gains utilises your statutory exemption limit, resetting your cost basis and saving up to ₹16,250 in taxes each financial year.
 - **Retirement Decumulation:** Upon retirement, transition your corpus into a [Systematic Withdrawal Plan (SWP)](/swp-calculator) or [50 Lakh SWP](/50-lakh-swp-calculator) to draw tax-advantaged monthly cash flows.

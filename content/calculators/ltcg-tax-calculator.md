@@ -36,7 +36,7 @@ up to ₹1,25,000 in LTCG profit     into the same or target fund        permane
 (0% tax under Section 112A).       within 1–2 business days.           every year without exit tax.
 ```
 
-1. **The March 31 + April 1 Split Strategy:** If you need to withdraw a large lump sum (or initiate an SWP corpus rebalance) near the end of the financial year, redeeming half on **March 30–31** and half on **April 1–2** utilizes two distinct financial-year limits (`₹1.25L + ₹1.25L = ₹2.50L` tax-free), saving up to **₹16,250** in instant tax!
+1. **The March 31 + April 1 Split Strategy:** If you need to withdraw a large lump sum (or initiate an SWP corpus rebalance) near the end of the financial year, redeeming half on **March 30–31** and half on **April 1–2** utilises two distinct financial-year limits (`₹1.25L + ₹1.25L = ₹2.50L` tax-free), saving up to **₹16,250** in instant tax!
 2. **No Wash-Sale Rule in India:** Unlike the United States IRS wash-sale restriction, Indian tax law permits redeeming mutual fund units to book ₹1.25L tax-free gain and immediately repurchasing the same scheme (or switching to a direct plan) to step up your cost basis.
 3. **Jan 31, 2018 Grandfathering Clause:** For equity mutual funds acquired prior to February 1, 2018, your cost of acquisition is protected at:
    $$\text{Cost}_{\text{eff}} = \max\left(\text{Actual Cost},\ \min\left(\text{FMV}_{31\text{-Jan-}2018},\ \text{Sale Value}\right)\right)$$
@@ -47,6 +47,6 @@ up to ₹1,25,000 in LTCG profit     into the same or target fund        permane
 
 Once you transition from accumulation to retirement payouts:
 - Note that under the **Income-tax Act, 2025** (effective April 1, 2026), long-term equity capital gains rules sit under **Section 198** (formerly Section 112A of the 1961 Act).
-- Want to extract exact FIFO purchase lots straight from your **CAMS or KFintech CAS PDF** without uploading files? Use our free offline [Portfolio & Fee Checkup Studio](/portfolio-checkup#tax) or browse the [CA, SEBI RIA & MFD Practice Toolkit](/for-advisors) for multi-PAN March 31 Excel workbooks.
+- Want to extract exact FIFO purchase lots straight from your **CAMS or KFintech CAS PDF** without uploading files? Use our free offline [Portfolio & Fee Check-up](/portfolio-checkup#tax) or browse the [CA, SEBI RIA & MFD Practice Toolkit](/for-advisors) for multi-PAN March 31 Excel workbooks.
 - Pair systematic LTCG harvesting with our [SWP Pension Calculator](/swp-calculator) so monthly redemptions stay within low effective tax brackets.
 - Combine equity SWP drawdowns with tax-exempt [EPF & VPF Corpus](/epf-calculator) and [Gratuity Proceeds](/gratuity-calculator) inside the [Post-Retirement Asset Allocation Studio](/post-retirement-calculator).

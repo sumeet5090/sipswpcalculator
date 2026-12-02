@@ -41,7 +41,7 @@ While mathematically elegant, this textbook formula fails catastrophically when 
 
 ### The True Month-by-Month Iterative Simulation Model
 
-Our advanced SWP computational engine utilizes a sequential **month-by-month algorithmic simulation**. In this model, each monthly cycle consists of two distinct mathematical phases:
+Our advanced SWP computational engine utilises a sequential **month-by-month algorithmic simulation**. In this model, each monthly cycle consists of two distinct mathematical phases:
 
 ```
 [ Beginning Balance (Bm-1) ]
@@ -62,7 +62,7 @@ Our advanced SWP computational engine utilizes a sequential **month-by-month alg
 
 For any month $m$ (where $m \in \{1, 2, \dots, n\}$):
 * Let $B_{m-1}$ = Remaining invested corpus at the end of the previous month ($B_0 = \text{Initial Principal Corpus}$).
-* Let $r$ = Annualized expected rate of return on the SWP portfolio (in decimal, e.g., $8\% = 0.08$).
+* Let $r$ = Annualised expected rate of return on the SWP portfolio (in decimal, e.g., $8\% = 0.08$).
 * Let $i = \frac{r}{12}$ = Monthly periodic rate of return.
 * Let $W_m$ = Withdrawal amount scheduled for month $m$.
 
@@ -172,10 +172,10 @@ Applying the 4% rule blindly in India without localization introduces fatal risk
 
 ## 5. Comprehensive SWP Sustainability Matrix across Corpus Sizes (2026)
 
-The tables below illustrate how long various mutual fund retirement corpuses will sustain different monthly withdrawal levels assuming a conservative **8.5% annualized return** in a Hybrid portfolio and realistic inflation adjustments.
+The tables below illustrate how long various mutual fund retirement corpuses will sustain different monthly withdrawal levels assuming a conservative **8.5% annualised return** in a Hybrid portfolio and realistic inflation adjustments.
 
 ### ₹5 Lakh & ₹10 Lakh SWP Calculator: Emergency Bridge & Short-Term Income Matrix
-> **Direct Answer (BLUF):** A ₹5 Lakh mutual fund corpus invested in a conservative hybrid fund earning 8% annualized can sustain a monthly SWP of **₹4,000 for 22.0 years**, or **₹8,000 for 6.7 years** before full depletion. For a ₹10 Lakh corpus at 8.5%, a fixed monthly withdrawal of **₹7,500** provides **32.8 years of steady cashflow**, making it an ideal post-job transition or emergency income bridge.
+> **Direct Answer (BLUF):** A ₹5 Lakh mutual fund corpus invested in a conservative hybrid fund earning 8% annualised can sustain a monthly SWP of **₹4,000 for 22.0 years**, or **₹8,000 for 6.7 years** before full depletion. For a ₹10 Lakh corpus at 8.5%, a fixed monthly withdrawal of **₹7,500** provides **32.8 years of steady cashflow**, making it an ideal post-job transition or emergency income bridge.
 
 | Initial Corpus | Monthly SWP | Expected Return | Annual Step-Up | Projected Longevity | Ideal Use Case |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -189,7 +189,7 @@ The tables below illustrate how long various mutual fund retirement corpuses wil
 ---
 
 ### ₹20 Lakh & ₹50 Lakh SWP Calculator: Middle-Class Retirement & Sustainable Cashflow
-> **Direct Answer (BLUF):** A **₹20 Lakh mutual fund corpus** invested in a hybrid fund earning 8.5% annualized can safely sustain a monthly withdrawal of **₹6,667/month (4% SWR) for 35+ years** or **₹15,000/month (flat) for 32.8 years**. For a **₹50 Lakh corpus**, a monthly payout of **₹20,000/month with a 5% annual step-up** provides **40.2 years of inflation-protected income**, still leaving **₹61.25 Lakhs** at Year 35. Withdrawing an aggressive ₹50,000/month from ₹50 Lakhs depletes the capital in **14.3 years**.
+> **Direct Answer (BLUF):** A **₹20 Lakh mutual fund corpus** invested in a hybrid fund earning 8.5% annualised can safely sustain a monthly withdrawal of **₹6,667/month (4% SWR) for 35+ years** or **₹15,000/month (flat) for 32.8 years**. For a **₹50 Lakh corpus**, a monthly payout of **₹20,000/month with a 5% annual step-up** provides **40.2 years of inflation-protected income**, still leaving **₹61.25 Lakhs** at Year 35. Withdrawing an aggressive ₹50,000/month from ₹50 Lakhs depletes the capital in **14.3 years**.
 
 | Initial Corpus | Monthly SWP (Yr 1) | Return Rate | Annual Step-Up | Projected Longevity | Strategic Objective |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -204,7 +204,7 @@ The tables below illustrate how long various mutual fund retirement corpuses wil
 ---
 
 ### ₹30 Lakh SWP Calculator: Lean FIRE & Pre-Retirement Monthly Drawdown
-> **Direct Answer (BLUF):** With a ₹30 Lakh mutual fund corpus earning 8.5% annualized return, an investor can safely withdraw **₹15,000 per month with a 5% annual step-up** for **26.3 years**. If choosing a fixed monthly withdrawal without step-up, a payout of **₹20,000 per month** will sustain for **35+ years** (leaving ₹58.8 Lakhs at Year 35), while keeping capital gains largely exempt under Section 112A LTCG tax limits.
+> **Direct Answer (BLUF):** With a ₹30 Lakh mutual fund corpus earning 8.5% annualised return, an investor can safely withdraw **₹15,000 per month with a 5% annual step-up** for **26.3 years**. If choosing a fixed monthly withdrawal without step-up, a payout of **₹20,000 per month** will sustain for **35+ years** (leaving ₹58.8 Lakhs at Year 35), while keeping capital gains largely exempt under Section 112A LTCG tax limits.
 
 | Initial Corpus | Monthly SWP (Yr 1) | Return Rate | Annual Step-Up | Projected Longevity | Total Cashflow Withdrawn |
 |:---|:---:|:---:|:---:|:---:|:---:|
@@ -300,17 +300,17 @@ When a bank pays you ₹50,000 in FD interest, that entire ₹50,000 is classifi
 
 In contrast, when you withdraw ₹50,000 from a mutual fund via SWP, you are **redeeming mutual fund units**. That redemption consists of two distinct components:
 1. **Return of Your Own Principal:** (100% Tax-Free)
-2. **Realized Capital Gains:** (Taxable at preferential capital gains rates)
+2. **Realised Capital Gains:** (Taxable at preferential capital gains rates)
 
 ### Mathematical Proof of SWP Tax Arbitrage
 Assume a retiree holds ₹1 Crore in an equity-oriented hybrid fund where the average purchase NAV was ₹100, and current NAV has grown to ₹140. The investor withdraws **₹50,000** via monthly SWP.
 
 1. **Units Redeemed:** ₹50,000 $\div$ ₹140 = **357.14 units**
 2. **Original Principal Cost of Redeemed Units:** 357.14 units $\times$ ₹100 = **₹35,714 (Zero Tax)**
-3. **Total Capital Gain Realized:** ₹50,000 $-$ ₹35,714 = **₹14,286**
+3. **Total Capital Gain Realised:** ₹50,000 $-$ ₹35,714 = **₹14,286**
 4. **Tax Calculation (Section 112A LTCG @ 12.5%):**
    * First ₹1.25 Lakh of annual LTCG across all equity holdings is **100% Tax-Free**.
-   * Even assuming the ₹1.25 Lakh exemption has been utilized elsewhere, the tax on ₹14,286 is:
+   * Even assuming the ₹1.25 Lakh exemption has been utilised elsewhere, the tax on ₹14,286 is:
      $$\text{LTCG Tax} = ₹14,286 \times 12.5\% = \mathbf{₹1,786}$$
    * Add 4% Health & Education Cess = **₹1,857**
 5. **Net Cash Flow Received:** ₹50,000 $-$ ₹1,857 = **₹48,143**
@@ -336,7 +336,7 @@ For **resident Indian individuals**, mutual fund houses do **not** deduct TDS on
 Most investors schedule their SWP debit between the **1st and 7th of the month**. This mimics the predictable cash-flow arrival of a corporate salary, ensuring funds are available in your primary savings account to meet household bills, society maintenance, and domestic expenses.
 
 ### What happens if the mutual fund scheme NAV falls below my purchase price?
-If severe market conditions push scheme NAV below your acquisition price, the redeemed units result in a **Capital Loss** rather than a capital gain. In this scenario, your tax liability on that withdrawal is **zero**, and the realized capital loss can be carried forward for up to 8 assessment years to offset other taxable capital gains.
+If severe market conditions push scheme NAV below your acquisition price, the redeemed units result in a **Capital Loss** rather than a capital gain. In this scenario, your tax liability on that withdrawal is **zero**, and the realised capital loss can be carried forward for up to 8 assessment years to offset other taxable capital gains.
 
 ### Can I run a monthly SIP and an SWP simultaneously?
 Yes, but you should never execute them within the same mutual fund scheme. Doing so creates contradictory cash-flow churn, unnecessary tax triggers, and exit load friction. Run your wealth accumulation SIP in growth-oriented equity schemes, while running your retirement SWP from a dedicated conservative hybrid or arbitrage scheme.
@@ -360,7 +360,7 @@ Under modern Indian tax laws, dividends paid by mutual funds (IDCW option) are a
 <li><a href="/resource/retirement/swp-retirement-planning" class="text-emerald-700 hover:underline font-semibold">SWP Retirement Planning Guide</a> — Advanced strategies for bucket portfolios and withdrawal timing</li>
 <li><a href="/resource/retirement/retirement-planning-4-percent-swp-rule" class="text-emerald-700 hover:underline font-semibold">The 4% Rule Explained</a> — In-depth analysis of safe withdrawal rates for Indian retirees</li>
 <li><a href="/resource/comparison/swp-vs-fixed-deposit" class="text-emerald-700 hover:underline font-semibold">SWP vs Fixed Deposit</a> — Detailed post-tax cash-flow comparison for senior citizens</li>
-<li><a href="/portfolio-checkup#buckets" class="text-emerald-700 hover:underline font-semibold">Portfolio &amp; Fee Checkup Studio</a> — Parse CAMS/KFintech CAS PDFs offline, stress-test a 3-Year Cash Cushion, and compare FD vs. SWP post-tax returns</li>
+<li><a href="/portfolio-checkup#buckets" class="text-emerald-700 hover:underline font-semibold">Portfolio &amp; Fee Check-up</a> — Parse CAMS/KFintech CAS PDFs offline, stress-test a 3-Year Cash Cushion, and compare FD vs. SWP post-tax returns</li>
 <li><a href="/for-advisors" class="text-emerald-700 hover:underline font-semibold">Tools for SEBI RIAs, CAs &amp; MFDs</a> — Free offline multi-PAN March 31 tax-harvest Excel sheets, white-label PDFs, and embed widgets</li>
 <li><a href="/" class="text-emerald-700 hover:underline font-semibold">Dual SIP &amp; SWP Planner</a> — Simulate your complete financial accumulation and withdrawal journey together</li>
 </ul>

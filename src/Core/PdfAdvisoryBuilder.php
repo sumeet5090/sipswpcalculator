@@ -299,12 +299,12 @@ final class PdfAdvisoryBuilder
             ],
             'ppf', 'epf' => [
                 ['title' => 'EEE Tax Ceiling Verification', 'detail' => 'Track ₹1.50L/yr PPF cap and ₹2.50L/yr Employee EPF+VPF interest tax-free threshold.'],
-                ['title' => 'Before-5th Deposit Timing', 'detail' => 'Deposit PPF contributions before the 5th of each month (or April 1–5 annually) to maximize interest.'],
+                ['title' => 'Before-5th Deposit Timing', 'detail' => 'Deposit PPF contributions before the 5th of each month (or April 1–5 annually) to maximise interest.'],
                 ['title' => 'UAN / KYC & Nominee Check', 'detail' => 'Verify Aadhaar-PAN seeding, e-nomination, and single UAN consolidation across employers.'],
                 ['title' => 'Asset Allocation Balance', 'detail' => 'Pair sovereign debt accumulation with equity SIPs to protect long-term real purchasing power.'],
             ],
             'nps' => [
-                ['title' => 'Section 80CCD Tax Optimization', 'detail' => 'Verify 80CCD(1B) ₹50,000 (Old Regime) and corporate 80CCD(2) employer match (up to 14% under New Regime).'],
+                ['title' => 'Section 80CCD Tax Optimisation', 'detail' => 'Verify 80CCD(1B) ₹50,000 (Old Regime) and corporate 80CCD(2) employer match (up to 14% under New Regime).'],
                 ['title' => 'Tier-1 Asset Choice Review', 'detail' => 'Review Active vs. Auto lifecycle equity allocation (up to 75%) relative to years remaining to age 60.'],
                 ['title' => 'Exit & Annuity Planning', 'detail' => 'Model 60% tax-free lump sum under Section 10(12A) vs. 40% taxable ASP annuity pension stream.'],
                 ['title' => 'PRAN Nominee Audit', 'detail' => 'Confirm Tier-1 nominee details and bank mandate prior to superannuation exit.'],
@@ -312,13 +312,13 @@ final class PdfAdvisoryBuilder
             'income_tax' => [
                 ['title' => 'Regime Selection Reconciliation', 'detail' => 'Compare Old vs. FY 2025-26 New Regime slabs alongside Form 16, AIS, and TIS before ITR filing.'],
                 ['title' => 'HRA & Deduction Substantiation', 'detail' => 'Retain rent receipts, landlord PAN (if rent > ₹1L/yr), and Section 80C/80D proofs for Old Regime claims.'],
-                ['title' => 'Employer 80CCD(2) Optimization', 'detail' => 'Evaluate corporate NPS routing to lower taxable salary legally under the New Tax Regime.'],
-                ['title' => 'Advance Tax & Self-Assessment', 'detail' => 'Check quarterly advance tax installments (Jun/Sep/Dec/Mar) to avoid Section 234B/234C interest.'],
+                ['title' => 'Employer 80CCD(2) Optimisation', 'detail' => 'Evaluate corporate NPS routing to lower taxable salary legally under the New Tax Regime.'],
+                ['title' => 'Advance Tax & Self-Assessment', 'detail' => 'Check quarterly advance tax instalments (Jun/Sep/Dec/Mar) to avoid Section 234B/234C interest.'],
             ],
             'tax_harvest' => [
                 ['title' => 'Oldest-Shares-First (FIFO) Execution', 'detail' => 'Redeem/switch only units held >12 months (equity) to qualify for ₹1,25,000/yr exemption under Sec 198.'],
                 ['title' => 'Exit-Load & T+1 Settlement Window', 'detail' => 'Confirm 365-day AMC exit-load expiry and execute before March 28 to settle within the current FY.'],
-                ['title' => 'Multi-PAN Household Split', 'detail' => 'Track realized LTCG separately across Self, Spouse, Parent, and HUF PANs in AIS before booking gains.'],
+                ['title' => 'Multi-PAN Household Split', 'detail' => 'Track realised LTCG separately across Self, Spouse, Parent, and HUF PANs in AIS before booking gains.'],
                 ['title' => 'Re-Deployment Discipline', 'detail' => 'Reinvest harvested proceeds into Direct Growth plans without altering target asset allocation.'],
             ],
             'gratuity' => [
@@ -335,7 +335,7 @@ final class PdfAdvisoryBuilder
             ] : [
                 ['title' => 'Goal & Horizon Alignment', 'detail' => 'Confirm investment tenure, emergency cash buffer (6+ months), and term/health insurance before SIP start.'],
                 ['title' => 'Plan & Execution Hygiene', 'detail' => 'Verify KYC compliance, Direct vs. Regular plan expense ratio, and nominee registration across all folios.'],
-                ['title' => 'Annual Tax-Harvest Check (March)', 'detail' => 'Utilize the ₹1,25,000/yr equity LTCG exemption per PAN under Section 198, Income-tax Act, 2025.'],
+                ['title' => 'Annual Tax-Harvest Check (March)', 'detail' => 'Utilise the ₹1,25,000/yr equity LTCG exemption per PAN under Section 198, Income-tax Act, 2025.'],
                 ['title' => 'Appraisal Step-Up Discipline', 'detail' => 'Escalate SIP annually alongside income growth and review asset allocation once every 12 months.'],
             ],
         };

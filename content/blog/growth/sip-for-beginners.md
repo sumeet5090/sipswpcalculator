@@ -270,5 +270,5 @@ date: "March 2026"
 <p>Yes, NRIs can invest in Indian mutual funds via SIP. You'll need an NRE or NRO bank account in India, NRI KYC completion, and a FATCA declaration. Some fund houses restrict investments from US/Canada-based NRIs due to regulatory complexities. Always check the specific fund house's NRI investment policy.</p>
 
 <h3>How is SIP taxed?</h3>
-<p>Each SIP installment is treated as a separate purchase. When you redeem, units are sold on FIFO (First-In-First-Out) basis. If units are held > 12 months: <strong>12.5% LTCG</strong> (with ₹1.25L annual exemption). If held < 12 months: <strong>20% STCG</strong>. Read our comprehensive <a href="/resource/comparison/mutual-fund-tax-2026">Mutual Fund Tax Guide 2026</a> for detailed examples.</p>
+<p>Each SIP instalment is treated as a separate purchase. When you redeem, units are sold on FIFO (First-In-First-Out) basis. If units are held > 12 months: <strong>12.5% LTCG</strong> (with ₹1.25L annual exemption). If held < 12 months: <strong>20% STCG</strong>. Read our comprehensive <a href="/resource/comparison/mutual-fund-tax-2026">Mutual Fund Tax Guide 2026</a> for detailed examples.</p>
 

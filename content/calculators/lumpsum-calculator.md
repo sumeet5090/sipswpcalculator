@@ -47,7 +47,7 @@ Because mutual fund capital gains compound continuously across operating market 
 
 $$\text{CAGR} = \left(\frac{A}{P}\right)^{\frac{1}{t}} - 1$$
 
-And conversely, the expected terminal portfolio value given a constant annualized CAGR $r$ compounded annually ($n=1$) is:
+And conversely, the expected terminal portfolio value given a constant annualised CAGR $r$ compounded annually ($n=1$) is:
 
 $$A = P \times (1 + r)^t$$
 
@@ -62,7 +62,7 @@ Where $e$ is Euler's mathematical constant ($\approx 2.71828$). While practical 
 
 ## 2. Lumpsum vs. SIP: What 25 Years of Nifty 50 Rolling Returns Prove
 
-The debate between deploying a lump sum immediately versus staggering it across monthly installments via a [Systematic Investment Plan (SIP)](/sip-calculator) is the most contested subject in Indian wealth management. Investors often hesitate to commit a lump sum because they fear investing at a market peak right before a crash.
+The debate between deploying a lump sum immediately versus staggering it across monthly instalments via a [Systematic Investment Plan (SIP)](/sip-calculator) is the most contested subject in Indian wealth management. Investors often hesitate to commit a lump sum because they fear investing at a market peak right before a crash.
 
 To resolve this with empirical data rather than emotion, quantitative analysts evaluate historical **rolling returns** of the Nifty 50 and S&P BSE Sensex Total Return Indices (TRI) over rolling 3-year, 5-year, 7-year, and 10-year investment windows:
 
@@ -95,7 +95,7 @@ To resolve this with empirical data rather than emotion, quantitative analysts e
 | **Market Timing Vulnerability** | High sequence risk if deployed at market peak right before a 20%–30% drawdown. | Zero timing risk; automatically purchases more units during crashes via Rupee Cost Averaging. | **SIP** (immunizes against bad entry points) |
 | **Behavioral & Emotional Comfort** | High stress and anxiety during initial market corrections; prone to panic selling. | Low stress; automated debits remove emotional hesitation and fear of volatility. | **SIP** (optimal for retail peace of mind) |
 | **Ideal Source of Funds** | Windfalls (annual bonus, property sale, ancestral inheritance, ESOP exits). | Monthly salaried surplus, recurring professional fees, regular savings. | **Context Dependent** |
-| **Tax Exemption Efficiency** | Generates large lumped LTCG in redemption year, exceeding the ₹1.25L annual Section 112A cap. | Redemptions can be staggered across financial years to utilize multiple ₹1.25L tax exemptions. | **SIP / Phased SWP** |
+| **Tax Exemption Efficiency** | Generates large lumped LTCG in redemption year, exceeding the ₹1.25L annual Section 112A cap. | Redemptions can be staggered across financial years to utilise multiple ₹1.25L tax exemptions. | **SIP / Phased SWP** |
 
 ### Decision Guide: When Should You Choose Lumpsum vs. SIP?
 * **Choose Lumpsum when:** You have a windfall sum, your time horizon is **7 to 10+ years**, and market valuations (Nifty P/E or P/B) are at fair or discounted historical averages.
@@ -149,7 +149,7 @@ The following milestone matrix demonstrates the terminal maturity corpus of vari
 
 ## 5. Lumpsum Mutual Funds vs. Traditional Indian Asset Classes
 
-Indian households have historically parked lumpsum wealth in Bank Fixed Deposits, Physical Gold, Real Estate, and Public Provident Fund (PPF). The comparative matrix below analyzes how equity mutual fund lumpsum investments stack up against traditional alternatives:
+Indian households have historically parked lumpsum wealth in Bank Fixed Deposits, Physical Gold, Real Estate, and Public Provident Fund (PPF). The comparative matrix below analyses how equity mutual fund lumpsum investments stack up against traditional alternatives:
 
 <div class="overflow-hidden border border-slate-200 rounded-2xl mb-8 shadow-sm">
 <table class="min-w-full divide-y divide-slate-200 text-sm">

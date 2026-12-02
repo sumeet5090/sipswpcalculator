@@ -182,8 +182,8 @@ export function createBrandedWorkbook(
     subject: string
 ): ExcelJS.Workbook {
     const wb = new ExcelJSRef.Workbook();
-    wb.creator = 'SIP & SWP FinTech Suite (sipswpcalculator.com)';
-    wb.lastModifiedBy = 'SIP & SWP FinTech Suite';
+    wb.creator = 'SIP & SWP Calculator (sipswpcalculator.com)';
+    wb.lastModifiedBy = 'SIP & SWP Calculator';
     wb.company = 'sipswpcalculator.com';
     wb.title = title;
     wb.subject = subject;
@@ -332,9 +332,9 @@ export function addExecutiveBrandHeader(
     metaCell.font = { name: FONT_NAME, size: 9, color: { argb: EXCEL_COLORS.slate600 } };
     metaCell.alignment = { vertical: 'top', horizontal: 'left', indent: 1 };
 
-    // Right Brand Badge (Advisor Profile or SIP & SWP FinTech Suite)
+    // Right Brand Badge (Advisor Profile or SIP & SWP Calculator)
     const hasAdvisor = Boolean(profile?.advisorFirm || profile?.advisorName || profile?.advisorRegNo);
-    const brandLabel = hasAdvisor ? 'PREPARED BY ADVISORY PRACTICE' : 'SIP & SWP FINTECH SUITE';
+    const brandLabel = hasAdvisor ? 'PREPARED BY ADVISORY PRACTICE' : 'SIP & SWP CALCULATOR';
     const brandPrimary = hasAdvisor
         ? (profile?.advisorFirm || profile?.advisorName || 'Financial Advisor')
         : 'sipswpcalculator.com';
@@ -429,7 +429,7 @@ export function addSheetBanner(
 ): number {
     const colCount = Math.max(2, opts.colCount);
     const profile = readAdvisorProfile(opts.advisorProfile);
-    const rightBrand = profile?.advisorFirm || profile?.advisorName || 'SIP & SWP FinTech Suite • sipswpcalculator.com';
+    const rightBrand = profile?.advisorFirm || profile?.advisorName || 'SIP & SWP Calculator • sipswpcalculator.com';
 
     const accentRow = ws.addRow([]);
     accentRow.height = 5;

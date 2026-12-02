@@ -54,7 +54,7 @@
             "sip-calculator"
         ],
         "q": "What is the minimum amount required to start a SIP in India?",
-        "a": "Most Asset Management Companies (AMCs) in India allow investors to start a SIP with as little as \u20b9500 or \u20b9100 per month. The key to long-term wealth creation is not the starting installment size, but the discipline of regular contributions and compounding duration."
+        "a": "Most Asset Management Companies (AMCs) in India allow investors to start a SIP with as little as \u20b9500 or \u20b9100 per month. The key to long-term wealth creation is not the starting instalment size, but the discipline of regular contributions and compounding duration."
     },
     {
         "id": "basics-direct-vs-regular",
@@ -154,7 +154,7 @@
             "sip-calculator"
         ],
         "q": "What is Rupee Cost Averaging and how does it protect SIP investors?",
-        "a": "Rupee Cost Averaging is an inherent benefit of fixed monthly SIPs. When market prices (NAV) fall, your fixed monthly installment automatically purchases more fund units. When NAV rises, you buy fewer units. Over time, this lowers your average cost per unit without requiring market timing."
+        "a": "Rupee Cost Averaging is an inherent benefit of fixed monthly SIPs. When market prices (NAV) fall, your fixed monthly instalment automatically purchases more fund units. When NAV rises, you buy fewer units. Over time, this lowers your average cost per unit without requiring market timing."
     },
     {
         "id": "strategies-stp-working",
@@ -186,7 +186,7 @@
             "retirement-calculator"
         ],
         "q": "How are SWP withdrawals taxed under current Indian tax laws?",
-        "a": "SWP withdrawals from equity mutual funds are taxed only on the capital gains component of each installment. Long-Term Capital Gains (LTCG) above \u20b91.25 Lakh per financial year are taxed at 12.5% (for holdings > 12 months). Short-Term Capital Gains (STCG) for holdings <= 12 months are taxed at 20%. For debt funds bought after April 1, 2023, gains are added to taxable income and taxed at your marginal slab rate."
+        "a": "SWP withdrawals from equity mutual funds are taxed only on the capital gains component of each instalment. Long-Term Capital Gains (LTCG) above \u20b91.25 Lakh per financial year are taxed at 12.5% (for holdings > 12 months). Short-Term Capital Gains (STCG) for holdings <= 12 months are taxed at 20%. For debt funds bought after April 1, 2023, gains are added to taxable income and taxed at your marginal slab rate."
     },
     {
         "id": "tax-ltcg-exemption-limit",
@@ -206,7 +206,7 @@
             "faq-page"
         ],
         "q": "What is the Short-Term Capital Gains (STCG) tax rate on equity mutual funds?",
-        "a": "Short-term capital gains realized on equity mutual funds (held for 12 months or less) are taxed at a flat rate of 20% (plus applicable surcharge and cess)."
+        "a": "Short-term capital gains realised on equity mutual funds (held for 12 months or less) are taxed at a flat rate of 20% (plus applicable surcharge and cess)."
     },
     {
         "id": "tax-debt-fund-2023-rule",
@@ -224,7 +224,7 @@
             "faq-page"
         ],
         "q": "What is Stamp Duty on mutual funds in India?",
-        "a": "A statutory stamp duty of 0.005% is levied on all mutual fund unit purchases, including lump sums, SIP installments, STP inward transfers, and dividend reinvestments."
+        "a": "A statutory stamp duty of 0.005% is levied on all mutual fund unit purchases, including lump sums, SIP instalments, STP inward transfers, and dividend reinvestments."
     },
     {
         "id": "tax-capital-loss-setoff",
@@ -437,7 +437,7 @@
             "faq-page"
         ],
         "q": "How does a Step-Up SIP help reach \u20b91 Crore faster than a regular SIP?",
-        "a": "A flat \u20b910,000/month SIP at a 12% annualized return takes approximately 19.5 years to reach \u20b91 Crore. With a 10% annual Step-Up, the same \u20b910,000 initial SIP crosses \u20b91 Crore in just ~14.5 years\u2014saving 5 full years of investment duration."
+        "a": "A flat \u20b910,000/month SIP at a 12% annualised return takes approximately 19.5 years to reach \u20b91 Crore. With a 10% annual Step-Up, the same \u20b910,000 initial SIP crosses \u20b91 Crore in just ~14.5 years\u2014saving 5 full years of investment duration."
     },
     {
         "id": "lumpsum-when-to-invest",
@@ -467,7 +467,7 @@
             "faq-page"
         ],
         "q": "How much will a \u20b910 Lakh lumpsum investment grow in 10 and 20 years?",
-        "a": "At an expected 12% annualized return (CAGR) in diversified equity mutual funds, a one-time \u20b910 Lakh lumpsum investment compounds into ~\u20b931.06 Lakhs in 10 years (over 3x) and ~\u20b996.46 Lakhs (nearly \u20b91 Crore) in 20 years. Under 2026 Section 112A rules, long-term capital gains are taxed at 12.5% on profits exceeding \u20b91.25 Lakh per financial year."
+        "a": "At an expected 12% annualised return (CAGR) in diversified equity mutual funds, a one-time \u20b910 Lakh lumpsum investment compounds into ~\u20b931.06 Lakhs in 10 years (over 3x) and ~\u20b996.46 Lakhs (nearly \u20b91 Crore) in 20 years. Under 2026 Section 112A rules, long-term capital gains are taxed at 12.5% on profits exceeding \u20b91.25 Lakh per financial year."
     },
     {
         "id": "crore-sip-needed-5-years",
@@ -490,7 +490,7 @@
             "faq-page"
         ],
         "q": "How much monthly SIP is needed to reach \u20b91 Crore in 10 years?",
-        "a": "Assuming an expected 12% annualized return from diversified equity mutual funds, you need a flat SIP of ~\u20b943,000 per month. If you adopt a 10% annual Step-Up SIP, you can reach \u20b91 Crore starting with an initial monthly SIP of only ~\u20b928,500."
+        "a": "Assuming an expected 12% annualised return from diversified equity mutual funds, you need a flat SIP of ~\u20b943,000 per month. If you adopt a 10% annual Step-Up SIP, you can reach \u20b91 Crore starting with an initial monthly SIP of only ~\u20b928,500."
     },
     {
         "id": "crore-sip-needed-15-years",
@@ -502,7 +502,7 @@
             "faq-page"
         ],
         "q": "How much monthly SIP is needed to reach \u20b91 Crore in 15 years?",
-        "a": "At a 12% annualized return, a flat monthly SIP of ~\u20b920,000 reaches \u20b91 Crore in 15 years. With a 10% annual Step-Up strategy, you need to start with only ~\u20b911,500 per month, increasing the installment each year as your income grows."
+        "a": "At a 12% annualised return, a flat monthly SIP of ~\u20b920,000 reaches \u20b91 Crore in 15 years. With a 10% annual Step-Up strategy, you need to start with only ~\u20b911,500 per month, increasing the instalment each year as your income grows."
     },
     {
         "id": "crore-sip-needed-20-years",
@@ -523,7 +523,7 @@
             "faq-page"
         ],
         "q": "How do I calculate the required SIP for my financial goal?",
-        "a": "To determine your required SIP, specify your target goal amount, time horizon in years, and expected annual return rate. Our Target Corpus Calculator reverse-engineers the exact monthly installment required using discounted annuity formulas with optional annual step-up optimization."
+        "a": "To determine your required SIP, specify your target goal amount, time horizon in years, and expected annual return rate. Our Target Corpus Calculator reverse-engineers the exact monthly instalment required using discounted annuity formulas with optional annual step-up optimisation."
     },
     {
         "id": "target-corpus-inflation-impact",
@@ -563,7 +563,7 @@
             "cagr-calculator"
         ],
         "q": "What is the difference between CAGR and Absolute Return?",
-        "a": "Absolute Return measures the total percentage gain or loss without considering time duration, while CAGR (Compound Annual Growth Rate) annualizes your return over the entire investment holding period. A 100% absolute return sounds impressive, but over 10 years it equals a modest CAGR of 7.18%."
+        "a": "Absolute Return measures the total percentage gain or loss without considering time duration, while CAGR (Compound Annual Growth Rate) annualises your return over the entire investment holding period. A 100% absolute return sounds impressive, but over 10 years it equals a modest CAGR of 7.18%."
     },
     {
         "id": "cagr-for-sip",
@@ -573,7 +573,7 @@
             "cagr-calculator"
         ],
         "q": "Can I use CAGR to calculate returns on my SIP investments?",
-        "a": "No, CAGR only works for one-time point-to-point lump sum investments. Because SIP installments enter the market on different dates at varying NAVs, you must use XIRR (Extended Internal Rate of Return) to accurately measure SIP performance."
+        "a": "No, CAGR only works for one-time point-to-point lump sum investments. Because SIP instalments enter the market on different dates at varying NAVs, you must use XIRR (Extended Internal Rate of Return) to accurately measure SIP performance."
     },
     {
         "id": "emi-reducing-vs-flat",
@@ -633,7 +633,7 @@
             "cagr-calculator"
         ],
         "q": "Can CAGR be negative?",
-        "a": "Yes, if an investment's final value is lower than its initial purchase price, the resulting CAGR is negative, indicating an annualized capital loss. A complete loss of capital (value drops to zero) results in a -100% CAGR."
+        "a": "Yes, if an investment's final value is lower than its initial purchase price, the resulting CAGR is negative, indicating an annualised capital loss. A complete loss of capital (value drops to zero) results in a -100% CAGR."
     },
     {
         "id": "emi-tenure-impact",
@@ -723,7 +723,7 @@
             "my-first-crore-calculator"
         ],
         "q": "How much monthly SIP is needed to reach ₹1 Crore in 10 years in India?",
-        "a": "At a standard 12% annualized return (CAGR), an investor requires a monthly SIP of ₹43,041 for exactly 10 years (120 months) to accumulate ₹1 Crore. If the expected return is 14% CAGR, the required monthly commitment reduces to ₹38,241."
+        "a": "At a standard 12% annualised return (CAGR), an investor requires a monthly SIP of ₹43,041 for exactly 10 years (120 months) to accumulate ₹1 Crore. If the expected return is 14% CAGR, the required monthly commitment reduces to ₹38,241."
     },
     {
         "id": "goal-1cr-stepup-benefit",
@@ -753,7 +753,7 @@
             "reach-5-crore-via-sip"
         ],
         "q": "How much monthly SIP is needed to reach ₹5 Crores in 20 years?",
-        "a": "At a 12% CAGR, an investor requires a monthly SIP of ₹50,046 for 20 years (240 installments) to accumulate ₹5 Crores. Alternatively, starting with ₹25,000 per month and applying a 10% annual step-up reaches ₹5 Crores in less than 20 years."
+        "a": "At a 12% CAGR, an investor requires a monthly SIP of ₹50,046 for 20 years (240 instalments) to accumulate ₹5 Crores. Alternatively, starting with ₹25,000 per month and applying a 10% annual step-up reaches ₹5 Crores in less than 20 years."
     },
     {
         "id": "plan-5k-future-values",
@@ -956,7 +956,7 @@
             "faq-page"
         ],
         "q": "How is a ₹2 Crore mutual fund corpus taxed under Section 112A upon withdrawal?",
-        "a": "Under Section 112A (as amended by Finance Act 2024), long-term capital gains on equity mutual funds held for more than 12 months are taxed at a 12.5% base rate (13.0% effective inclusive of 4% health and education cess) on cumulative gains exceeding ₹1.25 Lakh per financial year. Withdrawing via an SWP spreads profits across financial years to maximize the annual tax-free allowance."
+        "a": "Under Section 112A (as amended by Finance Act 2024), long-term capital gains on equity mutual funds held for more than 12 months are taxed at a 12.5% base rate (13.0% effective inclusive of 4% health and education cess) on cumulative gains exceeding ₹1.25 Lakh per financial year. Withdrawing via an SWP spreads profits across financial years to maximise the annual tax-free allowance."
     },
     {
         "id": "1cr-swp-monthly-payout",
@@ -1024,7 +1024,7 @@
             "faq-page"
         ],
         "q": "What is the tax on a ₹25,000 monthly SIP when redeemed after 10 or 20 years?",
-        "a": "Under Section 112A rules (Finance Act 2024), long-term capital gains on equity mutual funds held over 12 months are taxed at a 12.5% base rate (13.0% effective inclusive of 4% cess) on net gains exceeding ₹1.25 Lakh per financial year. Withdrawing via an SWP during retirement spreads your profits across multiple years to maximize the annual tax-free threshold."
+        "a": "Under Section 112A rules (Finance Act 2024), long-term capital gains on equity mutual funds held over 12 months are taxed at a 12.5% base rate (13.0% effective inclusive of 4% cess) on net gains exceeding ₹1.25 Lakh per financial year. Withdrawing via an SWP during retirement spreads your profits across multiple years to maximise the annual tax-free threshold."
     },
     {
         "id": "swp-50l-monthly-payout",
@@ -1126,7 +1126,7 @@
             "faq-page"
         ],
         "q": "What is the tax on a ₹15,000 monthly SIP when redeemed after 10 or 20 years?",
-        "a": "Under Section 112A rules (Finance Act 2024), long-term capital gains on equity mutual funds held over 12 months are taxed at 12.5% base rate (13.0% effective inclusive of 4% cess) on net gains exceeding ₹1.25 Lakh per financial year. Redeeming via an SWP during retirement spreads gains across financial years to maximize the tax-free exemption."
+        "a": "Under Section 112A rules (Finance Act 2024), long-term capital gains on equity mutual funds held over 12 months are taxed at 12.5% base rate (13.0% effective inclusive of 4% cess) on net gains exceeding ₹1.25 Lakh per financial year. Redeeming via an SWP during retirement spreads gains across financial years to maximise the tax-free exemption."
     },
     {
         "id": "sip-20k-returns-10-20-years",
@@ -1311,7 +1311,7 @@
             "faq-page"
         ],
         "q": "What will be the value of a ₹1 Lakh monthly SIP after 10 years in mutual funds?",
-        "a": "At a standard 12% annualized return, a ₹1 Lakh monthly SIP compounds into ₹2.32 Crores on a flat contribution schedule (₹1.20 Crores invested + ₹1.12 Crores capital gains). If you add a 10% annual step-up to match salary raises, your corpus reaches ₹3.37 Crores (₹1.91 Crores invested + ₹1.46 Crores capital gains)—an additional ₹1.05 Crores in compounding gains."
+        "a": "At a standard 12% annualised return, a ₹1 Lakh monthly SIP compounds into ₹2.32 Crores on a flat contribution schedule (₹1.20 Crores invested + ₹1.12 Crores capital gains). If you add a 10% annual step-up to match salary raises, your corpus reaches ₹3.37 Crores (₹1.91 Crores invested + ₹1.46 Crores capital gains)—an additional ₹1.05 Crores in compounding gains."
     },
     {
         "id": "sip-1l-crore-milestones",
@@ -1478,7 +1478,7 @@
             "tax & rules"
         ],
         "q": "Is mutual fund LTCG tax harvesting legal in India?",
-        "a": "Yes, tax harvesting under Section 112A is completely legal in India. Because Indian tax law has no wash-sale restriction, investors can redeem equity mutual fund units held for more than 12 months to realize up to ₹1,25,000 in LTCG tax-free each financial year and immediately reinvest the proceeds to permanently step up their purchase cost basis."
+        "a": "Yes, tax harvesting under Section 112A is completely legal in India. Because Indian tax law has no wash-sale restriction, investors can redeem equity mutual fund units held for more than 12 months to realise up to ₹1,25,000 in LTCG tax-free each financial year and immediately reinvest the proceeds to permanently step up their purchase cost basis."
     },
     {
         "id": "section-112a-march-april-split",

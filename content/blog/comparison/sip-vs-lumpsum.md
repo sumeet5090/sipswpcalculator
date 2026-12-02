@@ -58,7 +58,7 @@ date: "July 2026"
     <li><strong>Lumpsum Investment:</strong> Deploying a single large sum of money into a mutual fund scheme in a single transaction.</li>
 </ul>
 
-<p>While both methods utilize the power of compounding in equity or debt funds, their performance depends heavily on <strong>market timing</strong>, <strong>volatility</strong>, and your <strong>cash flow structure</strong>.</p>
+<p>While both methods utilise the power of compounding in equity or debt funds, their performance depends heavily on <strong>market timing</strong>, <strong>volatility</strong>, and your <strong>cash flow structure</strong>.</p>
 
 <h2 id="sip-deep-dive">2. Deep Dive: Systematic Investment Plan (SIP)</h2>
 
@@ -75,7 +75,7 @@ date: "July 2026"
 <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">Limitations of SIP</h3>
 <ul>
     <li><strong>Slower Cash Deployment:</strong> If you have ₹10 Lakh in your bank account, deploying it via a ₹25,000/month SIP takes 40 months. During a strong bull market, sitting on uninvested cash causes drag due to inflation.</li>
-    <li><strong>Multiple Tax Parcels:</strong> Each monthly SIP installment is treated as a fresh investment for taxation and lock-in periods (e.g., 3-year lock-in for ELSS tax-saving funds).</li>
+    <li><strong>Multiple Tax Parcels:</strong> Each monthly SIP instalment is treated as a fresh investment for taxation and lock-in periods (e.g., 3-year lock-in for ELSS tax-saving funds).</li>
 </ul>
 
 <h2 id="lumpsum-deep-dive">3. Deep Dive: Lumpsum Investment</h2>
@@ -139,7 +139,7 @@ date: "July 2026"
             </tr>
             <tr class="bg-white">
                 <td class="px-6 py-4 font-bold text-slate-900">ELSS Lock-In Tracking</td>
-                <td class="px-6 py-4">Each installment locked for 3 years individually</td>
+                <td class="px-6 py-4">Each instalment locked for 3 years individually</td>
                 <td class="px-6 py-4">Entire sum unlocked after exactly 3 years</td>
             </tr>
         </tbody>
@@ -151,7 +151,7 @@ date: "July 2026"
 <p>Let's evaluate how ₹10 Lakh behaves under three market conditions over a 10-year investment horizon assuming an average annual expected return of 12% CAGR for equity mutual funds:</p>
 
 <h3 class="text-md font-bold text-slate-800 mt-4 mb-2">Scenario A: One-Time Lumpsum Investment of ₹10 Lakh</h3>
-<p>If ₹10 Lakh is deployed on Day 1 at 12% annualized return for 10 years:</p>
+<p>If ₹10 Lakh is deployed on Day 1 at 12% annualised return for 10 years:</p>
 <ul>
     <li><strong>Total Principal Invested:</strong> ₹10,00,000</li>
     <li><strong>Estimated Wealth at Year 10:</strong> <span class="text-emerald-700 font-bold">₹31,05,848</span></li>
@@ -159,7 +159,7 @@ date: "July 2026"
 </ul>
 
 <h3 class="text-md font-bold text-slate-800 mt-4 mb-2">Scenario B: Monthly SIP of ₹8,333 for 10 Years (Total Principal ₹10 Lakh)</h3>
-<p>If ₹10 Lakh is spread out over 120 months (₹8,333/month) at 12% annualized return:</p>
+<p>If ₹10 Lakh is spread out over 120 months (₹8,333/month) at 12% annualised return:</p>
 <ul>
     <li><strong>Total Principal Invested:</strong> ₹10,00,000</li>
     <li><strong>Estimated Wealth at Year 10:</strong> <span class="text-slate-800 font-bold">₹19,36,000</span></li>
@@ -167,7 +167,7 @@ date: "July 2026"
 </ul>
 
 <blockquote>
-    <p><strong>Key Insight:</strong> In a steady bull market, the Lumpsum outperforms a flat SIP because the entire ₹10 Lakh works for 10 full years, whereas the SIP's final monthly installments only compound for a few months. However, if the market crashes right after your Lumpsum entry, the SIP route delivers superior risk-adjusted returns!</p>
+    <p><strong>Key Insight:</strong> In a steady bull market, the Lumpsum outperforms a flat SIP because the entire ₹10 Lakh works for 10 full years, whereas the SIP's final monthly instalments only compound for a few months. However, if the market crashes right after your Lumpsum entry, the SIP route delivers superior risk-adjusted returns!</p>
 </blockquote>
 
 <h2 id="stp-solution">6. The Solution for Windfalls: Systematic Transfer Plan (STP)</h2>
@@ -190,7 +190,7 @@ date: "July 2026"
 <ul>
     <li><strong>Long-Term Capital Gains (LTCG):</strong> If units are held for more than 12 months, equity gains exceeding <strong>₹1.25 Lakh per financial year</strong> are taxed at <strong>12.5%</strong> without indexation benefit.</li>
     <li><strong>Short-Term Capital Gains (STCG):</strong> If equity units are redeemed within 12 months of purchase, gains are taxed at <strong>20%</strong>.</li>
-    <li><strong>SIP Tax Calculation (FIFO Rule):</strong> For SIPs, mutual fund redemption follows First-In, First-Out (FIFO). Each monthly installment has its own 12-month timeline to qualify for LTCG status.</li>
+    <li><strong>SIP Tax Calculation (FIFO Rule):</strong> For SIPs, mutual fund redemption follows First-In, First-Out (FIFO). Each monthly instalment has its own 12-month timeline to qualify for LTCG status.</li>
 </ul>
 
 <h2 id="decision-framework">8. Decision Framework: Which Should You Choose?</h2>
@@ -205,7 +205,7 @@ date: "July 2026"
             <li>• You receive a regular monthly salary or professional income.</li>
             <li>• Stock markets are trading at peak valuation multiples (High P/E ratios).</li>
             <li>• You prefer hands-off, disciplined investing without watching market news.</li>
-            <li>• You want to utilize the Step-Up strategy to boost investments annually.</li>
+            <li>• You want to utilise the Step-Up strategy to boost investments annually.</li>
         </ul>
     </div>
     <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">

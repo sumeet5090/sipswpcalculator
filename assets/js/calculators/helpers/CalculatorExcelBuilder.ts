@@ -431,7 +431,7 @@ export async function buildCalculatorWorkbook(opts: {
 
     const profile = readAdvisorProfile(advisorProfile);
     const disclaimerText = profile?.customDisclaimer?.trim()
-        || 'Disclaimer: Mutual fund and financial projections are illustrative models based on user-entered assumptions and are not guaranteed returns or personalized investment advice.';
+        || 'Disclaimer: Mutual fund and financial projections are illustrative models based on user-entered assumptions and are not guaranteed returns or personalised investment advice.';
     addDisclosureFooter(
         wsSummary,
         [

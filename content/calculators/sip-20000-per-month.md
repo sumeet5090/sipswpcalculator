@@ -18,7 +18,7 @@ updated_at: "2026-11-22"
 
 Investing **₹20,000 per month** through a Systematic Investment Plan (SIP) is a formidable wealth-building commitment popular among Indian IT managers, senior consultants, healthcare professionals, and dual-income urban households. At ₹20,000 per month, you are allocating ₹2.40 Lakhs every year into compounding equity assets.
 
-At an annualized return of **12% CAGR** (matching the 25-year historical trajectory of the Nifty 50 TRI), a flat ₹20,000 monthly SIP crosses the **₹1 Crore mark in Year 14.9** and hits **₹2.00 Crores in Year 20**. By implementing a **10% annual step-up** that mirrors your annual salary hikes and performance appraisals, that exact same starting investment hits **₹1 Crore in Year 12.1** (saving nearly 3 years!), crosses **₹2 Crores in Year 16.0**, and accumulates to an astounding **₹8.55 Crores** (`₹8,55,10,922`) in 25 years!
+At an annualised return of **12% CAGR** (matching the 25-year historical trajectory of the Nifty 50 TRI), a flat ₹20,000 monthly SIP crosses the **₹1 Crore mark in Year 14.9** and hits **₹2.00 Crores in Year 20**. By implementing a **10% annual step-up** that mirrors your annual salary hikes and performance appraisals, that exact same starting investment hits **₹1 Crore in Year 12.1** (saving nearly 3 years!), crosses **₹2 Crores in Year 16.0**, and accumulates to an astounding **₹8.55 Crores** (`₹8,55,10,922`) in 25 years!
 
 Looking for different monthly commitments? Check our [₹15,000 Monthly SIP Plan](/sip-15000-per-month), [₹25,000 Monthly SIP Plan](/sip-25000-per-month), [2 Crore SIP Goal Calculator](/2-crore-sip-calculator), or model your custom financial goals on our [Custom SIP Calculator](/sip-calculator).
 
@@ -26,7 +26,7 @@ Looking for different monthly commitments? Check our [₹15,000 Monthly SIP Plan
 
 ## 1. Executive Summary: What ₹20,000 Per Month Builds Across Horizons
 
-To visualize the compounding velocity of a ₹20,000 monthly investment, examine the projected corpus across multi-year horizons assuming a standard **12% annualized return**:
+To visualize the compounding velocity of a ₹20,000 monthly investment, examine the projected corpus across multi-year horizons assuming a standard **12% annualised return**:
 
 | Time Horizon | Flat Monthly SIP | Total Capital Invested | Pure Compound Interest | 10% Step-Up Final Value | Total Invested (Step-Up) | Interest (Step-Up) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -100,5 +100,5 @@ Mutual fund redemptions are governed by the statutory capital gains framework up
 
 - **Holding Period:** Greater than 12 months qualifies as Long-Term Capital Gains (LTCG).
 - **LTCG Tax Rate:** Flat **12.5% base rate (13.0% effective with 4% cess)** on cumulative net gains exceeding **₹1.25 Lakh per financial year**.
-- **Tax Harvesting Strategy:** Annually redeeming and immediately reinvesting up to ₹1.25 Lakh of long-term gains utilizes your statutory exemption limit, resetting your cost basis and saving up to ₹16,250 in taxes each financial year.
+- **Tax Harvesting Strategy:** Annually redeeming and immediately reinvesting up to ₹1.25 Lakh of long-term gains utilises your statutory exemption limit, resetting your cost basis and saving up to ₹16,250 in taxes each financial year.
 - **Retirement Decumulation:** Upon retirement, transition your corpus into a [Systematic Withdrawal Plan (SWP)](/swp-calculator) or [1 Crore SWP](/1-crore-swp-calculator) to draw tax-advantaged monthly cash flows.

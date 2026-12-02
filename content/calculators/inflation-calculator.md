@@ -25,7 +25,7 @@ Renowned economist Milton Friedman characterized inflation as the *"one form of 
 
 ## The Mathematical Formulas: Forward Escalation vs. Purchasing Power Parity
 
-Financial planners utilize two complementary mathematical equations to model the impact of inflation over time:
+Financial planners utilise two complementary mathematical equations to model the impact of inflation over time:
 
 ### 1. Forward Cost Escalation (Future Expense Projection)
 To calculate how much a specific current expense (e.g., your family's annual living cost, college tuition, or a car) will cost $t$ years into the future at an annual inflation rate $i$:
@@ -160,7 +160,7 @@ To beat inflation consistently, capital must be allocated to assets that possess
 1. **Calculate Retirement Needs Using Escalating Outflows:** When building a retirement corpus, never plan for a fixed monthly withdrawal. Your retirement plan must incorporate a **Step-Up SWP (Systematic Withdrawal Plan)** that increases monthly drawdowns by 6% to 8% annually to match living cost inflation.
 2. **Limit Cash and Traditional Debt to Short-Term Needs:** Maintain only 6 to 12 months of living expenses in savings accounts or liquid funds for emergency buffers. Keeping long-term wealth in cash guarantees purchasing power erosion.
 3. **Embrace Equities as a Preservation Tool:** Many conservative investors avoid equities because of short-term volatility, believing cash is "safe." However, over a 20-year horizon, equities are the safest asset class to protect against the certainty of inflation, while cash is the riskiest.
-4. **Implement Annual SIP Step-Ups:** To ensure your monthly investment contributions keep pace with lifestyle inflation, utilize an automated **10% Annual Step-Up SIP**. Stepping up your contributions by 10% each year neutralizes the impact of inflation on your final accumulated corpus.
+4. **Implement Annual SIP Step-Ups:** To ensure your monthly investment contributions keep pace with lifestyle inflation, utilise an automated **10% Annual Step-Up SIP**. Stepping up your contributions by 10% each year neutralizes the impact of inflation on your final accumulated corpus.
 5. **Diversify with Sovereign Gold:** Allocating 5% to 10% of a portfolio to gold (such as Sovereign Gold Bonds) provides a non-correlated inflation buffer during periods of macroeconomic uncertainty or geopolitical currency volatility.
 
 ---

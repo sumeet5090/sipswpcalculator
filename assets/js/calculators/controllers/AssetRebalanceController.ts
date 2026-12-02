@@ -222,7 +222,7 @@ export class AssetRebalanceController {
         const totalInvested = totalSip * 12 * years;
         const taxAlphaSaved = Math.round(totalInvested * 0.055); // Empirical ~5.5% capital retention via zero-redemption rebalancing
 
-        if (taxEl) taxEl.textContent = `+${this.formatter.formatDynamic(taxAlphaSaved)}`;
+        if (taxEl) taxEl.textContent = `+${this.formatter.formatExactUnderLakh(taxAlphaSaved)}`;
 
         // Smart Cashflow Routing Allocation Math
         const actionEl = this.dom.getElement('rebalance-action-text');

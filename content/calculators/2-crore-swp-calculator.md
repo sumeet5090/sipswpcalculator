@@ -36,7 +36,7 @@ Where:
 - **$W_m$** = Monthly cash payout withdrawn at month $m$
 
 ### The Golden Rule of Perpetual SWP
-If your annualized withdrawal rate is equal to or less than your portfolio's net compounding return ($W_{\text{annual}} \le r$), **your principal corpus never depletes**. At an 8% expected portfolio return on ₹2 Crores:
+If your annualised withdrawal rate is equal to or less than your portfolio's net compounding return ($W_{\text{annual}} \le r$), **your principal corpus never depletes**. At an 8% expected portfolio return on ₹2 Crores:
 - $8\% \times \text{₹2,00,00,000} = \text{₹16,00,000 / year} = \text{₹1,33,333 / month}$.
 - Withdrawing ₹1,20,000 to ₹1,33,333 per month allows you to withdraw cash indefinitely without touching the original ₹2 Crore principal!
 
@@ -64,7 +64,7 @@ The benchmark matrix below illustrates how a ₹2 Crore portfolio performs at an
 
 > [!IMPORTANT]
 > **Nominal Longevity vs. Real Purchasing Power (The Inflation Reality Check):**
-> A 7.80% annualized withdrawal (₹1,30,000/month on ₹2 Crore) is mathematically sustainable in **nominal terms**—meaning your rupee capital balance stays intact at an 8% portfolio return if your monthly withdrawal stays flat. However, with Indian consumer inflation averaging 5% to 6%, a flat ₹1,30,000/month in Year 15 will buy only what ~₹60,000 buys today.
+> A 7.80% annualised withdrawal (₹1,30,000/month on ₹2 Crore) is mathematically sustainable in **nominal terms**—meaning your rupee capital balance stays intact at an 8% portfolio return if your monthly withdrawal stays flat. However, with Indian consumer inflation averaging 5% to 6%, a flat ₹1,30,000/month in Year 15 will buy only what ~₹60,000 buys today.
 >
 > If you demand **constant real purchasing power** with a 5% annual step-up to match inflation, an initial 7.8% withdrawal will exhaust the portfolio by **Year 17**. For a full 30-year inflation-indexed pension, financial planners recommend the **4.8% SWR rule** (starting at **₹80,000/month**), or using the 3-Bucket asset allocation model below to boost equity growth.
 

@@ -127,7 +127,7 @@ $$\mathbf{\text{Post-Tax Yield} = \text{Nominal Rate} \times (1 - \text{Marginal
 
 ### Net Return Matrix on a 7.50% Fixed Deposit Across Tax Brackets
 
-| Income Tax Bracket (Marginal Slab) | Effective Tax Rate (Incl. 4% Cess) | Gross FD Rate | Net Realized Annual Yield | Net Return After 6.0% Inflation |
+| Income Tax Bracket (Marginal Slab) | Effective Tax Rate (Incl. 4% Cess) | Gross FD Rate | Net Realised Annual Yield | Net Return After 6.0% Inflation |
 | :--- | :--- | :--- | :--- | :--- |
 | **Nil Tax Bracket (Up to ₹7L in New Regime)** | **0.0%** | 7.50% | **7.50%** | **+1.50% (Positive)** |
 | **10% Tax Bracket** | **10.4%** | 7.50% | **6.72%** | **+0.72% (Marginal)** |
@@ -173,7 +173,7 @@ Under 2026 tax rules and Section 50AA provisions, high-bracket taxpayers increas
 | **Gross Yield** | ~7.25% p.a. | ~7.00% – 7.25% p.a. (Cash-Futures Spread) |
 | **Tax Rate (Held > 1 Year)** | **31.2% (Taxed as regular income)** | **12.5% (Equity LTCG, ₹1.25L exemption)** |
 | **Tax Rate (Held < 1 Year)** | **31.2%** | **20.0% (Equity STCG under Section 111A)** |
-| **Net Realized Post-Tax Yield (> 1 Yr)**| **~4.99%** | **~6.17% – 6.34%** |
+| **Net Realised Post-Tax Yield (> 1 Yr)**| **~4.99%** | **~6.17% – 6.34%** |
 | **Net Wealth Advantage** | Baseline | **+1.2% to +1.35% higher take-home return** |
 | **Liquidity** | Premature penalty (0.5%–1.0%) | Liquid (T+2 redemption, zero exit load after 30 days) |
 
@@ -201,6 +201,6 @@ Explore alternatives and complementary investment options alongside fixed deposi
 * [SWP Calculator](/swp-calculator) — Compare FD periodic interest payouts against mutual fund SWP monthly withdrawals for superior post-tax retirement income
 * [Bank FD vs. SWP Tax Studio](/portfolio-checkup#buckets) — Run an offline 30%-slab FD tax drag vs. Equity SWP comparison and export a 6-sheet Excel model (see also [SEBI RIA & CA Practice Tools](/for-advisors))
 * [Inflation Calculator](/inflation-calculator) — Check whether your FD interest rate beats CPI inflation to determine if you're earning a positive real return
-* [CAGR Calculator](/cagr-calculator) — Calculate the annualized growth rate of your FD and compare it against equity mutual fund long-term CAGR
+* [CAGR Calculator](/cagr-calculator) — Calculate the annualised growth rate of your FD and compare it against equity mutual fund long-term CAGR
 * [SIP & SWP Combined Planner](/) — Plan a diversified strategy combining safe FD allocations with growth-oriented SIP mutual fund investments
 

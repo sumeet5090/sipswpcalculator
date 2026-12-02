@@ -132,6 +132,17 @@ export class CurrencyFormatter {
     }
 
     /**
+     * Indian display helper: keeps Lakh/Crore suffix for >= ₹1,00,000 while rendering
+     * exact comma-separated Indian figures (e.g. ₹49,000, ₹16,250) below ₹1,00,000.
+     */
+    formatExactUnderLakh(amount: number): string {
+        if (this.currency === 'INR' && Math.abs(Math.round(amount + Number.EPSILON) || 0) < 100000) {
+            return this.format(amount);
+        }
+        return this.formatDynamic(amount);
+    }
+
+    /**
      * Formats Indian word translation for live input helper badges (e.g. "≈ 25 Lakhs").
      */
     formatWordBadge(amount: number): string {
