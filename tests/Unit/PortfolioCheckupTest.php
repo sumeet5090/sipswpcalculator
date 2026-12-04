@@ -39,6 +39,15 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('id="checkup-panel-buckets"', $html);
         $this->assertStringContainsString('id="checkup-panel-advisor"', $html);
         $this->assertStringContainsString('id="cas-pdf-file-input"', $html);
+        $this->assertStringContainsString('id="broker-tab-coin"', $html);
+        $this->assertStringContainsString('id="broker-tab-groww"', $html);
+        $this->assertStringContainsString('id="broker-tab-angel"', $html);
+        $this->assertStringContainsString('id="broker-tab-cas"', $html);
+        $this->assertStringContainsString('id="broker-export-guide"', $html);
+        $this->assertStringContainsString('id="checkup-dateless-warning"', $html);
+        $this->assertStringContainsString('id="tax-dateless-warning"', $html);
+        $this->assertStringContainsString('accept=".pdf,.csv,.xlsx,.xls"', $html);
+        $this->assertStringContainsString('CDSL/NSDL e-CAS:', $html);
         $this->assertStringContainsString('id="download-tax-excel-btn"', $html);
         $this->assertStringContainsString('id="bucket1-amount"', $html);
         $this->assertStringContainsString('id="checkup-offline-bar"', $html);

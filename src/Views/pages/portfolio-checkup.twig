@@ -22,7 +22,7 @@
             'badge': 'Free Portfolio & Tax Check-up',
             'title_prefix': 'Client & Personal ',
             'title_highlight': 'Portfolio Check-up',
-            'description': 'Read CAMS or KFintech statements on your device, spot extra Regular fund charges, export a Tax-Free Profit Excel pack, and generate branded client PDFs or calculator embeds.'
+            'description': 'Analyse CAMS, KFintech & CDSL CAS PDFs plus Zerodha Coin, Groww & Angel One reports on your device, spot Regular-plan fees, and build tax-free Excel packs.'
         } %}
         {% include 'components/page-hero.twig' %}
 
@@ -134,6 +134,41 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-micro font-extrabold shrink-0">Free Forever</span>
                 </div>
 
+                <!-- Guided Broker Selector & 3-Step Export Instructions -->
+                <div class="space-y-2.5">
+                    <div class="text-micro font-extrabold uppercase tracking-wider text-slate-600">Select Your Broker or CAS Source</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Broker Import Source">
+                        <button type="button" id="broker-tab-coin" role="tab" aria-selected="false" data-broker-source="coin"
+                            class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center">
+                            Zerodha Coin
+                        </button>
+                        <button type="button" id="broker-tab-groww" role="tab" aria-selected="false" data-broker-source="groww"
+                            class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center">
+                            Groww
+                        </button>
+                        <button type="button" id="broker-tab-angel" role="tab" aria-selected="false" data-broker-source="angel"
+                            class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center">
+                            Angel One
+                        </button>
+                        <button type="button" id="broker-tab-cas" role="tab" aria-selected="true" data-broker-source="cas"
+                            class="px-2.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-caption shadow-subtle cursor-pointer transition-all text-center">
+                            All Brokers via CAS
+                        </button>
+                    </div>
+
+                    <div id="broker-export-guide" class="p-3 rounded-2xl bg-slate-50/95 border border-slate-200/90 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="broker-guide-title" class="text-caption font-extrabold text-slate-900">All Brokers via CAS PDF (CAMS / KFintech / CDSL)</span>
+                            <span id="broker-guide-formats" class="px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200 text-micro font-bold">CAS PDF / CSV / XLSX</span>
+                        </div>
+                        <ol id="broker-guide-steps" class="space-y-1 text-micro text-slate-700 list-decimal pl-4 leading-relaxed">
+                            <li>Visit <strong class="text-slate-900">CAMS Online</strong>, <strong class="text-slate-900">KFintech</strong>, or <strong class="text-slate-900">MFCentral</strong> (or open your monthly <strong class="text-slate-900">CDSL / NSDL e-CAS</strong> email).</li>
+                            <li>Choose <strong class="text-slate-900">Detailed Statement</strong> across all mutual fund folios so buy dates are included for tax harvesting.</li>
+                            <li>Select the PDF below (or drop a broker <strong class="text-slate-900">CSV / XLSX</strong> export) &mdash; everything stays on your device.</li>
+                        </ol>
+                    </div>
+                </div>
+
                 <!-- Multi-PAN / Family Household Merge Controls -->
                 <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/85 space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -162,16 +197,20 @@
                     <svg class="w-8 h-8 text-emerald-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                     </svg>
-                    <span class="text-ui-xs font-extrabold text-slate-900">Select CAMS / KFintech CAS PDF or CSV</span>
-                    <span class="text-micro text-slate-500 mt-1">Supports password-protected statements — stays on your device</span>
-                    <input id="cas-pdf-file-input" type="file" accept=".pdf,.csv" class="sr-only">
+                    <span id="cas-dropzone-title" class="text-ui-xs font-extrabold text-slate-900">Select CAS PDF, CSV, or Excel (.xlsx)</span>
+                    <span id="cas-dropzone-sub" class="text-micro text-slate-600 mt-1">Supports CAMS, KFintech, CDSL e-CAS PDFs, Zerodha Coin &amp; Groww reports</span>
+                    <input id="cas-pdf-file-input" type="file" accept=".pdf,.csv,.xlsx,.xls" class="sr-only">
                 </label>
 
                 <!-- Conditional PDF Password Unlock Bar -->
                 <div id="cas-password-row" class="hidden p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
                     <label for="cas-pdf-password" class="block text-caption font-bold text-amber-950">Statement Password (never leaves your device)</label>
+                    <p class="text-micro text-amber-900 leading-relaxed">
+                        <strong class="font-bold">CDSL/NSDL e-CAS:</strong> usually first-holder PAN in CAPITALS (check your email if PAN+DOB).
+                        <strong class="font-bold">CAMS/KFintech/MFCentral:</strong> password set during download.
+                    </p>
                     <div class="flex gap-2">
-                        <input id="cas-pdf-password" type="password" placeholder="Usually your PAN or PAN+DOB"
+                        <input id="cas-pdf-password" type="password" placeholder="PAN in CAPITALS or CAS download password"
                             class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-body md:text-ui-xs">
                         <button type="button" id="cas-unlock-pdf-btn"
                             class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer shrink-0">
@@ -181,6 +220,7 @@
                 </div>
 
                 <div id="cas-parse-status" class="hidden" role="status" aria-live="polite"></div>
+                <div id="checkup-dateless-warning" class="hidden p-3 rounded-2xl bg-amber-50/90 border border-amber-300/85 text-caption font-semibold text-amber-950" role="status"></div>
 
                 <!-- Sample Portfolio Switcher -->
                 <div class="space-y-1.5 pt-1 border-t border-slate-100">
@@ -315,6 +355,8 @@
             </div>
 
             <div id="tax-owner-breakdown-strip" class="hidden flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 text-caption font-bold text-emerald-950"></div>
+
+            <div id="tax-dateless-warning" class="hidden p-3 rounded-xl bg-amber-50/90 border border-amber-300/85 text-ui-xs font-semibold text-amber-950" role="status"></div>
 
             <div id="tax-upcoming-banner" class="hidden p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-ui-xs font-semibold text-indigo-950" role="status"></div>
 

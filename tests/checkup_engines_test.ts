@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { XirrEngine } from '../assets/js/calculators/engines/XirrEngine.ts';
 import { CasParserEngine } from '../assets/js/calculators/engines/CasParserEngine.ts';
+import { BrokerReportParser } from '../assets/js/calculators/engines/BrokerReportParser.ts';
 import { TaxHarvestLotEngine } from '../assets/js/calculators/engines/TaxHarvestLotEngine.ts';
 import { ThreeBucketEngine } from '../assets/js/calculators/engines/ThreeBucketEngine.ts';
 import { FdVsSwpEngine } from '../assets/js/calculators/engines/FdVsSwpEngine.ts';
@@ -259,5 +260,111 @@ assert.equal(inrFormatter.formatExactUnderLakh(49000), '₹49,000', 'Sub-lakh va
 assert.equal(inrFormatter.formatExactUnderLakh(16250), '₹16,250', 'Tax savings below ₹1 Lakh must avoid ₹16.3k rounding');
 assert.equal(inrFormatter.formatExactUnderLakh(-49025), '-₹49,025', 'Negative sub-lakh values must retain exact comma notation');
 assert.equal(inrFormatter.formatExactUnderLakh(7039000), '₹70.39 Lakh', 'Values >= ₹1 Lakh must format in Lakh notation');
+
+// 9. Guided Broker Parsers: Zerodha Console Holdings + Equity Filtering + Zero Fabricated Dates
+const coinHoldingsCsv = `\uFEFFInstrument,ISIN,Qty.,Avg. cost,LTP,Cur. val,P&L
+RELIANCE,INE002A01018,25,2400.00,2900.00,"72,500.00","12,500.00"
+"PARAG PARIKH FLEXI CAP, GROWTH",INF879O01027,2000.000,50.00,80.00,"1,60,000.00","60,000.00"
+"HDFC MID-CAP OPPORTUNITIES - REGULAR PLAN",INF179K01BE1,1000.000,120.00,150.00,"1,50,000.00","30,000.00"
+`;
+const coinParsed = BrokerReportParser.parseBrokerCsvText(coinHoldingsCsv, {
+    brokerSource: 'coin',
+    asOfDateIso: '2026-12-01',
+});
+assert.equal(coinParsed.kind, 'holdings');
+assert.equal(coinParsed.skippedNonMfCount, 1, 'Console equity stock INE row must be skipped cleanly');
+assert.equal(coinParsed.schemes.length, 2, 'Two Mutual Fund rows must be parsed');
+assert.equal(coinParsed.schemes[0].plan, 'direct', 'Unlabelled Coin MF row must default to direct plan');
+assert.equal(coinParsed.schemes[1].plan, 'regular', 'Explicit Regular keyword must stay regular');
+assert.equal(coinParsed.schemes[0].investedCost, 100000);
+assert.equal(coinParsed.schemes[0].currentValue, 160000);
+assert.equal(coinParsed.schemes[0].hasPurchaseDates, false, 'Holdings-only CSV must flag missing purchase dates');
+assert.equal(coinParsed.schemes[0].xirrPct, null, 'Date-less Holdings must never fabricate XIRR');
+
+const coinSummary = CasParserEngine.summarizePortfolio(coinParsed.schemes, '2026-12-01');
+assert.equal(coinSummary.hasUndatedHoldings, true);
+assert.equal(coinSummary.portfolioXirrPct, null, 'Portfolio summary must not fabricate XIRR when holdings lack dates');
+const coinTaxPlan = TaxHarvestLotEngine.buildHarvestPlan(coinParsed.schemes, false, true);
+assert.equal(coinTaxPlan.hasUndatedHoldings, true);
+assert.equal(coinTaxPlan.recommendedHarvestedGainInr, 0, 'Date-less holdings must NOT fabricate >12m LTCG harvest eligibility');
+
+// 10. Partial Zerodha Tradebook Reconciliation (Preserves Authoritative Holdings Quantity)
+const coinTradebookCsv = `symbol,isin,trade_date,segment,trade_type,quantity,price
+PARAG PARIKH FLEXI CAP,INF879O01027,2024-03-10,MF,buy,1200,60.00
+RELIANCE,INE002A01018,2024-05-01,EQ,buy,10,2500.00
+`;
+const tbParsed = BrokerReportParser.parseBrokerCsvText(coinTradebookCsv, {
+    brokerSource: 'coin',
+    asOfDateIso: '2026-12-01',
+});
+assert.equal(tbParsed.kind, 'tradebook');
+assert.equal(tbParsed.skippedNonMfCount, 1, 'EQ tradebook rows must be skipped');
+const reconciled = BrokerReportParser.mergeTradebookIntoHoldings(coinParsed.schemes, tbParsed.schemes, '2026-12-01');
+assert.equal(reconciled.matchedSchemesCount, 1);
+assert.equal(reconciled.partialEarlierSchemesCount, 1);
+const ppfasMerged = reconciled.schemes[0];
+assert.equal(ppfasMerged.closingUnits, 2000, 'Partial Tradebook must never overwrite Holdings closingUnits');
+assert.equal(ppfasMerged.currentValue, 160000, 'Partial Tradebook must preserve Holdings live valuation');
+assert.equal(ppfasMerged.lots.length, 2, 'Should keep 1200 dated units + 800 unmatched earlier-balance units');
+assert.equal(ppfasMerged.lots[0].units, 1200);
+assert.equal(ppfasMerged.lots[0].isLongTerm, true);
+assert.equal(ppfasMerged.lots[1].units, 800);
+assert.equal(ppfasMerged.lots[1].isUndatedLot, true, 'Unmatched earlier balance must be marked undated');
+assert.equal(ppfasMerged.lots[1].isLongTerm, false, 'Undated earlier balance must not be assumed >12m LTCG');
+assert.equal(ppfasMerged.xirrPct, null, 'Partial Tradebook reconciliation must not invent XIRR from incomplete history');
+
+// 11. Multi-Sheet .xlsx Priority (Equity Sheet First, Mutual Funds Sheet Second) & Legacy .xls Guard
+assert.equal(BrokerReportParser.isLegacyBinaryXlsFile('console-report.xls'), true);
+assert.equal(BrokerReportParser.isLegacyBinaryXlsFile('console-report.xlsx'), false);
+
+const multiSheetWb = new ExcelJSRef.Workbook();
+const eqSheet = multiSheetWb.addWorksheet('Equity');
+eqSheet.addRows([
+    ['Instrument', 'ISIN', 'Qty.', 'Avg. cost', 'LTP', 'Cur. val'],
+    ['TCS', 'INE467B01029', 10, 3500, 4100, 41000],
+]);
+const mfSheet = multiSheetWb.addWorksheet('Mutual Funds');
+mfSheet.addRows([
+    ['Client Name', 'Investor'],
+    ['Scheme Name', 'Folio No.', 'Units', 'Invested Value', 'Current Value'],
+    ['Quant Active Fund Growth', '445566/01', 500, 125000, 195000],
+]);
+const multiBuf = await multiSheetWb.xlsx.writeBuffer();
+const xlsxRes = await BrokerReportParser.readXlsxBuffer(multiBuf as ArrayBuffer, {
+    brokerSource: 'groww',
+    asOfDateIso: '2026-12-01',
+});
+assert.equal(xlsxRes.kind, 'holdings');
+assert.equal(xlsxRes.sheetUsed, 'Mutual Funds', 'Multi-sheet .xlsx scan must read Mutual Funds sheet cleanly');
+assert.equal(xlsxRes.schemes.length, 1);
+assert.equal(xlsxRes.schemes[0].fundName, 'Quant Active Fund Growth');
+assert.equal(xlsxRes.schemes[0].plan, 'direct', 'Unlabelled Groww sheet row defaults to direct');
+
+// 12. Groww Capital Gains (Realised Redemptions) Safeguard
+const growwCgCsv = `Name,Investor
+PAN,ABCDE1234F
+Scheme Name,ISIN,Buy Date,Sell Date,Units,Buy Value,Sell Value,STCG,LTCG
+HDFC Flexi Cap Fund Direct Growth,INF179K01UT0,2022-01-10,2025-11-15,1000,100000,165000,0,65000
+`;
+const cgParsed = BrokerReportParser.parseBrokerCsvText(growwCgCsv, { brokerSource: 'groww' });
+assert.equal(cgParsed.kind, 'capital_gains_only', 'Capital Gains realised report must not be imported as active holdings');
+assert.equal(cgParsed.schemes.length, 0);
+assert.equal(cgParsed.capitalGainsSummary?.ltcgInr, 65000);
+
+// 13. CDSL / NSDL e-CAS PDF Text Extraction (INF Mutual Funds Only, Ignore INE Equities)
+const cdslCasText = `
+CONSOLIDATED ACCOUNT STATEMENT (CDSL e-CAS)
+DP ID: IN302902 Client ID: 41234567
+STATEMENT OF EQUITY HOLDINGS
+INE002A01018 RELIANCE INDUSTRIES LTD 50.000 2950.00 147500.00
+MUTUAL FUND FOLIOS HELD IN DEMAT FORM
+INF879O01027 PARAG PARIKH FLEXI CAP FUND - DIRECT PLAN GROWTH 1,500.000 84.00 1,26,000.00
+`;
+const cdslSchemes = CasParserEngine.parseCasText(cdslCasText, '2026-12-01');
+assert.equal(cdslSchemes.length, 1, 'CDSL parser must keep INF mutual funds and skip INE equity stocks');
+assert.equal(cdslSchemes[0].isin, 'INF879O01027');
+assert.equal(cdslSchemes[0].plan, 'direct');
+assert.equal(cdslSchemes[0].currentValue, 126000);
+assert.equal(cdslSchemes[0].hasPurchaseDates, false, 'Summary Demat snapshot without dates must preserve hasPurchaseDates: false');
 
 console.log('ALL PORTFOLIO CHECKUP TS ENGINE TESTS PASSED');

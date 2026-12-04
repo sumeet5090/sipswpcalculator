@@ -48,6 +48,8 @@ export interface TaxHarvestPlanResult {
     recommendations: HarvestRecommendation[];
     upcomingLongTermLots: UpcomingLongTermLot[];
     ownerBreakdown: OwnerTaxBreakdown[];
+    hasUndatedHoldings?: boolean;
+    undatedSchemesCount?: number;
 }
 
 /**
@@ -74,11 +76,22 @@ export class TaxHarvestLotEngine {
             : TaxHarvestLotEngine.ANNUAL_EXEMPTION_LIMIT;
         const safeBooked = Math.max(0, Math.min(baseLimit, Math.round(alreadyBookedLtcgInr || 0)));
 
-        // Flatten all non-empty lots sorted by purchaseDate ascending (Oldest Shares First / FIFO)
+        // Flatten all dated non-empty lots sorted by purchaseDate ascending (Oldest Shares First / FIFO).
+        // Schemes/lots missing purchase dates are never promoted to >12m LTCG eligibility.
         const allLots: HoldingLot[] = [];
+        let undatedSchemesCount = 0;
+        let hasUndatedLots = false;
         for (const scheme of schemes) {
+            if (scheme.hasPurchaseDates === false) {
+                undatedSchemesCount++;
+                continue;
+            }
             if (scheme.lots.length > 0) {
                 for (const lot of scheme.lots) {
+                    if (lot.isUndatedLot) {
+                        hasUndatedLots = true;
+                        continue;
+                    }
                     if (lot.units > 0.0001 && lot.currentValue > 1) {
                         allLots.push(lot);
                     }
@@ -253,6 +266,8 @@ export class TaxHarvestLotEngine {
             recommendations,
             upcomingLongTermLots,
             ownerBreakdown,
+            hasUndatedHoldings: undatedSchemesCount > 0 || hasUndatedLots,
+            undatedSchemesCount,
         };
     }
 }

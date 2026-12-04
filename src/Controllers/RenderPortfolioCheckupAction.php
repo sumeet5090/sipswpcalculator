@@ -61,7 +61,8 @@ class RenderPortfolioCheckupAction
                     'audienceType' => 'Indian Mutual Fund Investors, Chartered Accountants, SEBI RIAs, AMFI MFDs',
                 ],
                 'featureList' => [
-                    'Private CAMS & KFintech CAS PDF check-up directly on your device',
+                    'Guided import for Zerodha Coin, Groww, Angel One & All-Brokers CAS on your device',
+                    'Private CAMS, KFintech & CDSL e-CAS PDF check-up directly on your device',
                     'Multi-PAN Family Household CAS merge (Self, Spouse, Parent, HUF)',
                     'Oldest-Shares-First (FIFO) Section 198 / 112A March 31 tax-harvest Excel export',
                     '3-Year Market Crash Safety Plan & Bank FD vs Equity SWP post-tax comparison',
@@ -72,11 +73,11 @@ class RenderPortfolioCheckupAction
 
         $howToSchema = $this->schemaHelper->getHowTo(
             'How to Run a Private CAS PDF & Tax-Harvest Check-up on Your Device',
-            'Analyse CAMS/KFintech mutual fund statements, Regular-plan fees, and ₹1.25L yearly tax-free limits without uploading your file.',
+            'Analyse Zerodha Coin, Groww, Angel One, and CAMS/KFintech/CDSL mutual fund statements without uploading your file.',
             [
                 [
-                    'name' => 'Open Your CAMS or KFintech CAS PDF',
-                    'text' => 'Select Self, Spouse, Parent, or HUF and open your CAS PDF or CSV. Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).',
+                    'name' => 'Select Your Broker or Load Your CAS Statement',
+                    'text' => 'Pick Zerodha Coin, Groww, Angel One, or All Brokers via CAS and drop your Console CSV/XLSX, Groww holdings report, or CAMS/KFintech/CDSL CAS PDF. Your statement stays on your device.',
                     'url' => $canonical . '#cas',
                 ],
                 [

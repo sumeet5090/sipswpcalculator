@@ -1,5 +1,6 @@
 export type PlanKind = 'regular' | 'direct';
 export type AssetCategory = 'equity' | 'hybrid' | 'debt';
+export type BrokerSource = 'cas' | 'coin' | 'groww' | 'angel';
 
 export interface CasTransaction {
     date: string; // ISO YYYY-MM-DD
@@ -26,6 +27,7 @@ export interface HoldingLot {
     holdingDays: number;
     isLongTerm: boolean;
     taxCategory: 'ltcg' | 'stcg';
+    isUndatedLot?: boolean;
 }
 
 export interface ParsedFundScheme {
@@ -41,6 +43,8 @@ export interface ParsedFundScheme {
     investedCost: number;
     currentValue: number;
     xirrPct: number | null;
+    hasPurchaseDates?: boolean;
+    sourceBroker?: BrokerSource;
     regularErGapPct: number;
     annualExtraFeeInr: number;
     horizonExtraFeeInr: number;
@@ -61,4 +65,5 @@ export interface PortfolioFeeSummary {
     portfolioXirrPct: number | null;
     schemeCount: number;
     regularSchemeCount: number;
+    hasUndatedHoldings?: boolean;
 }

@@ -1,6 +1,7 @@
 import { CurrencyFormatter } from '../CurrencyHelper.ts';
 import { CasParserEngine, type CsvHoldingRow } from '../engines/CasParserEngine.ts';
-import type { AssetCategory, ParsedFundScheme, PlanKind, PortfolioFeeSummary } from '../engines/CheckupTypes.ts';
+import { BrokerReportParser, type BrokerParseResult } from '../engines/BrokerReportParser.ts';
+import type { AssetCategory, BrokerSource, ParsedFundScheme, PlanKind, PortfolioFeeSummary } from '../engines/CheckupTypes.ts';
 import { TaxHarvestLotEngine, type TaxHarvestPlanResult } from '../engines/TaxHarvestLotEngine.ts';
 import { ThreeBucketEngine, type CrashScenario, type ThreeBucketPlanResult } from '../engines/ThreeBucketEngine.ts';
 import { FdVsSwpEngine, type FdVsSwpResult } from '../engines/FdVsSwpEngine.ts';
@@ -21,6 +22,61 @@ interface CalculatorSeedState {
 }
 
 const CHECKUP_SEED_STORAGE_KEY = 'sipswp_checkup_seed_v1';
+
+interface BrokerGuideConfig {
+    title: string;
+    formats: string;
+    dropTitle: string;
+    dropSub: string;
+    steps: Array<{ lead: string; strong: string; tail: string }>;
+}
+
+const BROKER_EXPORT_GUIDES: Record<BrokerSource, BrokerGuideConfig> = {
+    coin: {
+        title: 'Zerodha Coin via Console (Holdings & Tradebook)',
+        formats: 'CSV / XLSX / CDSL CAS',
+        dropTitle: 'Select Zerodha Console Holdings or Tradebook (CSV / .xlsx)',
+        dropSub: 'Skips equity stocks automatically & keeps exact Coin Direct totals',
+        steps: [
+            { lead: 'Open ', strong: 'Zerodha Console -> Portfolio -> Holdings', tail: ' and filter Mutual Funds.' },
+            { lead: 'Click ', strong: 'Download CSV (or .xlsx)', tail: '. Optional: also export Reports -> Tradebook (Mutual Funds) for exact buy dates.' },
+            { lead: 'Drop the file below — ', strong: 'equity stocks are skipped automatically', tail: ' if included.' },
+        ],
+    },
+    groww: {
+        title: 'Groww Holdings Report or CDSL / CAMS CAS PDF',
+        formats: 'CSV / XLSX / CAS PDF',
+        dropTitle: 'Select Groww Holdings CSV / .xlsx or CAS PDF',
+        dropSub: 'Supports Groww Holdings reports and CDSL e-CAS / MFCentral PDFs',
+        steps: [
+            { lead: 'Open ', strong: 'Groww -> Reports -> Mutual Fund Holdings (.csv / .xlsx)', tail: ' or open your monthly CDSL e-CAS / MFCentral / CAMS CAS PDF.' },
+            { lead: 'If exporting a CAS PDF, choose ', strong: 'Detailed Statement', tail: ' so buy dates are included for FIFO tax harvesting.' },
+            { lead: 'Drop the CSV, .xlsx, or PDF below — ', strong: 'everything stays on your device', tail: '.' },
+        ],
+    },
+    angel: {
+        title: 'Angel One Demat / SoA Funds (CDSL e-CAS or Holdings)',
+        formats: 'CAS PDF / CSV / XLSX',
+        dropTitle: 'Select CDSL e-CAS / CAMS PDF or Angel One Holdings CSV',
+        dropSub: 'Unlock password-protected CDSL e-CAS locally (PAN in CAPITALS)',
+        steps: [
+            { lead: 'Open your monthly ', strong: 'CDSL e-CAS PDF email', tail: ' (Demat funds) or download a CAMS / KFintech / MFCentral CAS PDF or Angel One Holdings CSV.' },
+            { lead: 'Pick ', strong: 'Detailed Statement', tail: ' across all folios wherever possible so purchase dates are included.' },
+            { lead: 'Drop the PDF (unlock with your ', strong: 'PAN in CAPITALS', tail: ') or CSV / .xlsx below.' },
+        ],
+    },
+    cas: {
+        title: 'All Brokers via CAS PDF (CAMS / KFintech / CDSL)',
+        formats: 'CAS PDF / CSV / XLSX',
+        dropTitle: 'Select CAS PDF, CSV, or Excel (.xlsx)',
+        dropSub: 'Supports CAMS, KFintech, CDSL e-CAS PDFs, Zerodha Coin & Groww reports',
+        steps: [
+            { lead: 'Visit ', strong: 'CAMS Online, KFintech, or MFCentral', tail: ' (or open your monthly CDSL / NSDL e-CAS email).' },
+            { lead: 'Choose ', strong: 'Detailed Statement', tail: ' across all mutual fund folios so buy dates are included for tax harvesting.' },
+            { lead: 'Select the PDF below (or drop a broker ', strong: 'CSV / XLSX export', tail: ') — stays on your device.' },
+        ],
+    },
+};
 
 /**
  * Interactive controller for the dedicated /portfolio-checkup workspace page.
@@ -43,6 +99,7 @@ export class PortfolioCheckupController {
     private fdVsSwp!: FdVsSwpResult;
 
     private lastPdfBuffer: ArrayBuffer | null = null;
+    private activeBrokerSource: BrokerSource = 'cas';
     private advisorCheckedSignals: Set<string> = new Set();
     private studioOutputController: StudioClientOutputController;
 
@@ -57,6 +114,7 @@ export class PortfolioCheckupController {
         AnalyticsService.sendFunnelEvent('checkup_open');
         this.loadInitialPortfolio();
         this.bindTabs();
+        this.bindBrokerSourceTabs();
         this.bindCasUploadAndEntry();
         this.bindTaxControls();
         this.bindThreeBucketControls();
@@ -175,6 +233,127 @@ export class PortfolioCheckupController {
         return { ownerLabel, mergeExisting };
     }
 
+    private bindBrokerSourceTabs(): void {
+        document.querySelectorAll<HTMLButtonElement>('[data-broker-source]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const source = (btn.dataset.brokerSource as BrokerSource | undefined) || 'cas';
+                this.switchBrokerSource(source);
+            });
+        });
+    }
+
+    private switchBrokerSource(source: BrokerSource): void {
+        this.activeBrokerSource = source;
+        document.querySelectorAll<HTMLButtonElement>('[data-broker-source]').forEach((btn) => {
+            const isActive = btn.dataset.brokerSource === source;
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            btn.className = isActive
+                ? 'px-2.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-caption shadow-subtle cursor-pointer transition-all text-center'
+                : 'px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center';
+        });
+
+        const cfg = BROKER_EXPORT_GUIDES[source] || BROKER_EXPORT_GUIDES.cas;
+        const titleEl = document.getElementById('broker-guide-title');
+        const formatsEl = document.getElementById('broker-guide-formats');
+        const stepsEl = document.getElementById('broker-guide-steps');
+        const dropTitleEl = document.getElementById('cas-dropzone-title');
+        const dropSubEl = document.getElementById('cas-dropzone-sub');
+
+        if (titleEl) titleEl.textContent = cfg.title;
+        if (formatsEl) formatsEl.textContent = cfg.formats;
+        if (dropTitleEl) dropTitleEl.textContent = cfg.dropTitle;
+        if (dropSubEl) dropSubEl.textContent = cfg.dropSub;
+        if (stepsEl) {
+            stepsEl.replaceChildren();
+            cfg.steps.forEach((step) => {
+                const li = document.createElement('li');
+                li.append(document.createTextNode(step.lead));
+                const strong = document.createElement('strong');
+                strong.className = 'text-slate-900';
+                strong.textContent = step.strong;
+                li.append(strong, document.createTextNode(step.tail));
+                stepsEl.appendChild(li);
+            });
+        }
+    }
+
+    private applyBrokerParseResult(
+        parsed: BrokerParseResult,
+        ownerLabel: string,
+        mergeExisting: boolean
+    ): void {
+        if (parsed.kind === 'capital_gains_only' && parsed.capitalGainsSummary) {
+            const cg = parsed.capitalGainsSummary;
+            this.setStatusBanner(
+                `Groww / Broker Capital Gains report detected (${cg.rowCount} realised exits; ${this.formatter.formatExactUnderLakh(cg.totalRealisedGainInr)} total gain: ${this.formatter.formatExactUnderLakh(cg.ltcgInr)} LTCG, ${this.formatter.formatExactUnderLakh(cg.stcgInr)} STCG). Sold redemptions are not added to active holdings — export your Mutual Fund Holdings CSV/XLSX or CDSL / MFCentral CAS PDF for live check-up.`,
+                'info'
+            );
+            return;
+        }
+
+        if (parsed.schemes.length === 0) {
+            this.setStatusBanner(
+                parsed.errorMessage || 'Could not find valid Mutual Fund rows in this file. Check that Mutual Funds (not Equity stocks only) are exported.',
+                'error'
+            );
+            return;
+        }
+
+        const assigned = CasParserEngine.assignOwnerLabel(
+            parsed.schemes,
+            ownerLabel,
+            `${parsed.kind}-${Date.now()}`
+        );
+
+        if (parsed.kind === 'tradebook') {
+            const hasHoldingsToEnrich = this.schemes.some(
+                (s) => s.hasPurchaseDates === false || s.sourceBroker === 'coin' || s.folio === 'Coin Demat'
+            );
+            if (hasHoldingsToEnrich) {
+                const mergeSummary = BrokerReportParser.mergeTradebookIntoHoldings(this.schemes, assigned);
+                this.schemes = mergeSummary.schemes;
+                this.syncBucketCorpusFromPortfolio();
+                this.recomputeAllAndRender();
+                AnalyticsService.sendFunnelEvent('checkup_csv_load');
+
+                const partialNote = mergeSummary.partialEarlierSchemesCount > 0
+                    ? ` ${mergeSummary.partialEarlierSchemesCount} fund(s) had earlier pre-Tradebook units kept separate as undated balance so corpus stays exact.`
+                    : '';
+                this.setStatusBanner(
+                    `Reconciled Tradebook dates onto ${mergeSummary.matchedSchemesCount} existing Holdings fund(s) while keeping live Console values exact.${partialNote}`,
+                    'success'
+                );
+                return;
+            }
+
+            this.schemes = mergeExisting ? [...this.schemes, ...assigned] : assigned;
+            this.syncBucketCorpusFromPortfolio();
+            this.recomputeAllAndRender();
+            AnalyticsService.sendFunnelEvent('checkup_csv_load');
+            this.setStatusBanner(
+                `Loaded ${assigned.length} funds with purchase dates from Tradebook (valued at last trade NAV — drop your Console Holdings CSV/XLSX and merge, or load Holdings first, for today's live value).`,
+                'info'
+            );
+            return;
+        }
+
+        this.schemes = mergeExisting ? [...this.schemes, ...assigned] : assigned;
+        this.syncBucketCorpusFromPortfolio();
+        this.recomputeAllAndRender();
+        AnalyticsService.sendFunnelEvent('checkup_csv_load');
+
+        const sheetNote = parsed.sheetUsed ? ` from sheet "${parsed.sheetUsed}"` : '';
+        const equityNote = parsed.skippedNonMfCount > 0 ? ` (${parsed.skippedNonMfCount} equity stock row(s) skipped)` : '';
+        const dateNote = !parsed.hasPurchaseDates
+            ? ' Fee & Cash Cushion check-ups are ready; add a Tradebook or CAS PDF for XIRR & tax-harvest dates.'
+            : '';
+
+        this.setStatusBanner(
+            `Loaded ${assigned.length} Mutual Fund(s)${sheetNote} for ${ownerLabel}${equityNote} (${this.schemes.length} total) on this device.${dateNote}`,
+            parsed.hasPurchaseDates ? 'success' : 'info'
+        );
+    }
+
     private bindCasUploadAndEntry(): void {
         const manualDateInput = document.getElementById('manual-fund-date') as HTMLInputElement | null;
         if (manualDateInput && !manualDateInput.value) {
@@ -188,27 +367,37 @@ export class PortfolioCheckupController {
 
         const handlePdfFile = async (file: File) => {
             const { ownerLabel, mergeExisting } = this.getOwnerAndMergeFlags();
+            const lowerName = file.name.toLowerCase();
 
-            if (!file.name.toLowerCase().endsWith('.pdf') && !file.name.toLowerCase().endsWith('.csv')) {
-                this.setStatusBanner('Please select a CAMS / KFintech PDF statement or a .csv holdings export.', 'error');
+            if (BrokerReportParser.isLegacyBinaryXlsFile(lowerName)) {
+                this.setStatusBanner(
+                    'Legacy .xls files cannot be read directly. Please open this file in Excel or Google Sheets and save it as .xlsx or .csv, then drop it here.',
+                    'error'
+                );
                 return;
             }
-            if (file.name.toLowerCase().endsWith('.csv')) {
+
+            if (!lowerName.endsWith('.pdf') && !lowerName.endsWith('.csv') && !lowerName.endsWith('.xlsx')) {
+                this.setStatusBanner('Please select a CAS PDF (.pdf) or a broker CSV / Excel (.csv, .xlsx) report.', 'error');
+                return;
+            }
+
+            if (lowerName.endsWith('.csv')) {
                 const text = await file.text();
-                const parsedCsv = CasParserEngine.assignOwnerLabel(
-                    CasParserEngine.parseCsvHoldings(text),
-                    ownerLabel,
-                    `csv-${Date.now()}`
-                );
-                if (parsedCsv.length === 0) {
-                    this.setStatusBanner('Could not find valid fund rows in CSV. Expected columns: Fund Name, Plan, Category, Invested, Current Value.', 'error');
-                    return;
-                }
-                this.schemes = mergeExisting ? [...this.schemes, ...parsedCsv] : parsedCsv;
-                this.syncBucketCorpusFromPortfolio();
-                this.recomputeAllAndRender();
-                AnalyticsService.sendFunnelEvent('checkup_csv_load');
-                this.setStatusBanner(`Loaded ${parsedCsv.length} funds for ${ownerLabel} (${this.schemes.length} total) on this device.`, 'success');
+                const parsedCsv = BrokerReportParser.parseBrokerCsvText(text, {
+                    brokerSource: this.activeBrokerSource,
+                });
+                this.applyBrokerParseResult(parsedCsv, ownerLabel, mergeExisting);
+                return;
+            }
+
+            if (lowerName.endsWith('.xlsx')) {
+                this.setStatusBanner('Reading Excel (.xlsx) workbook on your device...', 'info');
+                const buffer = await file.arrayBuffer();
+                const parsedXlsx = await BrokerReportParser.readXlsxBuffer(buffer, {
+                    brokerSource: this.activeBrokerSource,
+                });
+                this.applyBrokerParseResult(parsedXlsx, ownerLabel, mergeExisting);
                 return;
             }
 
@@ -308,20 +497,10 @@ export class PortfolioCheckupController {
             const textarea = document.getElementById('csv-paste-input') as HTMLTextAreaElement | null;
             const text = textarea?.value.trim() || '';
             if (!text) return;
-            const parsed = CasParserEngine.assignOwnerLabel(
-                CasParserEngine.parseCsvHoldings(text),
-                ownerLabel,
-                `paste-${Date.now()}`
-            );
-            if (parsed.length === 0) {
-                this.setStatusBanner('No valid CSV lines found. Format: Fund Name, Regular/Direct, Equity/Debt, Invested, Current Value, YYYY-MM-DD', 'error');
-                return;
-            }
-            this.schemes = mergeExisting ? [...this.schemes, ...parsed] : parsed;
-            this.syncBucketCorpusFromPortfolio();
-            this.recomputeAllAndRender();
-            AnalyticsService.sendFunnelEvent('checkup_csv_load');
-            this.setStatusBanner(`Imported ${parsed.length} fund rows for ${ownerLabel} (${this.schemes.length} total).`, 'success');
+            const parsed = BrokerReportParser.parseBrokerCsvText(text, {
+                brokerSource: this.activeBrokerSource,
+            });
+            this.applyBrokerParseResult(parsed, ownerLabel, mergeExisting);
         });
 
         // Toggle Regular/Direct plan inline or remove scheme delegation
@@ -677,8 +856,18 @@ export class PortfolioCheckupController {
             `On ${this.formatter.formatExactUnderLakh(this.taxPlan.recommendedHarvestedGainInr)} LTCG harvested (${this.includeCess ? '12.5% + 4% cess / 13.0% total' : '12.5% base rate, no cess'} above ₹1.25L/yr)`
         );
 
-        setTxt('checkup-xirr-val', XirrEngine.formatPct(this.summary.portfolioXirrPct));
+        setTxt('checkup-xirr-val', this.summary.hasUndatedHoldings && this.summary.portfolioXirrPct === null ? 'Needs dates' : XirrEngine.formatPct(this.summary.portfolioXirrPct));
         setTxt('checkup-cushion-val', `${this.threeBucket.monthsSafeCashCushion.toFixed(0)} Months`);
+
+        const datelessWarnEl = document.getElementById('checkup-dateless-warning');
+        if (datelessWarnEl) {
+            if (this.summary.hasUndatedHoldings) {
+                datelessWarnEl.textContent = 'Holdings file loaded without buy dates: Regular-plan fee and Cash Cushion figures are exact, while Yearly Growth (XIRR) and >12-month LTCG tax-harvesting require adding a Coin Tradebook CSV/XLSX or a Detailed CAS PDF.';
+                datelessWarnEl.classList.remove('hidden');
+            } else {
+                datelessWarnEl.classList.add('hidden');
+            }
+        }
     }
 
     private renderSchemesTable(): void {
@@ -720,8 +909,10 @@ export class PortfolioCheckupController {
             tdValue.appendChild(tdProfit);
 
             const tdXirr = document.createElement('td');
-            tdXirr.className = 'py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-bold text-slate-800 whitespace-nowrap';
-            tdXirr.textContent = XirrEngine.formatPct(s.xirrPct);
+            tdXirr.className = s.hasPurchaseDates === false
+                ? 'py-2.5 px-2 text-right text-caption font-semibold text-slate-500 whitespace-nowrap'
+                : 'py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-bold text-slate-800 whitespace-nowrap';
+            tdXirr.textContent = s.hasPurchaseDates === false ? 'Needs dates' : XirrEngine.formatPct(s.xirrPct);
 
             const tdFee = document.createElement('td');
             tdFee.className = `py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-extrabold whitespace-nowrap ${s.annualExtraFeeInr > 0 ? 'text-amber-900' : 'text-emerald-800'}`;
@@ -766,6 +957,18 @@ export class PortfolioCheckupController {
             }
         }
 
+        const taxDatelessEl = document.getElementById('tax-dateless-warning');
+        if (taxDatelessEl) {
+            if (this.taxPlan.hasUndatedHoldings) {
+                taxDatelessEl.textContent = this.taxPlan.allLots.length === 0
+                    ? 'Purchase dates needed: your Holdings file omits buy dates, so >12-month LTCG harvest lots are paused rather than guessed. Load a Zerodha Coin Tradebook CSV/XLSX or a Detailed CAS PDF for exact FIFO tax harvesting.'
+                    : 'Partial date notice: dated Tradebook/CAS lots are listed below, while unmatched earlier units are kept separate and excluded from >12-month LTCG recommendations.';
+                taxDatelessEl.classList.remove('hidden');
+            } else {
+                taxDatelessEl.classList.add('hidden');
+            }
+        }
+
         const upcomingEl = document.getElementById('tax-upcoming-banner');
         if (upcomingEl) {
             if (this.taxPlan.upcomingLongTermLots.length > 0) {
@@ -785,8 +988,10 @@ export class PortfolioCheckupController {
             const tr = document.createElement('tr');
             const td = document.createElement('td');
             td.colSpan = 5;
-            td.className = 'py-4 px-3 text-center text-ui-xs text-slate-500';
-            td.textContent = 'No qualifying equity holdings held > 12 months with positive profit right now.';
+            td.className = 'py-4 px-3 text-center text-ui-xs text-slate-600';
+            td.textContent = this.taxPlan.hasUndatedHoldings
+                ? 'Purchase dates are needed to identify qualifying >12-month equity lots. Add a Tradebook CSV/XLSX or Detailed CAS PDF.'
+                : 'No qualifying equity holdings held > 12 months with positive profit right now.';
             tr.appendChild(td);
             tbody.appendChild(tr);
             return;

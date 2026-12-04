@@ -2,11 +2,23 @@ import { XirrEngine } from './XirrEngine.ts';
 import type {
     AssetCategory,
     CasTransaction,
-    HoldingLot,
     ParsedFundScheme,
     PlanKind,
     PortfolioFeeSummary,
 } from './CheckupTypes.ts';
+import {
+    REGULAR_ER_GAP_BY_CATEGORY,
+    MS_PER_DAY,
+    parseIndianCasDate,
+    detectPlanKind,
+    detectAssetCategory,
+    parseIndianNumberToken,
+    computeCompoundedFeeDrag,
+    buildFifoLotsForScheme,
+} from './CasParserHelpers.ts';
+import { BrokerReportParser } from './BrokerReportParser.ts';
+
+export { parseIndianCasDate, detectPlanKind, detectAssetCategory };
 
 export type CasPdfParseStatus =
     | 'ok'
@@ -30,29 +42,6 @@ export interface CsvHoldingRow {
     currentValue: number;
     purchaseDate: string;
 }
-
-const MONTH_MAP: Record<string, number> = {
-    jan: 0,
-    feb: 1,
-    mar: 2,
-    apr: 3,
-    may: 4,
-    jun: 5,
-    jul: 6,
-    aug: 7,
-    sep: 8,
-    oct: 9,
-    nov: 10,
-    dec: 11,
-};
-
-const REGULAR_ER_GAP_BY_CATEGORY: Record<AssetCategory, number> = {
-    equity: 0.85,
-    hybrid: 0.65,
-    debt: 0.45,
-};
-
-const MS_PER_DAY = 86400000;
 
 interface InternalSchemeBlock {
     folio: string;
@@ -78,148 +67,6 @@ function normalizeWorkerUrl(rawUrl: string): string {
         return `/dist${rawUrl}`;
     }
     return rawUrl;
-}
-
-export function parseIndianCasDate(raw: string): string | null {
-    const clean = raw.trim();
-    // DD-MMM-YYYY or DD/MMM/YYYY
-    const m1 = /^(\d{1,2})[-/]([A-Za-z]{3})[-/](\d{4})$/.exec(clean);
-    if (m1) {
-        const day = parseInt(m1[1], 10);
-        const month = MONTH_MAP[m1[2].toLowerCase()];
-        const year = parseInt(m1[3], 10);
-        if (month !== undefined && day >= 1 && day <= 31 && year >= 1990 && year <= 2100) {
-            const d = new Date(Date.UTC(year, month, day));
-            if (!Number.isNaN(d.getTime())) {
-                return d.toISOString().slice(0, 10);
-            }
-        }
-    }
-
-    // YYYY-MM-DD
-    const m2 = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(clean);
-    if (m2) {
-        const year = parseInt(m2[1], 10);
-        const month = parseInt(m2[2], 10) - 1;
-        const day = parseInt(m2[3], 10);
-        const d = new Date(Date.UTC(year, month, day));
-        if (!Number.isNaN(d.getTime())) {
-            return d.toISOString().slice(0, 10);
-        }
-    }
-
-    // DD-MM-YYYY or DD/MM/YYYY
-    const m3 = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/.exec(clean);
-    if (m3) {
-        const day = parseInt(m3[1], 10);
-        const month = parseInt(m3[2], 10) - 1;
-        const year = parseInt(m3[3], 10);
-        if (month >= 0 && month <= 11 && day >= 1 && day <= 31) {
-            const d = new Date(Date.UTC(year, month, day));
-            if (!Number.isNaN(d.getTime())) {
-                return d.toISOString().slice(0, 10);
-            }
-        }
-    }
-
-    return null;
-}
-
-export function detectPlanKind(schemeHeaderText: string): PlanKind {
-    if (/\bdirect\b/i.test(schemeHeaderText)) {
-        return 'direct';
-    }
-    if (/\bregular\b/i.test(schemeHeaderText) || /\bARN[-\s]*\d+/i.test(schemeHeaderText)) {
-        return 'regular';
-    }
-    return 'regular';
-}
-
-export function detectAssetCategory(schemeName: string): AssetCategory {
-    if (/\b(liquid|overnight|money market|gilt|short duration|corporate bond|banking & psu|psu debt|debt fund|treasury|credit risk|floater|dynamic bond|ultra short|low duration|arbitrage)\b/i.test(schemeName)) {
-        return 'debt';
-    }
-    if (/\b(hybrid|balanced|multi asset|equity savings|conservative hybrid|aggressive hybrid|baf|balanced advantage)\b/i.test(schemeName)) {
-        return 'hybrid';
-    }
-    return 'equity';
-}
-
-function parseIndianNumberToken(token: string): number {
-    const cleaned = token.replace(/[₹,\s]/g, '').trim();
-    const isParenNeg = /^\(([^)]+)\)$/.test(cleaned);
-    const unsignedStr = isParenNeg ? cleaned.slice(1, -1) : cleaned;
-    const val = parseFloat(unsignedStr);
-    if (!Number.isFinite(val)) return Number.NaN;
-    return isParenNeg ? -val : val;
-}
-
-function buildFifoLotsForScheme(
-    schemeId: string,
-    fundName: string,
-    folio: string,
-    category: AssetCategory,
-    transactions: ReadonlyArray<CasTransaction>,
-    currentNav: number,
-    asOfDateIso: string
-): HoldingLot[] {
-    interface RawLot {
-        date: string;
-        units: number;
-        buyNav: number;
-    }
-
-    const queue: RawLot[] = [];
-    const sorted = [...transactions].sort((a, b) => a.date.localeCompare(b.date));
-
-    for (const tx of sorted) {
-        if (tx.type === 'buy' && tx.units > 0) {
-            const nav = tx.nav > 0 ? tx.nav : Math.abs(tx.amountInr) / Math.max(0.0001, tx.units);
-            queue.push({
-                date: tx.date,
-                units: tx.units,
-                buyNav: nav,
-            });
-        } else if (tx.type === 'sell' && tx.units < 0) {
-            let toRedeem = Math.abs(tx.units);
-            while (toRedeem > 0.0001 && queue.length > 0) {
-                const head = queue[0];
-                if (head.units <= toRedeem + 0.0001) {
-                    toRedeem -= head.units;
-                    queue.shift();
-                } else {
-                    head.units -= toRedeem;
-                    toRedeem = 0;
-                }
-            }
-        }
-    }
-
-    const asOfMs = new Date(asOfDateIso).getTime();
-    return queue.map((q, idx) => {
-        const units = Math.round(q.units * 1000) / 1000;
-        const costValue = Math.round(units * q.buyNav);
-        const currentValue = Math.round(units * currentNav);
-        const holdingMs = asOfMs - new Date(q.date).getTime();
-        const holdingDays = Math.max(1, Math.floor(holdingMs / MS_PER_DAY));
-        const isLongTerm = category === 'debt' ? false : holdingDays > 365;
-        return {
-            id: `${schemeId}-lot-${idx + 1}`,
-            fundName,
-            folio,
-            category,
-            purchaseDate: q.date,
-            units,
-            buyNav: Math.round(q.buyNav * 100) / 100,
-            currentNav: Math.round(currentNav * 100) / 100,
-            costValue,
-            currentValue,
-            gainInr: currentValue - costValue,
-            holdingDays,
-            isLongTerm,
-            taxCategory: isLongTerm ? 'ltcg' : 'stcg',
-        };
-    });
 }
 
 function finalizeScheme(block: InternalSchemeBlock, index: number, asOfDateIso: string): ParsedFundScheme | null {
@@ -275,31 +122,19 @@ function finalizeScheme(block: InternalSchemeBlock, index: number, asOfDateIso: 
     }
 
     const schemeId = `cas-${index + 1}`;
-    const lots = transactionsForFifo.length > 0
+    const hasPurchaseDates = transactionsForFifo.length > 0;
+    const lots = hasPurchaseDates
         ? buildFifoLotsForScheme(schemeId, block.fundName, block.folio, block.category, transactionsForFifo, currentNav, asOfDateIso)
-        : [{
-            id: `${schemeId}-lot-1`,
-            fundName: block.fundName,
-            folio: block.folio,
-            category: block.category,
-            purchaseDate: asOfDateIso,
-            units: Math.round(closingUnits * 1000) / 1000,
-            buyNav: Math.round(currentNav * 100) / 100,
-            currentNav: Math.round(currentNav * 100) / 100,
-            costValue: Math.round(block.investedCost ?? currentValue),
-            currentValue: Math.round(currentValue),
-            gainInr: Math.round(currentValue - (block.investedCost ?? currentValue)),
-            holdingDays: 420,
-            isLongTerm: block.category !== 'debt',
-            taxCategory: block.category !== 'debt' ? 'ltcg' as const : 'stcg' as const,
-        }];
+        : [];
 
     const lotsCost = lots.reduce((sum, lot) => sum + lot.costValue, 0);
     const investedCost = block.investedCost !== null && block.investedCost > 0
         ? Math.round(block.investedCost)
-        : Math.max(1, Math.round(lotsCost));
+        : (lotsCost > 0 ? Math.round(lotsCost) : Math.round(currentValue));
 
-    const xirrPct = XirrEngine.calculateForScheme(transactionsForFifo, currentValue, asOfDateIso);
+    const xirrPct = hasPurchaseDates
+        ? XirrEngine.calculateForScheme(transactionsForFifo, currentValue, asOfDateIso)
+        : null;
     const regularErGapPct = block.plan === 'regular' ? REGULAR_ER_GAP_BY_CATEGORY[block.category] : 0;
     const annualExtraFeeInr = block.plan === 'regular' ? Math.round(currentValue * (regularErGapPct / 100)) : 0;
     const horizonExtraFeeInr = CasParserEngine.computeCompoundedFeeDrag(currentValue, regularErGapPct, 10, 11);
@@ -316,12 +151,143 @@ function finalizeScheme(block: InternalSchemeBlock, index: number, asOfDateIso: 
         investedCost,
         currentValue: Math.round(currentValue),
         xirrPct,
+        hasPurchaseDates,
+        sourceBroker: 'cas',
         regularErGapPct,
         annualExtraFeeInr,
         horizonExtraFeeInr,
         lots,
         transactions: transactionsForFifo,
     };
+}
+
+/**
+ * Extracts Demat Mutual Fund holdings from CDSL / NSDL e-CAS PDF text lines.
+ * Strictly anchors on Mutual Fund ISINs (INF...) and ignores equity stocks (INE...).
+ */
+function extractCdslDematSchemes(
+    lines: ReadonlyArray<string>,
+    alreadyParsedIsins: ReadonlySet<string>,
+    startIndex: number
+): ParsedFundScheme[] {
+    const schemes: ParsedFundScheme[] = [];
+    const seenIsins = new Set<string>(alreadyParsedIsins);
+    let currentDematAccount = 'Demat CAS';
+
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+
+        const dpMatch = /(?:DP\s*ID|Client\s*ID|BO\s*ID)\s*:?\s*([A-Z0-9-]{6,20})/i.exec(line);
+        if (dpMatch) {
+            currentDematAccount = `Demat ${dpMatch[1].trim()}`;
+        }
+
+        // Only Mutual Fund ISINs start with INF; equity shares start with INE
+        const mfIsinMatch = /\b(INF[A-Z0-9]{9})\b/i.exec(line);
+        if (!mfIsinMatch) continue;
+
+        const isin = mfIsinMatch[1].toUpperCase();
+        if (seenIsins.has(isin)) continue;
+
+        // Combine current line + up to 2 continuation lines if numbers wrapped onto the next line
+        let combined = line;
+        for (let lookahead = 1; lookahead <= 2 && i + lookahead < lines.length; lookahead++) {
+            const nextLine = lines[i + lookahead];
+            if (/\bIN[EF][A-Z0-9]{9}\b/i.test(nextLine)) break;
+            if (/^(?:Total|Sub\s*Total|Grand\s*Total|Portfolio\s*Summary|Note:)/i.test(nextLine)) break;
+            combined += ' ' + nextLine;
+        }
+
+        // Remove ISIN, dates, and trailing numeric columns to isolate the scheme name
+        const withoutIsin = combined.replace(new RegExp(isin, 'i'), ' ').trim();
+        const trailingNumberTokens = combined
+            .replace(new RegExp(isin, 'i'), ' ')
+            .replace(/\d{1,2}[-/][A-Za-z0-9]{2,3}[-/]\d{4}/g, ' ')
+            .match(/\(?-?[\d,]+(?:\.\d+)?\)?/g) ?? [];
+
+        const nums = trailingNumberTokens
+            .map((tok) => parseIndianNumberToken(tok))
+            .filter((n) => Number.isFinite(n) && n > 0);
+
+        if (nums.length < 2) continue;
+
+        // Typical CDSL/NSDL MF Demat columns: [Units, NAV, Valuation] or [Units, Cost/NAV, NAV, Valuation] or [Units, Valuation]
+        let units = 0;
+        let currentNav = 0;
+        let currentValue = 0;
+        let investedCost = 0;
+
+        if (nums.length >= 4) {
+            units = nums[nums.length - 4];
+            const midCostOrNav = nums[nums.length - 3];
+            const maybeNav = nums[nums.length - 2];
+            currentValue = nums[nums.length - 1];
+            if (Math.abs(units * maybeNav - currentValue) <= Math.max(50, currentValue * 0.05)) {
+                currentNav = maybeNav;
+                investedCost = Math.abs(midCostOrNav - maybeNav) > maybeNav * 0.5 && midCostOrNav > 100
+                    ? midCostOrNav
+                    : currentValue;
+            } else {
+                currentNav = units > 0 ? currentValue / units : 100;
+                investedCost = midCostOrNav > 100 ? midCostOrNav : currentValue;
+            }
+        } else if (nums.length === 3) {
+            units = nums[0];
+            const second = nums[1];
+            const third = nums[2];
+            if (Math.abs(units * second - third) <= Math.max(50, third * 0.05)) {
+                currentNav = second;
+                currentValue = third;
+            } else {
+                currentValue = third;
+                investedCost = second;
+                currentNav = units > 0 ? currentValue / units : 100;
+            }
+        } else {
+            units = nums[0];
+            currentValue = nums[1];
+            currentNav = units > 0 ? currentValue / units : 100;
+        }
+
+        if (currentValue < 10) continue;
+        if (investedCost <= 0) investedCost = currentValue;
+
+        const cleanName = withoutIsin
+            .replace(/\(?-?[\d,]+(?:\.\d+)?\)?/g, ' ')
+            .replace(/[-–—\s]+/g, ' ')
+            .replace(/\b(INR|Rs\.?|Folio\s*No\.?|Closing|Units|NAV|Valuation)\b/gi, ' ')
+            .replace(/\s+/g, ' ')
+            .trim() || `Mutual Fund ${isin}`;
+
+        seenIsins.add(isin);
+        const category = detectAssetCategory(cleanName);
+        const plan = detectPlanKind(combined);
+        const erGap = plan === 'regular' ? REGULAR_ER_GAP_BY_CATEGORY[category] : 0;
+        const annualExtraFeeInr = plan === 'regular' ? Math.round(currentValue * (erGap / 100)) : 0;
+
+        schemes.push({
+            id: `cdsl-${startIndex + schemes.length + 1}`,
+            folio: currentDematAccount,
+            fundName: cleanName,
+            isin,
+            plan,
+            category,
+            closingUnits: Math.round(units * 1000) / 1000,
+            currentNav: Math.round(currentNav * 100) / 100,
+            investedCost: Math.round(investedCost),
+            currentValue: Math.round(currentValue),
+            xirrPct: null,
+            hasPurchaseDates: false,
+            sourceBroker: 'cas',
+            regularErGapPct: erGap,
+            annualExtraFeeInr,
+            horizonExtraFeeInr: computeCompoundedFeeDrag(currentValue, erGap, 10, 11),
+            lots: [],
+            transactions: [],
+        });
+    }
+
+    return schemes;
 }
 
 /**
@@ -364,12 +330,7 @@ export class CasParserEngine {
         years: number = 10,
         grossReturnPct: number = 11
     ): number {
-        if (erGapPct <= 0 || corpusInr <= 0 || years <= 0) return 0;
-        const rDirect = grossReturnPct / 100;
-        const rRegular = Math.max(0.01, (grossReturnPct - erGapPct) / 100);
-        const fvDirect = corpusInr * Math.pow(1 + rDirect, years);
-        const fvRegular = corpusInr * Math.pow(1 + rRegular, years);
-        return Math.max(0, Math.round(fvDirect - fvRegular));
+        return computeCompoundedFeeDrag(corpusInr, erGapPct, years, grossReturnPct);
     }
 
     public static async warmOfflineEngines(): Promise<boolean> {
@@ -443,7 +404,7 @@ export class CasParserEngine {
                     status: 'no_schemes_found',
                     schemes: [],
                     pageCount: totalPages,
-                    errorMessage: 'No mutual fund folios were detected in this PDF. Try a detailed CAMS/KFintech CAS statement or use CSV / manual entry below.',
+                    errorMessage: 'No mutual fund folios were detected in this PDF. Try a detailed CAMS/KFintech/CDSL e-CAS statement or drop a Zerodha Coin / Groww CSV/XLSX below.',
                 };
             }
 
@@ -460,14 +421,14 @@ export class CasParserEngine {
                         status: 'wrong_password',
                         schemes: [],
                         pageCount: 0,
-                        errorMessage: 'Incorrect PDF password. CAMS/KFintech CAS statements usually use your PAN (e.g., ABCDE1234F) or PAN + birth date.',
+                        errorMessage: 'Incorrect PDF password. CDSL/NSDL e-CAS usually uses your PAN in CAPITALS (check your email if PAN+DOB); CAMS/KFintech/MFCentral CAS uses the password set during download.',
                     };
                 }
                 return {
                     status: 'needs_password',
                     schemes: [],
                     pageCount: 0,
-                    errorMessage: 'This CAS PDF is password-protected. Enter the PDF password to read it privately on your device.',
+                    errorMessage: 'This CAS PDF is password-protected. CDSL/NSDL e-CAS usually uses PAN in CAPITALS (or PAN+DOB); CAMS/MFCentral uses your download password.',
                 };
             }
 
@@ -475,7 +436,7 @@ export class CasParserEngine {
                 status: 'error',
                 schemes: [],
                 pageCount: 0,
-                errorMessage: errObj?.message || 'Could not read PDF file. Make sure it is a valid CAMS/KFintech CAS PDF.',
+                errorMessage: errObj?.message || 'Could not read PDF file. Make sure it is a valid CAMS, KFintech, or CDSL CAS PDF.',
             };
         }
     }
@@ -629,62 +590,25 @@ export class CasParserEngine {
         flushCurrent();
 
         const finalized: ParsedFundScheme[] = [];
+        const parsedIsins = new Set<string>();
         blocks.forEach((b, idx) => {
             const parsed = finalizeScheme(b, idx, asOfDateIso);
-            if (parsed) finalized.push(parsed);
+            if (parsed) {
+                finalized.push(parsed);
+                if (parsed.isin) parsedIsins.add(parsed.isin.toUpperCase());
+            }
         });
-        return finalized;
+
+        // Pick up any CDSL / NSDL Demat Mutual Fund holdings (INF...) not already covered by CAMS/KFintech SoA blocks
+        const cdslSchemes = extractCdslDematSchemes(lines, parsedIsins, finalized.length);
+        return [...finalized, ...cdslSchemes];
     }
 
     public static parseCsvHoldings(
         rawText: string,
         asOfDateIso: string = new Date().toISOString().slice(0, 10)
     ): ParsedFundScheme[] {
-        const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-        const rows: CsvHoldingRow[] = [];
-
-        for (let i = 0; i < lines.length; i++) {
-            const line = lines[i];
-            if (i === 0 && /fund\s*name|scheme/i.test(line)) continue;
-
-            const parts = line.includes('\t')
-                ? line.split('\t').map((p) => p.trim())
-                : line.split(',').map((p) => p.trim());
-            if (parts.length < 4) continue;
-
-            const fundName = parts[0] || `Fund ${rows.length + 1}`;
-            const planToken = (parts[1] || fundName).toLowerCase();
-            const plan: PlanKind = planToken.includes('direct') ? 'direct' : 'regular';
-
-            let categoryRaw = (parts[2] || '').toLowerCase();
-            let offset = 0;
-            let category: AssetCategory = detectAssetCategory(fundName);
-            if (categoryRaw === 'equity' || categoryRaw === 'hybrid' || categoryRaw === 'debt') {
-                category = categoryRaw;
-            } else if (!Number.isNaN(parseIndianNumberToken(parts[2]))) {
-                // Shorthand 4-col format: Fund, Plan, Invested, Current, [Date]
-                offset = -1;
-            }
-
-            const investedCost = Math.abs(parseIndianNumberToken(parts[3 + offset] || '0'));
-            const currentValue = Math.abs(parseIndianNumberToken(parts[4 + offset] || parts[3 + offset] || '0'));
-            const rawDate = parts[5 + offset] || '';
-            const purchaseDate = parseIndianCasDate(rawDate)
-                || new Date(Date.now() - 550 * MS_PER_DAY).toISOString().slice(0, 10);
-
-            if (Number.isFinite(investedCost) && Number.isFinite(currentValue) && currentValue > 0) {
-                rows.push({
-                    fundName,
-                    plan,
-                    category,
-                    investedCost: Math.max(1, investedCost),
-                    currentValue,
-                    purchaseDate,
-                });
-            }
-        }
-
-        return CasParserEngine.fromManualRows(rows, asOfDateIso);
+        return BrokerReportParser.parseBrokerCsvText(rawText, { asOfDateIso }).schemes;
     }
 
     public static fromManualRows(
@@ -720,6 +644,7 @@ export class CasParserEngine {
                 investedCost: Math.round(row.investedCost),
                 currentValue: Math.round(row.currentValue),
                 xirrPct: XirrEngine.calculateForScheme([tx], row.currentValue, asOfDateIso),
+                hasPurchaseDates: true,
                 regularErGapPct: erGap,
                 annualExtraFeeInr: row.plan === 'regular' ? Math.round(row.currentValue * (erGap / 100)) : 0,
                 horizonExtraFeeInr: CasParserEngine.computeCompoundedFeeDrag(row.currentValue, erGap, 10, 11),
@@ -840,11 +765,15 @@ export class CasParserEngine {
         let tenYearFeeImpactInr = 0;
         let twentyYearFeeImpactInr = 0;
         let regularSchemeCount = 0;
+        let hasUndatedHoldings = false;
         const combinedCashflows: Array<{ date: string; amount: number }> = [];
 
         for (const s of schemes) {
             totalCorpusInr += s.currentValue;
             totalInvestedInr += s.investedCost;
+            if (s.hasPurchaseDates === false || s.lots.some((l) => l.isUndatedLot === true)) {
+                hasUndatedHoldings = true;
+            }
             if (s.plan === 'regular') {
                 regularCorpusInr += s.currentValue;
                 regularSchemeCount++;
@@ -854,20 +783,25 @@ export class CasParserEngine {
             } else {
                 directCorpusInr += s.currentValue;
             }
-            for (const tx of s.transactions) {
-                combinedCashflows.push({
-                    date: tx.date,
-                    amount: tx.type === 'buy' ? -Math.abs(tx.amountInr) : Math.abs(tx.amountInr),
-                });
+            if (s.hasPurchaseDates !== false) {
+                for (const tx of s.transactions) {
+                    combinedCashflows.push({
+                        date: tx.date,
+                        amount: tx.type === 'buy' ? -Math.abs(tx.amountInr) : Math.abs(tx.amountInr),
+                    });
+                }
             }
         }
 
-        if (totalCorpusInr > 0 && combinedCashflows.length > 0) {
-            combinedCashflows.push({
-                date: asOfDateIso,
-                amount: totalCorpusInr,
-            });
-        }
+        const portfolioXirrPct = (!hasUndatedHoldings && totalCorpusInr > 0 && combinedCashflows.length > 0)
+            ? (() => {
+                combinedCashflows.push({
+                    date: asOfDateIso,
+                    amount: totalCorpusInr,
+                });
+                return XirrEngine.calculate(combinedCashflows);
+            })()
+            : null;
 
         return {
             totalCorpusInr: Math.round(totalCorpusInr),
@@ -879,9 +813,10 @@ export class CasParserEngine {
             annualExtraFeeInr: Math.round(annualExtraFeeInr),
             tenYearFeeImpactInr: Math.round(tenYearFeeImpactInr),
             twentyYearFeeImpactInr: Math.round(twentyYearFeeImpactInr),
-            portfolioXirrPct: XirrEngine.calculate(combinedCashflows),
+            portfolioXirrPct,
             schemeCount: schemes.length,
             regularSchemeCount,
+            hasUndatedHoldings,
         };
     }
 }
