@@ -41,7 +41,10 @@ class ProcessAdminLoginAction
         if (is_string($password)) {
             try {
                 $this->authService->login($password);
-                return Response::redirect('/admin_insights');
+                return $this->authService->attachTelemetryOptOutCookie(
+                    Response::redirect('/admin_insights'),
+                    $request
+                );
             } catch (AuthenticationException) {
                 $loginError = 'Incorrect password. Access denied.';
             } catch (ConfigurationException $e) {

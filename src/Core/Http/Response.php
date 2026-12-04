@@ -10,6 +10,19 @@ class Response
     private int $statusCode;
     /** @var array<string, string> */
     private array $headers;
+    /**
+     * @var list<array{
+     *     name: string,
+     *     value: string,
+     *     expires: int,
+     *     path: string,
+     *     domain: string,
+     *     secure: bool,
+     *     httponly: bool,
+     *     samesite: 'Lax'|'Strict'|'None'
+     * }>
+     */
+    private array $cookies = [];
 
     /**
      * @param array<string, string> $headers
@@ -54,6 +67,68 @@ class Response
         return $default;
     }
 
+    /**
+     * Return a clone with an attached HTTP cookie.
+     *
+     * @param 'Lax'|'Strict'|'None' $sameSite
+     */
+    public function withCookie(
+        string $name,
+        string $value,
+        int $expires = 0,
+        string $path = '/',
+        string $domain = '',
+        bool $secure = false,
+        bool $httpOnly = true,
+        string $sameSite = 'Lax'
+    ): self {
+        $clone = clone $this;
+        $clone->cookies[] = [
+            'name' => $name,
+            'value' => $value,
+            'expires' => $expires,
+            'path' => $path,
+            'domain' => $domain,
+            'secure' => $secure,
+            'httponly' => $httpOnly,
+            'samesite' => $sameSite,
+        ];
+        return $clone;
+    }
+
+    /**
+     * Return a clone with an expired cookie to clear it on the client.
+     *
+     * @param 'Lax'|'Strict'|'None' $sameSite
+     */
+    public function withoutCookie(
+        string $name,
+        string $path = '/',
+        string $domain = '',
+        bool $secure = false,
+        bool $httpOnly = true,
+        string $sameSite = 'Lax'
+    ): self {
+        return $this->withCookie($name, '', time() - 42000, $path, $domain, $secure, $httpOnly, $sameSite);
+    }
+
+    /**
+     * @return list<array{
+     *     name: string,
+     *     value: string,
+     *     expires: int,
+     *     path: string,
+     *     domain: string,
+     *     secure: bool,
+     *     httponly: bool,
+     *     samesite: 'Lax'|'Strict'|'None'
+     * }>
+     */
+    public function getCookies(): array
+    {
+        return $this->cookies;
+    }
+
     public function send(): void
     {
         http_response_code($this->statusCode);
@@ -68,6 +143,17 @@ class Response
 
         if (!$hasContentType && $this->statusCode !== 301 && $this->statusCode !== 302 && $this->statusCode !== 204) {
             header('Content-Type: text/plain; charset=utf-8');
+        }
+
+        foreach ($this->cookies as $cookie) {
+            setcookie($cookie['name'], $cookie['value'], [
+                'expires' => $cookie['expires'],
+                'path' => $cookie['path'],
+                'domain' => $cookie['domain'],
+                'secure' => $cookie['secure'],
+                'httponly' => $cookie['httponly'],
+                'samesite' => $cookie['samesite'],
+            ]);
         }
 
         echo $this->content;

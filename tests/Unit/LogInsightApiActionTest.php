@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use Controllers\LogInsightApiAction;
+use Core\AdminAuthService;
 use Core\AnonymizedInsightLogger;
 use Core\Http\Request;
 use PDO;
 use PHPUnit\Framework\TestCase;
+use Services\SessionManager;
 
 class LogInsightApiActionTest extends TestCase
 {
@@ -187,5 +189,65 @@ class LogInsightApiActionTest extends TestCase
             'referrer_category' => 'google_organic',
             'device_type' => 'mobile',
         ], $row);
+    }
+
+    public function testSkipsLoggingWhenAdminSessionIsAuthenticated(): void
+    {
+        $sessionManager = new SessionManager();
+        $authService = new AdminAuthService($sessionManager, 'secret_pass');
+        $authService->login('secret_pass');
+
+        try {
+            $action = new LogInsightApiAction($this->logger, $authService);
+            $calcBody = (string) json_encode([
+                'calc_type' => 'SIP',
+                'amount' => 10000,
+                'duration' => 15,
+            ]);
+            $funnelBody = (string) json_encode(['funnel_event' => 'checkup_open']);
+
+            $calcResponse = $action(new Request([], [], ['REQUEST_METHOD' => 'POST'], [], $calcBody));
+            $funnelResponse = $action(new Request([], [], ['REQUEST_METHOD' => 'POST'], [], $funnelBody));
+
+            $this->assertSame(204, $calcResponse->getStatusCode());
+            $this->assertSame(204, $funnelResponse->getStatusCode());
+
+            $calcCount = $this->pdo->query("SELECT COUNT(*) FROM user_calculations");
+            $funnelCount = $this->pdo->query("SELECT COUNT(*) FROM studio_funnel_events");
+            $this->assertInstanceOf(\PDOStatement::class, $calcCount);
+            $this->assertInstanceOf(\PDOStatement::class, $funnelCount);
+            $this->assertSame(0, (int) $calcCount->fetchColumn());
+            $this->assertSame(0, (int) $funnelCount->fetchColumn());
+        } finally {
+            $authService->logout();
+        }
+    }
+
+    public function testSkipsLoggingWhenPersistentOptOutCookieIsPresent(): void
+    {
+        $sessionManager = new SessionManager();
+        $authService = new AdminAuthService($sessionManager, 'secret_pass');
+        $action = new LogInsightApiAction($this->logger, $authService);
+
+        $body = (string) json_encode([
+            'calc_type' => 'SIP',
+            'amount' => 15000,
+            'duration' => 10,
+        ]);
+        $request = new Request(
+            [],
+            [],
+            ['REQUEST_METHOD' => 'POST'],
+            [],
+            $body,
+            [AdminAuthService::TELEMETRY_OPT_OUT_COOKIE => '1']
+        );
+
+        $response = $action($request);
+        $this->assertSame(204, $response->getStatusCode());
+
+        $calcCount = $this->pdo->query("SELECT COUNT(*) FROM user_calculations");
+        $this->assertInstanceOf(\PDOStatement::class, $calcCount);
+        $this->assertSame(0, (int) $calcCount->fetchColumn());
     }
 }

@@ -53,12 +53,28 @@ export interface AnalyticsTransport {
     send(payload: Record<string, unknown>): void;
 }
 
+export const ADMIN_TELEMETRY_OPT_OUT_COOKIE = 'sipswp_admin_optout';
+
+/**
+ * Checks whether the current browser carries the persistent admin opt-out cookie
+ * so admin browsing never pollutes /log_insight or funnel analytics.
+ */
+export function hasAdminTelemetryOptOutCookie(): boolean {
+    if (typeof document === 'undefined' || typeof document.cookie !== 'string') {
+        return false;
+    }
+    return /(?:^|;\s*)sipswp_admin_optout=1(?:;|$)/.test(document.cookie);
+}
+
 /**
  * BeaconFetchTransport
  * Transmits telemetry payloads via navigator.sendBeacon with fetch fallback.
  */
 export class BeaconFetchTransport implements AnalyticsTransport {
     send(payload: Record<string, unknown>): void {
+        if (hasAdminTelemetryOptOutCookie()) {
+            return;
+        }
         try {
             const body = JSON.stringify(payload);
             if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {

@@ -113,6 +113,8 @@ class CoreServiceProvider implements ServiceProviderInterface
         $container->singleton(ViewRenderer::class, function (Container $c) use ($environment, $appUrl) {
             $viewsDir = __DIR__ . '/../../Views';
             $cacheDir = __DIR__ . '/../../../var/cache/twig';
+            /** @var AdminAuthService $authService */
+            $authService = $c->get(AdminAuthService::class);
             return new ViewRenderer(
                 $c->get(ViteHelper::class),
                 $environment,
@@ -120,7 +122,8 @@ class CoreServiceProvider implements ServiceProviderInterface
                 $viewsDir,
                 file_exists($cacheDir) ? $cacheDir : null,
                 $c->get(\Core\CurrencyFormatterInterface::class),
-                $c->get(\Core\Twig\AppTwigExtension::class)
+                $c->get(\Core\Twig\AppTwigExtension::class),
+                static fn(\Core\Http\Request $request): bool => $authService->isTelemetryOptedOut($request)
             );
         });
 

@@ -82,4 +82,26 @@ class ViewRendererTest extends TestCase
         $this->assertEquals($date1, $date2);
         $this->assertEquals(date('Y-m-d'), $date1);
     }
+
+    public function testExposesAdminTelemetryOptOutFlagFromRequestCookie(): void
+    {
+        $renderer = $this->createViewRenderer();
+        file_put_contents(
+            $this->tempViewsDir . '/telemetry_check.twig',
+            '{{ is_admin_telemetry_opted_out ? "opted_out" : "tracked" }}'
+        );
+
+        $trackedRequest = new \Core\Http\Request();
+        $optedOutRequest = new \Core\Http\Request(
+            [],
+            [],
+            [],
+            [],
+            null,
+            [\Core\AdminAuthService::TELEMETRY_OPT_OUT_COOKIE => '1']
+        );
+
+        $this->assertSame('tracked', $renderer->render('telemetry_check', [], $trackedRequest));
+        $this->assertSame('opted_out', $renderer->render('telemetry_check', [], $optedOutRequest));
+    }
 }

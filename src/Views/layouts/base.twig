@@ -97,10 +97,11 @@
         window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
         window.__IS_PROD_HOST__ = (window.location.hostname === 'sipswpcalculator.com' || window.location.hostname === 'www.sipswpcalculator.com');
     </script>
-    {% if env == 'production' %}
-        <!-- Production-Only Telemetry & Error Monitoring (Gated by canonical hostname allowlist) -->
+    {% if env == 'production' and not is_admin_telemetry_opted_out|default(false) %}
+        <!-- Production-Only Telemetry & Error Monitoring (Gated by canonical hostname allowlist + admin opt-out) -->
         <script>
-            if (window.__IS_PROD_HOST__) {
+            var hasAdminOptOutCookie = (typeof document !== 'undefined') && /(?:^|;\s*)sipswp_admin_optout=1(?:;|$)/.test(document.cookie);
+            if (window.__IS_PROD_HOST__ && !hasAdminOptOutCookie) {
                 var sentryScript = document.createElement("script");
                 sentryScript.src = "https://js-de.sentry-cdn.com/475d8af2dda1d5fc4e23fd8923e5f908.min.js";
                 sentryScript.crossOrigin = "anonymous";

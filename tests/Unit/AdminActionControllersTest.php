@@ -47,35 +47,42 @@ class AdminActionControllersTest extends TestCase
 
     public function testProcessAdminLoginActionRedirectsOnSuccessfulPassword(): void
     {
-        $authService = $this->createMock(AdminAuthService::class);
-        $viewRenderer = $this->createStub(ViewRenderer::class);
         $sessionManager = $this->createStub(SessionManager::class);
-
-        $authService->expects($this->once())
-            ->method('login')
-            ->with('secret_password');
+        $authService = new AdminAuthService($sessionManager, 'secret_password');
+        $viewRenderer = $this->createStub(ViewRenderer::class);
 
         $action = new ProcessAdminLoginAction($authService, $viewRenderer, $sessionManager);
-        $request = new Request([], ['password' => 'secret_password'], ['REQUEST_METHOD' => 'POST']);
+        $request = new Request([], ['password' => 'secret_password'], ['REQUEST_METHOD' => 'POST', 'HTTPS' => 'on']);
         $response = $action($request);
 
         $this->assertInstanceOf(Response::class, $response);
         $this->assertSame(302, $response->getStatusCode());
         $this->assertSame('/admin_insights', $response->getHeader('Location'));
+        $cookies = $response->getCookies();
+        $this->assertCount(1, $cookies);
+        $this->assertSame(AdminAuthService::TELEMETRY_OPT_OUT_COOKIE, $cookies[0]['name']);
+        $this->assertSame('1', $cookies[0]['value']);
+        $this->assertTrue($cookies[0]['secure']);
+        $this->assertFalse($cookies[0]['httponly']);
     }
 
     public function testProcessAdminLogoutActionDestroysSessionAndRedirects(): void
     {
-        $authService = $this->createMock(AdminAuthService::class);
-
-        $authService->expects($this->once())
-            ->method('logout');
+        $sessionManager = $this->createMock(SessionManager::class);
+        $sessionManager->expects($this->once())->method('remove')->with('admin_authenticated');
+        $sessionManager->expects($this->once())->method('destroy');
+        $authService = new AdminAuthService($sessionManager, 'secret_password');
 
         $action = new ProcessAdminLogoutAction($authService);
-        $response = $action();
+        $response = $action(new Request([], [], ['REQUEST_METHOD' => 'POST', 'HTTPS' => 'on']));
 
         $this->assertInstanceOf(Response::class, $response);
         $this->assertSame(302, $response->getStatusCode());
         $this->assertSame('/admin_insights', $response->getHeader('Location'));
+        $cookies = $response->getCookies();
+        $this->assertCount(1, $cookies);
+        $this->assertSame(AdminAuthService::TELEMETRY_OPT_OUT_COOKIE, $cookies[0]['name']);
+        $this->assertSame('', $cookies[0]['value']);
+        $this->assertLessThan(time(), $cookies[0]['expires']);
     }
 }

@@ -60,4 +60,36 @@ class ShowAdminDashboardActionTest extends TestCase
         $this->assertSame(200, $response->getStatusCode());
         $this->assertSame('<html>Dashboard Overview</html>', $response->getBody());
     }
+
+    public function testAuthenticatedRequestAttachesPersistentOptOutCookieWhenMissing(): void
+    {
+        $this->insightRepo->method('getDashboardData')->willReturn(['totalCalculations' => 5]);
+        $this->presenter->method('formatForView')->willReturn(['totalCalculations' => 5]);
+        $this->viewRenderer->method('render')->willReturn('<html>Dashboard Overview</html>');
+
+        $authService = new AdminAuthService($this->sessionManager, 'secret_pass');
+        $action = new ShowAdminDashboardAction(
+            $this->insightRepo,
+            $this->presenter,
+            $this->viewRenderer,
+            $this->sessionManager,
+            $authService
+        );
+
+        $response = $action(new Request(['range' => '24h'], [], ['REQUEST_METHOD' => 'GET']));
+        $cookies = $response->getCookies();
+        $this->assertCount(1, $cookies);
+        $this->assertSame(AdminAuthService::TELEMETRY_OPT_OUT_COOKIE, $cookies[0]['name']);
+        $this->assertSame('1', $cookies[0]['value']);
+
+        $alreadyOptedOutResponse = $action(new Request(
+            ['range' => '24h'],
+            [],
+            ['REQUEST_METHOD' => 'GET'],
+            [],
+            null,
+            [AdminAuthService::TELEMETRY_OPT_OUT_COOKIE => '1']
+        ));
+        $this->assertSame([], $alreadyOptedOutResponse->getCookies());
+    }
 }

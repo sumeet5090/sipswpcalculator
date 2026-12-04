@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Controllers;
 
+use Core\AdminAuthService;
 use Core\AdminDashboardPresenter;
 use Core\DashboardConfig;
 use Core\Http\Request;
@@ -23,17 +24,20 @@ class ShowAdminDashboardAction
     private AdminDashboardPresenter $presenter;
     private ViewRenderer $viewRenderer;
     private SessionManagerInterface $sessionManager;
+    private ?AdminAuthService $authService;
 
     public function __construct(
         InsightRepository $insightRepository,
         AdminDashboardPresenter $presenter,
         ViewRenderer $viewRenderer,
-        SessionManagerInterface $sessionManager
+        SessionManagerInterface $sessionManager,
+        ?AdminAuthService $authService = null
     ) {
         $this->insightRepository = $insightRepository;
         $this->presenter = $presenter;
         $this->viewRenderer = $viewRenderer;
         $this->sessionManager = $sessionManager;
+        $this->authService = $authService;
     }
 
     public function __invoke(Request $request): Response
@@ -57,6 +61,11 @@ class ShowAdminDashboardAction
             'csrf_token'        => $this->sessionManager->ensureCsrfToken(),
         ], $viewModels);
 
-        return Response::html($this->viewRenderer->render('admin/dashboard', $payload));
+        $response = Response::html($this->viewRenderer->render('admin/dashboard', $payload));
+        if ($this->authService !== null && $request->getCookie(AdminAuthService::TELEMETRY_OPT_OUT_COOKIE) !== '1') {
+            $response = $this->authService->attachTelemetryOptOutCookie($response, $request);
+        }
+
+        return $response;
     }
 }

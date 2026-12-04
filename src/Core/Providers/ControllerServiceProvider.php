@@ -111,7 +111,8 @@ class ControllerServiceProvider implements ServiceProviderInterface
                 $c->get(InsightRepository::class),
                 $c->get(AdminDashboardPresenter::class),
                 $c->get(ViewRenderer::class),
-                $c->get(SessionManager::class)
+                $c->get(SessionManager::class),
+                $c->get(AdminAuthService::class)
             );
         });
 
@@ -142,7 +143,8 @@ class ControllerServiceProvider implements ServiceProviderInterface
 
         $container->singleton(LogInsightApiAction::class, function (Container $c) {
             return new LogInsightApiAction(
-                $c->get(AnonymizedInsightLogger::class)
+                $c->get(AnonymizedInsightLogger::class),
+                $c->get(AdminAuthService::class)
             );
         });
 

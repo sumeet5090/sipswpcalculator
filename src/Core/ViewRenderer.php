@@ -14,7 +14,12 @@ use Twig\Loader\FilesystemLoader;
 class ViewRenderer
 {
     private Environment $twig;
+    /** @var (callable(\Core\Http\Request): bool)|null */
+    private $telemetryOptOutChecker;
 
+    /**
+     * @param (callable(\Core\Http\Request): bool)|null $telemetryOptOutChecker
+     */
     public function __construct(
         ViteHelper $viteHelper,
         string $env,
@@ -22,7 +27,8 @@ class ViewRenderer
         ?string $viewsPath = null,
         ?string $cachePath = null,
         ?CurrencyFormatterInterface $currencyFormatter = null,
-        ?\Core\Twig\AppTwigExtension $twigExtension = null
+        ?\Core\Twig\AppTwigExtension $twigExtension = null,
+        ?callable $telemetryOptOutChecker = null
     ) {
         $isProd = ($env === 'production');
 
@@ -54,6 +60,7 @@ class ViewRenderer
         $formatter = $currencyFormatter ?? new \Core\CurrencyHelper();
         $extension = $twigExtension ?? new \Core\Twig\AppTwigExtension($viteHelper, $formatter);
         $this->twig->addExtension($extension);
+        $this->telemetryOptOutChecker = $telemetryOptOutChecker;
     }
 
     private function normalizeViewName(string $view): string
@@ -77,10 +84,16 @@ class ViewRenderer
             $effectiveRequest = \Core\Http\Request::createFromGlobals();
         }
 
+        $isAdminTelemetryOptedOut = $this->telemetryOptOutChecker !== null
+            ? (bool) ($this->telemetryOptOutChecker)($effectiveRequest)
+            : (!empty($_SESSION['admin_authenticated'])
+                || $effectiveRequest->getCookie(AdminAuthService::TELEMETRY_OPT_OUT_COOKIE) === '1');
+
         $renderData = array_merge([
             'csrf_token' => $csrfToken,
             'app' => ['session' => ['csrf_token' => $csrfToken]],
             'request' => $effectiveRequest,
+            'is_admin_telemetry_opted_out' => $isAdminTelemetryOptedOut,
         ], $data);
 
         $resolvedView = $this->normalizeViewName($view);

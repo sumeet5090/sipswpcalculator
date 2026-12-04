@@ -154,6 +154,15 @@ class Request
     }
 
     /**
+     * Determine whether the request arrived over HTTPS (directly or via trusted proxy header).
+     */
+    public function isHttps(): bool
+    {
+        return (isset($this->server['HTTPS']) && strtolower((string) $this->server['HTTPS']) === 'on')
+            || (isset($this->server['HTTP_X_FORWARDED_PROTO']) && strtolower((string) $this->server['HTTP_X_FORWARDED_PROTO']) === 'https');
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function getParsedBody(): array

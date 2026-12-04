@@ -7,6 +7,8 @@ namespace Tests\Unit;
 use Core\AdminAuthService;
 use Core\Exceptions\AuthenticationException;
 use Core\Exceptions\ConfigurationException;
+use Core\Http\Request;
+use Core\Http\Response;
 use PHPUnit\Framework\TestCase;
 use Services\SessionManager;
 
@@ -16,7 +18,13 @@ class AdminAuthServiceTest extends TestCase
 
     protected function setUp(): void
     {
+        $_SESSION = [];
         $this->sessionManager = new SessionManager();
+    }
+
+    protected function tearDown(): void
+    {
+        $_SESSION = [];
     }
 
     public function testLoginSucceedsWithCorrectPassword(): void
@@ -54,5 +62,53 @@ class AdminAuthServiceTest extends TestCase
 
         $service->logout();
         $this->assertFalse($service->isAuthenticated());
+    }
+
+    public function testIsTelemetryOptedOutDetectsSessionAndPersistentCookie(): void
+    {
+        $service = new AdminAuthService($this->sessionManager, 'test_pass');
+
+        $anonymousRequest = new Request();
+        $this->assertFalse($service->isTelemetryOptedOut($anonymousRequest));
+
+        $cookieRequest = new Request(
+            [],
+            [],
+            [],
+            [],
+            null,
+            [AdminAuthService::TELEMETRY_OPT_OUT_COOKIE => '1']
+        );
+        $this->assertTrue($service->isTelemetryOptedOut($cookieRequest));
+
+        $service->login('test_pass');
+        try {
+            $this->assertTrue($service->isTelemetryOptedOut($anonymousRequest));
+        } finally {
+            $service->logout();
+        }
+    }
+
+    public function testAttachAndClearTelemetryOptOutCookie(): void
+    {
+        $service = new AdminAuthService($this->sessionManager, 'test_pass');
+        $httpsRequest = new Request([], [], ['HTTPS' => 'on']);
+
+        $attached = $service->attachTelemetryOptOutCookie(Response::redirect('/admin_insights'), $httpsRequest);
+        $cookies = $attached->getCookies();
+        $this->assertCount(1, $cookies);
+        $this->assertSame(AdminAuthService::TELEMETRY_OPT_OUT_COOKIE, $cookies[0]['name']);
+        $this->assertSame('1', $cookies[0]['value']);
+        $this->assertGreaterThan(time() + 30000000, $cookies[0]['expires']);
+        $this->assertTrue($cookies[0]['secure']);
+        $this->assertFalse($cookies[0]['httponly']);
+        $this->assertSame('Lax', $cookies[0]['samesite']);
+
+        $cleared = $service->clearTelemetryOptOutCookie(Response::redirect('/admin_insights'), $httpsRequest);
+        $clearedCookies = $cleared->getCookies();
+        $this->assertCount(1, $clearedCookies);
+        $this->assertSame(AdminAuthService::TELEMETRY_OPT_OUT_COOKIE, $clearedCookies[0]['name']);
+        $this->assertSame('', $clearedCookies[0]['value']);
+        $this->assertLessThan(time(), $clearedCookies[0]['expires']);
     }
 }
