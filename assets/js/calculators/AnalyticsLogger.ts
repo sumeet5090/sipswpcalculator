@@ -1,4 +1,4 @@
-import { InvestmentInputs, YearResult } from '../types';
+import type { InvestmentInputs, YearResult } from '../types/index.ts';
 
 export interface ExtraSignals {
     pdf_downloaded?: boolean;
@@ -48,6 +48,11 @@ export type StudioFunnelEvent =
     | 'checkup_client_pdf'
     | 'checkup_print_brief'
     | 'checkup_embed_copy';
+
+export type Ga4ToolCompletionEvent =
+    | 'xlsx_export'
+    | 'pdf_export'
+    | 'cas_parsed';
 
 export interface AnalyticsTransport {
     send(payload: Record<string, unknown>): void;
@@ -325,6 +330,33 @@ export class AnalyticsService {
         if (ref.includes('linkedin.com') || ref.includes('t.co') || ref.includes('twitter.com') || ref.includes('x.com') || ref.includes('reddit.com')) return 'social';
         if (typeof window !== 'undefined' && ref.includes(window.location.hostname)) return 'internal_hub';
         return 'other_referral';
+    }
+
+    /**
+     * Fires a GA4 tool completion event strictly on production hosts and never
+     * when the admin telemetry opt-out cookie is present.
+     */
+    public static trackGa4Event(
+        eventName: Ga4ToolCompletionEvent,
+        params: Record<string, string | number | boolean> = {}
+    ): void {
+        try {
+            if (typeof window === 'undefined') {
+                return;
+            }
+            if (window.__IS_PROD_HOST__ !== true || hasAdminTelemetryOptOutCookie()) {
+                return;
+            }
+            if (typeof window.gtag !== 'function') {
+                return;
+            }
+            window.gtag('event', eventName, {
+                page_path: window.location.pathname,
+                ...params,
+            });
+        } catch {
+            // Never disrupt client workspace or export UX
+        }
     }
 
     /**

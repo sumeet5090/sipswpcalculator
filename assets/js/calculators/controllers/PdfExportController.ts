@@ -444,6 +444,10 @@ export class PdfExportController {
 
             // Telemetry logging
             const advisorNameStr = (formData.get('advisorName') || '').toString().trim();
+            AnalyticsService.trackGa4Event('pdf_export', {
+                export_source: 'calculator',
+                calculator_type: String(exportPayload.calculator_type ?? this.getActiveGoalMode()),
+            });
             this.analytics.sendImmediateInsight(currentInputs, this.getLatestResults(), this.getActiveGoalMode(), {
                 pdf_downloaded: true,
                 pdf_has_custom_name: advisorNameStr.length > 0,

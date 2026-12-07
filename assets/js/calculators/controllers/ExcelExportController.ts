@@ -63,6 +63,10 @@ export class ExcelExportController {
                 const filename = `SIPSWP_${safeSlug}_Financial_Model.xlsx`;
                 await downloadWorkbookBlob(wb, filename);
 
+                AnalyticsService.trackGa4Event('xlsx_export', {
+                    export_source: 'calculator',
+                    calculator_type: calcType,
+                });
                 this.analytics.sendImmediateInsight(inputs, results, this.getActiveGoalMode(), {
                     exit_action: 'excel_download',
                 });

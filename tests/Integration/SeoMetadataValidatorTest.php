@@ -175,7 +175,19 @@ class SeoMetadataValidatorTest extends IntegrationTestCase
             "SEO Rule Violation: Canonical link '$canonicalHref' must point to exactly '$expectedCanonical'."
         );
 
-        // 5. OpenGraph tag Validation
+        // 5. OpenGraph tag & disk asset Validation
+        $ogImages = $xpath->query('//meta[@property="og:image"]');
+        $this->assertInstanceOf(\DOMNodeList::class, $ogImages);
+        $this->assertGreaterThanOrEqual(1, $ogImages->length, "SEO Rule Violation: Missing meta og:image on page '$path'.");
+        $ogImageNode = $ogImages->item(0);
+        $this->assertInstanceOf(\DOMElement::class, $ogImageNode);
+        $ogImageUrl = trim($ogImageNode->getAttribute('content'));
+        $this->assertNotEmpty($ogImageUrl, "SEO Rule Violation: og:image is empty on page '$path'.");
+        $ogImagePath = parse_url($ogImageUrl, PHP_URL_PATH);
+        $this->assertIsString($ogImagePath, "SEO Rule Violation: Invalid og:image URL '$ogImageUrl' on page '$path'.");
+        $ogImageFile = dirname(__DIR__, 2) . '/' . ltrim($ogImagePath, '/');
+        $this->assertFileExists($ogImageFile, "SEO Rule Violation: og:image file missing on disk at '$ogImageFile' for page '$path'.");
+
         $ogTitles = $xpath->query('//meta[@property="og:title"]');
         $this->assertInstanceOf(\DOMNodeList::class, $ogTitles);
         $this->assertGreaterThanOrEqual(1, $ogTitles->length, "SEO Rule Violation: Missing meta og:title on page '$path'.");
@@ -278,8 +290,8 @@ class SeoMetadataValidatorTest extends IntegrationTestCase
             "SEO Rule Violation: Duplicate schema types detected on page '$path': " . implode(', ', array_diff_assoc($schemaTypes, array_unique($schemaTypes)))
         );
 
-        // Calculator routes must have SoftwareApplication, FAQPage, and HowTo schemas
-        if (str_contains($path, 'calculator') || $path === '/') {
+        // Calculator routes (via CalculatorRegistry SSoT) must have SoftwareApplication, FAQPage, and HowTo schemas
+        if (\Core\Config\CalculatorRegistry::isCalculatorRouteSlug($path)) {
             $this->assertContains(
                 'SoftwareApplication',
                 $schemaTypes,
@@ -295,6 +307,17 @@ class SeoMetadataValidatorTest extends IntegrationTestCase
                 $schemaTypes,
                 "Calculator page '$path' is missing HowTo schema."
             );
+        }
+
+        // Studio & Advisor hub routes must emit complete 5-schema graph
+        if (in_array($path, ['/portfolio-checkup', '/for-advisors'], true)) {
+            foreach (['WebPage', 'BreadcrumbList', 'SoftwareApplication', 'HowTo', 'FAQPage'] as $expectedSchema) {
+                $this->assertContains(
+                    $expectedSchema,
+                    $schemaTypes,
+                    "Studio/Advisor page '$path' is missing {$expectedSchema} schema."
+                );
+            }
         }
 
         // 8. Forbidden self-served AggregateRating & single <main> landmark check

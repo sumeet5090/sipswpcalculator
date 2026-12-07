@@ -314,7 +314,7 @@ export class PortfolioCheckupController {
                 this.schemes = mergeSummary.schemes;
                 this.syncBucketCorpusFromPortfolio();
                 this.recomputeAllAndRender();
-                AnalyticsService.sendFunnelEvent('checkup_csv_load');
+                this.recordPortfolioImport('checkup_csv_load', parsed.kind, assigned.length);
 
                 const partialNote = mergeSummary.partialEarlierSchemesCount > 0
                     ? ` ${mergeSummary.partialEarlierSchemesCount} fund(s) had earlier pre-Tradebook units kept separate as undated balance so corpus stays exact.`
@@ -329,7 +329,7 @@ export class PortfolioCheckupController {
             this.schemes = mergeExisting ? [...this.schemes, ...assigned] : assigned;
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
-            AnalyticsService.sendFunnelEvent('checkup_csv_load');
+            this.recordPortfolioImport('checkup_csv_load', parsed.kind, assigned.length);
             this.setStatusBanner(
                 `Loaded ${assigned.length} funds with purchase dates from Tradebook (valued at last trade NAV — drop your Console Holdings CSV/XLSX and merge, or load Holdings first, for today's live value).`,
                 'info'
@@ -340,7 +340,7 @@ export class PortfolioCheckupController {
         this.schemes = mergeExisting ? [...this.schemes, ...assigned] : assigned;
         this.syncBucketCorpusFromPortfolio();
         this.recomputeAllAndRender();
-        AnalyticsService.sendFunnelEvent('checkup_csv_load');
+        this.recordPortfolioImport('checkup_csv_load', parsed.kind, assigned.length);
 
         const sheetNote = parsed.sheetUsed ? ` from sheet "${parsed.sheetUsed}"` : '';
         const equityNote = parsed.skippedNonMfCount > 0 ? ` (${parsed.skippedNonMfCount} equity stock row(s) skipped)` : '';
@@ -557,8 +557,20 @@ export class PortfolioCheckupController {
         this.schemes = mergeExisting ? [...this.schemes, ...result.schemes] : result.schemes;
         this.syncBucketCorpusFromPortfolio();
         this.recomputeAllAndRender();
-        AnalyticsService.sendFunnelEvent('checkup_cas_parse');
+        this.recordPortfolioImport('checkup_cas_parse', 'cas_pdf', result.schemes.length);
         this.setStatusBanner(`Parsed ${result.schemes.length} schemes for ${ownerLabel} from ${result.pageCount} pages offline (${this.schemes.length} total tracked).`, 'success');
+    }
+
+    private recordPortfolioImport(
+        funnelEvent: 'checkup_cas_parse' | 'checkup_csv_load',
+        sourceFormat: string,
+        schemeCount: number
+    ): void {
+        AnalyticsService.sendFunnelEvent(funnelEvent);
+        AnalyticsService.trackGa4Event('cas_parsed', {
+            source_format: sourceFormat,
+            scheme_count: schemeCount,
+        });
     }
 
     private bindTaxControls(): void {

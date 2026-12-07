@@ -10,6 +10,7 @@ import { buildCalculatorWorkbook } from '../assets/js/calculators/helpers/Calcul
 import { buildCheckupWorkbook } from '../assets/js/calculators/controllers/CheckupExcelExporter.ts';
 import { CurrencyFormatter } from '../assets/js/calculators/CurrencyHelper.ts';
 import { loadExcelJS } from '../assets/js/calculators/helpers/ExcelWorkbookDesigner.ts';
+import { AnalyticsService } from '../assets/js/calculators/AnalyticsLogger.ts';
 
 // 1. XirrEngine Exact Compounding Check (~12.0% annualized over 2 years)
 const xirr = XirrEngine.calculate([
@@ -366,5 +367,41 @@ assert.equal(cdslSchemes[0].isin, 'INF879O01027');
 assert.equal(cdslSchemes[0].plan, 'direct');
 assert.equal(cdslSchemes[0].currentValue, 126000);
 assert.equal(cdslSchemes[0].hasPurchaseDates, false, 'Summary Demat snapshot without dates must preserve hasPurchaseDates: false');
+
+// 14. GA4 Tool Completion Events Respect Prod Host & Admin Opt-Out Cookie Guards
+const globalAny = globalThis as Record<string, unknown>;
+const prevWindow = globalAny.window;
+const prevDocument = globalAny.document;
+try {
+    const dispatched: Array<unknown[]> = [];
+    const mockWin: Record<string, unknown> = {
+        __IS_PROD_HOST__: false,
+        location: { pathname: '/portfolio-checkup' },
+        gtag: (...args: unknown[]) => dispatched.push(args),
+    };
+    const mockDoc: Record<string, unknown> = { cookie: '' };
+    globalAny.window = mockWin;
+    globalAny.document = mockDoc;
+
+    AnalyticsService.trackGa4Event('xlsx_export', { export_source: 'portfolio_checkup' });
+    assert.equal(dispatched.length, 0, 'Must skip GA4 event on non-prod host');
+
+    mockWin.__IS_PROD_HOST__ = true;
+    mockDoc.cookie = 'foo=bar; sipswp_admin_optout=1';
+    AnalyticsService.trackGa4Event('pdf_export', { export_source: 'calculator' });
+    assert.equal(dispatched.length, 0, 'Must skip GA4 event when admin opt-out cookie is present');
+
+    mockDoc.cookie = 'foo=bar';
+    AnalyticsService.trackGa4Event('cas_parsed', { source_format: 'cas_pdf', scheme_count: 4 });
+    assert.equal(dispatched.length, 1, 'Must fire GA4 event on prod host without opt-out cookie');
+    assert.deepEqual(dispatched[0], [
+        'event',
+        'cas_parsed',
+        { page_path: '/portfolio-checkup', source_format: 'cas_pdf', scheme_count: 4 },
+    ]);
+} finally {
+    globalAny.window = prevWindow;
+    globalAny.document = prevDocument;
+}
 
 console.log('ALL PORTFOLIO CHECKUP TS ENGINE TESTS PASSED');

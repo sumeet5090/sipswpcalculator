@@ -797,5 +797,9 @@ export class CheckupExcelExporter {
         await downloadWorkbookBlob(wb, `Portfolio_Fee_Tax_Checkup_${dateStr}.xlsx`);
         const { AnalyticsService } = await import('../AnalyticsLogger.ts');
         AnalyticsService.sendFunnelEvent('checkup_tax_excel');
+        AnalyticsService.trackGa4Event('xlsx_export', {
+            export_source: 'portfolio_checkup',
+            calculator_type: 'portfolio_checkup',
+        });
     }
 }

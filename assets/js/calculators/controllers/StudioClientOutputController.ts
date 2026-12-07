@@ -180,6 +180,10 @@ export class StudioClientOutputController {
         document.getElementById('studio-print-pdf-btn')?.addEventListener('click', () => {
             this.syncPreviews();
             AnalyticsService.sendFunnelEvent('checkup_print_brief');
+            AnalyticsService.trackGa4Event('pdf_export', {
+                export_source: 'portfolio_checkup_brief',
+                calculator_type: 'portfolio_checkup',
+            });
             window.print();
         });
 
@@ -274,6 +278,10 @@ export class StudioClientOutputController {
             link.remove();
             window.URL.revokeObjectURL(url);
             AnalyticsService.sendFunnelEvent('checkup_client_pdf');
+            AnalyticsService.trackGa4Event('pdf_export', {
+                export_source: 'portfolio_checkup_proposal',
+                calculator_type: 'portfolio_checkup',
+            });
             this.setOutputStatus('✓ Downloaded Branded SWP Proposal PDF!', false);
         } catch {
             this.setOutputStatus('Could not generate the proposal PDF right now — please use "Print / Save Checkup Brief PDF" above.', true);
