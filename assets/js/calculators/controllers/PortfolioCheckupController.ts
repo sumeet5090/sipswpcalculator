@@ -102,6 +102,9 @@ export class PortfolioCheckupController {
     private activeBrokerSource: BrokerSource = 'cas';
     private advisorCheckedSignals: Set<string> = new Set();
     private studioOutputController: StudioClientOutputController;
+    private isDemoMode: boolean = true;
+    private demoPortfolioLabel: string = '₹75L Regular Mix';
+    private runOfflineWarmup: ((isUserInitiated?: boolean) => Promise<void>) | null = null;
 
     constructor() {
         this.studioOutputController = new StudioClientOutputController(() => this.threeBucket);
@@ -168,6 +171,7 @@ export class PortfolioCheckupController {
                         },
                     ]);
 
+                    this.isDemoMode = false;
                     this.seedBucketInputs(
                         totalCorpus,
                         parsed.monthlyWithdrawal || Math.round((totalCorpus * 0.065) / 12),
@@ -182,6 +186,8 @@ export class PortfolioCheckupController {
             // Fall through to default sample
         }
 
+        this.isDemoMode = true;
+        this.demoPortfolioLabel = '₹75L Regular Mix';
         this.schemes = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
         this.seedBucketInputs(7500000, 48750, 20, 6);
     }
@@ -312,6 +318,7 @@ export class PortfolioCheckupController {
             if (hasHoldingsToEnrich) {
                 const mergeSummary = BrokerReportParser.mergeTradebookIntoHoldings(this.schemes, assigned);
                 this.schemes = mergeSummary.schemes;
+                this.isDemoMode = false;
                 this.syncBucketCorpusFromPortfolio();
                 this.recomputeAllAndRender();
                 this.recordPortfolioImport('checkup_csv_load', parsed.kind, assigned.length);
@@ -326,7 +333,8 @@ export class PortfolioCheckupController {
                 return;
             }
 
-            this.schemes = mergeExisting ? [...this.schemes, ...assigned] : assigned;
+            this.schemes = (!mergeExisting || this.isDemoMode) ? assigned : [...this.schemes, ...assigned];
+            this.isDemoMode = false;
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
             this.recordPortfolioImport('checkup_csv_load', parsed.kind, assigned.length);
@@ -337,7 +345,8 @@ export class PortfolioCheckupController {
             return;
         }
 
-        this.schemes = mergeExisting ? [...this.schemes, ...assigned] : assigned;
+        this.schemes = (!mergeExisting || this.isDemoMode) ? assigned : [...this.schemes, ...assigned];
+        this.isDemoMode = false;
         this.syncBucketCorpusFromPortfolio();
         this.recomputeAllAndRender();
         this.recordPortfolioImport('checkup_csv_load', parsed.kind, assigned.length);
@@ -383,21 +392,31 @@ export class PortfolioCheckupController {
             }
 
             if (lowerName.endsWith('.csv')) {
-                const text = await file.text();
-                const parsedCsv = BrokerReportParser.parseBrokerCsvText(text, {
-                    brokerSource: this.activeBrokerSource,
-                });
-                this.applyBrokerParseResult(parsedCsv, ownerLabel, mergeExisting);
+                try {
+                    const text = await file.text();
+                    const parsedCsv = BrokerReportParser.parseBrokerCsvText(text, {
+                        brokerSource: this.activeBrokerSource,
+                    });
+                    this.applyBrokerParseResult(parsedCsv, ownerLabel, mergeExisting);
+                } catch {
+                    this.showOfflineRetryControl();
+                    this.setStatusBanner('Could not read this CSV file on your device. Retry offline setup if browser scripts failed to load.', 'error');
+                }
                 return;
             }
 
             if (lowerName.endsWith('.xlsx')) {
                 this.setStatusBanner('Reading Excel (.xlsx) workbook on your device...', 'info');
-                const buffer = await file.arrayBuffer();
-                const parsedXlsx = await BrokerReportParser.readXlsxBuffer(buffer, {
-                    brokerSource: this.activeBrokerSource,
-                });
-                this.applyBrokerParseResult(parsedXlsx, ownerLabel, mergeExisting);
+                try {
+                    const buffer = await file.arrayBuffer();
+                    const parsedXlsx = await BrokerReportParser.readXlsxBuffer(buffer, {
+                        brokerSource: this.activeBrokerSource,
+                    });
+                    this.applyBrokerParseResult(parsedXlsx, ownerLabel, mergeExisting);
+                } catch {
+                    this.showOfflineRetryControl();
+                    this.setStatusBanner('Could not load the local Excel reader offline. Click "Retry Offline Setup" above and try again.', 'error');
+                }
                 return;
             }
 
@@ -407,6 +426,8 @@ export class PortfolioCheckupController {
         };
 
         document.getElementById('cas-clear-all-btn')?.addEventListener('click', () => {
+            this.isDemoMode = true;
+            this.demoPortfolioLabel = '₹75L Regular Mix';
             this.schemes = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
@@ -444,9 +465,16 @@ export class PortfolioCheckupController {
         });
 
         // Quick sample presets
+        const sampleLabels: Record<'pre_retiree_regular' | 'ltcg_harvester' | 'nri_rnor_swp', string> = {
+            pre_retiree_regular: '₹75L Regular Mix',
+            ltcg_harvester: '₹50L Direct Profit Plan',
+            nri_rnor_swp: '₹2 Cr NRI SWP Sample',
+        };
         document.querySelectorAll<HTMLButtonElement>('[data-checkup-sample]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const key = btn.dataset.checkupSample as 'pre_retiree_regular' | 'ltcg_harvester' | 'nri_rnor_swp';
+                this.isDemoMode = true;
+                this.demoPortfolioLabel = sampleLabels[key] || 'Sample Portfolio';
                 this.schemes = CasParserEngine.buildSamplePortfolio(key);
                 this.syncBucketCorpusFromPortfolio();
                 this.recomputeAllAndRender();
@@ -483,12 +511,13 @@ export class PortfolioCheckupController {
                 ownerLabel,
                 `manual-${Date.now()}`
             );
-            this.schemes = [...this.schemes, ...created];
+            this.schemes = this.isDemoMode ? created : [...this.schemes, ...created];
+            this.isDemoMode = false;
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
             if (nameEl) nameEl.value = '';
             AnalyticsService.sendFunnelEvent('checkup_csv_load');
-            this.setStatusBanner(`Added "${fundName}" for ${ownerLabel} to your private browser checkup.`, 'success');
+            this.setStatusBanner(`Added "${fundName}" for ${ownerLabel} to your private browser check-up.`, 'success');
         });
 
         // Paste CSV quick import
@@ -523,6 +552,8 @@ export class PortfolioCheckupController {
             const id = target.dataset.removeScheme;
             this.schemes = this.schemes.filter((s) => s.id !== id);
             if (this.schemes.length === 0) {
+                this.isDemoMode = true;
+                this.demoPortfolioLabel = '₹75L Regular Mix';
                 this.schemes = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
             }
             this.syncBucketCorpusFromPortfolio();
@@ -538,9 +569,16 @@ export class PortfolioCheckupController {
         mergeExisting: boolean = false
     ): Promise<void> {
         this.setStatusBanner('Reading your PDF on this device (nothing uploaded)...', 'info');
-        const result = await CasParserEngine.parseCasPdfBuffer(buffer, password, (page, total) => {
-            this.setStatusBanner(`Reading CAS page ${page} of ${total} on your device...`, 'info');
-        }, ownerLabel);
+        let result;
+        try {
+            result = await CasParserEngine.parseCasPdfBuffer(buffer, password, (page, total) => {
+                this.setStatusBanner(`Reading CAS page ${page} of ${total} on your device...`, 'info');
+            }, ownerLabel);
+        } catch {
+            this.showOfflineRetryControl();
+            this.setStatusBanner('Unable to initialise the local PDF reader. Click "Retry Offline Setup" above and try again.', 'error');
+            return;
+        }
 
         if (result.status === 'needs_password' || result.status === 'wrong_password') {
             passwordRow?.classList.remove('hidden');
@@ -549,12 +587,14 @@ export class PortfolioCheckupController {
         }
 
         if (result.status !== 'ok') {
+            this.showOfflineRetryControl();
             this.setStatusBanner(result.errorMessage || 'Unable to read this PDF.', 'error');
             return;
         }
 
         passwordRow?.classList.add('hidden');
-        this.schemes = mergeExisting ? [...this.schemes, ...result.schemes] : result.schemes;
+        this.schemes = (!mergeExisting || this.isDemoMode) ? result.schemes : [...this.schemes, ...result.schemes];
+        this.isDemoMode = false;
         this.syncBucketCorpusFromPortfolio();
         this.recomputeAllAndRender();
         this.recordPortfolioImport('checkup_cas_parse', 'cas_pdf', result.schemes.length);
@@ -617,6 +657,9 @@ export class PortfolioCheckupController {
                 threeBucket: this.threeBucket,
                 fdVsSwp: this.fdVsSwp,
             });
+        } catch {
+            this.showOfflineRetryControl();
+            this.setStatusBanner('Could not generate the Excel (.xlsx) workbook offline. Click "Retry Offline Setup" above and try again.', 'error');
         } finally {
             if (btn) {
                 btn.disabled = false;
@@ -714,17 +757,27 @@ export class PortfolioCheckupController {
         this.renderAdvisorVerdict();
     }
 
+    private showOfflineRetryControl(): void {
+        const preloadBtn = document.getElementById('checkup-preload-offline-btn') as HTMLButtonElement | null;
+        if (!preloadBtn) return;
+        preloadBtn.textContent = 'Retry Offline Setup';
+        preloadBtn.hidden = false;
+        preloadBtn.classList.remove('hidden');
+        preloadBtn.style.display = '';
+    }
+
+    private hideOfflineRetryControl(): void {
+        const preloadBtn = document.getElementById('checkup-preload-offline-btn') as HTMLButtonElement | null;
+        if (!preloadBtn) return;
+        preloadBtn.hidden = true;
+        preloadBtn.classList.add('hidden');
+        preloadBtn.style.display = 'none';
+    }
+
     private bindOfflineReadiness(): void {
         const pill = document.getElementById('checkup-offline-pill');
         const preloadBtn = document.getElementById('checkup-preload-offline-btn') as HTMLButtonElement | null;
         let enginesWarmed = false;
-
-        const ensureRetryButtonHidden = () => {
-            if (!preloadBtn) return;
-            preloadBtn.hidden = true;
-            preloadBtn.classList.add('hidden');
-            preloadBtn.style.display = 'none';
-        };
 
         const refreshOnlinePill = () => {
             if (!pill) return;
@@ -737,20 +790,20 @@ export class PortfolioCheckupController {
                     : 'Stays on Your Device');
             pill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${label}</span>`;
             if (!online || enginesWarmed) {
-                ensureRetryButtonHidden();
+                this.hideOfflineRetryControl();
             }
         };
 
-        ensureRetryButtonHidden();
+        this.hideOfflineRetryControl();
         window.addEventListener('online', refreshOnlinePill);
         window.addEventListener('offline', refreshOnlinePill);
 
-        const runWarmup = async () => {
+        const runWarmup = async (isUserInitiated: boolean = false) => {
             if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-                ensureRetryButtonHidden();
+                this.hideOfflineRetryControl();
                 return;
             }
-            if (preloadBtn) {
+            if (isUserInitiated && preloadBtn) {
                 preloadBtn.disabled = true;
                 preloadBtn.textContent = 'Preparing tools...';
             }
@@ -759,25 +812,26 @@ export class PortfolioCheckupController {
             refreshOnlinePill();
             if (preloadBtn) {
                 preloadBtn.disabled = false;
-                if (ok || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
-                    ensureRetryButtonHidden();
+                if (ok || !isUserInitiated || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+                    this.hideOfflineRetryControl();
                 } else {
-                    preloadBtn.textContent = 'Retry Offline Setup';
-                    preloadBtn.hidden = false;
-                    preloadBtn.classList.remove('hidden');
-                    preloadBtn.style.display = '';
+                    this.showOfflineRetryControl();
                 }
             }
         };
 
+        this.runOfflineWarmup = runWarmup;
+
         preloadBtn?.addEventListener('click', () => {
-            void runWarmup();
+            if (this.runOfflineWarmup) {
+                void this.runOfflineWarmup(true);
+            }
         });
 
         refreshOnlinePill();
-        // Warm offline PDF/XLSX bundles quietly after initial paint
+        // Warm offline PDF/XLSX bundles quietly after initial paint without surfacing retry chrome on passive warmup
         setTimeout(() => {
-            void runWarmup();
+            void runWarmup(false);
         }, 1200);
     }
 
@@ -787,13 +841,13 @@ export class PortfolioCheckupController {
 
         const score = this.advisorCheckedSignals.size;
         if (score === 0) {
-            verdictEl.textContent = 'DIY Friendly: Your current setup looks straightforward. Our free calculators and Checkup tools cover your core fee, tax, and cash cushion needs.';
+            verdictEl.textContent = 'DIY Friendly: Your current setup looks straightforward. Our free calculators and Check-up tools cover your core fee, tax, and cash cushion needs.';
             verdictEl.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-ui-xs font-bold text-emerald-900';
         } else if (score === 1) {
             verdictEl.textContent = 'Mostly DIY — Optional Second Opinion: One specialized factor flagged. Use the 7-point checklist below if you ever interview a flat-fee SEBI RIA.';
             verdictEl.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-ui-xs font-bold text-amber-900';
         } else {
-            verdictEl.textContent = `One-Time Fee-Only Checkup Recommended (${score} complexity factors checked): A flat-fee SEBI Registered Investment Adviser (no commissions) can pay for themselves cleanly.`;
+            verdictEl.textContent = `One-Time Fee-Only Check-up Recommended (${score} complexity factors checked): A flat-fee SEBI Registered Investment Adviser (no commissions) can pay for themselves cleanly.`;
             verdictEl.className = 'p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-ui-xs font-bold text-indigo-950';
         }
     }
@@ -846,6 +900,21 @@ export class PortfolioCheckupController {
     }
 
     private renderSummaryCards(): void {
+        const demoBanner = document.getElementById('checkup-demo-banner');
+        const demoBannerText = document.getElementById('checkup-demo-banner-text');
+        if (demoBanner) {
+            if (this.isDemoMode) {
+                demoBanner.hidden = false;
+                demoBanner.classList.remove('hidden');
+                if (demoBannerText) {
+                    demoBannerText.textContent = `Demo Portfolio Loaded (${this.demoPortfolioLabel}) — Drop your own CAS PDF or broker file below to replace`;
+                }
+            } else {
+                demoBanner.hidden = true;
+                demoBanner.classList.add('hidden');
+            }
+        }
+
         const setTxt = (id: string, val: string) => {
             const el = document.getElementById(id);
             if (el) el.textContent = val;

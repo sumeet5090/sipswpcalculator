@@ -32,12 +32,12 @@
     <div id="studio-print-letterhead" class="studio-print-only p-4 border-b-2 border-slate-300 mb-4">
         <div class="flex items-start justify-between gap-4">
             <div>
-                <div id="print-proposal-title" class="text-heading-sm font-black text-slate-900">Portfolio, Tax &amp; Retirement Checkup Brief</div>
+                <div id="print-proposal-title" class="text-heading-sm font-black text-slate-900">Portfolio, Tax &amp; Retirement Check-up Brief</div>
                 <div class="text-caption text-slate-600 mt-0.5">Prepared for: <strong id="print-client-name" class="text-slate-900">Valued Investor</strong> &bull; <span id="print-report-date">--</span></div>
             </div>
             <div class="text-right">
                 <img id="print-logo-img" src="" alt="Practice Logo" class="hidden max-h-10 max-w-[140px] ml-auto mb-1 object-contain">
-                <div id="print-advisor-name" class="text-ui-xs font-extrabold text-emerald-800">Independent Portfolio Checkup</div>
+                <div id="print-advisor-name" class="text-ui-xs font-extrabold text-emerald-800">Independent Portfolio Check-up</div>
                 <div id="print-advisor-firm" class="text-caption text-slate-700 font-semibold"></div>
                 <div id="print-advisor-reg" class="text-micro text-slate-600 font-financial-mono"></div>
             </div>
@@ -64,6 +64,14 @@
                 class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-caption font-bold shadow-flat">
                 ← Back to Calculators
             </a>
+        </div>
+    </div>
+
+    <!-- Explicit Demo Portfolio Banner (Auto-hides once a real file or manual holding is loaded) -->
+    <div id="checkup-demo-banner" class="studio-no-print px-3.5 py-2 rounded-2xl bg-amber-50/90 border border-amber-300/85 shadow-flat flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded-full bg-white text-amber-950 border border-amber-300 text-micro font-extrabold uppercase tracking-wider shrink-0">Demo</span>
+            <span id="checkup-demo-banner-text" class="text-caption font-semibold text-amber-950">Demo Portfolio Loaded (₹75L Regular Mix) — Drop your own CAS PDF or broker file below to replace</span>
         </div>
     </div>
 
@@ -100,10 +108,10 @@
     </div>
 
     <!-- 4-Tool Workspace Tab Bar -->
-    <nav class="studio-no-print flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white border border-slate-300/85 shadow-subtle" role="tablist" aria-label="Portfolio Checkup Tools">
+    <nav class="studio-no-print flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white border border-slate-300/85 shadow-subtle" role="tablist" aria-label="Portfolio Check-up Tools">
         <button type="button" id="checkup-tab-cas" role="tab" aria-selected="true" data-checkup-tab="cas"
             class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-subtle cursor-pointer whitespace-nowrap transition-all">
-            1. Fund Fee &amp; Growth Checkup
+            1. Fund Fee &amp; Growth Check-up
         </button>
         <button type="button" id="checkup-tab-tax" role="tab" aria-selected="false" data-checkup-tab="tax"
             class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
@@ -169,29 +177,6 @@
                     </div>
                 </div>
 
-                <!-- Multi-PAN / Family Household Merge Controls -->
-                <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/85 space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label for="cas-owner-select" class="text-caption font-bold text-slate-800">Family Member / PAN:</label>
-                        <select id="cas-owner-select"
-                            class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs font-bold">
-                            <option value="Self">Self (Primary PAN)</option>
-                            <option value="Spouse">Spouse PAN</option>
-                            <option value="Parent">Parent PAN</option>
-                            <option value="HUF">Family HUF PAN</option>
-                        </select>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="inline-flex items-center gap-2 text-caption font-semibold text-slate-700 cursor-pointer">
-                            <input id="cas-merge-toggle" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                            <span>Merge with existing funds (Multi-PAN Household)</span>
-                        </label>
-                        <button type="button" id="cas-clear-all-btn" class="text-micro font-bold text-slate-500 hover:text-rose-700 cursor-pointer">
-                            Reset
-                        </button>
-                    </div>
-                </div>
-
                 <label id="cas-drop-zone" for="cas-pdf-file-input"
                     class="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/75 hover:border-emerald-500 hover:bg-emerald-50/40 text-center cursor-pointer transition-all">
                     <svg class="w-8 h-8 text-emerald-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -241,12 +226,34 @@
                     </div>
                 </div>
 
-                <!-- Manual / CSV Quick Entry -->
+                <!-- Multi-PAN Household & Manual / CSV Quick Entry (Default Collapsed) -->
                 <details class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/85">
                     <summary class="text-ui-xs font-extrabold text-slate-800 cursor-pointer select-none">
-                        + Add Funds Manually or Paste CSV
+                        Family / Multi-PAN &amp; Manual Entry &#9662;
                     </summary>
-                    <div class="mt-3 space-y-2.5">
+                    <div class="mt-3 space-y-3">
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200/85 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label for="cas-owner-select" class="text-caption font-bold text-slate-800">Family Member / PAN:</label>
+                                <select id="cas-owner-select"
+                                    class="px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-body md:text-ui-xs font-bold">
+                                    <option value="Self">Self (Primary PAN)</option>
+                                    <option value="Spouse">Spouse PAN</option>
+                                    <option value="Parent">Parent PAN</option>
+                                    <option value="HUF">Family HUF PAN</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="inline-flex items-center gap-2 text-caption font-semibold text-slate-700 cursor-pointer">
+                                    <input id="cas-merge-toggle" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                                    <span>Merge with existing funds (Multi-PAN Household)</span>
+                                </label>
+                                <button type="button" id="cas-clear-all-btn" class="text-micro font-bold text-slate-500 hover:text-rose-700 cursor-pointer">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <input id="manual-fund-name" type="text" placeholder="Fund name (e.g., Flexi Cap)"
                                 class="sm:col-span-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
@@ -668,12 +675,12 @@
             <div class="lg:col-span-6 space-y-4">
                 <div class="p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card space-y-3">
                     <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Client Meeting Deliverables</h3>
-                    <p class="text-caption text-slate-600">Print a Checkup Brief directly or download a formatted SWP cashflow proposal PDF.</p>
+                    <p class="text-caption text-slate-600">Print a Check-up Brief directly or download a formatted SWP cashflow proposal PDF.</p>
 
                     <div class="space-y-2.5">
                         <button type="button" id="studio-print-pdf-btn"
                             class="w-full p-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer flex items-center justify-between transition-all">
-                            <span>Print / Save Checkup Brief PDF</span>
+                            <span>Print / Save Check-up Brief PDF</span>
                             <span>→</span>
                         </button>
 
@@ -780,8 +787,8 @@
         </div>
     </details>
 
-    <!-- Visible Checkup FAQ (Aligned 1:1 with FAQPage JSON-LD) -->
-    <section aria-label="Portfolio Checkup Questions" class="studio-no-print p-4 sm:p-5 rounded-2xl bg-white border border-slate-300/85 shadow-subtle space-y-3">
+    <!-- Visible Check-up FAQ (Aligned 1:1 with FAQPage JSON-LD) -->
+    <section aria-label="Portfolio Check-up Questions" class="studio-no-print p-4 sm:p-5 rounded-2xl bg-white border border-slate-300/85 shadow-subtle space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-ui-sm font-extrabold text-slate-900">Portfolio Check-up Questions &amp; Methodology</h2>
             <a href="/for-advisors" class="text-caption font-bold text-emerald-800 hover:underline">
@@ -795,7 +802,7 @@
             </article>
             <article class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1">
                 <h3 class="text-ui-xs font-extrabold text-slate-900">How is the yearly tax-free profit limit calculated?</h3>
-                <p class="text-caption text-slate-700 leading-relaxed">Long-term equity mutual fund gains held over 12 months receive an annual tax-free exemption up to ₹1,25,000 per financial year per PAN holder, with excess gains modeled at 12.5% plus 4% cess (13.0% effective) under Section 198 of the Income-tax Act, 2025 (formerly Section 112A).</p>
+                <p class="text-caption text-slate-700 leading-relaxed">Long-term equity mutual fund gains held over 12 months receive an annual tax-free exemption up to ₹1,25,000 per financial year per PAN holder, with excess gains modelled at 12.5% plus 4% cess (13.0% effective) under Section 198 of the Income-tax Act, 2025 (formerly Section 112A).</p>
             </article>
             <article class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1">
                 <h3 class="text-ui-xs font-extrabold text-slate-900">What is a 3-Year Cash Cushion in retirement withdrawal planning?</h3>

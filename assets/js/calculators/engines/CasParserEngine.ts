@@ -748,7 +748,7 @@ export class CasParserEngine {
                 category: 'debt',
                 investedCost: 1120000,
                 currentValue: 1250000,
-                purchaseDate: fiveMonthsAgo,
+                purchaseDate: eighteenMonthsAgo,
             },
         ]);
     }

@@ -39,11 +39,11 @@ class RenderPortfolioCheckupAction
 
         $breadcrumbs = $this->schemaHelper->getBreadcrumbs([
             'Home' => '/',
-            'Portfolio & Fee Checkup' => '/portfolio-checkup',
+            'Portfolio & Fee Check-up' => '/portfolio-checkup',
         ]);
 
         $webPageSchema = $this->schemaHelper->getWebPage(
-            (string) ($pageConfig['title'] ?? 'Portfolio & Fee Checkup'),
+            (string) ($pageConfig['title'] ?? 'Portfolio & Fee Check-up'),
             $description,
             $canonical
         );
@@ -95,7 +95,7 @@ class RenderPortfolioCheckupAction
 
         $faqSchema = $this->schemaHelper->getFAQ([
             'Is my mutual fund CAS PDF uploaded to any server?' => 'No. Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).',
-            'How is the yearly tax-free profit limit calculated?' => 'Long-term equity mutual fund gains held over 12 months receive an annual tax-free exemption up to ₹1,25,000 per financial year per PAN holder, with excess gains modeled at 12.5% plus 4% cess (13.0% effective) under Section 198 of the Income-tax Act, 2025 (formerly Section 112A).',
+            'How is the yearly tax-free profit limit calculated?' => 'Long-term equity mutual fund gains held over 12 months receive an annual tax-free exemption up to ₹1,25,000 per financial year per PAN holder, with excess gains modelled at 12.5% plus 4% cess (13.0% effective) under Section 198 of the Income-tax Act, 2025 (formerly Section 112A).',
             'What is a 3-Year Cash Cushion in retirement withdrawal planning?' => 'Keeping 36 months of upcoming living withdrawals in safe liquid or arbitrage funds helps prevent selling equity mutual funds at a loss during market crashes.',
             'Can CAs and SEBI RIAs merge multiple family PAN CAS statements cleanly?' => 'Yes. Enable Multi-PAN Household merge to combine Self, Spouse, Parent, and HUF statements. Portfolio Check-up tracks each member separately in Excel and assigns each holder their own ₹1,25,000 annual equity LTCG limit.',
         ]);

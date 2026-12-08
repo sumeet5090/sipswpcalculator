@@ -34,6 +34,13 @@ final class PortfolioCheckupTest extends TestCase
         $html = $response->getContent();
 
         $this->assertStringContainsString('id="portfolio-checkup-app"', $html);
+        $this->assertStringContainsString('id="checkup-demo-banner"', $html);
+        $this->assertStringContainsString('Demo Portfolio Loaded', $html);
+        $this->assertStringContainsString('Family / Multi-PAN &amp; Manual Entry', $html);
+        $this->assertStringContainsString('SEBI &amp; AMFI Category Rules', $html);
+        $this->assertStringNotContainsString('SEBI &amp; AMFI Compliant', $html);
+        $this->assertStringContainsString('excess gains modelled at 12.5%', $html);
+        $this->assertStringNotContainsString('modeled', $html);
         $this->assertStringContainsString('id="checkup-panel-cas"', $html);
         $this->assertStringContainsString('id="checkup-panel-tax"', $html);
         $this->assertStringContainsString('id="checkup-panel-buckets"', $html);

@@ -404,4 +404,20 @@ try {
     globalAny.document = prevDocument;
 }
 
+// 15. Default Pre-Retiree Sample: Realistic ~7.6% Liquid/Debt Annualised Growth & DEBT Exclusion from Sec 198 Harvesting (>12 Months)
+const defaultSample = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
+const defaultSummary = CasParserEngine.summarizePortfolio(defaultSample);
+assert.equal(defaultSummary.totalCorpusInr, 7500000);
+assert.equal(defaultSummary.totalProfitInr, 2280000, 'Default sample unrealised gain must stay ₹22.8 Lakh');
+const liquidScheme = defaultSample.find((s) => s.folio === 'FOLIO-103');
+assert.ok(liquidScheme, 'FOLIO-103 Liquid/Arbitrage sample scheme must exist');
+assert.equal(liquidScheme.category, 'debt');
+assert.ok(liquidScheme.xirrPct !== null && liquidScheme.xirrPct >= 6.5 && liquidScheme.xirrPct <= 8.5, `Expected realistic Liquid/Arbitrage annualised yield (~7.4-7.6%), got ${liquidScheme.xirrPct}`);
+assert.ok(liquidScheme.lots[0].holdingDays > 365, 'FOLIO-103 sample must be held >12 months');
+assert.equal(liquidScheme.lots[0].isLongTerm, false, 'Debt lot held >12 months must not become equity LTCG eligible');
+
+const defaultTaxPlan = TaxHarvestLotEngine.buildHarvestPlan(defaultSample);
+const debtHarvestRecs = defaultTaxPlan.recommendations.filter((r) => r.fundName.includes('Liquid / Arbitrage'));
+assert.equal(debtHarvestRecs.length, 0, 'DEBT folio (>12 months) must remain excluded from Section 198 equity LTCG harvesting');
+
 console.log('ALL PORTFOLIO CHECKUP TS ENGINE TESTS PASSED');
