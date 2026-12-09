@@ -104,6 +104,7 @@ export class PortfolioCheckupController {
     private studioOutputController: StudioClientOutputController;
     private isDemoMode: boolean = true;
     private demoPortfolioLabel: string = '₹75L Regular Mix';
+    private expandedSchemeIds: Set<string> = new Set();
     private runOfflineWarmup: ((isUserInitiated?: boolean) => Promise<void>) | null = null;
 
     constructor() {
@@ -217,8 +218,8 @@ export class PortfolioCheckupController {
             const isActive = btn.dataset.checkupTab === tab;
             btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
             btn.className = isActive
-                ? 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-subtle cursor-pointer whitespace-nowrap transition-all'
-                : 'px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all';
+                ? 'pb-2.5 px-1 border-b-2 border-emerald-600 text-emerald-700 font-bold text-ui-xs sm:text-ui-sm cursor-pointer whitespace-nowrap transition-colors'
+                : 'pb-2.5 px-1 border-b-2 border-transparent text-slate-600 hover:text-slate-900 font-medium text-ui-xs sm:text-ui-sm cursor-pointer whitespace-nowrap transition-colors';
         });
 
         (['cas', 'tax', 'buckets', 'advisor'] as CheckupTab[]).forEach((panelKey) => {
@@ -254,8 +255,8 @@ export class PortfolioCheckupController {
             const isActive = btn.dataset.brokerSource === source;
             btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
             btn.className = isActive
-                ? 'px-2.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-caption shadow-subtle cursor-pointer transition-all text-center'
-                : 'px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center';
+                ? 'px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-caption shadow-subtle cursor-pointer transition-all text-center'
+                : 'px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center';
         });
 
         const cfg = BROKER_EXPORT_GUIDES[source] || BROKER_EXPORT_GUIDES.cas;
@@ -263,12 +264,12 @@ export class PortfolioCheckupController {
         const formatsEl = document.getElementById('broker-guide-formats');
         const stepsEl = document.getElementById('broker-guide-steps');
         const dropTitleEl = document.getElementById('cas-dropzone-title');
-        const dropSubEl = document.getElementById('cas-dropzone-sub');
 
         if (titleEl) titleEl.textContent = cfg.title;
         if (formatsEl) formatsEl.textContent = cfg.formats;
-        if (dropTitleEl) dropTitleEl.textContent = cfg.dropTitle;
-        if (dropSubEl) dropSubEl.textContent = cfg.dropSub;
+        if (dropTitleEl) {
+            dropTitleEl.textContent = `Drop ${cfg.dropTitle.replace(/^Select\s+/i, '')} (${cfg.formats}) — stays on your device`;
+        }
         if (stepsEl) {
             stepsEl.replaceChildren();
             cfg.steps.forEach((step) => {
@@ -464,20 +465,44 @@ export class PortfolioCheckupController {
             }
         });
 
+        const toggleImportDrawer = (forceOpen?: boolean) => {
+            const drawer = document.getElementById('checkup-import-drawer');
+            const toggleBtn = document.getElementById('checkup-toggle-import-drawer-btn');
+            if (!drawer) return;
+            const shouldOpen = forceOpen !== undefined ? forceOpen : drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', !shouldOpen);
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+                toggleBtn.textContent = shouldOpen ? 'How to export? ▴' : 'How to export? ▾';
+            }
+        };
+
+        document.getElementById('checkup-toggle-import-drawer-btn')?.addEventListener('click', () => {
+            toggleImportDrawer();
+        });
+
+        document.getElementById('checkup-header-import-btn')?.addEventListener('click', () => {
+            this.switchTab('cas');
+            toggleImportDrawer(true);
+            document.getElementById('checkup-offline-bar')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
         // Quick sample presets
         const sampleLabels: Record<'pre_retiree_regular' | 'ltcg_harvester' | 'nri_rnor_swp', string> = {
             pre_retiree_regular: '₹75L Regular Mix',
-            ltcg_harvester: '₹50L Direct Profit Plan',
-            nri_rnor_swp: '₹2 Cr NRI SWP Sample',
+            ltcg_harvester: '₹50L Direct Plan',
+            nri_rnor_swp: '₹2 Cr NRI SWP',
         };
         document.querySelectorAll<HTMLButtonElement>('[data-checkup-sample]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const key = btn.dataset.checkupSample as 'pre_retiree_regular' | 'ltcg_harvester' | 'nri_rnor_swp';
                 this.isDemoMode = true;
-                this.demoPortfolioLabel = sampleLabels[key] || 'Sample Portfolio';
+                this.demoPortfolioLabel = sampleLabels[key] || 'Sample';
+                this.expandedSchemeIds.clear();
                 this.schemes = CasParserEngine.buildSamplePortfolio(key);
                 this.syncBucketCorpusFromPortfolio();
                 this.recomputeAllAndRender();
+                document.getElementById('checkup-sample-dropdown')?.removeAttribute('open');
                 AnalyticsService.sendFunnelEvent('checkup_sample_load');
                 this.setStatusBanner('Loaded sample mutual fund portfolio locally.', 'success');
             });
@@ -532,7 +557,7 @@ export class PortfolioCheckupController {
             this.applyBrokerParseResult(parsed, ownerLabel, mergeExisting);
         });
 
-        // Toggle Regular/Direct plan inline or remove scheme delegation
+        // Toggle Regular/Direct plan inline, remove scheme, or expand inline lots
         document.getElementById('checkup-schemes-tbody')?.addEventListener('click', (e) => {
             const targetEl = e.target as HTMLElement;
             const toggleBtn = targetEl.closest<HTMLButtonElement>('[data-toggle-plan]');
@@ -547,17 +572,33 @@ export class PortfolioCheckupController {
                 return;
             }
 
-            const target = targetEl.closest<HTMLButtonElement>('[data-remove-scheme]');
-            if (!target) return;
-            const id = target.dataset.removeScheme;
-            this.schemes = this.schemes.filter((s) => s.id !== id);
-            if (this.schemes.length === 0) {
-                this.isDemoMode = true;
-                this.demoPortfolioLabel = '₹75L Regular Mix';
-                this.schemes = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
+            const removeBtn = targetEl.closest<HTMLButtonElement>('[data-remove-scheme]');
+            if (removeBtn) {
+                const id = removeBtn.dataset.removeScheme;
+                if (id) this.expandedSchemeIds.delete(id);
+                this.schemes = this.schemes.filter((s) => s.id !== id);
+                if (this.schemes.length === 0) {
+                    this.isDemoMode = true;
+                    this.demoPortfolioLabel = '₹75L Regular Mix';
+                    this.schemes = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
+                }
+                this.syncBucketCorpusFromPortfolio();
+                this.recomputeAllAndRender();
+                return;
             }
-            this.syncBucketCorpusFromPortfolio();
-            this.recomputeAllAndRender();
+
+            const rowEl = targetEl.closest<HTMLTableRowElement>('[data-scheme-row]');
+            if (rowEl && !targetEl.closest('button, a')) {
+                const schemeId = rowEl.dataset.schemeRow;
+                if (schemeId) {
+                    if (this.expandedSchemeIds.has(schemeId)) {
+                        this.expandedSchemeIds.delete(schemeId);
+                    } else {
+                        this.expandedSchemeIds.add(schemeId);
+                    }
+                    this.renderSchemesTable();
+                }
+            }
         });
     }
 
@@ -784,11 +825,9 @@ export class PortfolioCheckupController {
             const online = typeof navigator === 'undefined' ? true : navigator.onLine;
             const dotClass = online ? 'bg-emerald-500' : 'bg-amber-500';
             const label = !online
-                ? 'Wi-Fi Off — Running on Your Device'
-                : (enginesWarmed
-                    ? 'Ready on Your Device (Works With Wi-Fi Off)'
-                    : 'Stays on Your Device');
-            pill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${label}</span>`;
+                ? 'Wi-Fi Off'
+                : (enginesWarmed ? 'Ready Offline' : 'On-Device');
+            pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span><span>${label}</span>`;
             if (!online || enginesWarmed) {
                 this.hideOfflineRetryControl();
             }
@@ -903,15 +942,21 @@ export class PortfolioCheckupController {
         const demoBanner = document.getElementById('checkup-demo-banner');
         const demoBannerText = document.getElementById('checkup-demo-banner-text');
         if (demoBanner) {
+            demoBanner.hidden = false;
+            demoBanner.classList.remove('hidden');
+            const dot = demoBanner.querySelector<HTMLSpanElement>('span');
             if (this.isDemoMode) {
-                demoBanner.hidden = false;
-                demoBanner.classList.remove('hidden');
+                demoBanner.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300/80 text-micro font-bold text-amber-950';
+                if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0';
                 if (demoBannerText) {
-                    demoBannerText.textContent = `Demo Portfolio Loaded (${this.demoPortfolioLabel}) — Drop your own CAS PDF or broker file below to replace`;
+                    demoBannerText.textContent = `Demo: ${this.demoPortfolioLabel}`;
                 }
             } else {
-                demoBanner.hidden = true;
-                demoBanner.classList.add('hidden');
+                demoBanner.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-micro font-bold text-emerald-900';
+                if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0';
+                if (demoBannerText) {
+                    demoBannerText.textContent = 'Your Portfolio';
+                }
             }
         }
 
@@ -921,23 +966,49 @@ export class PortfolioCheckupController {
         };
 
         setTxt('checkup-total-corpus', this.formatter.formatExactUnderLakh(this.summary.totalCorpusInr));
-        setTxt('checkup-total-profit', `Unrealised Gain: ${this.formatter.formatExactUnderLakh(this.summary.totalProfitInr)}`);
+        setTxt(
+            'checkup-corpus-sub',
+            `Invested ${this.formatter.formatExactUnderLakh(this.summary.totalInvestedInr)} • ${this.summary.schemeCount} Fund${this.summary.schemeCount === 1 ? '' : 's'}`
+        );
 
-        setTxt('checkup-extra-fee', this.summary.annualExtraFeeInr > 0 ? `-${this.formatter.formatExactUnderLakh(this.summary.annualExtraFeeInr)}/yr` : '₹0/yr');
+        const profitEl = document.getElementById('checkup-total-profit');
+        if (profitEl) {
+            const profitSign = this.summary.totalProfitInr >= 0 ? '+' : '';
+            profitEl.textContent = `${profitSign}${this.formatter.formatExactUnderLakh(this.summary.totalProfitInr)}`;
+            profitEl.className = `text-heading-sm sm:text-heading-md font-extrabold font-financial-mono mt-1 ${
+                this.summary.totalProfitInr >= 0 ? 'text-emerald-700' : 'text-rose-700'
+            }`;
+        }
+
+        const growthPctStr = this.summary.hasUndatedHoldings && this.summary.portfolioXirrPct === null
+            ? 'Yearly growth needs buy dates'
+            : `${XirrEngine.formatPct(this.summary.portfolioXirrPct)} Yearly Growth`;
+        setTxt('checkup-xirr-val', growthPctStr);
+
+        const extraFeeEl = document.getElementById('checkup-extra-fee');
+        if (extraFeeEl) {
+            extraFeeEl.textContent = this.summary.annualExtraFeeInr > 0
+                ? `-${this.formatter.formatExactUnderLakh(this.summary.annualExtraFeeInr)}/yr`
+                : '₹0/yr';
+            extraFeeEl.className = `text-heading-sm sm:text-heading-md font-extrabold font-financial-mono mt-1 ${
+                this.summary.annualExtraFeeInr > 0 ? 'text-amber-800' : 'text-emerald-700'
+            }`;
+        }
         setTxt(
             'checkup-extra-fee-sub',
             this.summary.annualExtraFeeInr > 0
-                ? `10Y compounded impact: ${this.formatter.formatExactUnderLakh(this.summary.tenYearFeeImpactInr)}`
+                ? `10Y impact: ${this.formatter.formatExactUnderLakh(this.summary.tenYearFeeImpactInr)}`
                 : 'All tracked funds are Direct plans'
         );
 
         setTxt('checkup-tax-saved', `+${this.formatter.formatExactUnderLakh(this.taxPlan.indicativeTaxSavedInr)}`);
         setTxt(
             'checkup-tax-saved-sub',
-            `On ${this.formatter.formatExactUnderLakh(this.taxPlan.recommendedHarvestedGainInr)} LTCG harvested (${this.includeCess ? '12.5% + 4% cess / 13.0% total' : '12.5% base rate, no cess'} above ₹1.25L/yr)`
+            this.taxPlan.recommendedHarvestedGainInr > 0
+                ? `On ${this.formatter.formatExactUnderLakh(this.taxPlan.recommendedHarvestedGainInr)} gain • Sec 198`
+                : '₹1.25L tax-free (Sec 198)'
         );
 
-        setTxt('checkup-xirr-val', this.summary.hasUndatedHoldings && this.summary.portfolioXirrPct === null ? 'Needs dates' : XirrEngine.formatPct(this.summary.portfolioXirrPct));
         setTxt('checkup-cushion-val', `${this.threeBucket.monthsSafeCashCushion.toFixed(0)} Months`);
 
         const datelessWarnEl = document.getElementById('checkup-dateless-warning');
@@ -952,25 +1023,45 @@ export class PortfolioCheckupController {
     }
 
     private renderSchemesTable(): void {
+        const countEl = document.getElementById('checkup-holdings-count');
+        if (countEl) countEl.textContent = String(this.schemes.length);
+
         const tbody = document.getElementById('checkup-schemes-tbody');
         if (!tbody) return;
         tbody.replaceChildren();
 
         this.schemes.forEach((s) => {
+            const isExpanded = this.expandedSchemeIds.has(s.id);
             const tr = document.createElement('tr');
-            tr.className = 'border-b border-slate-100 hover:bg-slate-50/70 transition-colors';
+            tr.dataset.schemeRow = s.id;
+            tr.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+            tr.className = 'border-b border-slate-100 hover:bg-slate-50/80 cursor-pointer transition-colors';
 
             const profit = s.currentValue - s.investedCost;
-            const tdName = document.createElement('td');
-            tdName.className = 'py-2.5 px-2 text-ui-xs font-bold text-slate-900 min-w-[145px]';
-            tdName.textContent = s.fundName;
-            const subFolio = document.createElement('div');
-            subFolio.className = 'text-micro font-normal text-slate-500';
-            subFolio.textContent = `${s.ownerLabel ? `${s.ownerLabel} • ` : ''}${s.folio} • ${s.category.toUpperCase()}`;
-            tdName.appendChild(subFolio);
+            const profitPct = s.investedCost > 0 ? (profit / s.investedCost) * 100 : 0;
 
+            // 1. Mutual Fund + metadata + expand indicator
+            const tdName = document.createElement('td');
+            tdName.className = 'py-3 px-3 min-w-[200px]';
+            const titleRow = document.createElement('div');
+            titleRow.className = 'flex items-center gap-1.5 text-ui-xs font-bold text-slate-900';
+            const chevSpan = document.createElement('span');
+            chevSpan.className = 'text-micro text-slate-400 shrink-0';
+            chevSpan.setAttribute('aria-hidden', 'true');
+            chevSpan.textContent = isExpanded ? '▾' : '▸';
+            const fundLabel = document.createElement('span');
+            fundLabel.textContent = s.fundName;
+            titleRow.append(chevSpan, fundLabel);
+
+            const subFolio = document.createElement('div');
+            subFolio.className = 'text-micro font-normal text-slate-500 pl-3.5 mt-0.5';
+            const lotCountLabel = s.lots.length > 0 ? `${s.lots.length} lot${s.lots.length === 1 ? '' : 's'}` : 'Summary';
+            subFolio.textContent = `${s.ownerLabel ? `${s.ownerLabel} • ` : ''}${s.folio} • ${s.category.toUpperCase()} • ${lotCountLabel}`;
+            tdName.append(titleRow, subFolio);
+
+            // 2. Plan badge
             const tdPlan = document.createElement('td');
-            tdPlan.className = 'py-2.5 px-2 whitespace-nowrap';
+            tdPlan.className = 'py-3 px-3 whitespace-nowrap';
             const badge = document.createElement('button');
             badge.type = 'button';
             badge.dataset.togglePlan = s.id;
@@ -981,38 +1072,138 @@ export class PortfolioCheckupController {
             badge.textContent = s.plan === 'regular' ? 'Regular ⇄' : 'Direct ⇄';
             tdPlan.appendChild(badge);
 
-            const tdValue = document.createElement('td');
-            tdValue.className = 'py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-bold text-slate-900 whitespace-nowrap';
-            tdValue.textContent = this.formatter.formatExactUnderLakh(s.currentValue);
-            const tdProfit = document.createElement('div');
-            tdProfit.className = `text-micro ${profit >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
-            tdProfit.textContent = `${profit >= 0 ? '+' : ''}${this.formatter.formatExactUnderLakh(profit)} gain`;
-            tdValue.appendChild(tdProfit);
+            // 3. Invested
+            const tdInvested = document.createElement('td');
+            tdInvested.className = 'py-3 px-3 text-right text-caption sm:text-ui-xs font-financial-mono text-slate-600 whitespace-nowrap';
+            tdInvested.textContent = this.formatter.formatExactUnderLakh(s.investedCost);
 
+            // 4. Current
+            const tdValue = document.createElement('td');
+            tdValue.className = 'py-3 px-3 text-right text-caption sm:text-ui-xs font-financial-mono font-bold text-slate-900 whitespace-nowrap';
+            tdValue.textContent = this.formatter.formatExactUnderLakh(s.currentValue);
+
+            // 5. Gain (Amount + %)
+            const tdGain = document.createElement('td');
+            tdGain.className = `py-3 px-3 text-right text-caption sm:text-ui-xs font-financial-mono font-bold whitespace-nowrap ${profit >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+            tdGain.textContent = `${profit >= 0 ? '+' : ''}${this.formatter.formatExactUnderLakh(profit)}`;
+            const tdGainPct = document.createElement('div');
+            tdGainPct.className = 'text-micro font-normal opacity-85';
+            tdGainPct.textContent = `${profitPct >= 0 ? '+' : ''}${profitPct.toFixed(1)}%`;
+            tdGain.appendChild(tdGainPct);
+
+            // 6. Yearly Growth (XIRR)
             const tdXirr = document.createElement('td');
             tdXirr.className = s.hasPurchaseDates === false
-                ? 'py-2.5 px-2 text-right text-caption font-semibold text-slate-500 whitespace-nowrap'
-                : 'py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-bold text-slate-800 whitespace-nowrap';
+                ? 'py-3 px-3 text-right text-caption font-semibold text-slate-500 whitespace-nowrap'
+                : 'py-3 px-3 text-right text-caption sm:text-ui-xs font-financial-mono font-bold text-slate-800 whitespace-nowrap';
             tdXirr.textContent = s.hasPurchaseDates === false ? 'Needs dates' : XirrEngine.formatPct(s.xirrPct);
 
+            // 7. Extra Fee / yr
             const tdFee = document.createElement('td');
-            tdFee.className = `py-2.5 px-2 text-right text-caption sm:text-ui-xs font-financial-mono font-extrabold whitespace-nowrap ${s.annualExtraFeeInr > 0 ? 'text-amber-900' : 'text-emerald-800'}`;
+            tdFee.className = `py-3 px-3 text-right text-caption sm:text-ui-xs font-financial-mono font-extrabold whitespace-nowrap ${s.annualExtraFeeInr > 0 ? 'text-amber-800' : 'text-emerald-700'}`;
             tdFee.textContent = s.annualExtraFeeInr > 0
                 ? `-${this.formatter.formatExactUnderLakh(s.annualExtraFeeInr)}/yr`
                 : '₹0/yr';
 
+            // 8. Quiet remove control
             const tdAction = document.createElement('td');
-            tdAction.className = 'studio-no-print py-2.5 px-2 text-right whitespace-nowrap';
+            tdAction.className = 'studio-no-print py-3 px-2 text-right whitespace-nowrap';
             const rmBtn = document.createElement('button');
             rmBtn.type = 'button';
             rmBtn.dataset.removeScheme = s.id;
-            rmBtn.className = 'text-micro font-bold text-slate-500 hover:text-rose-700 px-1.5 py-1 rounded-lg hover:bg-rose-50 cursor-pointer';
-            rmBtn.textContent = 'Remove';
+            rmBtn.title = `Remove ${s.fundName}`;
+            rmBtn.setAttribute('aria-label', `Remove ${s.fundName}`);
+            rmBtn.className = 'text-caption font-bold text-slate-400 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 cursor-pointer transition-colors';
+            rmBtn.textContent = '×';
             tdAction.appendChild(rmBtn);
 
-            tr.append(tdName, tdPlan, tdValue, tdXirr, tdFee, tdAction);
+            tr.append(tdName, tdPlan, tdInvested, tdValue, tdGain, tdXirr, tdFee, tdAction);
             tbody.appendChild(tr);
+
+            if (isExpanded) {
+                tbody.appendChild(this.buildLotDetailRow(s));
+            }
         });
+    }
+
+    private buildLotDetailRow(scheme: ParsedFundScheme): HTMLTableRowElement {
+        const detailTr = document.createElement('tr');
+        detailTr.dataset.lotDetailRow = scheme.id;
+        detailTr.className = 'bg-slate-50/75 border-b border-slate-200/80';
+
+        const detailTd = document.createElement('td');
+        detailTd.colSpan = 8;
+        detailTd.className = 'px-4 py-3';
+
+        if (scheme.hasPurchaseDates === false || scheme.lots.length === 0) {
+            const msg = document.createElement('div');
+            msg.className = 'text-caption text-slate-600';
+            msg.textContent = `Closing balance: ${scheme.closingUnits.toFixed(3)} units @ NAV ₹${scheme.currentNav.toFixed(2)}. Add a Coin Tradebook CSV/XLSX or Detailed CAS PDF to view purchase dates & LTCG lot splits.`;
+            detailTd.appendChild(msg);
+            detailTr.appendChild(detailTd);
+            return detailTr;
+        }
+
+        const innerTable = document.createElement('table');
+        innerTable.className = 'w-full text-left border-collapse';
+
+        const innerHead = document.createElement('thead');
+        innerHead.innerHTML = `<tr class="text-micro font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200/80">
+            <th class="py-1.5 pr-3">Purchase Date</th>
+            <th class="py-1.5 px-2">Tax Status</th>
+            <th class="py-1.5 px-2 text-right">Units</th>
+            <th class="py-1.5 px-2 text-right">Buy NAV</th>
+            <th class="py-1.5 px-2 text-right">Invested</th>
+            <th class="py-1.5 px-2 text-right">Current</th>
+            <th class="py-1.5 pl-2 text-right">Lot Gain</th>
+        </tr>`;
+
+        const innerBody = document.createElement('tbody');
+        scheme.lots.forEach((lot) => {
+            const lotTr = document.createElement('tr');
+            lotTr.className = 'border-b border-slate-200/50 last:border-b-0 text-caption';
+
+            const mkCell = (text: string, cls: string) => {
+                const td = document.createElement('td');
+                td.className = cls;
+                td.textContent = text;
+                return td;
+            };
+
+            const taxText = lot.isUndatedLot
+                ? 'Undated'
+                : (lot.category === 'debt'
+                    ? `${lot.holdingDays}d • Debt`
+                    : (lot.isLongTerm ? `${lot.holdingDays}d • LTCG` : `${lot.holdingDays}d • STCG`));
+
+            const taxBadgeTd = document.createElement('td');
+            taxBadgeTd.className = 'py-1.5 px-2';
+            const badgeSpan = document.createElement('span');
+            badgeSpan.className = lot.isLongTerm
+                ? 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-micro font-bold'
+                : 'px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-micro font-bold';
+            badgeSpan.textContent = taxText;
+            taxBadgeTd.appendChild(badgeSpan);
+
+            lotTr.append(
+                mkCell(lot.isUndatedLot ? 'Undated lot' : lot.purchaseDate, 'py-1.5 pr-3 font-financial-mono text-slate-700'),
+                taxBadgeTd,
+                mkCell(lot.units.toFixed(3), 'py-1.5 px-2 text-right font-financial-mono text-slate-700'),
+                mkCell(`₹${lot.buyNav.toFixed(2)}`, 'py-1.5 px-2 text-right font-financial-mono text-slate-600'),
+                mkCell(this.formatter.formatExactUnderLakh(lot.costValue), 'py-1.5 px-2 text-right font-financial-mono text-slate-700'),
+                mkCell(this.formatter.formatExactUnderLakh(lot.currentValue), 'py-1.5 px-2 text-right font-financial-mono font-bold text-slate-900'),
+                mkCell(
+                    `${lot.gainInr >= 0 ? '+' : ''}${this.formatter.formatExactUnderLakh(lot.gainInr)}`,
+                    `py-1.5 pl-2 text-right font-financial-mono font-bold ${lot.gainInr >= 0 ? 'text-emerald-700' : 'text-rose-700'}`
+                )
+            );
+            innerBody.appendChild(lotTr);
+        });
+
+        innerTable.append(innerHead, innerBody);
+        detailTd.appendChild(innerTable);
+        detailTr.appendChild(detailTd);
+        return detailTr;
     }
 
     private renderTaxPanel(): void {

@@ -15,6 +15,12 @@ export class SidebarController {
         const headerBtn = document.getElementById('header-sidebar-toggle-btn');
         this.toggleBtns = [railBtn, headerBtn].filter((el): el is HTMLElement => el !== null);
 
+        const pageDefaultCollapsed =
+            document.documentElement.getAttribute('data-sidebar-page-collapsed') === 'true';
+        const storageKey = pageDefaultCollapsed
+            ? 'sidebar_checkup_collapsed_v1'
+            : SIDEBAR_STORAGE_KEY;
+
         this.syncExpandedAttributes();
 
         this.toggleBtns.forEach((btn) => {
@@ -27,7 +33,7 @@ export class SidebarController {
                     nextCollapsed ? 'true' : 'false'
                 );
                 try {
-                    localStorage.setItem(SIDEBAR_STORAGE_KEY, nextCollapsed ? 'true' : 'false');
+                    localStorage.setItem(storageKey, nextCollapsed ? 'true' : 'false');
                 } catch {
                     // Safe ignore when storage is restricted
                 }

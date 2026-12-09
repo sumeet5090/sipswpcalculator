@@ -34,10 +34,18 @@ final class PortfolioCheckupTest extends TestCase
         $html = $response->getContent();
 
         $this->assertStringContainsString('id="portfolio-checkup-app"', $html);
+        $this->assertStringContainsString('data-sidebar-page-collapsed="true"', $html);
         $this->assertStringContainsString('id="checkup-demo-banner"', $html);
-        $this->assertStringContainsString('Demo Portfolio Loaded', $html);
+        $this->assertStringContainsString('Demo: ₹75L Regular Mix', $html);
+        $this->assertStringContainsString('id="checkup-sample-dropdown"', $html);
+        $this->assertStringContainsString('id="checkup-header-import-btn"', $html);
+        $this->assertStringContainsString('id="checkup-toggle-import-drawer-btn"', $html);
+        $this->assertStringContainsString('id="checkup-import-drawer"', $html);
+        $this->assertStringContainsString('Holdings &amp; Fees', $html);
+        $this->assertStringContainsString('Tax Harvesting (Excel)', $html);
+        $this->assertStringContainsString('3-Year Cash Plan', $html);
+        $this->assertStringContainsString('Client PDF', $html);
         $this->assertStringContainsString('Family / Multi-PAN &amp; Manual Entry', $html);
-        $this->assertStringContainsString('SEBI &amp; AMFI Category Rules', $html);
         $this->assertStringNotContainsString('SEBI &amp; AMFI Compliant', $html);
         $this->assertStringContainsString('excess gains modelled at 12.5%', $html);
         $this->assertStringNotContainsString('modeled', $html);
@@ -182,6 +190,8 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('id="checkup-preload-offline-btn" hidden', $pageTwig);
         $this->assertStringContainsString('Prepared via <strong class="text-slate-900">sipswpcalculator.com/portfolio-checkup</strong>', $pageTwig);
         $this->assertStringNotContainsString('zero-upload', $pageTwig);
+        $this->assertStringContainsString('SEBI &amp; AMFI Category Rules', $heroTwig);
+        $this->assertStringNotContainsString('SEBI &amp; AMFI Compliant', $heroTwig);
         $this->assertStringContainsString('2026 Tax Rules (&#8377;1.25L Free)', $heroTwig);
 
         $excelTs = (string) file_get_contents(__DIR__ . '/../../assets/js/calculators/controllers/CheckupExcelExporter.ts');

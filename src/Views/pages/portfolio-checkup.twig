@@ -18,17 +18,9 @@
     {% include 'components/app-sidebar.twig' %}
 
     <div class="flex-1 min-w-0 w-full">
-        {% set hero = {
-            'badge': 'Free Portfolio & Tax Check-up',
-            'title_prefix': 'Client & Personal ',
-            'title_highlight': 'Portfolio Check-up',
-            'description': 'Analyse CAMS, KFintech & CDSL CAS PDFs plus Zerodha Coin, Groww & Angel One reports on your device, spot Regular-plan fees, and build tax-free Excel packs.'
-        } %}
-        {% include 'components/page-hero.twig' %}
+        <div id="portfolio-checkup-app" class="pt-2 pb-16 space-y-5 relative">
 
-        <div id="portfolio-checkup-app" class="pb-16 space-y-5 relative">
-
-    <!-- Print-Only Practice Letterhead (Shown only when saving Checkup Brief PDF via Browser Print) -->
+    <!-- Print-Only Practice Letterhead (Shown only when saving Check-up Brief PDF via Browser Print) -->
     <div id="studio-print-letterhead" class="studio-print-only p-4 border-b-2 border-slate-300 mb-4">
         <div class="flex items-start justify-between gap-4">
             <div>
@@ -44,286 +36,289 @@
         </div>
     </div>
 
-    <!-- Spotlight Privacy Bar -->
-    <div id="checkup-offline-bar" class="studio-no-print p-3 sm:px-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/90 shadow-flat flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-2 min-w-0">
-            <span id="checkup-offline-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-emerald-900 border border-emerald-300 text-micro font-extrabold shadow-flat">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>Stays on Your Device</span>
-            </span>
-            <span class="text-caption font-semibold text-emerald-950">
-                Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).
-            </span>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-            <button type="button" id="checkup-preload-offline-btn" hidden
-                class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-900 border border-emerald-300 text-caption font-extrabold shadow-flat cursor-pointer transition-all">
-                Retry Offline Setup
-            </button>
-            <a href="/swp-calculator"
-                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-caption font-bold shadow-flat">
-                ← Back to Calculators
-            </a>
-        </div>
-    </div>
-
-    <!-- Explicit Demo Portfolio Banner (Auto-hides once a real file or manual holding is loaded) -->
-    <div id="checkup-demo-banner" class="studio-no-print px-3.5 py-2 rounded-2xl bg-amber-50/90 border border-amber-300/85 shadow-flat flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2 py-0.5 rounded-full bg-white text-amber-950 border border-amber-300 text-micro font-extrabold uppercase tracking-wider shrink-0">Demo</span>
-            <span id="checkup-demo-banner-text" class="text-caption font-semibold text-amber-950">Demo Portfolio Loaded (₹75L Regular Mix) — Drop your own CAS PDF or broker file below to replace</span>
-        </div>
-    </div>
-
-    <!-- Top Live KPI Strip -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="p-4 rounded-2xl bg-white border border-slate-300/85 border-t-2 border-t-slate-600 shadow-subtle">
-            <div class="text-micro font-extrabold uppercase tracking-wider text-slate-600">Portfolio Tracked</div>
-            <div id="checkup-total-corpus" class="text-heading-sm font-black font-financial-mono text-slate-900 mt-1">₹ --</div>
-            <p id="checkup-total-profit" class="text-caption text-emerald-800 font-semibold mt-0.5">Unrealised Gain: ₹ --</p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-amber-50/85 border border-amber-300/85 border-t-2 border-t-amber-600 shadow-subtle">
-            <div class="text-micro font-extrabold uppercase tracking-wider text-amber-900">Extra Fund Fees You Pay</div>
-            <div id="checkup-extra-fee" class="text-heading-sm font-black font-financial-mono text-amber-950 mt-1">₹ --/yr</div>
-            <p id="checkup-extra-fee-sub" class="text-caption text-amber-900 font-medium mt-0.5">Money lost to higher fund charges</p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-emerald-50/85 border border-emerald-300/85 border-t-2 border-t-emerald-600 shadow-subtle">
-            <div class="text-micro font-extrabold uppercase tracking-wider text-emerald-900">Tax You Can Save Each Year</div>
-            <div id="checkup-tax-saved" class="text-heading-sm font-black font-financial-mono text-emerald-900 mt-1">+₹ --</div>
-            <p id="checkup-tax-saved-sub" class="text-caption text-emerald-900 font-medium mt-0.5">Yearly tax-free profit limit (₹1.25L/yr)</p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-indigo-50/85 border border-indigo-300/85 border-t-2 border-t-indigo-600 shadow-subtle">
-            <div class="text-micro font-extrabold uppercase tracking-wider text-indigo-900">Actual Yearly Growth &amp; Cash Cushion</div>
-            <div class="flex items-baseline gap-2 mt-1">
-                <span id="checkup-xirr-val" class="text-heading-sm font-black font-financial-mono text-indigo-950">--%</span>
-                <span class="text-caption text-slate-600 font-semibold">Yearly Growth</span>
-                <span class="text-slate-400">•</span>
-                <span id="checkup-cushion-val" class="text-ui-sm font-extrabold font-financial-mono text-indigo-900">-- Months</span>
+    <!-- Single Compact 1-Row Workbench Header -->
+    <header class="studio-no-print flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+            <h1 class="font-heading text-heading-md sm:text-heading-lg font-extrabold tracking-tight text-slate-900">Portfolio Check-up</h1>
+            <div id="checkup-demo-banner" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300/80 text-micro font-bold text-amber-950">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true"></span>
+                <span id="checkup-demo-banner-text">Demo: ₹75L Regular Mix</span>
             </div>
-            <p class="text-caption text-indigo-900 font-medium mt-0.5">Actual yearly growth rate &amp; safe cash reserve</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+            <details id="checkup-sample-dropdown" class="relative">
+                <summary class="list-none cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300/80 text-ui-xs font-bold text-slate-700 inline-flex items-center gap-1.5 shadow-flat select-none transition-colors">
+                    <span>Sample</span>
+                    <span class="text-micro text-slate-500" aria-hidden="true">▾</span>
+                </summary>
+                <div class="absolute right-0 mt-1.5 w-48 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-floating z-30 space-y-0.5">
+                    <button type="button" data-checkup-sample="pre_retiree_regular"
+                        class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-800 text-caption font-bold cursor-pointer transition-colors">
+                        ₹75L Regular
+                    </button>
+                    <button type="button" data-checkup-sample="ltcg_harvester"
+                        class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-800 text-caption font-bold cursor-pointer transition-colors">
+                        ₹50L Direct
+                    </button>
+                    <button type="button" data-checkup-sample="nri_rnor_swp"
+                        class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-800 text-caption font-bold cursor-pointer transition-colors">
+                        ₹2 Cr NRI SWP
+                    </button>
+                </div>
+            </details>
+
+            <button type="button" id="checkup-header-import-btn"
+                class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-colors">
+                + Import Statement
+            </button>
+        </div>
+    </header>
+
+    <!-- Flat Coin-Style Overview Strip -->
+    <div class="bg-white border border-slate-300/80 rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 shadow-flat overflow-hidden">
+        <div class="p-4 sm:px-5 sm:py-4 border-r lg:border-r-0 border-slate-200">
+            <div class="text-caption font-semibold text-slate-500">Current Value</div>
+            <div id="checkup-total-corpus" class="text-heading-sm sm:text-heading-md font-extrabold font-financial-mono text-slate-900 mt-1">₹ --</div>
+            <p id="checkup-corpus-sub" class="text-micro text-slate-500 font-medium mt-0.5 truncate">Invested: ₹ --</p>
+        </div>
+
+        <div class="p-4 sm:px-5 sm:py-4">
+            <div class="text-caption font-semibold text-slate-500">Unrealised Gain</div>
+            <div id="checkup-total-profit" class="text-heading-sm sm:text-heading-md font-extrabold font-financial-mono text-emerald-700 mt-1">+₹ --</div>
+            <p id="checkup-xirr-val" class="text-micro text-slate-600 font-medium mt-0.5 truncate">--% Yearly Growth</p>
+        </div>
+
+        <div class="p-4 sm:px-5 sm:py-4 border-r lg:border-r-0 border-slate-200">
+            <div class="text-caption font-semibold text-slate-500">Extra Regular Fees / yr</div>
+            <div id="checkup-extra-fee" class="text-heading-sm sm:text-heading-md font-extrabold font-financial-mono text-amber-800 mt-1">₹ --/yr</div>
+            <p id="checkup-extra-fee-sub" class="text-micro text-slate-500 font-medium mt-0.5 truncate">10Y impact: ₹ --</p>
+        </div>
+
+        <div class="p-4 sm:px-5 sm:py-4">
+            <div class="text-caption font-semibold text-slate-500">Yearly Tax Saving</div>
+            <div id="checkup-tax-saved" class="text-heading-sm sm:text-heading-md font-extrabold font-financial-mono text-emerald-700 mt-1">+₹ --</div>
+            <p id="checkup-tax-saved-sub" class="text-micro text-slate-500 font-medium mt-0.5 truncate">₹1.25L tax-free (Sec 198)</p>
         </div>
     </div>
 
-    <!-- 4-Tool Workspace Tab Bar -->
-    <nav class="studio-no-print flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white border border-slate-300/85 shadow-subtle" role="tablist" aria-label="Portfolio Check-up Tools">
+    <!-- Quiet Underline Workspace Tabs -->
+    <nav class="studio-no-print flex items-center gap-5 sm:gap-7 border-b border-slate-200 overflow-x-auto custom-scrollbar" role="tablist" aria-label="Portfolio Check-up Tools">
         <button type="button" id="checkup-tab-cas" role="tab" aria-selected="true" data-checkup-tab="cas"
-            class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-ui-xs shadow-subtle cursor-pointer whitespace-nowrap transition-all">
-            1. Fund Fee &amp; Growth Check-up
+            class="pb-2.5 px-1 border-b-2 border-emerald-600 text-emerald-700 font-bold text-ui-xs sm:text-ui-sm cursor-pointer whitespace-nowrap transition-colors">
+            Holdings &amp; Fees
         </button>
         <button type="button" id="checkup-tab-tax" role="tab" aria-selected="false" data-checkup-tab="tax"
-            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
-            2. CA-Ready Yearly Tax Excel Pack
+            class="pb-2.5 px-1 border-b-2 border-transparent text-slate-600 hover:text-slate-900 font-medium text-ui-xs sm:text-ui-sm cursor-pointer whitespace-nowrap transition-colors">
+            Tax Harvesting (Excel)
         </button>
         <button type="button" id="checkup-tab-buckets" role="tab" aria-selected="false" data-checkup-tab="buckets"
-            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
-            3. 3-Year Cash Cushion Plan
+            class="pb-2.5 px-1 border-b-2 border-transparent text-slate-600 hover:text-slate-900 font-medium text-ui-xs sm:text-ui-sm cursor-pointer whitespace-nowrap transition-colors">
+            3-Year Cash Plan
         </button>
         <button type="button" id="checkup-tab-advisor" role="tab" aria-selected="false" data-checkup-tab="advisor"
-            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-ui-xs shadow-flat cursor-pointer whitespace-nowrap transition-all">
-            4. Branded Client PDF &amp; Embed
+            class="pb-2.5 px-1 border-b-2 border-transparent text-slate-600 hover:text-slate-900 font-medium text-ui-xs sm:text-ui-sm cursor-pointer whitespace-nowrap transition-colors">
+            Client PDF
         </button>
     </nav>
 
     <!-- ===================================================================== -->
-    <!-- TOOL 1: PRIVATE CAS PDF X-RAY & MANUAL / CSV HOLDINGS CHECKUP         -->
+    <!-- TOOL 1: FULL-WIDTH HOLDINGS TABLE + SLIM ON-DEMAND IMPORT BAR         -->
     <!-- ===================================================================== -->
     <section id="checkup-panel-cas" class="space-y-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <!-- Left: CAS PDF Dropzone + Password + Samples -->
-            <div class="studio-no-print lg:col-span-5 p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card space-y-4">
-                <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <h2 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">1. Load Mutual Fund Statement</h2>
-                        <p class="text-caption text-slate-600 mt-0.5">Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).</p>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-micro font-extrabold shrink-0">Free Forever</span>
-                </div>
-
-                <!-- Guided Broker Selector & 3-Step Export Instructions -->
-                <div class="space-y-2.5">
-                    <div class="text-micro font-extrabold uppercase tracking-wider text-slate-600">Select Your Broker or CAS Source</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Broker Import Source">
-                        <button type="button" id="broker-tab-coin" role="tab" aria-selected="false" data-broker-source="coin"
-                            class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center">
-                            Zerodha Coin
-                        </button>
-                        <button type="button" id="broker-tab-groww" role="tab" aria-selected="false" data-broker-source="groww"
-                            class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center">
-                            Groww
-                        </button>
-                        <button type="button" id="broker-tab-angel" role="tab" aria-selected="false" data-broker-source="angel"
-                            class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center">
-                            Angel One
-                        </button>
-                        <button type="button" id="broker-tab-cas" role="tab" aria-selected="true" data-broker-source="cas"
-                            class="px-2.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-caption shadow-subtle cursor-pointer transition-all text-center">
-                            All Brokers via CAS
-                        </button>
-                    </div>
-
-                    <div id="broker-export-guide" class="p-3 rounded-2xl bg-slate-50/95 border border-slate-200/90 space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span id="broker-guide-title" class="text-caption font-extrabold text-slate-900">All Brokers via CAS PDF (CAMS / KFintech / CDSL)</span>
-                            <span id="broker-guide-formats" class="px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200 text-micro font-bold">CAS PDF / CSV / XLSX</span>
-                        </div>
-                        <ol id="broker-guide-steps" class="space-y-1 text-micro text-slate-700 list-decimal pl-4 leading-relaxed">
-                            <li>Visit <strong class="text-slate-900">CAMS Online</strong>, <strong class="text-slate-900">KFintech</strong>, or <strong class="text-slate-900">MFCentral</strong> (or open your monthly <strong class="text-slate-900">CDSL / NSDL e-CAS</strong> email).</li>
-                            <li>Choose <strong class="text-slate-900">Detailed Statement</strong> across all mutual fund folios so buy dates are included for tax harvesting.</li>
-                            <li>Select the PDF below (or drop a broker <strong class="text-slate-900">CSV / XLSX</strong> export) &mdash; everything stays on your device.</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <label id="cas-drop-zone" for="cas-pdf-file-input"
-                    class="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/75 hover:border-emerald-500 hover:bg-emerald-50/40 text-center cursor-pointer transition-all">
-                    <svg class="w-8 h-8 text-emerald-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+        <!-- Slim 1-Line Drag-and-Drop Bar -->
+        <div id="checkup-offline-bar" class="studio-no-print space-y-2.5">
+            <div id="cas-drop-zone"
+                class="px-4 py-2.5 rounded-xl border border-dashed border-slate-300 bg-white hover:border-emerald-500 hover:bg-emerald-50/30 flex flex-wrap items-center justify-between gap-2.5 transition-all">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                     </svg>
-                    <span id="cas-dropzone-title" class="text-ui-xs font-extrabold text-slate-900">Select CAS PDF, CSV, or Excel (.xlsx)</span>
-                    <span id="cas-dropzone-sub" class="text-micro text-slate-600 mt-1">Supports CAMS, KFintech, CDSL e-CAS PDFs, Zerodha Coin &amp; Groww reports</span>
+                    <span id="cas-dropzone-title" class="text-ui-xs font-semibold text-slate-700">
+                        Drop CAMS, Coin, Groww, or Angel One file (.pdf, .xlsx, .csv) &mdash; <strong class="text-slate-900">stays on your device</strong>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="checkup-offline-pill" class="hidden sm:inline-flex items-center gap-1.5 text-micro font-semibold text-emerald-800">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span>On-Device</span>
+                    </span>
+                    <button type="button" id="checkup-preload-offline-btn" hidden
+                        class="hidden px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-caption font-bold cursor-pointer transition-colors">
+                        Retry Offline Setup
+                    </button>
+                    <label for="cas-pdf-file-input"
+                        class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-caption font-bold cursor-pointer transition-colors">
+                        Select File
+                    </label>
                     <input id="cas-pdf-file-input" type="file" accept=".pdf,.csv,.xlsx,.xls" class="sr-only">
-                </label>
-
-                <!-- Conditional PDF Password Unlock Bar -->
-                <div id="cas-password-row" class="hidden p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
-                    <label for="cas-pdf-password" class="block text-caption font-bold text-amber-950">Statement Password (never leaves your device)</label>
-                    <p class="text-micro text-amber-900 leading-relaxed">
-                        <strong class="font-bold">CDSL/NSDL e-CAS:</strong> usually first-holder PAN in CAPITALS (check your email if PAN+DOB).
-                        <strong class="font-bold">CAMS/KFintech/MFCentral:</strong> password set during download.
-                    </p>
-                    <div class="flex gap-2">
-                        <input id="cas-pdf-password" type="password" placeholder="PAN in CAPITALS or CAS download password"
-                            class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-body md:text-ui-xs">
-                        <button type="button" id="cas-unlock-pdf-btn"
-                            class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer shrink-0">
-                            Unlock Locally
-                        </button>
-                    </div>
+                    <button type="button" id="checkup-toggle-import-drawer-btn" aria-expanded="false" aria-controls="checkup-import-drawer"
+                        class="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-caption font-bold cursor-pointer transition-colors">
+                        How to export? ▾
+                    </button>
                 </div>
+            </div>
 
-                <div id="cas-parse-status" class="hidden" role="status" aria-live="polite"></div>
-                <div id="checkup-dateless-warning" class="hidden p-3 rounded-2xl bg-amber-50/90 border border-amber-300/85 text-caption font-semibold text-amber-950" role="status"></div>
-
-                <!-- Sample Portfolio Switcher -->
-                <div class="space-y-1.5 pt-1 border-t border-slate-100">
-                    <div class="text-micro font-extrabold uppercase tracking-wider text-slate-500">Or Load a Sample Indian Portfolio</div>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" data-checkup-sample="pre_retiree_regular"
-                            class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-800 border border-slate-200 text-caption font-bold cursor-pointer">
-                            ₹75L Regular Plan Mix
-                        </button>
-                        <button type="button" data-checkup-sample="ltcg_harvester"
-                            class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-800 border border-slate-200 text-caption font-bold cursor-pointer">
-                            ₹50L Direct Profit Plan
-                        </button>
-                        <button type="button" data-checkup-sample="nri_rnor_swp"
-                            class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-800 border border-slate-200 text-caption font-bold cursor-pointer">
-                            ₹2 Cr NRI SWP Sample
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Multi-PAN Household & Manual / CSV Quick Entry (Default Collapsed) -->
-                <details class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/85">
-                    <summary class="text-ui-xs font-extrabold text-slate-800 cursor-pointer select-none">
-                        Family / Multi-PAN &amp; Manual Entry &#9662;
-                    </summary>
-                    <div class="mt-3 space-y-3">
-                        <div class="p-2.5 rounded-xl bg-white border border-slate-200/85 space-y-2">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <label for="cas-owner-select" class="text-caption font-bold text-slate-800">Family Member / PAN:</label>
-                                <select id="cas-owner-select"
-                                    class="px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-body md:text-ui-xs font-bold">
-                                    <option value="Self">Self (Primary PAN)</option>
-                                    <option value="Spouse">Spouse PAN</option>
-                                    <option value="Parent">Parent PAN</option>
-                                    <option value="HUF">Family HUF PAN</option>
-                                </select>
-                            </div>
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <label class="inline-flex items-center gap-2 text-caption font-semibold text-slate-700 cursor-pointer">
-                                    <input id="cas-merge-toggle" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                                    <span>Merge with existing funds (Multi-PAN Household)</span>
-                                </label>
-                                <button type="button" id="cas-clear-all-btn" class="text-micro font-bold text-slate-500 hover:text-rose-700 cursor-pointer">
-                                    Reset
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <input id="manual-fund-name" type="text" placeholder="Fund name (e.g., Flexi Cap)"
-                                class="sm:col-span-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
-                            <select id="manual-fund-plan" aria-label="Plan Type"
-                                class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
-                                <option value="regular">Regular (Higher Fee)</option>
-                                <option value="direct">Direct (Low Fee)</option>
-                            </select>
-                            <select id="manual-fund-cat" aria-label="Category"
-                                class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
-                                <option value="equity">Equity</option>
-                                <option value="hybrid">Hybrid</option>
-                                <option value="debt">Debt / Liquid</option>
-                            </select>
-                            <input id="manual-fund-cost" type="number" min="1000" value="500000" placeholder="Invested ₹"
-                                class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
-                            <input id="manual-fund-value" type="number" min="1000" value="720000" placeholder="Current ₹"
-                                class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
-                            <input id="manual-fund-date" type="date" aria-label="Purchase Date"
-                                class="sm:col-span-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs">
-                        </div>
-                        <button type="button" id="manual-add-fund-btn"
-                            class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-ui-xs shadow-flat cursor-pointer">
-                            Add Fund Holding
-                        </button>
-
-                        <div class="pt-2 border-t border-slate-200 space-y-1.5">
-                            <label for="csv-paste-input" class="block text-micro font-bold text-slate-600">Or paste CSV lines (Fund, Regular/Direct, Equity/Debt, Cost, Value, YYYY-MM-DD)</label>
-                            <textarea id="csv-paste-input" rows="2" placeholder="HDFC Mid-Cap, Regular, Equity, 400000, 620000, 2022-04-10"
-                                class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-body md:text-ui-xs"></textarea>
-                            <button type="button" id="import-csv-text-btn"
-                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-caption font-bold cursor-pointer">
-                                Import Pasted Rows
+            <!-- Collapsible On-Demand Import & Multi-PAN Drawer (Closed by Default) -->
+            <div id="checkup-import-drawer" class="hidden p-4 sm:p-5 rounded-2xl bg-white border border-slate-300/85 shadow-subtle space-y-4">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Broker Pills & 3-Step Export Guide -->
+                    <div class="lg:col-span-7 space-y-2.5">
+                        <div class="text-micro font-extrabold uppercase tracking-wider text-slate-600">Select Your Broker or CAS Source</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Broker Import Source">
+                            <button type="button" id="broker-tab-coin" role="tab" aria-selected="false" data-broker-source="coin"
+                                class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center">
+                                Zerodha Coin
+                            </button>
+                            <button type="button" id="broker-tab-groww" role="tab" aria-selected="false" data-broker-source="groww"
+                                class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center">
+                                Groww
+                            </button>
+                            <button type="button" id="broker-tab-angel" role="tab" aria-selected="false" data-broker-source="angel"
+                                class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 font-bold text-caption shadow-flat cursor-pointer transition-all text-center">
+                                Angel One
+                            </button>
+                            <button type="button" id="broker-tab-cas" role="tab" aria-selected="true" data-broker-source="cas"
+                                class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-caption shadow-subtle cursor-pointer transition-all text-center">
+                                All Brokers CAS
                             </button>
                         </div>
-                    </div>
-                </details>
-            </div>
 
-            <!-- Right: Scheme-by-Scheme Fee & XIRR Table -->
-            <div id="checkup-schemes-card" class="lg:col-span-7 p-4 sm:p-5 rounded-3xl bg-white border border-slate-300/85 shadow-card flex flex-col justify-between gap-3">
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
-                        <div>
-                            <h3 class="text-ui-sm sm:text-heading-sm font-extrabold text-slate-900">Mutual Fund Fee &amp; Actual Yearly Growth Table</h3>
-                            <p class="text-caption text-slate-600">Click any fund&apos;s <strong class="text-slate-800">Regular / Direct</strong> badge to test switching it and see fees drop instantly.</p>
+                        <div id="broker-export-guide" class="p-3.5 rounded-xl bg-slate-50/95 border border-slate-200/90 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span id="broker-guide-title" class="text-caption font-extrabold text-slate-900">All Brokers via CAS PDF (CAMS / KFintech / CDSL)</span>
+                                <span id="broker-guide-formats" class="px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200 text-micro font-bold">CAS PDF / CSV / XLSX</span>
+                            </div>
+                            <ol id="broker-guide-steps" class="space-y-1 text-micro text-slate-700 list-decimal pl-4 leading-relaxed">
+                                <li>Visit <strong class="text-slate-900">CAMS Online</strong>, <strong class="text-slate-900">KFintech</strong>, or <strong class="text-slate-900">MFCentral</strong> (or open your monthly <strong class="text-slate-900">CDSL / NSDL e-CAS</strong> email).</li>
+                                <li>Choose <strong class="text-slate-900">Detailed Statement</strong> across all mutual fund folios so buy dates are included for tax harvesting.</li>
+                                <li>Select the PDF above (or drop a broker <strong class="text-slate-900">CSV / XLSX</strong> export) &mdash; everything stays on your device.</li>
+                            </ol>
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto custom-scrollbar mt-2">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="border-b border-slate-300/80 bg-slate-100/90 text-micro font-extrabold uppercase tracking-wider text-slate-800">
-                                    <th class="py-2 px-2">Mutual Fund</th>
-                                    <th class="py-2 px-2 whitespace-nowrap">Plan</th>
-                                    <th class="py-2 px-2 text-right whitespace-nowrap">Value</th>
-                                    <th class="py-2 px-2 text-right whitespace-nowrap">Growth</th>
-                                    <th class="py-2 px-2 text-right whitespace-nowrap">Extra Fee/yr</th>
-                                    <th class="studio-no-print py-2 px-2 text-right whitespace-nowrap">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="checkup-schemes-tbody"></tbody>
-                        </table>
+                    <!-- Family / Multi-PAN & Manual Entry -->
+                    <div class="lg:col-span-5">
+                        <details class="p-3.5 rounded-xl bg-slate-50/95 border border-slate-200/90 h-full" open>
+                            <summary class="text-ui-xs font-extrabold text-slate-900 cursor-pointer select-none">
+                                Family / Multi-PAN &amp; Manual Entry ▾
+                            </summary>
+                            <div class="mt-3 space-y-3">
+                                <div class="p-2.5 rounded-xl bg-white border border-slate-200/85 space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <label for="cas-owner-select" class="text-caption font-bold text-slate-800">Family Member / PAN:</label>
+                                        <select id="cas-owner-select"
+                                            class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-ui-xs font-bold">
+                                            <option value="Self">Self (Primary PAN)</option>
+                                            <option value="Spouse">Spouse PAN</option>
+                                            <option value="Parent">Parent PAN</option>
+                                            <option value="HUF">Family HUF PAN</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <label class="inline-flex items-center gap-2 text-caption font-semibold text-slate-700 cursor-pointer">
+                                            <input id="cas-merge-toggle" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                                            <span>Merge with existing funds (Multi-PAN Household)</span>
+                                        </label>
+                                        <button type="button" id="cas-clear-all-btn" class="text-micro font-bold text-slate-500 hover:text-rose-700 cursor-pointer">
+                                            Reset
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <input id="manual-fund-name" type="text" placeholder="Fund name (e.g., Flexi Cap)"
+                                        class="sm:col-span-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-900 text-ui-xs">
+                                    <select id="manual-fund-plan" aria-label="Plan Type"
+                                        class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-900 text-ui-xs">
+                                        <option value="regular">Regular (Higher Fee)</option>
+                                        <option value="direct">Direct (Low Fee)</option>
+                                    </select>
+                                    <select id="manual-fund-cat" aria-label="Category"
+                                        class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-900 text-ui-xs">
+                                        <option value="equity">Equity</option>
+                                        <option value="hybrid">Hybrid</option>
+                                        <option value="debt">Debt / Liquid</option>
+                                    </select>
+                                    <input id="manual-fund-cost" type="number" min="1000" value="500000" placeholder="Invested ₹"
+                                        class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-900 text-ui-xs">
+                                    <input id="manual-fund-value" type="number" min="1000" value="720000" placeholder="Current ₹"
+                                        class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-900 text-ui-xs">
+                                    <input id="manual-fund-date" type="date" aria-label="Purchase Date"
+                                        class="sm:col-span-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-900 text-ui-xs">
+                                </div>
+                                <button type="button" id="manual-add-fund-btn"
+                                    class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-ui-xs shadow-flat cursor-pointer">
+                                    Add Fund Holding
+                                </button>
+
+                                <div class="pt-2 border-t border-slate-200 space-y-1.5">
+                                    <label for="csv-paste-input" class="block text-micro font-bold text-slate-600">Or paste CSV lines (Fund, Regular/Direct, Equity/Debt, Cost, Value, YYYY-MM-DD)</label>
+                                    <textarea id="csv-paste-input" rows="2" placeholder="HDFC Mid-Cap, Regular, Equity, 400000, 620000, 2022-04-10"
+                                        class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-900 text-ui-xs"></textarea>
+                                    <button type="button" id="import-csv-text-btn"
+                                        class="px-3 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-caption font-bold cursor-pointer">
+                                        Import Pasted Rows
+                                    </button>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </div>
-
-                <p class="text-micro text-slate-600 leading-relaxed pt-2 border-t border-slate-200/80">
-                    <strong class="font-bold text-slate-800">Note:</strong> Extra fund fee estimates compare illustrative Regular vs Direct expense gaps. When a fund shows Regular, switching only lots held &gt;12 months inside the ₹1.25L yearly tax-free limit avoids unnecessary tax and exit loads.
-                </p>
             </div>
+
+            <!-- Conditional PDF Password Unlock Bar -->
+            <div id="cas-password-row" class="hidden p-3 rounded-xl bg-amber-50/85 border border-amber-200 space-y-2">
+                <label for="cas-pdf-password" class="block text-caption font-bold text-amber-950">Statement Password (never leaves your device)</label>
+                <p class="text-micro text-amber-900 leading-relaxed">
+                    <strong class="font-bold">CDSL/NSDL e-CAS:</strong> usually first-holder PAN in CAPITALS (check your email if PAN+DOB).
+                    <strong class="font-bold">CAMS/KFintech/MFCentral:</strong> password set during download.
+                </p>
+                <div class="flex gap-2">
+                    <input id="cas-pdf-password" type="password" placeholder="PAN in CAPITALS or CAS download password"
+                        class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-900 text-ui-xs">
+                    <button type="button" id="cas-unlock-pdf-btn"
+                        class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-ui-xs shadow-flat cursor-pointer shrink-0">
+                        Unlock Locally
+                    </button>
+                </div>
+            </div>
+
+            <div id="cas-parse-status" class="hidden" role="status" aria-live="polite"></div>
+            <div id="checkup-dateless-warning" class="hidden p-3 rounded-xl bg-amber-50/90 border border-amber-300/85 text-caption font-semibold text-amber-950" role="status"></div>
+        </div>
+
+        <!-- Full-Width Coin-Style Holdings & Fee Table -->
+        <div id="checkup-schemes-card" class="p-4 sm:p-5 rounded-xl bg-white border border-slate-300/80 shadow-flat space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-ui-sm font-extrabold text-slate-900">Holdings (<span id="checkup-holdings-count">3</span>)</h2>
+                    <span class="text-caption text-slate-500">Click any row for lot dates, or toggle Regular / Direct to test fee savings</span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto custom-scrollbar">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 bg-slate-50/80 text-micro font-bold uppercase tracking-wider text-slate-500">
+                            <th class="py-2.5 px-3">Mutual Fund</th>
+                            <th class="py-2.5 px-3 whitespace-nowrap">Plan</th>
+                            <th class="py-2.5 px-3 text-right whitespace-nowrap">Invested</th>
+                            <th class="py-2.5 px-3 text-right whitespace-nowrap">Current</th>
+                            <th class="py-2.5 px-3 text-right whitespace-nowrap">Gain</th>
+                            <th class="py-2.5 px-3 text-right whitespace-nowrap">Yearly Growth</th>
+                            <th class="py-2.5 px-3 text-right whitespace-nowrap">Extra Fee/yr</th>
+                            <th class="studio-no-print py-2.5 px-2 text-right whitespace-nowrap w-10"><span class="sr-only">Action</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="checkup-schemes-tbody"></tbody>
+                </table>
+            </div>
+
+            <p class="text-micro text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
+                Extra fund fee estimates compare illustrative Regular vs Direct expense gaps. Switching only lots held &gt;12 months inside the ₹1.25L yearly tax-free limit avoids unnecessary Section 198 LTCG tax and exit loads.
+            </p>
         </div>
     </section>
 
@@ -724,71 +719,71 @@
                 </div>
             </div>
         </div>
+
+        <!-- Compact Expandable SEBI Fee-Only Verification & Registry Reference (Inside Client PDF Tab) -->
+        <details class="studio-no-print p-4 rounded-2xl bg-white border border-slate-300/80 shadow-flat group">
+            <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none">
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 text-micro font-extrabold">SEBI Verification</span>
+                    <span class="text-ui-xs sm:text-ui-sm font-extrabold text-slate-900">Official SEBI RIA Registry, Readiness Check &amp; 7-Point Fee-Only Scorecard</span>
+                </div>
+                <span class="text-caption font-bold text-indigo-800">Expand Guide ▾</span>
+            </summary>
+
+            <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-6 space-y-3">
+                    <h3 class="text-ui-xs font-extrabold text-slate-900">Do You Even Need an Advisor?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                            <input type="checkbox" data-advisor-signal="corpus_50l" class="mt-0.5 rounded border-slate-300 text-indigo-600">
+                            <span class="text-ui-xs font-semibold text-slate-800">My retirement / mutual fund portfolio is ₹50 lakh or higher</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                            <input type="checkbox" data-advisor-signal="nri_tax" class="mt-0.5 rounded border-slate-300 text-indigo-600">
+                            <span class="text-ui-xs font-semibold text-slate-800">I have NRI / NRE / NRO accounts, RNOR transition, or cross-border assets</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                            <input type="checkbox" data-advisor-signal="regular_switch" class="mt-0.5 rounded border-slate-300 text-indigo-600">
+                            <span class="text-ui-xs font-semibold text-slate-800">I hold multiple old Regular funds / ULIPs and want a tax-safe cleanup map</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                            <input type="checkbox" data-advisor-signal="family_estate" class="mt-0.5 rounded border-slate-300 text-indigo-600">
+                            <span class="text-ui-xs font-semibold text-slate-800">I need coordinated family income, health insurance, &amp; retirement goals</span>
+                        </label>
+                    </div>
+                    <div id="advisor-readiness-verdict" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-ui-xs font-bold text-emerald-900">
+                        --
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-3">
+                    <h3 class="text-ui-xs font-extrabold text-slate-900">7-Point Fee-Only Vetting Scorecard</h3>
+                    <ol class="space-y-1.5 text-caption text-slate-700 list-decimal pl-4">
+                        <li><strong class="text-slate-900">SEBI RIA License:</strong> Ask for their active <code class="font-financial-mono">INA000...</code> number (not just an AMFI ARN distributor code).</li>
+                        <li><strong class="text-slate-900">Direct Mutual Funds Only:</strong> A true fee-only adviser must invest exclusively in Direct plans so they earn ₹0 hidden trail commission.</li>
+                        <li><strong class="text-slate-900">Clear Flat Fee:</strong> Prefer a written fixed annual fee (typically ₹15,000–₹35,000) rather than percentage-of-assets AUM fees.</li>
+                        <li><strong class="text-slate-900">No Product Pushing:</strong> Zero pressure to buy endowment plans, ULIPs, NFOs, or PMS lock-ins.</li>
+                        <li><strong class="text-slate-900">Execution Stays in Your Control:</strong> You execute trades on MFCentral / AMC apps in your own name.</li>
+                        <li><strong class="text-slate-900">Written Fiduciary Scope:</strong> Get deliverables (cashflow plan, insurance audit, tax switch calendar) documented before paying.</li>
+                        <li><strong class="text-slate-900">Verify Independently:</strong> Cross-check credentials directly on official public registries below.</li>
+                    </ol>
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+                        <a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&amp;intmId=13" target="_blank" rel="noopener noreferrer"
+                            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-ui-xs shadow-flat transition-all">
+                            Official SEBI RIA Registry ↗
+                        </a>
+                        <a href="https://www.feeonlyindia.com/" target="_blank" rel="noopener noreferrer"
+                            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-indigo-900 border border-indigo-200 font-extrabold text-ui-xs shadow-flat transition-all">
+                            Fee-Only India Directory ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </details>
     </section>
 
-    <!-- Compact Expandable SEBI Fee-Only Verification & Registry Reference -->
-    <details class="studio-no-print p-4 rounded-2xl bg-white/95 border border-slate-200/90 shadow-flat group">
-        <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none">
-            <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 text-micro font-extrabold">SEBI Verification</span>
-                <span class="text-ui-xs sm:text-ui-sm font-extrabold text-slate-900">Official SEBI RIA Registry, Readiness Check &amp; 7-Point Fee-Only Scorecard</span>
-            </div>
-            <span class="text-caption font-bold text-indigo-800">Expand Guide ▾</span>
-        </summary>
-
-        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div class="lg:col-span-6 space-y-3">
-                <h3 class="text-ui-xs font-extrabold text-slate-900">Do You Even Need an Advisor?</h3>
-                <div class="space-y-2">
-                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
-                        <input type="checkbox" data-advisor-signal="corpus_50l" class="mt-0.5 rounded border-slate-300 text-indigo-600">
-                        <span class="text-ui-xs font-semibold text-slate-800">My retirement / mutual fund portfolio is ₹50 lakh or higher</span>
-                    </label>
-                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
-                        <input type="checkbox" data-advisor-signal="nri_tax" class="mt-0.5 rounded border-slate-300 text-indigo-600">
-                        <span class="text-ui-xs font-semibold text-slate-800">I have NRI / NRE / NRO accounts, RNOR transition, or cross-border assets</span>
-                    </label>
-                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
-                        <input type="checkbox" data-advisor-signal="regular_switch" class="mt-0.5 rounded border-slate-300 text-indigo-600">
-                        <span class="text-ui-xs font-semibold text-slate-800">I hold multiple old Regular funds / ULIPs and want a tax-safe cleanup map</span>
-                    </label>
-                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
-                        <input type="checkbox" data-advisor-signal="family_estate" class="mt-0.5 rounded border-slate-300 text-indigo-600">
-                        <span class="text-ui-xs font-semibold text-slate-800">I need coordinated family income, health insurance, &amp; retirement goals</span>
-                    </label>
-                </div>
-                <div id="advisor-readiness-verdict" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-ui-xs font-bold text-emerald-900">
-                    --
-                </div>
-            </div>
-
-            <div class="lg:col-span-6 space-y-3">
-                <h3 class="text-ui-xs font-extrabold text-slate-900">7-Point Fee-Only Vetting Scorecard</h3>
-                <ol class="space-y-1.5 text-caption text-slate-700 list-decimal pl-4">
-                    <li><strong class="text-slate-900">SEBI RIA License:</strong> Ask for their active <code class="font-financial-mono">INA000...</code> number (not just an AMFI ARN distributor code).</li>
-                    <li><strong class="text-slate-900">Direct Mutual Funds Only:</strong> A true fee-only adviser must invest exclusively in Direct plans so they earn ₹0 hidden trail commission.</li>
-                    <li><strong class="text-slate-900">Clear Flat Fee:</strong> Prefer a written fixed annual fee (typically ₹15,000–₹35,000) rather than percentage-of-assets AUM fees.</li>
-                    <li><strong class="text-slate-900">No Product Pushing:</strong> Zero pressure to buy endowment plans, ULIPs, NFOs, or PMS lock-ins.</li>
-                    <li><strong class="text-slate-900">Execution Stays in Your Control:</strong> You execute trades on MFCentral / AMC apps in your own name.</li>
-                    <li><strong class="text-slate-900">Written Fiduciary Scope:</strong> Get deliverables (cashflow plan, insurance audit, tax switch calendar) documented before paying.</li>
-                    <li><strong class="text-slate-900">Verify Independently:</strong> Cross-check credentials directly on official public registries below.</li>
-                </ol>
-                <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
-                    <a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&amp;intmId=13" target="_blank" rel="noopener noreferrer"
-                        class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-ui-xs shadow-flat transition-all">
-                        Official SEBI RIA Registry ↗
-                    </a>
-                    <a href="https://www.feeonlyindia.com/" target="_blank" rel="noopener noreferrer"
-                        class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-indigo-900 border border-indigo-200 font-extrabold text-ui-xs shadow-flat transition-all">
-                        Fee-Only India Directory ↗
-                    </a>
-                </div>
-            </div>
-        </div>
-    </details>
-
     <!-- Visible Check-up FAQ (Aligned 1:1 with FAQPage JSON-LD) -->
-    <section aria-label="Portfolio Check-up Questions" class="studio-no-print p-4 sm:p-5 rounded-2xl bg-white border border-slate-300/85 shadow-subtle space-y-3">
+    <section aria-label="Portfolio Check-up Questions" class="studio-no-print mt-8 pt-6 border-t border-slate-200/80 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-ui-sm font-extrabold text-slate-900">Portfolio Check-up Questions &amp; Methodology</h2>
             <a href="/for-advisors" class="text-caption font-bold text-emerald-800 hover:underline">
@@ -796,30 +791,30 @@
             </a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <article class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1">
+            <article class="p-3.5 rounded-xl bg-white border border-slate-200/90 space-y-1">
                 <h3 class="text-ui-xs font-extrabold text-slate-900">Is my mutual fund CAS PDF uploaded to any server?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">No. Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).</p>
             </article>
-            <article class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1">
+            <article class="p-3.5 rounded-xl bg-white border border-slate-200/90 space-y-1">
                 <h3 class="text-ui-xs font-extrabold text-slate-900">How is the yearly tax-free profit limit calculated?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">Long-term equity mutual fund gains held over 12 months receive an annual tax-free exemption up to ₹1,25,000 per financial year per PAN holder, with excess gains modelled at 12.5% plus 4% cess (13.0% effective) under Section 198 of the Income-tax Act, 2025 (formerly Section 112A).</p>
             </article>
-            <article class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1">
+            <article class="p-3.5 rounded-xl bg-white border border-slate-200/90 space-y-1">
                 <h3 class="text-ui-xs font-extrabold text-slate-900">What is a 3-Year Cash Cushion in retirement withdrawal planning?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">Keeping 36 months of upcoming living withdrawals in safe liquid or arbitrage funds helps prevent selling equity mutual funds at a loss during market crashes.</p>
             </article>
-            <article class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1">
+            <article class="p-3.5 rounded-xl bg-white border border-slate-200/90 space-y-1">
                 <h3 class="text-ui-xs font-extrabold text-slate-900">Can CAs and SEBI RIAs merge multiple family PAN CAS statements cleanly?</h3>
                 <p class="text-caption text-slate-700 leading-relaxed">Yes. Enable Multi-PAN Household merge to combine Self, Spouse, Parent, and HUF statements. Portfolio Check-up tracks each member separately in Excel and assigns each holder their own ₹1,25,000 annual equity LTCG limit.</p>
             </article>
         </div>
-    </section>
 
-    <!-- Indicative Disclaimer Banner -->
-    <div class="studio-no-print p-4 rounded-2xl bg-slate-50/90 border border-slate-200/85 text-caption text-slate-600 leading-relaxed">
-        <strong class="text-slate-900">Indicative Planning &amp; Privacy Note:</strong>
-        Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off). Long-term equity tax estimates follow the 12.5% + 4% cess (13.0% total) rate above the ₹1.25L/yr Tax-Free Limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A). Educational planning model only — not personalised tax or investment advice.
-    </div>
+        <!-- Indicative Disclaimer Banner -->
+        <div class="p-4 rounded-xl bg-slate-50/90 border border-slate-200/85 text-caption text-slate-600 leading-relaxed">
+            <strong class="text-slate-900">Indicative Planning &amp; Privacy Note:</strong>
+            Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off). Long-term equity tax estimates follow the 12.5% + 4% cess (13.0% total) rate above the ₹1.25L/yr Tax-Free Limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A). Educational planning model only — not personalised tax or investment advice.
+        </div>
+    </section>
 
     <!-- Print-Only CA / Advisor Review & Sign-Off Strip -->
     <div class="studio-print-only mt-4 p-3 rounded-xl border border-slate-300 bg-slate-50/70 text-micro text-slate-700 space-y-2">

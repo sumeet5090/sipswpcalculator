@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-IN" class="overflow-x-clip max-w-full">
+<html lang="en-IN"{% if active_page|default('') == 'portfolio_checkup' %} data-sidebar-page-collapsed="true"{% endif %} class="overflow-x-clip max-w-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -77,11 +77,14 @@
     <script>
         (function () {
             try {
-                var stored = localStorage.getItem('sidebar_collapsed_v1');
-                var collapsed = stored === 'true' ? true : (stored === 'false' ? false : window.innerWidth < 1536);
+                var pageDefaultCollapsed = document.documentElement.getAttribute('data-sidebar-page-collapsed') === 'true';
+                var storageKey = pageDefaultCollapsed ? 'sidebar_checkup_collapsed_v1' : 'sidebar_collapsed_v1';
+                var stored = localStorage.getItem(storageKey);
+                var collapsed = stored === 'true' ? true : (stored === 'false' ? false : (pageDefaultCollapsed || window.innerWidth < 1536));
                 document.documentElement.setAttribute('data-sidebar-collapsed', collapsed ? 'true' : 'false');
             } catch (e) {
-                document.documentElement.setAttribute('data-sidebar-collapsed', window.innerWidth < 1536 ? 'true' : 'false');
+                var fallbackCollapsed = document.documentElement.getAttribute('data-sidebar-page-collapsed') === 'true' || window.innerWidth < 1536;
+                document.documentElement.setAttribute('data-sidebar-collapsed', fallbackCollapsed ? 'true' : 'false');
             }
         })();
     </script>
