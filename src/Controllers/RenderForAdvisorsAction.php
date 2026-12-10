@@ -12,7 +12,7 @@ use Core\ViewRenderer;
 
 /**
  * RenderForAdvisorsAction
- * Serves the dedicated /for-advisors hub for SEBI RIAs, Chartered Accountants, and MFDs.
+ * Serves the dedicated /for-advisors showcase for SEBI RIAs, Chartered Accountants, and MFDs.
  */
 class RenderForAdvisorsAction
 {
@@ -61,45 +61,46 @@ class RenderForAdvisorsAction
                     'audienceType' => 'Chartered Accountants (ICAI), SEBI Registered Investment Advisers (RIA), AMFI Mutual Fund Distributors (MFD), Tax Practitioners',
                 ],
                 'featureList' => [
-                    'DPDP-safe CAMS/KFintech/MFCentral CAS PDF to 6-sheet Excel converter',
-                    'Multi-PAN household merge (Self, Spouse, Parent, HUF) with separate ₹1.25L exemptions',
-                    'Section 198 Income-tax Act, 2025 (formerly Section 112A) FIFO March 31 / April 1 tax sheet',
-                    'Bank FD (10/20/30% slab + 4% cess) vs Equity SWP post-tax longevity comparator',
-                    'Branded PDF proposal header & website calculator embed saved on your device',
+                    'DPDP-safe CAMS, KFintech & CDSL e-CAS PDF to 6-sheet Excel workbook on your device',
+                    'Multi-PAN household merge (Self, Spouse, Parent, HUF) with separate ₹1,25,000 exemptions',
+                    'Section 198 of the Income-tax Act, 2025 (formerly Section 112A) FIFO March 31 / April 1 harvest plan',
+                    'Bank FD (10/20/30% slab + 4% cess) vs Equity SWP 3-year cash cushion comparison',
+                    'White-labelled client brief PDF & responsive calculator embed saved on your device',
                 ],
             ]
         );
 
         $howToSchema = $this->schemaHelper->getHowTo(
-            'How SEBI RIAs & CAs Run Client Reviews Without File Uploads',
-            'Prepare a branded client CAS audit, March 31 tax-harvest Excel pack, and FD vs SWP brief in under 3 minutes.',
+            'How SEBI RIAs & CAs Prepare Client Portfolio Reviews Without Uploading Files',
+            'Produce a branded client brief PDF, 6-sheet March 31 tax-harvest Excel workbook, and FD vs SWP comparison privately on your laptop.',
             [
                 [
                     'name' => 'Save Practice Letterhead & Registration Once',
-                    'text' => 'Enter your Name, Firm, SEBI INA / AMFI ARN number, and logo inside Portfolio Check-up — saved only on your device.',
+                    'text' => 'Enter your Firm Name, SEBI RIA (INA) or AMFI ARN number, and logo inside Portfolio Check-up — stored only on your device with no login.',
                     'url' => 'https://sipswpcalculator.com/portfolio-checkup#advisor',
                 ],
                 [
-                    'name' => 'Merge Family CAS PDFs Privately',
-                    'text' => 'Open Self, Spouse, Parent, or HUF CAMS/KFintech CAS PDFs directly on your device — your statement is never uploaded or saved (even works with Wi-Fi off).',
-                    'url' => 'https://sipswpcalculator.com/portfolio-checkup#cas',
+                    'name' => 'Analyse Client Statements Directly on Your Device',
+                    'text' => 'Open CAMS, KFintech, CDSL e-CAS PDFs or Zerodha Coin, Groww, and Angel One exports — your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).',
+                    'url' => 'https://sipswpcalculator.com/portfolio-checkup',
                 ],
                 [
-                    'name' => 'Export CA Excel Pack & Print Client Brief PDF',
-                    'text' => 'Download the 6-sheet .xlsx workbook containing Oldest-Shares-First lots and FD vs SWP schedules, and print a branded 1-page client brief.',
+                    'name' => 'Export 6-Sheet Excel Pack & Branded Client PDF',
+                    'text' => 'Download the 6-sheet workbook (Summary, Fund Fee Checkup, Tax-Free Switch Plan, Oldest Shares First Lots, 3-Year Crash Safety Plan, FD vs SWP Post-Tax) and print a branded client brief.',
                     'url' => 'https://sipswpcalculator.com/portfolio-checkup#tax',
                 ],
             ]
         );
 
-        $faqSchema = $this->schemaHelper->getFAQ([
-            'Can SEBI RIAs and CAs analyse client CAS PDFs without uploading client data under DPDP Act 2023?' => 'Yes. Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).',
-            'How does Multi-PAN Household Tax Harvesting work for March 31 filings?' => 'Inside Portfolio Check-up, CAs and advisors can merge statements tagged as Self, Spouse, Parent, and HUF. Each distinct PAN holder receives their own ₹1,25,000 annual equity tax-free LTCG exemption under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), exported cleanly into one multi-sheet Excel workbook.',
-            'Does the workbook track Oldest Shares First (FIFO), exit loads, and 13.0% effective LTCG tax?' => 'Yes. Sheet 3 and Sheet 4 apply First-In, First-Out unit queues across purchases and redemptions, flag equity lots held under 380 days for exit-load review, allow March 31 + April 1 two-FY splits up to ₹2,50,000 per PAN, and calculate 12.5% plus 4% Health & Education Cess (13.0% total).',
-            'How does Bank FD vs. Equity SWP compare for 30% slab retiree clients?' => 'The comparator inside Retirement Safety & Comparison taxes Bank FD interest every year at your selected income slab (10%, 20%, or 30% plus 4% cess) while factoring Equity SWP withdrawals on proportional capital gains above ₹1,25,000/yr at 13.0%, highlighting total tax saved and ending corpus difference.',
-            'How does the Practice Branding Profile stay saved across PDFs and calculator embeds?' => 'Your Advisor Name, Firm Name, SEBI RIA INA or AMFI ARN number, contact line, and practice logo are saved on your own device and automatically pre-fill Check-up Brief printouts and downloadable SWP Proposal PDFs.',
-            'Are these CAS Excel, tax harvesting, and website embed tools free for CAs and SEBI RIAs?' => 'Yes. All Portfolio Check-up tools, 6-sheet CA Excel exports, branded client PDFs, and responsive WordPress/Webflow calculator iframes are currently free with zero account registration.',
-        ]);
+        $faqs = [
+            'Can SEBI RIAs and CAs analyse client CAS PDFs under DPDP Act 2023 without server uploads?' => 'Yes. Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off). Client holdings, PAN labels, and tax calculations stay strictly inside your browser tab.',
+            'How does Multi-PAN Household Tax Harvesting work for FY 2026–27?' => 'Inside Portfolio Check-up, advisors can merge Self, Spouse, Parent, and HUF statements. Each PAN holder receives a separate ₹1,25,000 annual equity tax-free limit under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), exported across the Tax-Free Switch Plan and Oldest Shares First Lots sheets.',
+            'Which 6 worksheets are included in the downloaded Excel workbook (.xlsx)?' => 'The exported workbook contains Summary, Fund Fee Checkup, Tax-Free Switch Plan, Oldest Shares First Lots, 3-Year Crash Safety Plan, and FD vs SWP Post-Tax, with formula-linked totals and March 31 + April 1 split options.',
+            'How does Bank FD vs. Equity SWP compare for retirees in the 30% slab?' => 'The comparator taxes Bank FD interest annually at the selected slab (10%, 20%, or 30% plus 4% cess) while Equity SWP withdrawals only face 12.5% + 4% cess on the profit portion above ₹1,25,000 per year alongside a 3-year liquid cash buffer.',
+            'Is practice white-labelling free without creating an account?' => 'Yes. Firm Name, SEBI RIA (INA) or AMFI ARN registration, contact details, and logo save locally in your browser with no sign-up required for client PDFs or website calculator embeds.',
+        ];
+
+        $faqSchema = $this->schemaHelper->getFAQ($faqs);
 
         return Response::html($this->viewRenderer->render('pages/for-advisors', [
             'breadcrumbs' => $breadcrumbs,
@@ -107,6 +108,7 @@ class RenderForAdvisorsAction
             'software_schema' => $softwareSchema,
             'howto_schema' => $howToSchema,
             'faq_schema' => $faqSchema,
+            'faqs' => $faqs,
             'page_config' => $pageConfig,
             'active_page' => 'for_advisors',
         ], $request));

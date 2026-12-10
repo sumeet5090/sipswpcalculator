@@ -136,12 +136,20 @@ final class PortfolioCheckupTest extends TestCase
         $html = $response->getContent();
 
         $this->assertStringContainsString('id="for-advisors-page"', $html);
-        $this->assertStringContainsString('DPDP-Safe &bull; Stays on Your Device', $html);
+        $this->assertStringContainsString('Free Mutual Fund Review Tools for CAs, SEBI RIAs &amp; MFDs', $html);
+        $this->assertStringContainsString('Open Portfolio Check-up', $html);
+        $this->assertStringContainsString('Set Practice Branding', $html);
         $this->assertStringContainsString('Your statement stays on your device and is never uploaded or saved (even works with Wi-Fi off).', $html);
-        $this->assertStringContainsString('/portfolio-checkup#cas', $html);
+        $this->assertStringContainsString('href="/portfolio-checkup"', $html);
         $this->assertStringContainsString('/portfolio-checkup#tax', $html);
         $this->assertStringContainsString('/portfolio-checkup#buckets', $html);
         $this->assertStringContainsString('/portfolio-checkup#advisor', $html);
+        $this->assertStringContainsString('Summary', $html);
+        $this->assertStringContainsString('Fund Fee Checkup', $html);
+        $this->assertStringContainsString('Tax-Free Switch Plan', $html);
+        $this->assertStringContainsString('Oldest Shares First Lots', $html);
+        $this->assertStringContainsString('3-Year Crash Safety Plan', $html);
+        $this->assertStringContainsString('FD vs SWP Post-Tax', $html);
         $this->assertStringContainsString('BreadcrumbList', $html);
         $this->assertStringContainsString('SoftwareApplication', $html);
         $this->assertStringContainsString('BusinessAudience', $html);
@@ -149,8 +157,11 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('HowTo', $html);
         $this->assertStringContainsString('FAQPage', $html);
         $this->assertStringContainsString('DPDP Act 2023', $html);
-        $this->assertStringContainsString('Exact computation standards inside Portfolio Check-up', $html);
-        $this->assertStringContainsString('Free SEBI RIA, CA &amp; MFD Tools', $html);
+        $this->assertStringContainsString('Section 198', $html);
+        $this->assertStringContainsString('Section 156', $html);
+        $this->assertStringContainsString('Section 393', $html);
+        $this->assertStringNotContainsString('id="app-workspace-sidebar"', $html);
+        $this->assertStringNotContainsString('id="header-sidebar-toggle-btn"', $html);
 
         $advisorsTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pages/for-advisors.twig');
         $headerTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/layouts/header.twig');
@@ -159,6 +170,11 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/(?<!backdrop:)bg-(?:slate|gray|zinc|neutral)-(?:900|950)\b/', $advisorsTwig);
         $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-blue-\d+/', $advisorsTwig);
         $this->assertDoesNotMatchRegularExpression('/\b(?:text|bg|border)-gray-\d+/', $advisorsTwig);
+        $this->assertDoesNotMatchRegularExpression('/\btext-(?:xs|sm)\b/', $advisorsTwig);
+        $this->assertDoesNotMatchRegularExpression('/\bshadow-(?:2xs|xs|sm|md|lg|xl|2xl)\b/', $advisorsTwig);
+        $this->assertDoesNotMatchRegularExpression('/\b(?:Engine|Suite|Studio)\b/i', $advisorsTwig);
+        $this->assertStringNotContainsString('4-sheet', $advisorsTwig);
+        $this->assertStringNotContainsString('FY 2025', $advisorsTwig);
         $this->assertStringContainsString('/for-advisors', $headerTwig);
         $this->assertStringContainsString('/for-advisors', $footerTwig);
 
