@@ -1,0 +1,54 @@
+{#
+  Shared Pure Light Mode FAQ Accordion Section
+  Used across Homepage (/), Calculator Guides, /portfolio-checkup, and /for-advisors
+  for consistent visual hierarchy, typography, and collapsible UX.
+#}
+{% set open_limit = open_count|default(2) %}
+{% set is_numbered = numbered|default(false) %}
+{% set has_item_ids = emit_item_ids|default(false) %}
+{% set heading_tag_id = heading_id|default('faq-section') %}
+
+<div class="space-y-4 sm:space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </span>
+            <h2 id="{{ heading_tag_id }}" class="font-heading text-heading-sm sm:text-heading-md font-extrabold text-slate-900 tracking-tight">
+                {{ faq_title|default('Frequently Asked Questions') }}
+            </h2>
+        </div>
+
+        {% if action_href is defined and action_href and action_label is defined and action_label %}
+            <a href="{{ action_href }}" class="text-caption font-bold text-emerald-700 hover:text-emerald-800 hover:underline shrink-0">
+                {{ action_label }}
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for key, item in faq_items|default([]) %}
+            {% set q_text = is_map|default(false) ? key : item.q %}
+            {% set a_text = is_map|default(false) ? item : item.a %}
+            {% set is_last_odd = (loop.last and loop.length is odd) %}
+            <details {% if loop.index <= open_limit %}open{% endif %}
+                class="{{ is_last_odd ? 'md:col-span-2 ' : '' }}fintech-accordion group rounded-2xl bg-white/95 border border-slate-300/80 shadow-flat hover:border-slate-300 transition-all overflow-hidden">
+                <summary class="flex items-center justify-between gap-3 p-4 bg-slate-50/75 group-hover:bg-slate-100/70 group-open:bg-slate-100/85 cursor-pointer select-none transition-colors border-b border-transparent group-open:border-slate-200/80">
+                    <h3 {% if has_item_ids %}id="faq-{{ loop.index }}" {% endif %}class="text-ui-xs sm:text-ui-sm font-extrabold text-slate-900 pr-2 leading-snug">
+                        {% if is_numbered %}{{ loop.index }}. {% endif %}{{ q_text }}
+                    </h3>
+                    <span class="accordion-chevron w-6 h-6 rounded-full bg-slate-200/70 group-hover:bg-slate-200 group-open:bg-emerald-100 group-open:text-emerald-800 flex items-center justify-center shrink-0 text-slate-500 transition-all duration-200" aria-hidden="true">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </span>
+                </summary>
+                <div class="p-4 bg-white text-caption sm:text-ui-xs text-slate-700 leading-relaxed">
+                    <p>{{ a_text }}</p>
+                </div>
+            </details>
+        {% endfor %}
+    </div>
+</div>

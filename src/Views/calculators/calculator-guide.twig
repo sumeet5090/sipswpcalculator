@@ -172,27 +172,12 @@
 
     {% if faqs is not empty %}
     <section id="faq-section" class="max-w-4xl mx-auto border-t border-slate-200 pt-8 pb-6" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-6 tracking-tight flex items-center gap-2.5">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-            </span>
-            <span>Frequently Asked Questions</span>
-        </h2>
-        <div class="space-y-2.5">
-            {% for faq in faqs %}
-            <details class="fintech-accordion group rounded-2xl bg-white border border-slate-200/90 shadow-flat overflow-hidden transition-colors hover:border-slate-300">
-                <summary class="flex items-center justify-between p-4 bg-white hover:bg-slate-50/70 cursor-pointer select-none font-bold text-slate-900 text-ui-xs sm:text-ui-sm">
-                    <span class="pr-2">{{ faq.q }}</span>
-                    <span class="accordion-chevron text-micro font-bold text-slate-400 transition-transform shrink-0">▼</span>
-                </summary>
-                <div class="px-4 pb-4 pt-2 text-caption sm:text-ui-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                    <p>{{ faq.a }}</p>
-                </div>
-            </details>
-            {% endfor %}
-        </div>
+        {% include 'components/faq-accordion.twig' with {
+            heading_id: 'faq-heading',
+            faq_title: 'Frequently Asked Questions',
+            faq_items: faqs,
+            open_count: 2
+        } %}
     </section>
     {% endif %}
 
