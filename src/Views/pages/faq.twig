@@ -3,150 +3,6 @@
 {% set active_page = 'faq' %}
 
 {% block head %}
-<style>
-/* --- FAQ Accordion Styles --- */
-.faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.faq-item {
-    background-color: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(226, 232, 240, 0.9);
-    border-radius: 16px;
-    padding: 0.25rem 1.25rem;
-    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.faq-item:hover {
-    border-color: rgba(203, 213, 225, 0.95);
-    box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
-}
-
-.faq-item.active {
-    border-color: rgba(5, 150, 105, 0.35);
-    box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.12);
-}
-
-.faq-trigger {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    padding: 1.125rem 0.25rem;
-    background: none;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-}
-
-.faq-trigger:focus-visible {
-    outline-color: #059669;
-}
-
-.faq-question {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #0f172a;
-    line-height: 1.5;
-    transition: color 0.2s ease;
-}
-
-.faq-item:hover .faq-question,
-.faq-item.active .faq-question {
-    color: #047857;
-}
-
-.faq-icon-wrap {
-    flex-shrink: 0;
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    background: #f1f5f9;
-    transition: background-color 0.2s ease;
-}
-
-.faq-chevron {
-    width: 14px;
-    height: 14px;
-    color: #475569;
-    transition: transform 0.25s ease, color 0.2s ease;
-}
-
-.faq-item.active .faq-icon-wrap {
-    background: #059669;
-}
-
-.faq-item.active .faq-chevron {
-    transform: rotate(180deg);
-    color: #ffffff;
-}
-
-.faq-answer {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s var(--ease-spring-smooth), opacity 0.25s ease;
-    opacity: 0;
-}
-
-.faq-item.active .faq-answer {
-    max-height: 500px;
-    opacity: 1;
-}
-
-.faq-answer p {
-    padding: 0 0.25rem 1.125rem 0.25rem;
-    font-size: 0.9375rem;
-    line-height: 1.7;
-    color: #475569;
-    font-weight: 400;
-}
-
-/* --- Category Chip Styles --- */
-.category-chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    appearance: none;
-    -webkit-appearance: none;
-    background-color: rgba(255, 255, 255, 0.95);
-    color: #475569;
-    border: 1px solid rgba(226, 232, 240, 0.9);
-    border-radius: 10px;
-    padding: 0.45rem 1rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    outline: none;
-}
-
-.category-chip:hover {
-    border-color: #059669;
-    color: #047857;
-    background-color: #ecfdf5;
-}
-
-.category-chip.active {
-    background-color: #047857;
-    color: #ffffff;
-    border-color: #047857;
-    box-shadow: 0 2px 8px -2px rgba(4, 120, 87, 0.35);
-}
-</style>
-
 <!-- FAQ Schema (Auto-generated from $faqs) -->
 <script type="application/ld+json">
 {
@@ -176,65 +32,72 @@
     'badge': 'Knowledge Base',
     'title_prefix': 'Frequently Asked ',
     'title_highlight': 'Questions',
-    'description': 'Everything you need to know about SIP/SWP calculators, investment strategies, and retirement planning.'
+    'description': 'Everything you need to know about SIP and SWP planning, mutual fund taxation, and retirement cashflows.'
 } %}
 {% include 'components/page-hero.twig' %}
 
-<div class="max-w-4xl mx-auto pb-16 px-4 relative">
+<div class="max-w-4xl mx-auto pb-16 px-4 relative space-y-6">
     <!-- Search Bar -->
-    <div class="relative max-w-xl mx-auto mb-6 sm:mb-8">
+    <div class="relative max-w-xl mx-auto">
         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-            <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
         </div>
         <input id="faqSearch" type="text" placeholder="Search questions..."
-            class="w-full pl-10 pr-4 py-2.5 border border-slate-200/90 rounded-xl bg-white/95 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 shadow-subtle transition-all text-ui-sm font-medium"
+            aria-label="Search frequently asked questions"
+            class="w-full pl-10 pr-4 py-2.5 border border-slate-300/80 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 shadow-flat transition-all text-ui-sm font-medium"
             autocomplete="off">
     </div>
 
-    <!-- Category Filter Chips (Single-line swipe carousel on mobile, centered grid on desktop) -->
-    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-1 -mx-1 sm:mx-0 sm:flex-wrap sm:justify-center mb-8 sm:mb-10 touch-pan-x">
-        <button data-category="all" class="category-chip active flex-shrink-0">All</button>
+    <!-- Category Filter Chips -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-1 -mx-1 sm:mx-0 sm:flex-wrap sm:justify-center touch-pan-x" role="group" aria-label="FAQ Categories">
+        <button type="button" data-category="all" aria-pressed="true"
+            class="category-chip flex-shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl border border-emerald-700 bg-emerald-700 text-white text-caption font-bold uppercase tracking-wider shadow-flat cursor-pointer transition-colors">
+            All
+        </button>
         {% for cat in faq_categories %}
-        <button data-category="{{ cat.id }}" class="category-chip flex-shrink-0">{{ cat.label }}</button>
+        <button type="button" data-category="{{ cat.id }}" aria-pressed="false"
+            class="category-chip flex-shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl border border-slate-300/80 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-slate-600 hover:text-emerald-800 text-caption font-bold uppercase tracking-wider shadow-flat cursor-pointer transition-colors">
+            {{ cat.label }}
+        </button>
         {% endfor %}
     </div>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-16">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-400 mb-4">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    <div id="emptyState" class="hidden text-center py-12 bg-white border border-slate-300/80 rounded-2xl shadow-subtle">
+        <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-400 mb-3" aria-hidden="true">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
         </div>
-        <h3 class="text-lg font-bold text-slate-900">No questions found</h3>
-        <p class="mt-1.5 text-slate-600 max-w-xs mx-auto text-ui-sm leading-relaxed">We couldn't find any questions matching your search. Try another query.</p>
+        <h2 class="font-heading text-heading-sm font-bold text-slate-900">No matching questions found</h2>
+        <p class="mt-1 text-slate-600 max-w-xs mx-auto text-ui-xs leading-relaxed">Try another keyword or switch back to All categories.</p>
     </div>
 
-    <!-- FAQ Accordion -->
-    <div id="faqAccordion" class="faq-list">
+    <!-- Unified Single-Card Divided FAQ Accordion (Matches site-wide FAQ component) -->
+    <div id="faqAccordion" class="bg-white border border-slate-300/80 rounded-2xl shadow-subtle divide-y divide-slate-200/80 overflow-hidden">
         {% for faq in faqs %}
-        <div class="faq-item" data-category="{{ faq.category }}" data-question="{{ faq.q|lower }}"
-            data-answer="{{ faq.a|lower }}">
-
-            <button class="faq-trigger" onclick="toggleFaq(this)">
-                <span class="faq-question">
-                    {{ faq.q }}
-                </span>
-                <span class="faq-icon-wrap">
-                    <svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+        <details {% if loop.first %}open{% endif %}
+            class="faq-item fintech-accordion group transition-colors open:bg-slate-50/45"
+            data-category="{{ faq.category }}"
+            data-question="{{ faq.q|lower }}"
+            data-answer="{{ faq.a|striptags|lower }}">
+            <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer select-none hover:bg-slate-50/80 transition-colors">
+                <h2 class="flex items-baseline gap-3 text-ui-sm sm:text-body font-semibold text-slate-900 group-open:text-emerald-900 leading-snug">
+                    <span class="font-financial-mono text-caption font-bold text-slate-400 group-open:text-emerald-700 shrink-0">{{ '%02d'|format(loop.index) }}</span>
+                    <span>{{ faq.q }}</span>
+                </h2>
+                <span class="accordion-chevron text-slate-400 group-hover:text-slate-700 group-open:text-emerald-700 shrink-0 transition-transform duration-200" aria-hidden="true">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                     </svg>
                 </span>
-            </button>
-
-            <div class="faq-answer">
-                <p>
-                    {{ faq.a|raw }}
-                </p>
+            </summary>
+            <div class="px-5 sm:px-6 pb-5 pt-0.5 text-ui-xs sm:text-ui-sm text-slate-600 leading-relaxed sm:pl-[3.25rem]">
+                <p class="max-w-3xl">{{ faq.a|raw }}</p>
             </div>
-        </div>
+        </details>
         {% endfor %}
     </div>
 </div>
@@ -243,27 +106,22 @@
 
 {% block scripts %}
 <script>
-    function toggleFaq(button) {
-        const item = button.closest('.faq-item');
-        // Close all others
-        document.querySelectorAll('.faq-item.active').forEach(el => {
-            if (el !== item) el.classList.remove('active');
-        });
-        item.classList.toggle('active');
-    }
-
     document.addEventListener('DOMContentLoaded', function () {
         const searchInput = document.getElementById('faqSearch');
-        const faqItems = document.querySelectorAll('.faq-item');
+        const accordionContainer = document.getElementById('faqAccordion');
+        const faqItems = document.querySelectorAll('#faqAccordion .faq-item');
         const categoryChips = document.querySelectorAll('.category-chip');
         const emptyState = document.getElementById('emptyState');
         let currentCategory = 'all';
+
+        const activeChipClass = 'category-chip flex-shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl border border-emerald-700 bg-emerald-700 text-white text-caption font-bold uppercase tracking-wider shadow-flat cursor-pointer transition-colors';
+        const idleChipClass = 'category-chip flex-shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl border border-slate-300/80 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-slate-600 hover:text-emerald-800 text-caption font-bold uppercase tracking-wider shadow-flat cursor-pointer transition-colors';
 
         function filterFaqs() {
             const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
             let visibleCount = 0;
 
-            faqItems.forEach(item => {
+            faqItems.forEach((item) => {
                 const q = item.getAttribute('data-question') || '';
                 const a = item.getAttribute('data-answer') || '';
                 const cat = item.getAttribute('data-category');
@@ -272,24 +130,29 @@
                 const matchesCategory = currentCategory === 'all' || cat === currentCategory;
 
                 if (matchesSearch && matchesCategory) {
-                    item.style.display = '';
+                    item.classList.remove('hidden');
                     visibleCount++;
                 } else {
-                    item.style.display = 'none';
-                    item.classList.remove('active');
+                    item.classList.add('hidden');
+                    item.removeAttribute('open');
                 }
             });
 
+            if (accordionContainer) accordionContainer.classList.toggle('hidden', visibleCount === 0);
             if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
         }
 
         if (searchInput) searchInput.addEventListener('input', filterFaqs);
 
-        categoryChips.forEach(chip => {
+        categoryChips.forEach((chip) => {
             chip.addEventListener('click', function () {
-                categoryChips.forEach(c => c.classList.remove('active'));
-                this.classList.add('active');
-                currentCategory = this.getAttribute('data-category');
+                categoryChips.forEach((c) => {
+                    c.className = idleChipClass;
+                    c.setAttribute('aria-pressed', 'false');
+                });
+                this.className = activeChipClass;
+                this.setAttribute('aria-pressed', 'true');
+                currentCategory = this.getAttribute('data-category') || 'all';
                 filterFaqs();
             });
         });
