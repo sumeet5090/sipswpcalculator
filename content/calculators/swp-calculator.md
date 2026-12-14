@@ -1,8 +1,8 @@
 ---
-title: "SWP Calculator India (with Free Excel & Longevity Table)"
+title: "SWP Calculator India: Monthly Pension & Free Formula Excel"
 h1: "SWP Calculator India — Monthly Pension & Withdrawal Planner"
-subtitle: "Free SWP calculator with step-up withdrawals & inflation protection for Indian mutual funds. Plan retirement income & export free month-by-month cashflow tables."
-meta_desc: "Calculate monthly SWP pension, portfolio longevity & 2026 Section 112A tax for ₹10L–₹5 Cr. Export native .xlsx Excel models with inflation-stepped drawdowns."
+subtitle: "Free SWP calculator with step-up withdrawals & inflation protection for Indian mutual funds. Plan retirement income & export Free Formula Excel (.xlsx) & PDF."
+meta_desc: "Simulate monthly SWP pension (₹1 Crore → ₹50,000/mo for 25+ yrs) with inflation step-up & tax savings. Download Free Formula Excel (.xlsx) & PDF."
 keywords: "swp calculator, swp calculator india, step up swp calculator, 5 crore swp calculator, 1 crore swp calculator, 30 lakh swp calculator, 5 lakh swp calculator, best swp for monthly income, systematic withdrawal plan calculator india, swp mutual fund calculator, swp return calculator, swp tax calculator"
 schema_name: "SWP Calculator India — Monthly Pension & Withdrawal Planner"
 seo_category: "retirement"
@@ -16,7 +16,7 @@ og_image: "/assets/og/og-swp-calculator.jpg"
 
 ## The Definitive Guide to Systematic Withdrawal Plans (SWP) in India (2026 Edition)
 
-> **Direct Answer (BLUF):** A **Systematic Withdrawal Plan (SWP)** allows investors to withdraw a fixed monthly income from their mutual fund corpus while the remaining balance continues compounding. For retirement in India, an initial withdrawal rate of **4.0% to 5.0% paired with a 5% annual step-up** delivers a sustainable 25 to 30+ year pension. Under Section 112A rules, SWPs are significantly more tax-efficient than FDs: only the capital gain portion is taxed (**12.5% base rate; 13.0% effective with 4% cess** above ₹1.25L exemption). Use the interactive calculator and downloadable Excel below to evaluate sustainable payout horizons.
+> **Direct Answer (BLUF):** A **Systematic Withdrawal Plan (SWP)** allows investors to withdraw a fixed monthly income from their mutual fund corpus while the remaining balance continues compounding. For retirement in India, an initial withdrawal rate of **4.0% to 5.0% paired with a 5% annual step-up** delivers a sustainable 25 to 30+ year pension. Under **Section 198 of the Income-tax Act, 2025** (formerly Section 112A), SWPs are significantly more tax-efficient than FDs: only the capital gain portion is taxed (**12.5% base rate; 13.0% effective with 4% cess** above ₹1,25,000 annual exemption). Use the interactive calculator and Free Formula Excel below to evaluate sustainable payout horizons, or stress-test your corpus with our [3-Year Cash Plan & Bank FD vs. SWP](/portfolio-checkup#buckets) workbench.
 
 A **Systematic Withdrawal Plan (SWP)** is an automated financial decumulation facility offered by Indian mutual fund houses that allows an investor to redeem a predetermined sum of money from their accumulated mutual fund scheme at regular intervals—most commonly on a monthly, quarterly, or annual basis. 
 
@@ -308,7 +308,7 @@ Assume a retiree holds ₹1 Crore in an equity-oriented hybrid fund where the av
 1. **Units Redeemed:** ₹50,000 $\div$ ₹140 = **357.14 units**
 2. **Original Principal Cost of Redeemed Units:** 357.14 units $\times$ ₹100 = **₹35,714 (Zero Tax)**
 3. **Total Capital Gain Realised:** ₹50,000 $-$ ₹35,714 = **₹14,286**
-4. **Tax Calculation (Section 112A LTCG @ 12.5%):**
+4. **Tax Calculation (Section 198 LTCG @ 12.5%, formerly Section 112A):**
    * First ₹1.25 Lakh of annual LTCG across all equity holdings is **100% Tax-Free**.
    * Even assuming the ₹1.25 Lakh exemption has been utilised elsewhere, the tax on ₹14,286 is:
      $$\text{LTCG Tax} = ₹14,286 \times 12.5\% = \mathbf{₹1,786}$$
@@ -360,7 +360,7 @@ Under modern Indian tax laws, dividends paid by mutual funds (IDCW option) are a
 <li><a href="/resource/retirement/swp-retirement-planning" class="text-emerald-700 hover:underline font-semibold">SWP Retirement Planning Guide</a> — Advanced strategies for bucket portfolios and withdrawal timing</li>
 <li><a href="/resource/retirement/retirement-planning-4-percent-swp-rule" class="text-emerald-700 hover:underline font-semibold">The 4% Rule Explained</a> — In-depth analysis of safe withdrawal rates for Indian retirees</li>
 <li><a href="/resource/comparison/swp-vs-fixed-deposit" class="text-emerald-700 hover:underline font-semibold">SWP vs Fixed Deposit</a> — Detailed post-tax cash-flow comparison for senior citizens</li>
-<li><a href="/portfolio-checkup#buckets" class="text-emerald-700 hover:underline font-semibold">Portfolio &amp; Fee Check-up</a> — Parse CAMS/KFintech CAS PDFs offline, stress-test a 3-Year Cash Cushion, and compare FD vs. SWP post-tax returns</li>
+<li><a href="/portfolio-checkup#buckets" class="text-emerald-700 hover:underline font-semibold">3-Year Cash Plan &amp; Bank FD vs. SWP</a> — Stress-test a 3-Year Cash Cushion against market crashes and compare post-tax FD vs. SWP income offline</li>
 <li><a href="/for-advisors" class="text-emerald-700 hover:underline font-semibold">Tools for SEBI RIAs, CAs &amp; MFDs</a> — Free offline multi-PAN March 31 tax-harvest Excel sheets, white-label PDFs, and embed widgets</li>
 <li><a href="/" class="text-emerald-700 hover:underline font-semibold">Dual SIP &amp; SWP Planner</a> — Simulate your complete financial accumulation and withdrawal journey together</li>
 </ul>

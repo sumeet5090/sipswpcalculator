@@ -1,8 +1,8 @@
 ---
 og_image: "/assets/og/og-sip-10000-per-month.jpg"
-title: "₹10,000 Monthly SIP Calculator (with 10% Step-Up & Free Excel)"
+title: "₹10,000 SIP Calculator: 5-25 Yr Returns & Free Formula Excel"
 subtitle: "Calculate how a ₹10,000 monthly SIP in Indian mutual funds grows into ₹23.23 Lakhs in 10 years, ₹99.91 Lakhs in 20 years, and ₹4.28 Crores with a 10% annual step-up."
-meta_desc: "See how a ₹10,000 monthly SIP compounds into ₹23.2L in 10 yrs, ₹1 Cr in 20 yrs, and ₹4.28 Cr with step-up. Review 2026 LTCG tax with free downloadable Excel."
+meta_desc: "See ₹10,000/mo SIP grow to ₹23.23 Lakh in 10 yrs, ₹99.91 Lakh in 20 yrs, or ₹4.28 Crore with 10% step-up. Check post-tax returns & Free Formula Excel (.xlsx)."
 keywords: "10000 sip per month, 10000 monthly sip returns, 10000 sip for 10 years, 10000 sip for 20 years, 10000 sip calculator india, best mutual fund for 10000 per month"
 schema_name: "₹10,000 Monthly SIP Investment Planner"
 seo_category: "growth"
@@ -19,7 +19,7 @@ A **₹10,000 per month** Systematic Investment Plan (SIP) represents the premie
 
 At an expected annualised return of **12% CAGR** (consistent with the 25-year historical performance of the Nifty 50 TRI index), a ₹10,000 monthly investment accumulates to **₹23.23 Lakhs in 10 years**, crosses **₹50.46 Lakhs in 15 years**, and reaches **₹99.91 Lakhs (~₹1 Crore) in Year 20**. Furthermore, by activating a modest **10% annual step-up** (increasing your investment by ₹1,000/month in Year 2 to reflect salary increments), that exact same starting SIP expands into **₹4.28 Crores over 25 years**!
 
-This comprehensive planning guide breaks down the mathematics, milestone roadmaps, tax considerations under **Section 112A** (12.5% base LTCG rate; **13.0% effective** inclusive of 4% health & education cess above ₹1.25 Lakh annual exemption), and portfolio allocation architectures for a **₹10,000 per month SIP**. If your investible surplus differs from ₹10,000, use our [Custom SIP Calculator](/sip-calculator) to simulate any arbitrary monthly instalment. Use the interactive calculator above to test your custom tenure, evaluate flat versus stepped contributions, and review inflation-adjusted real purchasing power.
+This comprehensive planning guide breaks down the mathematics, milestone roadmaps, tax considerations under **Section 198 of the Income-tax Act, 2025** (formerly Section 112A; 12.5% base LTCG rate, **13.0% effective** inclusive of 4% health & education cess above ₹1,25,000 annual exemption), and portfolio allocation architectures for a **₹10,000 per month SIP**. If your investible surplus differs from ₹10,000, use our [Custom SIP Calculator](/sip-calculator) to simulate any arbitrary monthly instalment. Use the interactive calculator above to test your custom tenure, evaluate flat versus stepped contributions, and review inflation-adjusted real purchasing power.
 
 ---
 

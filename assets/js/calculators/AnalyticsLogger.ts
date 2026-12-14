@@ -52,7 +52,11 @@ export type StudioFunnelEvent =
 export type Ga4ToolCompletionEvent =
     | 'xlsx_export'
     | 'pdf_export'
-    | 'cas_parsed';
+    | 'cas_parsed'
+    | 'checkup_import_open'
+    | 'checkup_sample_switch'
+    | 'checkup_tab_switch'
+    | 'checkup_csv_load';
 
 export interface AnalyticsTransport {
     send(payload: Record<string, unknown>): void;

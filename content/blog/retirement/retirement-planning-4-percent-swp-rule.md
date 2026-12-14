@@ -20,6 +20,18 @@ date: "February 2026"
     </div>
 </div>
 
+<div class="bg-white border border-amber-200/90 border-l-4 border-l-amber-600 rounded-2xl p-5 mb-8 shadow-subtle not-prose flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="min-w-0">
+        <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Interactive 4% Rule Simulator</p>
+        <p class="text-sm font-semibold text-slate-900">Pre-filled with ₹1.50 Crore corpus, ₹50,000/month &amp; 6% yearly hike</p>
+        <p class="text-xs text-slate-600 mt-0.5">Stress-test 30-year survival &amp; export Free Formula Excel (.xlsx).</p>
+    </div>
+    <a href="/swp-calculator?corpus=15000000&amp;swp_withdrawal=50000&amp;swp_years=30&amp;swp_rate=10&amp;swp_stepup=6"
+       class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold whitespace-nowrap shrink-0 transition-colors">
+        Simulate This SWP Plan &rarr;
+    </a>
+</div>
+
 <h2 id="origins">Where Did the 4% Rule Come From?</h2>
 
 <p>The 4% Rule is one of the most famous concepts in personal finance, but few investors know its origin story.</p>

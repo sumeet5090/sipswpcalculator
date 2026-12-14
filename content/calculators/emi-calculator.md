@@ -1,8 +1,8 @@
 ---
 og_image: "/assets/og/og-emi-calculator.jpg"
-title: "EMI Calculator India — Home & Car Loan Monthly EMI Planner"
-subtitle: "Calculate monthly EMI for home loans, car loans, and personal loans with complete year-by-year amortization schedules and interest breakdown in India."
-meta_desc: "Calculate loan EMI for Home, Car & Personal loans in India. View complete amortization schedules, principal vs interest breakups, and free PDF report."
+title: "EMI Calculator India: Home & Car Loan + Free Formula Excel"
+subtitle: "Calculate monthly EMI for home loans, car loans, and personal loans with complete year-by-year repayment schedules, prepayment savings & Free Formula Excel (.xlsx)."
+meta_desc: "Calculate monthly EMI (e.g., ₹50 Lakh @ 8.5% for 20 yrs = ₹43,391/mo) with prepayment savings, yearly repayment table, Free Formula Excel (.xlsx) & PDF."
 keywords: "emi calculator, home loan emi calculator, car loan emi calculator, personal loan emi, loan amortization schedule, loan interest calculator india"
 schema_name: "EMI Calculator India — Home & Car Loan Planner"
 seo_category: "growth"

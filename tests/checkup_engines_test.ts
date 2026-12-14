@@ -393,11 +393,35 @@ try {
 
     mockDoc.cookie = 'foo=bar';
     AnalyticsService.trackGa4Event('cas_parsed', { source_format: 'cas_pdf', scheme_count: 4 });
-    assert.equal(dispatched.length, 1, 'Must fire GA4 event on prod host without opt-out cookie');
+    AnalyticsService.trackGa4Event('checkup_import_open', { broker_source: 'cas' });
+    AnalyticsService.trackGa4Event('checkup_sample_switch', { sample_key: 'ltcg_harvester' });
+    AnalyticsService.trackGa4Event('checkup_tab_switch', { tab_id: 'tax' });
+    AnalyticsService.trackGa4Event('checkup_csv_load', { source_format: 'zerodha_holdings', scheme_count: 6 });
+    assert.equal(dispatched.length, 5, 'Must fire GA4 events on prod host without opt-out cookie');
     assert.deepEqual(dispatched[0], [
         'event',
         'cas_parsed',
         { page_path: '/portfolio-checkup', source_format: 'cas_pdf', scheme_count: 4 },
+    ]);
+    assert.deepEqual(dispatched[1], [
+        'event',
+        'checkup_import_open',
+        { page_path: '/portfolio-checkup', broker_source: 'cas' },
+    ]);
+    assert.deepEqual(dispatched[2], [
+        'event',
+        'checkup_sample_switch',
+        { page_path: '/portfolio-checkup', sample_key: 'ltcg_harvester' },
+    ]);
+    assert.deepEqual(dispatched[3], [
+        'event',
+        'checkup_tab_switch',
+        { page_path: '/portfolio-checkup', tab_id: 'tax' },
+    ]);
+    assert.deepEqual(dispatched[4], [
+        'event',
+        'checkup_csv_load',
+        { page_path: '/portfolio-checkup', source_format: 'zerodha_holdings', scheme_count: 6 },
     ]);
 } finally {
     globalAny.window = prevWindow;

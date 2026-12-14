@@ -20,6 +20,18 @@ date: "March 2026"
     </div>
 </div>
 
+<div class="bg-white border border-amber-200/90 border-l-4 border-l-amber-600 rounded-2xl p-5 mb-8 shadow-subtle not-prose flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="min-w-0">
+        <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Interactive SWP Tool</p>
+        <p class="text-sm font-semibold text-slate-900">Pre-filled with ₹1.43 Crore corpus, ₹42,000/month &amp; 5% yearly hike</p>
+        <p class="text-xs text-slate-600 mt-0.5">Test survival years, inflation impact &amp; export Free Formula Excel (.xlsx).</p>
+    </div>
+    <a href="/swp-calculator?corpus=14300000&amp;swp_withdrawal=42000&amp;swp_years=30&amp;swp_rate=10&amp;swp_stepup=5"
+       class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold whitespace-nowrap shrink-0 transition-colors">
+        Simulate This SWP Plan &rarr;
+    </a>
+</div>
+
 <h2 id="what-is-swp-retirement">What Is an SWP and Why Is It Perfect for Retirement?</h2>
 
 <p>Think of your retirement corpus as a well. A <strong>Systematic Withdrawal Plan (SWP)</strong> is like installing a tap on that well — you draw a fixed amount of water every month. Meanwhile, rain (investment returns) keeps filling the well. As long as you draw less than what the rain adds, <strong>your well never runs dry</strong>.</p>

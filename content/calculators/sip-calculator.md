@@ -1,7 +1,7 @@
 ---
-title: "Mutual Fund SIP Calculator India — Step-Up & Free Excel (2026)"
-subtitle: "Free SIP calculator with step-up (top-up) compounding for Indian mutual funds. Calculate SIP returns, view interactive charts, and export PDF reports — no signup needed."
-meta_desc: "Calculate mutual fund SIP returns with 10% annual step-up, inflation & 2026 Section 112A LTCG tax (12.5%). Instant year-by-year charts, .xlsx Excel & PDF."
+title: "SIP Calculator India: Step-Up Returns & Free Formula Excel"
+subtitle: "Free SIP calculator with step-up (top-up) compounding for Indian mutual funds. Project returns, view interactive charts, and export Free Formula Excel (.xlsx) & PDF."
+meta_desc: "See ₹10,000/mo grow to ₹99.91 Lakh in 20 yrs (₹1.99 Crore with 10% step-up). Model inflation, post-tax returns & export Free Formula Excel (.xlsx) & PDF."
 keywords: "sip calculator, free sip calculator, sip return calculator, step up sip calculator, mutual fund sip calculator india, sip calculation formula, sip tax rules"
 schema_name: "SIP Calculator India — Mutual Fund SIP Return Planner"
 seo_category: "growth"
@@ -15,7 +15,7 @@ og_image: "/assets/og/og-sip-calculator.jpg"
 
 ## The Complete Guide to Systematic Investment Plans (SIP) in India (2026 Edition)
 
-> **Direct Answer (BLUF):** A **Systematic Investment Plan (SIP)** is an automated wealth-building mechanism where an investor deploys a fixed sum monthly into mutual funds. By leveraging **Rupee Cost Averaging** and **monthly geometric compounding**, a ₹10,000 monthly SIP at a historical 12% equity CAGR grows into **₹23.23 Lakhs in 10 years**, **₹50.46 Lakhs in 15 years**, and **₹99.91 Lakhs (nearly ₹1 Crore) in 20 years**. With a 10% annual step-up, that same 20-year corpus doubles to **₹1.99 Crores**. Under Section 112A tax rules, equity LTCG is exempt up to ₹1.25 Lakh/year and taxed at **12.5% base rate (13.0% effective with 4% cess)** thereafter.
+> **Direct Answer (BLUF):** A **Systematic Investment Plan (SIP)** is an automated wealth-building mechanism where an investor deploys a fixed sum monthly into mutual funds. By leveraging **Rupee Cost Averaging** and **monthly geometric compounding**, a ₹10,000 monthly SIP at a historical 12% equity CAGR grows into **₹23.23 Lakhs in 10 years**, **₹50.46 Lakhs in 15 years**, and **₹99.91 Lakhs (nearly ₹1 Crore) in 20 years**. With a 10% annual step-up, that same 20-year corpus doubles to **₹1.99 Crores**. Under **Section 198 of the Income-tax Act, 2025** (formerly Section 112A), equity LTCG is exempt up to ₹1,25,000/year and taxed at **12.5% base rate (13.0% effective with 4% cess)** thereafter.
 
 A **Systematic Investment Plan (SIP)** is a disciplined investment methodology that allows individuals to invest a predetermined sum of money into a mutual fund scheme at specified regular intervals—typically monthly, weekly, or quarterly. Rather than attempting to predict short-term equity market fluctuations or deploying irregular lump-sum amounts, a SIP automates wealth accumulation by purchasing fund units across every phase of the market cycle.
 

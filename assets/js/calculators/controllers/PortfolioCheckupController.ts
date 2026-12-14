@@ -208,7 +208,14 @@ export class PortfolioCheckupController {
         document.querySelectorAll<HTMLButtonElement>('[data-checkup-tab]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const tab = btn.dataset.checkupTab as CheckupTab | undefined;
-                if (tab) this.switchTab(tab);
+                if (!tab) return;
+                const wasSelected = btn.getAttribute('aria-selected') === 'true';
+                this.switchTab(tab);
+                if (!wasSelected) {
+                    AnalyticsService.trackGa4Event('checkup_tab_switch', {
+                        tab_id: tab,
+                    });
+                }
             });
         });
     }
@@ -469,11 +476,17 @@ export class PortfolioCheckupController {
             const drawer = document.getElementById('checkup-import-drawer');
             const toggleBtn = document.getElementById('checkup-toggle-import-drawer-btn');
             if (!drawer) return;
-            const shouldOpen = forceOpen !== undefined ? forceOpen : drawer.classList.contains('hidden');
+            const wasHidden = drawer.classList.contains('hidden');
+            const shouldOpen = forceOpen !== undefined ? forceOpen : wasHidden;
             drawer.classList.toggle('hidden', !shouldOpen);
             if (toggleBtn) {
                 toggleBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
                 toggleBtn.textContent = shouldOpen ? 'How to export? ▴' : 'How to export? ▾';
+            }
+            if (shouldOpen && wasHidden) {
+                AnalyticsService.trackGa4Event('checkup_import_open', {
+                    broker_source: this.activeBrokerSource,
+                });
             }
         };
 
@@ -504,6 +517,9 @@ export class PortfolioCheckupController {
                 this.recomputeAllAndRender();
                 document.getElementById('checkup-sample-dropdown')?.removeAttribute('open');
                 AnalyticsService.sendFunnelEvent('checkup_sample_load');
+                AnalyticsService.trackGa4Event('checkup_sample_switch', {
+                    sample_key: key,
+                });
                 this.setStatusBanner('Loaded sample mutual fund portfolio locally.', 'success');
             });
         });
@@ -542,6 +558,10 @@ export class PortfolioCheckupController {
             this.recomputeAllAndRender();
             if (nameEl) nameEl.value = '';
             AnalyticsService.sendFunnelEvent('checkup_csv_load');
+            AnalyticsService.trackGa4Event('checkup_csv_load', {
+                source_format: 'manual_entry',
+                scheme_count: this.schemes.length,
+            });
             this.setStatusBanner(`Added "${fundName}" for ${ownerLabel} to your private browser check-up.`, 'success');
         });
 
@@ -652,6 +672,12 @@ export class PortfolioCheckupController {
             source_format: sourceFormat,
             scheme_count: schemeCount,
         });
+        if (funnelEvent === 'checkup_csv_load') {
+            AnalyticsService.trackGa4Event('checkup_csv_load', {
+                source_format: sourceFormat,
+                scheme_count: schemeCount,
+            });
+        }
     }
 
     private bindTaxControls(): void {
