@@ -1,6 +1,15 @@
 # Workspace Instructions & Engineering Rules
 
-Adhere to these rules for all development, design, and planning tasks in `sipswpcalculator`.
+Adhere to these rules for all development, design, content, and planning tasks in `sipswpcalculator`.
+
+---
+
+### 0. Practicality, Reality Checks & Simple Communication (Always On)
+* **Give Blunt, Practical Reality Checks:** Never be a yes-man or blindly build whatever is asked. The user relies on you to think about the bigger picture—product status, real traction, distribution, and future monetisation. Before starting new features, refactors, or content (and whenever discussing roadmap ideas), give an honest reality check:
+  - **Product Status vs. Busywork:** Judge ideas against real user demand, traffic, and conversions—not shiny tech or extra toggles. Call out low-ROI work or over-engineering plainly.
+  - **Monetisation Lens:** Actively check whether a task moves `sipswpcalculator.com` closer to real revenue in India (e.g., B2B tools/exports for MFDs & CAs, SEBI-compliant affiliate/lead-gen, or high-intent traffic for ads/sponsorships) vs. building things nobody will pay for or even find.
+  - **Challenge Blind Spots:** If the user is skipping hard distribution/SEO/monetisation basics to ask for another cosmetic tweak or low-impact calculator, point it out directly and suggest the highest-leverage practical alternative.
+* **Extremely Simple AI Replies:** Always reply in dead-simple, everyday English. Use short sentences, plain words, and direct bullet points. No corporate buzzwords, no textbook jargon, no long preambles, and no padded summaries. State what matters, what the catch is, and the exact next step clearly.
 
 ---
 
@@ -29,7 +38,11 @@ Adhere to these rules for all development, design, and planning tasks in `sipswp
 
 ### 3. SEO, Localization & Statutory Reference
 * **SEO & Schemas:** Page `<title>` tags must stay strictly between **10 and 65 characters** (`SeoMetadataValidatorTest.php`). Every calculator route outputs `SoftwareApplication`, `FAQPage`, `BreadcrumbList`, and `HowTo` via `SchemaFactory.php` and `HomeSchemaBuilder.php`. Self-served `AggregateRating` schemas are strictly forbidden.
-* **Indian English & Finance Localization:** Enforce strict Indian English spelling across all user-facing copy, templates, TS strings, SEO metadata, and exports (`analyse`, `analyser`, `optimise`, `personalised`, `labelling`, `check-up`). Use standard Indian finance terminology matching CAMS, KFintech, SEBI, and Income-tax usage (`Unrealised Gain`, `LTCG Tax Harvesting`, `First Client Review`, `March Tax-Harvesting Review`), and avoid Western SaaS buzzwords (`FinTech Suite`, `Studio`, `Prospect Discovery`, `Tax Sprint`, `Profit Reset`). Format rupee amounts using standard Indian numbering (`₹1,00,000`, `₹49,000`, `₹16,250`, `₹1.50 Lakh`, `₹2.50 Crore`), using exact comma-formatted Indian figures rather than mixing `₹49k` abbreviations alongside `Lakh` / `Crore` where exact sub-lakh figures fit.
+* **Strictly Indian Finance Words & Spelling:** Use strict Indian English spelling (`analyse`, `analyser`, `optimise`, `personalised`, `labelling`, `cheque`, `instalment`, `unrealised`, `check-up`) and strictly everyday Indian finance vocabulary across all UI copy, calculators, SEO content, exports, and AI replies (`lakh`, `crore`, `FY` / `financial year`, `assessment year`, `SIP`, `SWP`, `ELSS`, `LTCG`, `STCG`, `folio`, `NAV`, `demat`, `expense ratio`, `direct plan`, `regular plan`, `exit load`, `TDS`, `Section 198`, `Section 80C`, `FD`, `PPF`, `EPF`, `NPS`, `PAN`, `KYC`, `CAMS`, `KFintech`, `CAS`, `SEBI`, `MFD`, `ARN`, `RIA`, `corpus`, `maturity`, `step-up`, `AIS`, `Form 16`). Never use US/Western finance terms (`401k`, `IRA`, `Roth`, `brokerage account`, `dollar`/`cents`, `Social Security`, `FDIC`, `IRS`, `checking account`, `wire transfer`) or Western SaaS buzzwords (`FinTech Suite`, `Studio`, `Prospect Discovery`, `Tax Sprint`, `Profit Reset`, `Wealth Concierge`). Format rupee amounts in standard Indian numbering (`₹1,00,000`, `₹49,000`, `₹16,250`, `₹1.50 Lakh`, `₹2.50 Crore`), using exact comma-formatted figures instead of `₹49k`.
+* **On-the-Point, Human-Written SEO & Content:** All blog posts, calculator guides, FAQs, and meta copy must read 100% like a real Indian investor, CA, or MFD wrote them by hand—zero trace of AI writing:
+  - **Answer First, Zero Fluff:** Give the direct answer or `₹` number in the first 1–2 sentences. Cut all warm-up intros ("In today's fast-paced world...", "Planning for retirement is a crucial journey...").
+  - **Simple Indian English:** Write short, crisp sentences in plain everyday words with concrete `₹` examples. Never pad word count to sound smart.
+  - **Zero AI Tells:** Strictly ban AI words and patterns: `delve`, `tapestry`, `landscape`, `nuanced`, `testament`, `unlock`, `elevate`, `empower`, `demystify`, `navigate`, `game-changer`, `seamless`, `robust`, `comprehensive guide`, `it is important to note`, `in conclusion`, stacked `moreover`/`furthermore`/`additionally`, heavy em-dash (`—`) rhythm, fake rhetorical questions, and symmetrical 3-bullet filler lists.
 * **Canonical Tax Citation:** Under the **Income-tax Act, 2025** (effective April 1, 2026), equity LTCG (12.5% above ₹1,25,000/yr) is governed by **Section 198** (replacing Section 112A of the 1961 Act). Keep primary UI labels in plain English, and cite **Section 198 of the Income-tax Act, 2025** in statutory footnotes/docs (optionally noting *formerly Section 112A* in educational SEO guides where users search `"112A"`).
 
 ---

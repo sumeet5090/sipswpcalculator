@@ -132,6 +132,15 @@ When writing inline `page_config` blocks in Twig templates (e.g., `about.twig`, 
 
 ---
 
+## 9. Writing Style & Indian Finance Language
+
+1. **Straight to the point:** Answer the reader's question in the first 1–2 sentences. Skip warm-up intros and filler conclusions.
+2. **Simple human Indian English:** Write like an experienced Indian investor, CA, or MFD talking plainly—short sentences, everyday words, concrete `₹` examples (`₹1,00,000`, `₹1.50 Lakh`, `₹2.50 Crore`), and Indian spelling (`analyse`, `optimise`, `instalment`, `unrealised`, `check-up`).
+3. **Strictly Indian finance terms:** Use `SIP`, `SWP`, `ELSS`, `LTCG`, `STCG`, `folio`, `NAV`, `demat`, `expense ratio`, `direct/regular plan`, `corpus`, `Section 198` (Income-tax Act, 2025), `80C`, `TDS`, `CAMS`/`KFintech`, `CAS`, `PAN`, `SEBI`, `MFD`/`RIA`. Never use US terms (`401k`, `IRA`, `Roth`, `IRS`, `FDIC`, `brokerage account`, `dollar`).
+4. **Zero AI tells:** Never use words or patterns like `delve`, `tapestry`, `landscape`, `nuanced`, `unlock`, `elevate`, `empower`, `demystify`, `navigate`, `game-changer`, `seamless`, `robust`, `comprehensive guide`, `it is important to note`, `in conclusion`, stacked `moreover`/`furthermore`, or overused em-dashes (`—`).
+
+---
+
 ## Quick Reference Summary
 
 ```text
