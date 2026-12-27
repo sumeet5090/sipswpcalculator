@@ -14,6 +14,7 @@ Adhere to these rules for all development, design, content, and planning tasks i
 ---
 
 ### 1. Engineering, Database & Git Governance
+* **Industry-Standard & Best-Practice Solutions Only:** For any bug, issue, architecture choice, SEO question, or security/infra task, always recommend and build the clean, standard, industry best-practice solution (following PSR-12, OWASP, RFC/HTTP standards, Google Search Central specs, WCAG, and strict TypeScript/PHPStan Level 8 patterns). Never recommend quick hacks, brittle workarounds, or ad-hoc shortcuts that cause long-term drift and technical debt. (Keep scope lean per YAGNI, without cutting corners on standards.)
 * **Engineering Standards:** Write clean, modular, SOLID code following DRY, KISS, YAGNI, Postel's Law, and Command-Query Separation (CQS). Never invent phantom classes, endpoints, or dependencies.
 * **Zero-Guesswork Mandate:** Never extrapolate or assume requirements when a trade-off, ambiguity, or architectural fork arises—pause and ask the human admin first.
 * **No Runtime Debug Output:** Never use `echo`, `print_r()`, or `var_dump()` in controllers or services; use `error_log()`.
