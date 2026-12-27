@@ -5,8 +5,12 @@ declare(strict_types=1);
 
 /**
  * IndexNow Instant Search Engine Indexing CLI Tool
- * Submits published and updated URLs to Bing, Yandex, Seznam, and Naver via IndexNow.
+ * Submits changed or sitemap-derived URLs to Bing, Yandex, Seznam, and Naver via IndexNow.
  */
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use Core\IndexNowUrlResolver;
 
 $rootDir = dirname(__DIR__);
 
@@ -17,7 +21,6 @@ $keyFile = null;
 $files = glob($rootDir . '/*.txt') ?: [];
 foreach ($files as $file) {
     $basename = basename($file, '.txt');
-    // Check if filename matches standard 32-char hex IndexNow key
     if (preg_match('/^[a-f0-9]{32}$/i', $basename)) {
         $content = trim((string) file_get_contents($file));
         if ($content === $basename) {
@@ -33,35 +36,128 @@ if ($key === null) {
     exit(1);
 }
 
-// 2. Determine target host and URLs
 $host = 'sipswpcalculator.com';
 $keyLocation = "https://{$host}/{$keyFile}";
 
-$urls = [];
-if ($argc > 1) {
-    // Specific URLs passed as arguments
-    for ($i = 1; $i < $argc; $i++) {
-        $arg = trim($argv[$i]);
-        if (!empty($arg)) {
-            $urls[] = $arg;
+/**
+ * Discover a readable CA bundle path for cURL if php.ini omits one.
+ */
+function resolveCaBundle(): ?string
+{
+    $caBundle = ini_get('curl.cainfo') ?: ini_get('openssl.cafile');
+    if (!empty($caBundle) && file_exists((string) $caBundle)) {
+        return (string) $caBundle;
+    }
+
+    foreach (['/opt/homebrew/etc/openssl@3/cert.pem', '/etc/ssl/cert.pem', '/etc/pki/tls/certs/ca-bundle.crt'] as $fallback) {
+        if (file_exists($fallback)) {
+            return $fallback;
         }
     }
-} else {
-    // Default: read all URLs from url.txt
-    $urlFilePath = $rootDir . '/url.txt';
-    if (file_exists($urlFilePath)) {
-        $lines = file($urlFilePath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
-        foreach ($lines as $line) {
-            $line = trim($line);
-            if (!empty($line) && str_starts_with($line, 'http')) {
-                $urls[] = $line;
-            }
+
+    return null;
+}
+
+/**
+ * Fetch and parse canonical URLs from the live sitemap.xml.
+ *
+ * @return list<string>
+ */
+function fetchSitemapUrls(string $host, ?string $caBundle, IndexNowUrlResolver $resolver): array
+{
+    $sitemapUrl = "https://{$host}/sitemap.xml";
+    $ch = curl_init($sitemapUrl);
+    if ($caBundle !== null) {
+        curl_setopt($ch, CURLOPT_CAINFO, $caBundle);
+    }
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_TIMEOUT        => 20,
+        CURLOPT_USERAGENT      => 'SIP-SWP-Calculator-IndexNow-Client/1.0',
+    ]);
+
+    $xml = curl_exec($ch);
+    $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlErr = curl_error($ch);
+    curl_close($ch);
+
+    if (!is_string($xml) || $httpCode !== 200 || $curlErr !== '') {
+        fwrite(STDERR, "\033[31mError:\033[0m Failed to fetch {$sitemapUrl} (HTTP {$httpCode}" . ($curlErr !== '' ? ", {$curlErr}" : '') . ").\n");
+        return [];
+    }
+
+    return $resolver->extractUrlsFromSitemapXml($xml, $host);
+}
+
+// 2. Parse CLI flags and explicit URLs
+$dryRun = false;
+$useSitemap = false;
+$useGitDiff = false;
+$gitDiffRange = 'HEAD~1..HEAD';
+$explicitUrls = [];
+
+for ($i = 1; $i < $argc; $i++) {
+    $arg = trim($argv[$i]);
+    if ($arg === '') {
+        continue;
+    }
+
+    if ($arg === '--dry-run') {
+        $dryRun = true;
+    } elseif ($arg === '--sitemap') {
+        $useSitemap = true;
+    } elseif ($arg === '--git-diff') {
+        $useGitDiff = true;
+    } elseif (str_starts_with($arg, '--git-diff=')) {
+        $useGitDiff = true;
+        $range = trim(substr($arg, strlen('--git-diff=')));
+        if ($range !== '') {
+            $gitDiffRange = $range;
         }
+    } elseif (str_starts_with($arg, 'http://') || str_starts_with($arg, 'https://')) {
+        $explicitUrls[] = $arg;
+    } else {
+        fwrite(STDERR, "\033[31mError:\033[0m Unrecognized argument '{$arg}'. Use URLs, --git-diff[=<range>], --sitemap, or --dry-run.\n");
+        exit(1);
     }
 }
 
+$caBundle = resolveCaBundle();
+$resolver = new IndexNowUrlResolver();
+$urls = [];
+
+if (!empty($explicitUrls)) {
+    $urls = array_values(array_unique($explicitUrls));
+} elseif ($useGitDiff) {
+    $cmd = sprintf('git -C %s diff --name-only %s 2>/dev/null', escapeshellarg($rootDir), escapeshellarg($gitDiffRange));
+    $changedFiles = [];
+    $gitExitCode = 0;
+    exec($cmd, $changedFiles, $gitExitCode);
+
+    if ($gitExitCode !== 0) {
+        echo "Warning: git diff ({$gitDiffRange}) unavailable; falling back to live sitemap.xml.\n";
+        $urls = fetchSitemapUrls($host, $caBundle, $resolver);
+    } else {
+        $resolved = $resolver->resolveUrlsFromChangedFiles($changedFiles, "https://{$host}");
+        if ($resolved['needsFullSitemap']) {
+            $urls = fetchSitemapUrls($host, $caBundle, $resolver);
+        } else {
+            $urls = $resolved['urls'];
+        }
+
+        if (empty($urls)) {
+            echo "No indexable URL changes to submit.\n";
+            exit(0);
+        }
+    }
+} else {
+    $useSitemap = true;
+    $urls = fetchSitemapUrls($host, $caBundle, $resolver);
+}
+
 if (empty($urls)) {
-    fwrite(STDERR, "\033[31mError:\033[0m No URLs provided and url.txt is empty.\n");
+    fwrite(STDERR, "\033[31mError:\033[0m No URLs resolved to submit.\n");
     exit(1);
 }
 
@@ -69,7 +165,17 @@ echo "\033[36m=== IndexNow Submission ===\033[0m\n";
 echo "Host:         {$host}\n";
 echo "Key:          {$key}\n";
 echo "Key Location: {$keyLocation}\n";
+echo "Source:       " . (!empty($explicitUrls) ? 'CLI URLs' : ($useGitDiff ? "git diff ({$gitDiffRange})" : 'sitemap.xml')) . "\n";
 echo "URL Count:    " . count($urls) . "\n";
+
+if ($dryRun) {
+    echo "Mode:         Dry Run (no HTTP request sent)\n";
+    foreach ($urls as $url) {
+        echo "  - {$url}\n";
+    }
+    exit(0);
+}
+
 echo "Submitting to IndexNow API (api.indexnow.org)...\n";
 
 $payload = [
@@ -86,18 +192,8 @@ if ($jsonData === false) {
 }
 
 $ch = curl_init('https://api.indexnow.org/IndexNow');
-
-$caBundle = ini_get('curl.cainfo') ?: ini_get('openssl.cafile');
-if (empty($caBundle) || !file_exists((string) $caBundle)) {
-    foreach (['/opt/homebrew/etc/openssl@3/cert.pem', '/etc/ssl/cert.pem', '/etc/pki/tls/certs/ca-bundle.crt'] as $fallback) {
-        if (file_exists($fallback)) {
-            $caBundle = $fallback;
-            break;
-        }
-    }
-}
-if (!empty($caBundle) && file_exists((string) $caBundle)) {
-    curl_setopt($ch, CURLOPT_CAINFO, (string) $caBundle);
+if ($caBundle !== null) {
+    curl_setopt($ch, CURLOPT_CAINFO, $caBundle);
 }
 
 curl_setopt_array($ch, [
