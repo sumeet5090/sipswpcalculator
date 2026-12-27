@@ -55,13 +55,18 @@ Adhere to these rules for all development, design, content, and planning tasks i
 
 ---
 
-### 5. Proportional 2-Tier Workflow & Verification
-Match process weight to the size of the change:
-* **Tier A — Small / Routine Changes** (copy edits, plain-language renames, CSS tweaks, single-file bug fixes): Clarify any ambiguity -> edit directly -> run relevant checks -> update `.agents/memory/activeContext.md`. No heavyweight `implementation_plan.md` required.
-* **Tier B — New Features / Multi-File Refactors:**
-  1. **Context:** Read `.agents/ARCHITECTURE_MAP.md` and `.agents/memory/activeContext.md`.
-  2. **Plan:** Create a focused `implementation_plan.md` opening with a **Direct Utility Check** (*Simplest Direct Version vs. Proposed UI*: 3-second plain language, surface-first access, zero bloat), followed by exact files, contracts, and edge cases. Pause on trade-offs and wait for human approval before coding.
-  3. **Implement & Verify:** Execute the approved plan cleanly, run verification gates, and keep `README.md`, `.agents/ARCHITECTURE_MAP.md`, and `.agents/memory/activeContext.md` in sync (never leave stale paths or counts).
+### 5. Planning & Verification Workflow
+* **Junior-Model-Ready Implementation Plans (Whenever Anything Is Proposed):** Whenever you or the user propose any feature, improvement, refactor, or multi-step fix (anything beyond an immediate 1-file trivial edit), always produce a comprehensive, step-by-step `implementation_plan.md` in the artifact directory—written so clearly that even a junior/smaller model (`flash` / `flash_lite`) can implement it end-to-end with zero guesswork. Every plan must include:
+  1. **Reality Check & Direct Utility Check:** Blunt assessment of product status, user demand, and India monetisation impact; *Simplest Direct Version vs. Proposed UI* (3-second plain language, surface-first access, zero bloat); and explicit **Out of Scope** items.
+  2. **Exact File Map:** Full relative paths for every file to create, modify, or delete—never vague ("update relevant controllers").
+  3. **Step-by-Step Build Instructions & Exact Contracts:** Ordered steps naming exact classes, methods, routes, DI bindings, DOM IDs, Tailwind classes (light theme, zero `blue-*`/`gray-*`), JSON keys, SQLite migration columns, and PHP + TS formulas.
+  4. **Exact Copy & SEO Text:** Exact Indian-English UI labels, `<title>` (10–65 chars), `meta_desc` (40–200 chars), and `₹` examples—never leave wording to the implementer.
+  5. **Edge Cases & Traps:** Specific invariants to protect (e.g., Data Island pattern, PHP/TS parity, `tests/SeoMetadataValidatorTest.php`, no `echo`/`var_dump`, no `git commit`).
+  6. **Exact Verification Checklist:** Copy-pasteable test/build commands and exact expected passing outcomes.
+  Wait for human approval before writing code.
+* **Proportional Execution:**
+  - *Tier A — Trivial Direct Fix* (single-line typo, obvious CSS tweak explicitly requested to do now): Clarify any ambiguity -> edit directly -> run relevant checks -> update `.agents/memory/activeContext.md`.
+  - *Tier B — Planned Feature / Refactor:* Read `.agents/ARCHITECTURE_MAP.md` and `.agents/memory/activeContext.md` -> write the Junior-Model-Ready `implementation_plan.md` -> wait for approval -> implement cleanly -> run verification gates -> sync `README.md`, `.agents/ARCHITECTURE_MAP.md`, and `.agents/memory/activeContext.md`.
 * **Verification Gates:**
   - *Tier 1 (Build & Math Parity):* `npm run typecheck && npm run build` and `php tests/parity_check.php`
   - *Tier 2 (Integration / Route Check):* Local PHP server `curl` check or `vendor/bin/phpunit tests/Integration` (`BypassSandbox: true` only when socket binding is needed)
