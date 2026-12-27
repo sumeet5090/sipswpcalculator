@@ -1,7 +1,7 @@
 ---
-title: "SWP vs Annuity 2026: Which Is Better for Retirement Income?"
+title: "SWP vs Annuity 2026: Post-Tax Pension & Corpus Math"
 subtitle: "The complete guide to choosing between Mutual Fund SWP and Annuity Plans — with worked examples, tax analysis, and the optimal hybrid strategy"
-meta_desc: "Mutual fund SWP vs life insurance annuity: compare post-tax returns, inflation protection, capital access, and discover the optimal hybrid retirement strategy."
+meta_desc: "Compare Mutual Fund SWP (12.5% LTCG on gains) vs Life Insurance Annuity (up to 30% slab tax). Worked ₹50L–₹1 Cr post-tax pension numbers inside."
 tag: "Comparison"
 tag_color: "amber"
 featured: false

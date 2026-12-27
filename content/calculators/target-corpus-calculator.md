@@ -1,14 +1,14 @@
 ---
 og_image: "/assets/og/og-target-corpus-calculator.jpg"
-title: "Goal SIP & Target Corpus Calculator (Free Excel & Step-Up)"
-subtitle: "Find the exact monthly SIP needed to reach any target corpus (₹25L, ₹50L, ₹1 Cr, ₹5 Cr). Reverse-engineer your investment goals with annual step-up optimisation."
-meta_desc: "Find the exact monthly SIP to reach ₹25L, ₹50L, ₹1 Cr or ₹5 Cr. Model 10% step-up compounding, 2026 LTCG tax & download free .xlsx Excel & PDF reports."
+title: "Goal SIP & Target Corpus Calculator (Free Formula Excel)"
+subtitle: "Find the exact monthly SIP needed to reach ₹25L, ₹50L, ₹1 Cr, or ₹5 Cr with annual step-up and Free Formula Excel (.xlsx)."
+meta_desc: "Find the exact monthly SIP for ₹25L, ₹50L, ₹1 Cr or ₹5 Cr (₹19,819/mo or ₹11,516/mo with 10% step-up). Export Free Formula Excel (.xlsx) & PDF."
 keywords: "target corpus calculator, goal sip calculator, required sip calculator, sip for child education, child education sip calculator, how much sip for target, sip goal planner, financial goal calculator india"
 schema_name: "Target Corpus Calculator — Goal SIP Calculator India"
 seo_category: "growth"
 type: "calculator"
 date: "2026-08-24"
-updated_at: "2026-11-27"
+updated_at: "2026-12-27"
 ---
 
 ---

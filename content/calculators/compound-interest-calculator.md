@@ -1,15 +1,15 @@
 ---
 og_image: "/assets/og/og-compound-interest-calculator.jpg"
-title: "Compound Interest Calculator India: Monthly, Daily & Free Excel"
+title: "Compound Interest Calculator India (Monthly & Free Excel)"
 h1: "Compound Interest Calculator India"
-subtitle: "Calculate compound interest returns with annual, quarterly, and monthly compounding frequencies. Free calculator with Rule of 72 doubling timelines & downloadable Excel."
-meta_desc: "Calculate compound interest with monthly, quarterly & daily compounding. Model Rule of 72 doubling periods & export multi-sheet .xlsx Excel cashflow schedules."
+subtitle: "Calculate compound interest returns with monthly, quarterly, or daily compounding, Rule of 72 doubling timelines, and Free Formula Excel (.xlsx)."
+meta_desc: "Calculate compound interest with monthly, quarterly or daily compounding & Rule of 72 doubling years. Export Free Formula Excel (.xlsx) & PDF."
 keywords: "compound interest calculator, ci calculator india, compounding calculator, rule of 72 calculator, monthly compounding calculator, investment compounding"
 schema_name: "Compound Interest Calculator India — Monthly & Annual Growth"
 seo_category: "growth"
 type: "calculator"
 date: "2026-09-01"
-updated_at: "2026-11-22"
+updated_at: "2026-12-27"
 ---
 
 ---

@@ -34,6 +34,7 @@ class RedirectLoader
             foreach ($redirectsData['blog_redirects'] as $slug => $target) {
                 if ($slug !== $target) {
                     $router->redirect("/resource/{$slug}", "/resource/{$target}");
+                    $router->redirect("/resource/{$slug}.php", "/resource/{$target}");
                 }
             }
         }

@@ -20,6 +20,18 @@ date: "February 2026"
     </div>
 </div>
 
+<div class="bg-white border border-emerald-200/90 border-l-4 border-l-emerald-600 rounded-2xl p-5 mb-8 shadow-subtle not-prose flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="min-w-0">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Interactive Step-Up SIP Tool</p>
+        <p class="text-sm font-semibold text-slate-900">Pre-filled with ₹10,000/month, 10% yearly hike, 12% return &amp; 20 years (₹1.99 Crore corpus)</p>
+        <p class="text-xs text-slate-600 mt-0.5">Compare flat vs. step-up SIP year-by-year &amp; export Free Formula Excel (.xlsx).</p>
+    </div>
+    <a href="/sip-step-up-calculator?sip=10000&amp;years=20&amp;rate=12&amp;stepup=10"
+       class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold whitespace-nowrap shrink-0 transition-colors">
+        Simulate This Step-Up Plan &rarr;
+    </a>
+</div>
+
 <h2 id="what-is-step-up-sip">What Is a Step-Up SIP? (The Simple Explanation)</h2>
 
 <p>Imagine you're filling a swimming pool with a garden hose. A <strong>flat SIP</strong> is like using the same small hose for 20 years — the pool fills, but slowly. A <strong>step-up SIP</strong> is like upgrading to a slightly bigger hose every year. By Year 10, your hose is delivering twice the water. By Year 20, it's a fire hydrant. The pool fills dramatically faster.</p>

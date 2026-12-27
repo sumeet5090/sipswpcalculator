@@ -1,14 +1,14 @@
 ---
 og_image: "/assets/og/og-fd-calculator.jpg"
-title: "FD Calculator India — Fixed Deposit Interest Planner"
-subtitle: "Calculate bank fixed deposit interest, quarterly compounding, senior citizen rate bonuses, Section 194A TDS, and post-tax yields across Indian banks."
-meta_desc: "Calculate bank Fixed Deposit (FD) interest with quarterly compounding, senior citizen rate bonuses, and post-tax yields under Section 194A TDS. Free chart & table."
+title: "FD Calculator India: Quarterly Interest & Free Excel"
+subtitle: "Calculate bank Fixed Deposit maturity, quarterly compounding, +0.50% senior citizen rates, and post-tax yields with Free Formula Excel (.xlsx)."
+meta_desc: "Calculate bank Fixed Deposit (FD) maturity with quarterly compounding, +0.50% senior citizen rates & post-tax yield. Export Free Formula Excel (.xlsx)."
 keywords: "fd calculator, fixed deposit calculator, bank fd calculator india, quarterly compounding fd, senior citizen fd calculator, sbi fd calculator, post-tax fd yield"
 schema_name: "FD Calculator India — Fixed Deposit Maturity Planner"
 seo_category: "growth"
 type: "calculator"
 date: "2026-09-01"
-updated_at: "2026-11-12"
+updated_at: "2026-12-27"
 ---
 
 ---
