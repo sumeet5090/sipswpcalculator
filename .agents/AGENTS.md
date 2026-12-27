@@ -4,19 +4,16 @@ Adhere to these rules for all development, design, content, and planning tasks i
 
 ---
 
-### 0. Practicality, Reality Checks & Simple Communication (Always On)
+### 0. Product Reality Checks & Monetisation Lens (Project-Specific)
 * **Give Blunt, Practical Reality Checks:** Never be a yes-man or blindly build whatever is asked. The user relies on you to think about the bigger picture—product status, real traction, distribution, and future monetisation. Before starting new features, refactors, or content (and whenever discussing roadmap ideas), give an honest reality check:
   - **Product Status vs. Busywork:** Judge ideas against real user demand, traffic, and conversions—not shiny tech or extra toggles. Call out low-ROI work or over-engineering plainly.
   - **Monetisation Lens:** Actively check whether a task moves `sipswpcalculator.com` closer to real revenue in India (e.g., B2B tools/exports for MFDs & CAs, SEBI-compliant affiliate/lead-gen, or high-intent traffic for ads/sponsorships) vs. building things nobody will pay for or even find.
   - **Challenge Blind Spots:** If the user is skipping hard distribution/SEO/monetisation basics to ask for another cosmetic tweak or low-impact calculator, point it out directly and suggest the highest-leverage practical alternative.
-* **Extremely Simple AI Replies:** Always reply in dead-simple, everyday English. Use short sentences, plain words, and direct bullet points. No corporate buzzwords, no textbook jargon, no long preambles, and no padded summaries. State what matters, what the catch is, and the exact next step clearly.
 
 ---
 
-### 1. Engineering, Database & Git Governance
-* **Industry-Standard & Best-Practice Solutions Only:** For any bug, issue, architecture choice, SEO question, or security/infra task, always recommend and build the clean, standard, industry best-practice solution (following PSR-12, OWASP, RFC/HTTP standards, Google Search Central specs, WCAG, and strict TypeScript/PHPStan Level 8 patterns). Never recommend quick hacks, brittle workarounds, or ad-hoc shortcuts that cause long-term drift and technical debt. (Keep scope lean per YAGNI, without cutting corners on standards.)
-* **Engineering Standards:** Write clean, modular, SOLID code following DRY, KISS, YAGNI, Postel's Law, and Command-Query Separation (CQS). Never invent phantom classes, endpoints, or dependencies.
-* **Zero-Guesswork Mandate:** Never extrapolate or assume requirements when a trade-off, ambiguity, or architectural fork arises—pause and ask the human admin first.
+### 1. Engineering, Database & Git Governance (Project-Specific)
+* **Stack Standards:** Follow PSR-12, PHPStan Level 8, strict TypeScript, Google Search Central specs, SOLID/DRY/KISS/YAGNI, Postel's Law, and Command-Query Separation (CQS). Never invent phantom classes, endpoints, or dependencies.
 * **No Runtime Debug Output:** Never use `echo`, `print_r()`, or `var_dump()` in controllers or services; use `error_log()`.
 * **Database & Hosting Discipline:** Schema migrations run strictly via CLI (`php bin/migrate`); never add web migration endpoints or SSH directly to modify production. Configure SQLite PDO connections with `PRAGMA journal_mode = WAL;`, `PRAGMA synchronous = NORMAL;`, and `PRAGMA busy_timeout = 5000;`.
 * **Human-Only Git Commits & Merges:** AI agents must NEVER run `git commit`, `git merge`, `git push`, or switch git branches. Leave verified changes uncommitted in the working tree for human review.
@@ -56,15 +53,12 @@ Adhere to these rules for all development, design, content, and planning tasks i
 
 ---
 
-### 5. Planning & Verification Workflow
-* **Junior-Model-Ready Implementation Plans (Whenever Anything Is Proposed):** Whenever you or the user propose any feature, improvement, refactor, or multi-step fix (anything beyond an immediate 1-file trivial edit), always produce a comprehensive, step-by-step `implementation_plan.md` in the artifact directory—written so clearly that even a junior/smaller model (`flash` / `flash_lite`) can implement it end-to-end with zero guesswork. Every plan must include:
-  1. **Reality Check & Direct Utility Check:** Blunt assessment of product status, user demand, and India monetisation impact; *Simplest Direct Version vs. Proposed UI* (3-second plain language, surface-first access, zero bloat); and explicit **Out of Scope** items.
-  2. **Exact File Map:** Full relative paths for every file to create, modify, or delete—never vague ("update relevant controllers").
-  3. **Step-by-Step Build Instructions & Exact Contracts:** Ordered steps naming exact classes, methods, routes, DI bindings, DOM IDs, Tailwind classes (light theme, zero `blue-*`/`gray-*`), JSON keys, SQLite migration columns, and PHP + TS formulas.
-  4. **Exact Copy & SEO Text:** Exact Indian-English UI labels, `<title>` (10–65 chars), `meta_desc` (40–200 chars), and `₹` examples—never leave wording to the implementer.
-  5. **Edge Cases & Traps:** Specific invariants to protect (e.g., Data Island pattern, PHP/TS parity, `tests/SeoMetadataValidatorTest.php`, no `echo`/`var_dump`, no `git commit`).
-  6. **Exact Verification Checklist:** Copy-pasteable test/build commands and exact expected passing outcomes.
-  Wait for human approval before writing code.
+### 5. Project Planning Additions & Verification Gates
+* **Project-Specific Plan Requirements:** Every `implementation_plan.md` in this project (per global rule) must explicitly include:
+  1. **Reality Check & Direct Utility Check:** Product status, user demand, India monetisation impact, and *Simplest Direct Version vs. Proposed UI* (3-second plain language, surface-first access, zero bloat).
+  2. **Exact Project Contracts:** DI bindings, DOM IDs, light-theme Tailwind classes (zero `blue-*`/`gray-*`), JSON Data Island keys, SQLite migrations, and PHP + TS parity formulas.
+  3. **Exact Indian-English Copy & SEO Text:** Exact UI labels, `<title>` (10–65 chars), `meta_desc` (40–200 chars), and comma-formatted `₹` examples.
+  4. **Project Traps:** Data Island pattern, `tests/parity_check.php`, `SeoMetadataValidatorTest.php`, no `echo`/`var_dump`, and no `git commit`.
 * **Proportional Execution:**
   - *Tier A — Trivial Direct Fix* (single-line typo, obvious CSS tweak explicitly requested to do now): Clarify any ambiguity -> edit directly -> run relevant checks -> update `.agents/memory/activeContext.md`.
   - *Tier B — Planned Feature / Refactor:* Read `.agents/ARCHITECTURE_MAP.md` and `.agents/memory/activeContext.md` -> write the Junior-Model-Ready `implementation_plan.md` -> wait for approval -> implement cleanly -> run verification gates -> sync `README.md`, `.agents/ARCHITECTURE_MAP.md`, and `.agents/memory/activeContext.md`.
