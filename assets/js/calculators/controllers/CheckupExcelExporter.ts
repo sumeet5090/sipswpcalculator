@@ -3,6 +3,7 @@ import type { ParsedFundScheme, PortfolioFeeSummary } from '../engines/CheckupTy
 import type { TaxHarvestPlanResult } from '../engines/TaxHarvestLotEngine.ts';
 import type { ThreeBucketPlanResult } from '../engines/ThreeBucketEngine.ts';
 import type { AdvisorProfile } from './PdfExportController.ts';
+import { showExportLeadPrompt } from '../helpers/ExportLeadPrompt.ts';
 import {
     EXCEL_COLORS,
     EXCEL_THEMES,
@@ -800,6 +801,11 @@ export class CheckupExcelExporter {
         AnalyticsService.trackGa4Event('xlsx_export', {
             export_source: 'portfolio_checkup',
             calculator_type: 'portfolio_checkup',
+        });
+        showExportLeadPrompt({
+            exportType: 'xlsx',
+            calculatorType: 'portfolio_checkup',
+            exportSource: 'portfolio_checkup',
         });
     }
 }

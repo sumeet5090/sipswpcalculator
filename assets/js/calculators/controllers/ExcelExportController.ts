@@ -4,6 +4,7 @@ import { MathEngine } from '../MathEngine.ts';
 import type { InvestmentInputs, YearResult } from '../../types';
 import { buildCalculatorWorkbook } from '../helpers/CalculatorExcelBuilder.ts';
 import { downloadWorkbookBlob } from '../helpers/ExcelWorkbookDesigner.ts';
+import { showExportLeadPrompt } from '../helpers/ExportLeadPrompt.ts';
 
 /**
  * ExcelExportController.ts
@@ -66,6 +67,11 @@ export class ExcelExportController {
                 AnalyticsService.trackGa4Event('xlsx_export', {
                     export_source: 'calculator',
                     calculator_type: calcType,
+                });
+                showExportLeadPrompt({
+                    exportType: 'xlsx',
+                    calculatorType: calcType,
+                    exportSource: 'calculator',
                 });
                 this.analytics.sendImmediateInsight(inputs, results, this.getActiveGoalMode(), {
                     exit_action: 'excel_download',

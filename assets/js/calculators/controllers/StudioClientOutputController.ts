@@ -2,6 +2,7 @@ import type { AdvisorProfile } from './PdfExportController.ts';
 import type { ThreeBucketPlanResult } from '../engines/ThreeBucketEngine.ts';
 import { CurrencyFormatter } from '../CurrencyHelper.ts';
 import { AnalyticsService } from '../AnalyticsLogger.ts';
+import { showExportLeadPrompt } from '../helpers/ExportLeadPrompt.ts';
 
 const ADVISOR_PROFILE_STORAGE_KEY = 'advisor_profile_v1';
 
@@ -185,6 +186,11 @@ export class StudioClientOutputController {
                 calculator_type: 'portfolio_checkup',
             });
             window.print();
+            showExportLeadPrompt({
+                exportType: 'pdf',
+                calculatorType: 'portfolio_checkup',
+                exportSource: 'portfolio_checkup_brief',
+            });
         });
 
         document.getElementById('studio-dompdf-btn')?.addEventListener('click', () => {
@@ -281,6 +287,11 @@ export class StudioClientOutputController {
             AnalyticsService.trackGa4Event('pdf_export', {
                 export_source: 'portfolio_checkup_proposal',
                 calculator_type: 'portfolio_checkup',
+            });
+            showExportLeadPrompt({
+                exportType: 'pdf',
+                calculatorType: 'portfolio_checkup',
+                exportSource: 'portfolio_checkup_proposal',
             });
             this.setOutputStatus('✓ Downloaded Branded SWP Proposal PDF!', false);
         } catch {

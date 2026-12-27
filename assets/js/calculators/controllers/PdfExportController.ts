@@ -3,6 +3,7 @@ import { ChartManager } from '../ChartManager';
 import { AnalyticsService } from '../AnalyticsLogger';
 import { CurrencyFormatter } from '../CurrencyHelper';
 import { InvestmentInputs, YearResult } from '../../types';
+import { showExportLeadPrompt } from '../helpers/ExportLeadPrompt';
 
 export interface AdvisorProfile {
     advisorName?: string;
@@ -444,9 +445,15 @@ export class PdfExportController {
 
             // Telemetry logging
             const advisorNameStr = (formData.get('advisorName') || '').toString().trim();
+            const calcTypeStr = String(exportPayload.calculator_type ?? this.getActiveGoalMode());
             AnalyticsService.trackGa4Event('pdf_export', {
                 export_source: 'calculator',
-                calculator_type: String(exportPayload.calculator_type ?? this.getActiveGoalMode()),
+                calculator_type: calcTypeStr,
+            });
+            showExportLeadPrompt({
+                exportType: 'pdf',
+                calculatorType: calcTypeStr,
+                exportSource: 'calculator',
             });
             this.analytics.sendImmediateInsight(currentInputs, this.getLatestResults(), this.getActiveGoalMode(), {
                 pdf_downloaded: true,

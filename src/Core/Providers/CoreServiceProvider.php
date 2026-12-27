@@ -147,6 +147,10 @@ class CoreServiceProvider implements ServiceProviderInterface
             return new DatabaseMigrator($c->get(PDO::class));
         });
 
+        $container->singleton(\Core\EmailSubscriberRepository::class, function (Container $c) {
+            return new \Core\EmailSubscriberRepository($c->get(PDO::class));
+        });
+
         $container->singleton(AdminAuthService::class, function (Container $c) {
             return new AdminAuthService(
                 $c->get(SessionManager::class),
@@ -206,6 +210,16 @@ class CoreServiceProvider implements ServiceProviderInterface
                 'log_insight',
                 'sipswp_log_limits',
                 'Rate limit exceeded'
+            );
+        });
+
+        $container->singleton('middleware.ratelimit.subscribe', function (Container $c) {
+            return new \Core\Middleware\RateLimitMiddleware(
+                $c->get(\Services\RateLimiter::class),
+                $c->get(ConfigService::class),
+                'email_subscribe',
+                'sipswp_subscribe_limits',
+                'Too many requests. Please wait a minute.'
             );
         });
 

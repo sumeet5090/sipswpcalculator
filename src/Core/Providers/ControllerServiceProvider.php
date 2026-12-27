@@ -25,6 +25,7 @@ use Controllers\ShowAdminLoginAction;
 use Controllers\ShowResourceCategoryAction;
 use Controllers\ShowResourcePostAction;
 use Controllers\SitemapController;
+use Controllers\SubscribeEmailAction;
 use Core\AdminAuthService;
 use Core\AdminDashboardPresenter;
 use Core\AnonymizedInsightLogger;
@@ -32,6 +33,7 @@ use Core\BlogRepository;
 use Core\Container;
 use Core\ContentManager;
 use Core\CurrencyFormatterInterface;
+use Core\EmailSubscriberRepository;
 use Core\Factories\SchemaFactory;
 use Core\FaqRepository;
 use Core\GlossaryRepository;
@@ -112,7 +114,8 @@ class ControllerServiceProvider implements ServiceProviderInterface
                 $c->get(AdminDashboardPresenter::class),
                 $c->get(ViewRenderer::class),
                 $c->get(SessionManager::class),
-                $c->get(AdminAuthService::class)
+                $c->get(AdminAuthService::class),
+                $c->get(EmailSubscriberRepository::class)
             );
         });
 
@@ -146,6 +149,10 @@ class ControllerServiceProvider implements ServiceProviderInterface
                 $c->get(AnonymizedInsightLogger::class),
                 $c->get(AdminAuthService::class)
             );
+        });
+
+        $container->singleton(SubscribeEmailAction::class, function (Container $c) {
+            return new SubscribeEmailAction($c->get(EmailSubscriberRepository::class));
         });
 
         $container->singleton(RenderHomeAction::class, function (Container $c) {

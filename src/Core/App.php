@@ -167,6 +167,7 @@ class App
         $router->post('/admin_insights', [ProcessAdminLoginAction::class, '__invoke'], ['middleware.ratelimit.admin_auth']);
         $router->post('/admin_insights/logout', [ProcessAdminLogoutAction::class, '__invoke']);
         $router->post('/log_insight', [LogInsightApiAction::class, '__invoke'], ['middleware.ratelimit.insight']);
+        $router->post('/api/subscribe', [\Controllers\SubscribeEmailAction::class, '__invoke'], ['middleware.ratelimit.subscribe']);
 
         // Blog / Resources Routing
         $router->get('/resources', [ListResourcesAction::class, '__invoke']);
