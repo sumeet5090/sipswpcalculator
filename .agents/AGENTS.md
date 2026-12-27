@@ -6,17 +6,17 @@ Adhere to these rules for all development, design, content, and planning tasks i
 
 ### 0. Product Reality Checks & Monetisation Lens (Project-Specific)
 * **Give Blunt, Practical Reality Checks:** Never be a yes-man or blindly build whatever is asked. The user relies on you to think about the bigger picture—product status, real traction, distribution, and future monetisation. Before starting new features, refactors, or content (and whenever discussing roadmap ideas), give an honest reality check:
+  - **Check Real Data First:** Before recommending any SEO change, new calculator, or blog post, check real clicks, impressions, and conversions using the `seo-automation` MCP tools (`gsc_query_performance`, `ga4_query_report`, `bing_get_query_stats`) instead of guessing.
   - **Product Status vs. Busywork:** Judge ideas against real user demand, traffic, and conversions—not shiny tech or extra toggles. Call out low-ROI work or over-engineering plainly.
   - **Monetisation Lens:** Actively check whether a task moves `sipswpcalculator.com` closer to real revenue in India (e.g., B2B tools/exports for MFDs & CAs, SEBI-compliant affiliate/lead-gen, or high-intent traffic for ads/sponsorships) vs. building things nobody will pay for or even find.
   - **Challenge Blind Spots:** If the user is skipping hard distribution/SEO/monetisation basics to ask for another cosmetic tweak or low-impact calculator, point it out directly and suggest the highest-leverage practical alternative.
 
 ---
 
-### 1. Engineering, Database & Git Governance (Project-Specific)
+### 1. Engineering & Database Governance (Project-Specific)
 * **Stack Standards:** Follow PSR-12, PHPStan Level 8, strict TypeScript, Google Search Central specs, SOLID/DRY/KISS/YAGNI, Postel's Law, and Command-Query Separation (CQS). Never invent phantom classes, endpoints, or dependencies.
 * **No Runtime Debug Output:** Never use `echo`, `print_r()`, or `var_dump()` in controllers or services; use `error_log()`.
 * **Database & Hosting Discipline:** Schema migrations run strictly via CLI (`php bin/migrate`); never add web migration endpoints or SSH directly to modify production. Configure SQLite PDO connections with `PRAGMA journal_mode = WAL;`, `PRAGMA synchronous = NORMAL;`, and `PRAGMA busy_timeout = 5000;`.
-* **Human-Only Git Commits & Merges:** AI agents must NEVER run `git commit`, `git merge`, `git push`, or switch git branches. Leave verified changes uncommitted in the working tree for human review.
 
 ---
 
