@@ -8,6 +8,7 @@ import { FdVsSwpEngine, type FdVsSwpResult } from '../engines/FdVsSwpEngine.ts';
 import { XirrEngine } from '../engines/XirrEngine.ts';
 import { CheckupExcelExporter } from './CheckupExcelExporter.ts';
 import { StudioClientOutputController } from './StudioClientOutputController.ts';
+import { bindAdvisorPackWaitlists } from '../helpers/ExportLeadPrompt.ts';
 import { AnalyticsService } from '../AnalyticsLogger.ts';
 
 type CheckupTab = 'cas' | 'tax' | 'buckets' | 'advisor';
@@ -126,6 +127,7 @@ export class PortfolioCheckupController {
         this.bindOfflineReadiness();
         this.recomputeAllAndRender();
         this.studioOutputController.init();
+        bindAdvisorPackWaitlists();
 
         const hash = window.location.hash.replace('#', '');
         const queryTab = new URLSearchParams(window.location.search).get('tab');

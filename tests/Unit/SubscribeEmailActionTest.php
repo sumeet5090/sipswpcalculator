@@ -62,4 +62,25 @@ class SubscribeEmailActionTest extends TestCase
         $this->assertSame('advisor@example.in', $summary['recent'][0]['email']);
         $this->assertSame('pdf', $summary['recent'][0]['exportType']);
     }
+
+    public function testStoresProPackWaitlistWithTailoredMessage(): void
+    {
+        $raw = json_encode([
+            'email' => 'ca.firm@example.in',
+            'export_type' => 'pro_pack',
+            'source_page' => '/for-advisors',
+            'calculator_type' => 'for_advisors',
+        ], JSON_THROW_ON_ERROR);
+
+        $response = ($this->action)(new Request([], [], ['REQUEST_METHOD' => 'POST'], [], $raw));
+
+        $this->assertSame(200, $response->getStatusCode());
+        $decoded = json_decode($response->getContent(), true);
+        $this->assertIsArray($decoded);
+        $this->assertTrue($decoded['ok']);
+        $this->assertStringContainsString('Advisor Pack waitlist', (string) ($decoded['message'] ?? ''));
+
+        $summary = $this->repository->getSummary();
+        $this->assertSame(1, $summary['proPackTotal']);
+    }
 }

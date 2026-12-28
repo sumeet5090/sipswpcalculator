@@ -57,7 +57,8 @@ export type Ga4ToolCompletionEvent =
     | 'checkup_sample_switch'
     | 'checkup_tab_switch'
     | 'checkup_csv_load'
-    | 'email_subscribe';
+    | 'email_subscribe'
+    | 'advisor_pack_waitlist';
 
 export interface AnalyticsTransport {
     send(payload: Record<string, unknown>): void;

@@ -1,0 +1,30 @@
+{#
+  Compact, non-blocking Advisor Pack (₹999/yr) waitlist intent bar.
+  Uses data-* hooks so multiple instances (pdf-modal, portfolio-checkup, for-advisors) never collide on IDs.
+#}
+<div data-advisor-waitlist-root data-waitlist-source="{{ waitlist_source|default('for_advisors') }}"
+     class="rounded-2xl border border-amber-200/90 bg-amber-50/40 p-3.5 text-left space-y-2.5 print:hidden studio-no-print">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p class="text-caption text-slate-700 leading-snug">
+            Want <strong class="text-slate-900">sipswpcalculator.com</strong> branding removed &amp; bulk client CAS?
+            <strong class="text-amber-900">Advisor Pack (&#8377;999/yr)</strong>
+        </p>
+        <button type="button" data-waitlist-toggle aria-expanded="false"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 text-caption font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer self-start sm:self-center">
+            Request Early Access
+        </button>
+    </div>
+
+    <form data-waitlist-form class="hidden flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <input type="email" data-waitlist-email required maxlength="254" autocomplete="email"
+               placeholder="firm@example.in" aria-label="Advisor email address"
+               class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-600 focus:outline-none">
+        <button type="submit" data-waitlist-submit
+                class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer">
+            Join Waitlist
+        </button>
+    </form>
+    <p data-waitlist-status class="hidden text-micro text-slate-600">
+        No payment now &mdash; notifies you first when Advisor Pack launches.
+    </p>
+</div>

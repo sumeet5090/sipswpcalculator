@@ -62,9 +62,13 @@ class SubscribeEmailAction
             ], 500);
         }
 
+        $message = $exportType === 'pro_pack'
+            ? 'Added to the Advisor Pack waitlist. We will email you first when it opens.'
+            : 'Saved. We will email you only when tax rules or Excel sheets update.';
+
         return Response::json([
             'ok' => true,
-            'message' => 'Saved. We will email you only when tax rules or Excel sheets update.',
+            'message' => $message,
         ], 200);
     }
 }

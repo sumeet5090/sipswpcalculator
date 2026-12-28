@@ -2,6 +2,7 @@ import { AnalyticsService } from '../AnalyticsLogger.ts';
 
 const DONE_STORAGE_KEY = 'sipswp_subscribe_done_v1';
 const DISMISS_STORAGE_KEY = 'sipswp_subscribe_dismissed_v1';
+const PRO_WAITLIST_DONE_KEY = 'sipswp_pro_waitlist_done_v1';
 
 export interface ExportLeadPromptOptions {
     exportType: 'xlsx' | 'pdf';
@@ -135,3 +136,117 @@ export function showExportLeadPrompt(options: ExportLeadPromptOptions): void {
         }
     });
 }
+
+/**
+ * Binds all expandable Advisor Pack (₹999/yr) waitlist widgets across modals and pages.
+ */
+export function bindAdvisorPackWaitlists(): void {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+        return;
+    }
+
+    const roots = document.querySelectorAll<HTMLElement>('[data-advisor-waitlist-root]');
+    if (roots.length === 0) {
+        return;
+    }
+
+    const alreadyJoined = getStorageFlag(window.localStorage, PRO_WAITLIST_DONE_KEY);
+    if (alreadyJoined) {
+        roots.forEach((root) => {
+            const toggleBtn = root.querySelector<HTMLButtonElement>('[data-waitlist-toggle]');
+            const statusEl = root.querySelector<HTMLElement>('[data-waitlist-status]');
+            if (toggleBtn) toggleBtn.classList.add('hidden');
+            if (statusEl) {
+                statusEl.className = 'text-xs font-semibold text-emerald-700';
+                statusEl.textContent = 'You are on the Advisor Pack early-access waitlist.';
+                statusEl.classList.remove('hidden');
+            }
+        });
+    }
+
+    if (document.body.dataset.advisorWaitlistBound === '1') {
+        return;
+    }
+    document.body.dataset.advisorWaitlistBound = '1';
+
+    document.addEventListener('click', (event: Event) => {
+        const target = event.target as HTMLElement | null;
+        const toggleBtn = target?.closest<HTMLButtonElement>('[data-waitlist-toggle]');
+        if (!toggleBtn) return;
+
+        const root = toggleBtn.closest<HTMLElement>('[data-advisor-waitlist-root]');
+        const form = root?.querySelector<HTMLFormElement>('[data-waitlist-form]');
+        const statusEl = root?.querySelector<HTMLElement>('[data-waitlist-status]');
+        const emailInput = root?.querySelector<HTMLInputElement>('[data-waitlist-email]');
+        if (!form) return;
+
+        const isHidden = form.classList.contains('hidden');
+        form.classList.toggle('hidden', !isHidden);
+        if (statusEl) {
+            statusEl.classList.toggle('hidden', !isHidden);
+        }
+        toggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        if (isHidden) {
+            emailInput?.focus();
+        }
+    });
+
+    document.addEventListener('submit', async (event: Event) => {
+        const form = event.target as HTMLFormElement | null;
+        if (!form || !form.matches('[data-waitlist-form]')) {
+            return;
+        }
+        event.preventDefault();
+
+        const root = form.closest<HTMLElement>('[data-advisor-waitlist-root]');
+        const source = root?.getAttribute('data-waitlist-source') || 'for_advisors';
+        const emailInput = form.querySelector<HTMLInputElement>('[data-waitlist-email]');
+        const submitBtn = form.querySelector<HTMLButtonElement>('[data-waitlist-submit]');
+        const statusEl = root?.querySelector<HTMLElement>('[data-waitlist-status]');
+        const toggleBtn = root?.querySelector<HTMLButtonElement>('[data-waitlist-toggle]');
+        const email = emailInput?.value.trim() || '';
+
+        if (!email || !submitBtn || !statusEl) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
+        statusEl.className = 'text-micro text-slate-600';
+        statusEl.textContent = 'No payment now — notifies you first when Advisor Pack launches.';
+        statusEl.classList.remove('hidden');
+
+        try {
+            const response = await fetch('/api/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email,
+                    export_type: 'pro_pack',
+                    source_page: window.location.pathname || '/',
+                    calculator_type: source,
+                }),
+            });
+            const data = (await response.json()) as { ok?: boolean; message?: string; error?: string };
+
+            if (!response.ok || !data.ok) {
+                throw new Error(data.error || 'Please enter a valid email address.');
+            }
+
+            setStorageFlag(window.localStorage, PRO_WAITLIST_DONE_KEY);
+            form.classList.add('hidden');
+            toggleBtn?.classList.add('hidden');
+            statusEl.className = 'text-xs font-semibold text-emerald-700';
+            statusEl.textContent = data.message || 'Added to the Advisor Pack waitlist. We will email you first when it opens.';
+
+            AnalyticsService.trackGa4Event('advisor_pack_waitlist', {
+                export_source: source,
+                calculator_type: 'pro_pack',
+            });
+        } catch (err) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Join Waitlist';
+            statusEl.className = 'text-micro font-semibold text-rose-700';
+            statusEl.textContent = err instanceof Error ? err.message : 'Could not save your email right now.';
+        }
+    });
+}
+

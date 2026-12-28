@@ -9,6 +9,7 @@ import { CurrencyFormatter } from '../../assets/js/calculators/CurrencyHelper';
 import { SidebarController } from '../../assets/js/calculators/controllers/SidebarController';
 import { AnalyticsService } from '../../assets/js/calculators/AnalyticsLogger';
 import { WebHapticEngine } from '../../assets/js/calculators/helpers/WebHapticEngine';
+import { bindAdvisorPackWaitlists } from '../../assets/js/calculators/helpers/ExportLeadPrompt';
 
 /**
  * Hydrates any SSR `.dynamic-amount` spans with Indian Rupee formatting
@@ -119,6 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
     app.init();
     hydrateDynamicAmounts();
     initReadingProgress();
+    bindAdvisorPackWaitlists();
 
     if (document.getElementById('for-advisors-page')) {
         try {

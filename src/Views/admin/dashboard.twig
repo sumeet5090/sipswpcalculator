@@ -495,19 +495,22 @@
 </div>
 
 <!-- Opt-In Post-Export Email Updates List -->
-{% set subSummary = subscriberSummary|default({'total': 0, 'last30Days': 0, 'recent': []}) %}
+{% set subSummary = subscriberSummary|default({'total': 0, 'last30Days': 0, 'proPackTotal': 0, 'recent': []}) %}
 <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat mb-4">
     <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
             <h3 class="text-base font-bold text-slate-900">Email Updates List</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Opt-in subscribers from post-export Excel &amp; PDF prompts</p>
+            <p class="text-xs text-slate-500 mt-0.5">Opt-in subscribers from post-export Excel &amp; PDF prompts and Advisor Pack waitlist</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-micro font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                 Total: {{ subSummary.total }}
             </span>
             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-micro font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
                 Last 30d: {{ subSummary.last30Days }}
+            </span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-micro font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
+                Advisor Pack: {{ subSummary.proPackTotal|default(0) }}
             </span>
         </div>
     </div>
@@ -527,7 +530,15 @@
                     {% for sub in subSummary.recent %}
                         <tr class="hover:bg-slate-50/80">
                             <td class="py-2.5 pr-3 font-semibold text-slate-900">{{ sub.email }}</td>
-                            <td class="py-2.5 px-3 uppercase font-mono text-slate-600">{{ sub.exportType }}</td>
+                            <td class="py-2.5 px-3">
+                                {% if sub.exportType == 'pro_pack' %}
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-caption font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">
+                                        Advisor Pack (&#8377;999)
+                                    </span>
+                                {% else %}
+                                    <span class="uppercase font-mono text-slate-600">{{ sub.exportType }}</span>
+                                {% endif %}
+                            </td>
                             <td class="py-2.5 px-3 font-mono text-slate-600">{{ sub.sourcePage }}</td>
                             <td class="py-2.5 px-3 text-slate-600">{{ sub.calculatorType ?: '—' }}</td>
                             <td class="py-2.5 pl-3 text-right text-slate-500 whitespace-nowrap">{{ sub.updatedAt }}</td>

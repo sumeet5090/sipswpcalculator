@@ -58,7 +58,7 @@ class ShowAdminDashboardAction
         $viewModels = $this->presenter->formatForView($stats);
         $subscriberSummary = $this->subscriberRepository !== null
             ? $this->subscriberRepository->getSummary(25)
-            : ['total' => 0, 'last30Days' => 0, 'recent' => []];
+            : ['total' => 0, 'last30Days' => 0, 'proPackTotal' => 0, 'recent' => []];
 
         $payload = array_merge([
             'is_authenticated'  => true,

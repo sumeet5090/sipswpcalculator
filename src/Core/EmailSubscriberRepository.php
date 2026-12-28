@@ -25,7 +25,7 @@ class EmailSubscriberRepository
         string $calculatorType = ''
     ): void {
         $normalizedEmail = mb_strtolower(trim($email), 'UTF-8');
-        $cleanExportType = $exportType === 'pdf' ? 'pdf' : 'xlsx';
+        $cleanExportType = in_array($exportType, ['xlsx', 'pdf', 'pro_pack'], true) ? $exportType : 'xlsx';
         $cleanSourcePage = $this->sanitizeSourcePage($sourcePage);
         $cleanCalcType = $this->sanitizeCalculatorType($calculatorType);
 
@@ -52,6 +52,7 @@ class EmailSubscriberRepository
      * @return array{
      *     total: int,
      *     last30Days: int,
+     *     proPackTotal: int,
      *     recent: list<array{email: string, exportType: string, sourcePage: string, calculatorType: string, updatedAt: string}>
      * }
      */
@@ -60,6 +61,7 @@ class EmailSubscriberRepository
         $empty = [
             'total' => 0,
             'last30Days' => 0,
+            'proPackTotal' => 0,
             'recent' => [],
         ];
 
@@ -77,6 +79,11 @@ class EmailSubscriberRepository
             "SELECT COUNT(*) FROM email_subscribers WHERE created_at >= datetime('now', '-30 days')"
         );
         $last30Days = $last30Stmt !== false ? (int) $last30Stmt->fetchColumn() : 0;
+
+        $proPackStmt = $this->pdo->query(
+            "SELECT COUNT(*) FROM email_subscribers WHERE export_type = 'pro_pack'"
+        );
+        $proPackTotal = $proPackStmt !== false ? (int) $proPackStmt->fetchColumn() : 0;
 
         $limit = max(1, min(100, $recentLimit));
         $stmt = $this->pdo->prepare("
@@ -105,6 +112,7 @@ class EmailSubscriberRepository
         return [
             'total' => $total,
             'last30Days' => $last30Days,
+            'proPackTotal' => $proPackTotal,
             'recent' => $recent,
         ];
     }

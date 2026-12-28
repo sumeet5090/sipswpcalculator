@@ -27,16 +27,24 @@ class EmailSubscriberRepositoryTest extends TestCase
     {
         $this->repository->upsertSubscriber('  Investor@Example.COM ', 'xlsx', '/swp-calculator?corpus=100', 'swp');
         $this->repository->upsertSubscriber('investor@example.com', 'pdf', '/portfolio-checkup', 'portfolio_checkup');
+        $this->repository->upsertSubscriber('advisor@example.in', 'pro_pack', '/for-advisors', 'for_advisors');
 
         $summary = $this->repository->getSummary();
 
-        $this->assertSame(1, $summary['total']);
-        $this->assertSame(1, $summary['last30Days']);
-        $this->assertCount(1, $summary['recent']);
-        $this->assertSame('investor@example.com', $summary['recent'][0]['email']);
-        $this->assertSame('pdf', $summary['recent'][0]['exportType']);
-        $this->assertSame('/portfolio-checkup', $summary['recent'][0]['sourcePage']);
-        $this->assertSame('portfolio_checkup', $summary['recent'][0]['calculatorType']);
+        $this->assertSame(2, $summary['total']);
+        $this->assertSame(2, $summary['last30Days']);
+        $this->assertSame(1, $summary['proPackTotal']);
+        $this->assertCount(2, $summary['recent']);
+        $byEmail = [];
+        foreach ($summary['recent'] as $row) {
+            $byEmail[$row['email']] = $row;
+        }
+        $this->assertArrayHasKey('investor@example.com', $byEmail);
+        $this->assertSame('pdf', $byEmail['investor@example.com']['exportType']);
+        $this->assertSame('/portfolio-checkup', $byEmail['investor@example.com']['sourcePage']);
+        $this->assertSame('portfolio_checkup', $byEmail['investor@example.com']['calculatorType']);
+        $this->assertArrayHasKey('advisor@example.in', $byEmail);
+        $this->assertSame('pro_pack', $byEmail['advisor@example.in']['exportType']);
 
         $stmt = $this->pdo->query("SELECT subscribe_count FROM email_subscribers WHERE email = 'investor@example.com'");
         $this->assertInstanceOf(\PDOStatement::class, $stmt);
@@ -50,6 +58,6 @@ class EmailSubscriberRepositoryTest extends TestCase
         $repo = new EmailSubscriberRepository($emptyPdo);
 
         $summary = $repo->getSummary();
-        $this->assertSame(['total' => 0, 'last30Days' => 0, 'recent' => []], $summary);
+        $this->assertSame(['total' => 0, 'last30Days' => 0, 'proPackTotal' => 0, 'recent' => []], $summary);
     }
 }
