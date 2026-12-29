@@ -14,7 +14,7 @@ updated_at: "2026-11-22"
 
 ---
 
-> **Direct Answer (BLUF):** A **₹20,000 monthly SIP** compounding at an expected 12% equity CAGR builds a corpus of **₹16.50 Lakhs in 5 years**, **₹46.46 Lakhs in 10 years**, **₹1.01 Crores in 15 years**, and **₹2.00 Crores in 20 years** on ₹48 Lakhs invested. Activating a **10% annual step-up** (+₹2,000/month in Year 2, scaling annually) dramatically accelerates your capital accumulation to **₹67.49 Lakhs in 10 years**, **₹1.74 Crores in 15 years**, **₹3.98 Crores in 20 years**, and crosses **₹8.55 Crores in 25 years**! Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), long-term capital gains (>12 months) are taxed at **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding ₹1.25 Lakh/year.
+> **Direct Answer (BLUF):** A **₹20,000 monthly SIP** compounding at an expected 12% equity CAGR builds a corpus of **₹16.50 Lakhs in 5 years**, **₹46.46 Lakhs in 10 years**, **₹1.01 Crores in 15 years**, and **₹2.00 Crores in 20 years** on ₹48 Lakhs invested. Activating a **10% annual step-up** (+₹2,000/month in Year 2, scaling annually) dramatically accelerates your capital accumulation to **₹67.49 Lakhs in 10 years**, **₹1.74 Crores in 15 years**, **₹3.98 Crores in 20 years**, and crosses **₹8.55 Crores in 25 years**! Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), long-term capital gains (>12 months) are taxed at **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding ₹1.25 Lakh/year.
 
 Investing **₹20,000 per month** through a Systematic Investment Plan (SIP) is a formidable wealth-building commitment popular among Indian IT managers, senior consultants, healthcare professionals, and dual-income urban households. At ₹20,000 per month, you are allocating ₹2.40 Lakhs every year into compounding equity assets.
 
@@ -94,7 +94,7 @@ With ₹20,000 per month, you have sufficient capital depth to build a multi-cap
 
 ---
 
-## 5. Tax Impact Under Budget 2024 Section 198 (formerly Section 112A) Rules
+## 5. Tax Impact Under LTCG Tax Rules: Section 198 (formerly Section 112A)
 
 Mutual fund redemptions are governed by the statutory capital gains framework updated under the Finance (No. 2) Act, 2024:
 

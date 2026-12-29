@@ -1,7 +1,7 @@
 ---
 title: "Mutual Fund Tax Rules 2026: Complete LTCG & STCG Guide"
 subtitle: "Plain-English guide to Indian mutual fund LTCG and STCG tax rules, worked examples, and common mistakes"
-meta_desc: "Mutual fund tax rules in India (2026): ₹1,25,000 Section 198 LTCG exemption, 12.5% LTCG, 20% STCG, and tax-efficient SWP payouts."
+meta_desc: "Mutual fund tax rules in India (2026): ₹1,25,000 LTCG exemption (Sec 198 / 112A), 12.5% LTCG, 20% STCG & tax-saving SWP payouts."
 tag: "Tax"
 tag_color: "amber"
 featured: false

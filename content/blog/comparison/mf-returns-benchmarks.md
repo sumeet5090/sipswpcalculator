@@ -36,7 +36,7 @@ date: "July 2026"
 
 <p><strong>Why "10-Year" and "15-Year" columns?</strong> Short-term returns (1-3 years) are wildly variable, you might see +40% or -30%. Long-term CAGR (10-20 years) smooths out the booms and crashes, giving you a much more reliable planning number. Always use 10+ year averages for retirement planning.</p>
 
-<h2 id="india-benchmarks">India (INR), Historical Return Benchmarks</h2>
+<h2 id="india-benchmarks">India (INR): Historical Return Benchmarks</h2>
 
 <p>The following data is sourced from AMFI India and reflects long-term category-average CAGR across complete market cycles (bull + bear periods).</p>
 

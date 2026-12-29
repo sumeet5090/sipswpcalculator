@@ -34,7 +34,7 @@ The most critical operational rule governing PPF returns, and one frequently mis
 2. **Depositing on or after the 6th:** If your deposit clears on the 6th or later, that capital **earns zero interest for the entire calendar month**. It only begins generating returns from the following month.
 
 ### The "April 1st to 5th" Wealth Optimisation Hack
-For investors contributing the maximum statutory cap of **₹1,50,000 per financial year**, depositing the entire lump sum between **April 1st and April 5th** open ups an entire 12 months of compounding interest on that year's contribution.
+For investors contributing the maximum statutory cap of **₹1,50,000 per financial year**, depositing the entire lump sum between **April 1st and April 5th** earns a full 12 months of compounding interest on that year's contribution.
 
 #### The Cost of Delay (₹1.5 Lakh Annual Contribution over 15 Years):
 *   **Depositing between April 1–5 every year:** Final 15-year maturity value is approximately **₹40,68,209**.

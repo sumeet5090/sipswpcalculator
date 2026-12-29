@@ -14,7 +14,7 @@ updated_at: "2026-11-23"
 
 ---
 
-> **Direct Answer (BLUF):** Investing a **₹1 Lakh (₹1,00,000) monthly SIP** in diversified equity mutual funds at a historical conservative 12% annual return compounds into **₹82.49 Lakhs in 5 years**, **₹2.32 Crores in 10 years**, **₹5.05 Crores in 15 years**, and **₹9.99 Crores in 20 years** on a flat contribution schedule. If you implement a **10% annual step-up** to match corporate salary increments and profit share, your corpus surges exponentially to **₹3.37 Crores in 10 years**, **₹8.68 Crores in 15 years**, and **₹19.89 Crores in 20 years**! Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), long-term equity gains exceeding ₹1.25 Lakh per financial year are taxed at **12.5% (effective 13.0% with 4% cess)**.
+> **Direct Answer (BLUF):** Investing a **₹1 Lakh (₹1,00,000) monthly SIP** in diversified equity mutual funds at a historical conservative 12% annual return compounds into **₹82.49 Lakhs in 5 years**, **₹2.32 Crores in 10 years**, **₹5.05 Crores in 15 years**, and **₹9.99 Crores in 20 years** on a flat contribution schedule. If you implement a **10% annual step-up** to match corporate salary increments and profit share, your corpus surges exponentially to **₹3.37 Crores in 10 years**, **₹8.68 Crores in 15 years**, and **₹19.89 Crores in 20 years**! Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), long-term equity gains exceeding ₹1.25 Lakh per financial year are taxed at **12.5% (effective 13.0% with 4% cess)**.
 
 A **₹1 Lakh monthly SIP** represents an institutional-grade wealth accumulation engine for High Net Worth Individuals (HNIs), senior software architects, corporate executives, medical consultants, and profitable business founders across India. At this scale of monthly capital deployment (₹12 Lakhs per annum), your financial timeline changes completely: achieving **₹1 Crore requires just ~5.5 years**, and **₹5 Crores is within reach in under 15 years** without taking speculative risks.
 
@@ -87,7 +87,7 @@ Deploying ₹1 Lakh every month across only one or two mutual funds concentrates
 
 ---
 
-## 4. Taxation Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A))
+## 4. Taxation Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A)
 
 Mutual fund redemptions are governed by the Finance (No. 2) Act, 2024:
 
