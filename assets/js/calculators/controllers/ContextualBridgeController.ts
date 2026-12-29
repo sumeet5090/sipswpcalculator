@@ -20,21 +20,21 @@ export class ContextualBridgeController {
     private currentPath: string;
 
     private static readonly SIP_MILESTONES: MilestoneBridgeItem[] = [
-        { threshold: 5000, url: '/sip-5000-per-month', label: 'Dedicated ₹5k/mo SIP Wealth Blueprint', action: 'Explore' },
-        { threshold: 10000, url: '/sip-10000-per-month', label: 'Dedicated ₹10k/mo SIP Wealth Blueprint', action: 'Explore' },
-        { threshold: 15000, url: '/sip-15000-per-month', label: 'Dedicated ₹15k/mo Mid-Career Blueprint', action: 'Explore' },
-        { threshold: 20000, url: '/sip-20000-per-month', label: 'Dedicated ₹20k/mo Dual-Income Blueprint', action: 'Explore' },
-        { threshold: 25000, url: '/sip-25000-per-month', label: 'Dedicated ₹25k/mo IT/Corporate Blueprint', action: 'Explore' },
-        { threshold: 50000, url: '/sip-50000-per-month', label: 'Dedicated ₹50k/mo Wealth Accelerator', action: 'Explore' },
-        { threshold: 100000, url: '/sip-1-lakh-per-month', label: 'Dedicated ₹1L/mo Ultra-HNI Blueprint', action: 'Explore' }
+        { threshold: 5000, url: '/sip-5000-per-month', label: 'Dedicated ₹5,000/mo SIP Goal Plan', action: 'Explore' },
+        { threshold: 10000, url: '/sip-10000-per-month', label: 'Dedicated ₹10,000/mo SIP Goal Plan', action: 'Explore' },
+        { threshold: 15000, url: '/sip-15000-per-month', label: 'Dedicated ₹15,000/mo Mid-Career SIP Plan', action: 'Explore' },
+        { threshold: 20000, url: '/sip-20000-per-month', label: 'Dedicated ₹20,000/mo Household SIP Plan', action: 'Explore' },
+        { threshold: 25000, url: '/sip-25000-per-month', label: 'Dedicated ₹25,000/mo Salaried SIP Plan', action: 'Explore' },
+        { threshold: 50000, url: '/sip-50000-per-month', label: 'Dedicated ₹50,000/mo SIP Goal Plan', action: 'Explore' },
+        { threshold: 100000, url: '/sip-1-lakh-per-month', label: 'Dedicated ₹1 Lakh/mo SIP Goal Plan', action: 'Explore' }
     ];
 
     private static readonly CORPUS_MILESTONES: MilestoneBridgeItem[] = [
         { threshold: 2500000, url: '/25-lakh-swp-calculator', label: 'Dedicated ₹25 Lakh SWP Pension Guide', action: 'View Guide' },
-        { threshold: 5000000, url: '/50-lakh-swp-calculator', label: 'Dedicated ₹50 Lakh Tier-2 Pension Blueprint', action: 'View Guide' },
+        { threshold: 5000000, url: '/50-lakh-swp-calculator', label: 'Dedicated ₹50 Lakh SWP Pension Plan', action: 'View Guide' },
         { threshold: 7500000, url: '/75-lakh-swp-calculator', label: 'Dedicated ₹75 Lakh SWP Pension Guide', action: 'View Guide' },
-        { threshold: 10000000, url: '/1-crore-swp-calculator', label: 'Dedicated ₹1 Crore Executive Pension Guide', action: 'View Guide' },
-        { threshold: 20000000, url: '/2-crore-swp-calculator', label: 'Dedicated ₹2 Crore HNI Distribution Guide', action: 'View Guide' }
+        { threshold: 10000000, url: '/1-crore-swp-calculator', label: 'Dedicated ₹1 Crore SWP Pension Guide', action: 'View Guide' },
+        { threshold: 20000000, url: '/2-crore-swp-calculator', label: 'Dedicated ₹2 Crore SWP Pension Guide', action: 'View Guide' }
     ];
 
     private static readonly GOAL_MILESTONES: MilestoneBridgeItem[] = [
@@ -102,16 +102,16 @@ export class ContextualBridgeController {
             matchLabel = 'Dedicated ₹25 Lakh SWP Pension Guide (₹16,250/mo)';
         } else if (Math.abs(currentWithdrawal - 32500) <= 500) {
             matchUrl = '/50-lakh-swp-calculator';
-            matchLabel = 'Dedicated ₹50 Lakh Tier-2 Pension Blueprint (₹32,500/mo)';
+            matchLabel = 'Dedicated ₹50 Lakh SWP Pension Plan (₹32,500/mo)';
         } else if (Math.abs(currentWithdrawal - 48750) <= 750) {
             matchUrl = '/75-lakh-swp-calculator';
             matchLabel = 'Dedicated ₹75 Lakh SWP Pension Guide (₹48,750/mo)';
         } else if (Math.abs(currentWithdrawal - 65000) <= 1000) {
             matchUrl = '/1-crore-swp-calculator';
-            matchLabel = 'Dedicated ₹1 Crore Executive Pension Guide (₹65,000/mo)';
+            matchLabel = 'Dedicated ₹1 Crore SWP Pension Guide (₹65,000/mo)';
         } else if (Math.abs(currentWithdrawal - 130000) <= 2000) {
             matchUrl = '/2-crore-swp-calculator';
-            matchLabel = 'Dedicated ₹2 Crore HNI Distribution Guide (₹1.3L/mo)';
+            matchLabel = 'Dedicated ₹2 Crore SWP Pension Guide (₹1.30 Lakh/mo)';
         } else if (inputs.enable_swp && this.currentPath !== '/swp-vs-annuity') {
             matchUrl = '/swp-vs-annuity';
             matchLabel = 'SWP vs Life Annuity (12.5% LTCG Tax Analysis)';
@@ -122,7 +122,7 @@ export class ContextualBridgeController {
             const linkEl = this.dom.getElement<HTMLAnchorElement>('swp-bridge-link');
             const actionEl = this.dom.getElement('swp-bridge-action');
 
-            if (msgEl) msgEl.textContent = matchLabel || 'Dedicated Pension Blueprint';
+            if (msgEl) msgEl.textContent = matchLabel || 'Dedicated SWP Pension Plan';
             if (actionEl) actionEl.textContent = 'View Guide';
             if (linkEl) linkEl.href = matchUrl;
 

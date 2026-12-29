@@ -3,7 +3,7 @@
         {
             "href": "/sip-calculator",
             "title": "SIP Calculator India",
-            "description": "Calculate monthly mutual fund SIP returns, step-up growth projections, and Section 112A capital gains."
+            "description": "Calculate monthly mutual fund SIP returns, step-up growth, and Section 198 capital gains tax."
         },
         {
             "href": "/swp-calculator",
@@ -61,7 +61,7 @@
     "swp-calculator": [
         {
             "href": "/post-retirement-calculator",
-            "title": "Post-Retirement Drawdown Studio",
+            "title": "Post-Retirement Drawdown Planner",
             "description": "Combine personal savings, Gratuity, NPS lump sum, guaranteed pension & 3-bucket SWP longevity."
         },
         {
@@ -132,7 +132,7 @@
     "retirement-calculator": [
         {
             "href": "/post-retirement-calculator",
-            "title": "Post-Retirement Drawdown Studio",
+            "title": "Post-Retirement Drawdown Planner",
             "description": "Combine personal savings, Gratuity, NPS lump sum, guaranteed pension & 3-bucket SWP longevity."
         },
         {
@@ -380,7 +380,7 @@
         {
             "href": "/reach-5-crore-via-sip",
             "title": "5 Crore SIP Calculator",
-            "description": "Plan the ultimate financial freedom roadmap from ₹10k/month to a multi-crore retirement portfolio."
+            "description": "Plan a step-by-step retirement corpus starting from ₹10,000/month."
         },
         {
             "href": "/sip-5000-per-month",
@@ -671,7 +671,7 @@
         {
             "href": "/sip-calculator",
             "title": "SIP Calculator India",
-            "description": "Calculate monthly mutual fund SIP returns, step-up growth projections, and Section 112A capital gains."
+            "description": "Calculate monthly mutual fund SIP returns, step-up growth, and Section 198 capital gains tax."
         },
         {
             "href": "/ppf-calculator",
@@ -726,7 +726,7 @@
     "epf-calculator": [
         {
             "href": "/post-retirement-calculator",
-            "title": "Post-Retirement Drawdown Studio",
+            "title": "Post-Retirement Drawdown Planner",
             "description": "Combine EPF, Gratuity, NPS lump sum, guaranteed pension & 3-bucket SWP longevity."
         },
         {
@@ -753,13 +753,13 @@
         },
         {
             "href": "/post-retirement-calculator",
-            "title": "Post-Retirement Drawdown Studio",
+            "title": "Post-Retirement Drawdown Planner",
             "description": "Combine personal savings, Gratuity, NPS lump sum, guaranteed pension & 3-bucket SWP longevity."
         },
         {
             "href": "/sip-calculator",
             "title": "SIP Calculator India",
-            "description": "Calculate monthly mutual fund SIP returns, step-up growth projections, and Section 112A capital gains."
+            "description": "Calculate monthly mutual fund SIP returns, step-up growth, and Section 198 capital gains tax."
         },
         {
             "href": "/epf-calculator",
@@ -771,7 +771,7 @@
         {
             "href": "/ltcg-tax-calculator",
             "title": "LTCG Tax & Harvesting Calculator",
-            "description": "Calculate Section 112A 12.5% LTCG tax, ₹1.25L annual harvesting savings & March–April splits."
+            "description": "Calculate Section 198 (formerly Section 112A) 12.5% LTCG tax, ₹1,25,000 annual harvesting savings & March–April splits."
         },
         {
             "href": "/epf-calculator",

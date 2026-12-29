@@ -14,7 +14,7 @@ updated_at: "2026-11-22"
 
 ---
 
-> **Direct Answer (BLUF):** A **₹1 Crore (₹10,000,000)** mutual fund corpus invested at an expected 8.0% conservative return generates a perpetual monthly pension of **₹60,000 to ₹66,667/month** (total payouts over 30 years: **₹2.16 to ₹2.40 Crores**) while leaving your underlying capital intact! If you add a **5% annual inflation step-up** to preserve living standards, a starting withdrawal of **₹40,000/month** survives for **30+ years**, paying out **₹3.19 Crores** and leaving a residual balance of **₹88.8 Lakhs**. Under Section 112A rules, SWP redemptions are vastly more tax-efficient than Bank FDs: only the capital gain portion is taxed at **12.5% base rate (13.0% effective with 4% cess)** above ₹1.25 Lakh annual exemption. Use the interactive calculator and downloadable Excel below to model custom cash flows.
+> **Direct Answer (BLUF):** A **₹1 Crore (₹10,000,000)** mutual fund corpus invested at an expected 8.0% conservative return generates a perpetual monthly pension of **₹60,000 to ₹66,667/month** (total payouts over 30 years: **₹2.16 to ₹2.40 Crores**) while leaving your underlying capital intact! If you add a **5% annual inflation step-up** to preserve living standards, a starting withdrawal of **₹40,000/month** survives for **30+ years**, paying out **₹3.19 Crores** and leaving a residual balance of **₹88.8 Lakhs**. Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), SWP redemptions are vastly more tax-efficient than Bank FDs: only the capital gain portion is taxed at **12.5% base rate (13.0% effective with 4% cess)** above ₹1.25 Lakh annual exemption. Use the interactive calculator and downloadable Excel below to model custom cash flows.
 
 Reaching **₹1 Crore** in accumulated wealth is the defining milestone of Indian personal finance. Once this milestone is reached, an investor's focus immediately shifts from aggressive accumulation to **sustainable, tax-efficient distribution**. The central question for every retiree, NRI, and early financial independence seeker is: *"How much monthly pension can ₹1 Crore safely provide without running out of money?"*
 
@@ -90,8 +90,8 @@ Many Indian retirees park their ₹1 Crore in Bank Fixed Deposits earning 6.5% t
 | Comparison Metric | Bank Fixed Deposit (₹1 Crore @ 7%) | Mutual Fund SWP (₹1 Crore @ 8%) |
 | :--- | :--- | :--- |
 | **Gross Monthly Payout** | ₹58,333 / month | **₹60,000 / month** |
-| **Tax Treatment** | 100% of interest taxed at income slab (Section 56) | Only the capital gains portion is taxed (Section 112A) |
-| **Tax Rate** | Up to **31.2% to 39.0%** (Slab rate) | **12.5% base rate (13.0% effective)** above ₹1.25L/yr |
+| **Tax Treatment** | 100% of interest taxed at income slab (Section 56) | Only the capital gains portion is taxed (Section 198 (formerly Section 112A)) |
+| **Tax Rate** | Up to **31.2% to 39.0%** (Slab rate) | **12.5% base rate (13.0% effective)** above ₹1.25 Lakh/yr |
 | **TDS Deducted** | 10% TDS auto-deducted at source by bank | Zero TDS on domestic mutual funds |
 | **Capital Protection** | Fixed nominal principal eroded by inflation | Potential capital appreciation over time |
 | **Net In-Hand Pension** | **₹40,250 / month** (at 30% slab) | **₹56,400 / month** (After LTCG) |

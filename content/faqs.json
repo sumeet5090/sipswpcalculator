@@ -21,7 +21,7 @@
             "swp-calculator"
         ],
         "q": "Is SWP better than a Fixed Deposit (FD) for regular income?",
-        "a": "Yes, SWPs are generally far more tax-efficient than Bank Fixed Deposits in India. Entire FD interest payouts are taxed annually at your marginal income tax slab rate (up to 30%+ surcharge). In contrast, SWP withdrawals are treated as capital redemptions where only the capital gains portion of the withdrawn sum is taxed (LTCG at 12.5% above \u20b91.25 Lakh exemption for equity funds). This delivers significantly higher net post-tax cash flows."
+        "a": "Yes, SWPs are generally far more tax-efficient than Bank Fixed Deposits in India. Entire FD interest payouts are taxed annually at your marginal income tax slab rate (up to 30%+ surcharge). In contrast, SWP withdrawals are treated as capital redemptions where only the capital gains portion of the withdrawn sum is taxed (LTCG at 12.5% above ₹1.25 Lakh exemption for equity funds). This delivers significantly higher net post-tax cash flows."
     },
     {
         "id": "swp-payout-10-lakhs",
@@ -31,8 +31,8 @@
             "home",
             "faq-page"
         ],
-        "q": "How much monthly pension can I withdraw from a \u20b910 Lakh or \u20b920 Lakh SWP corpus?",
-        "a": "Following safe withdrawal rate (SWR) principles for Indian mutual funds, a \u20b910 Lakh corpus comfortably sustains a monthly withdrawal of \u20b93,333/month at 4% SWR, \u20b94,167/month at 5% SWR, or \u20b95,000/month at 6% SWR. For a \u20b920 Lakh corpus, a 4% to 5% withdrawal provides \u20b96,667 to \u20b98,333 per month while preserving your principal balance over long retirement horizons."
+        "q": "How much monthly pension can I withdraw from a ₹10 Lakh or ₹20 Lakh SWP corpus?",
+        "a": "Following safe withdrawal rate (SWR) principles for Indian mutual funds, a ₹10 Lakh corpus comfortably sustains a monthly withdrawal of ₹3,333/month at 4% SWR, ₹4,167/month at 5% SWR, or ₹5,000/month at 6% SWR. For a ₹20 Lakh corpus, a 4% to 5% withdrawal provides ₹6,667 to ₹8,333 per month while preserving your principal balance over long retirement horizons."
     },
     {
         "id": "basics-sip-vs-lumpsum",
@@ -44,7 +44,7 @@
             "lumpsum-calculator"
         ],
         "q": "Which is better: SIP or Lump Sum investment?",
-        "a": "Lump sum investing generates higher mathematical returns during strong, uninterrupted bull markets. However, SIPs are significantly safer for retail investors because they leverage Rupee Cost Averaging. SIPs automatically buy more units when market prices drop and fewer units when prices rise, protecting you from the psychological risk of poor market timing."
+        "a": "Lump sum investing generates higher mathematical returns during strong, uninterrupted bull markets. However, SIPs are significantly safer for retail investors because they use Rupee Cost Averaging. SIPs automatically buy more units when market prices drop and fewer units when prices rise, protecting you from the psychological risk of poor market timing."
     },
     {
         "id": "basics-min-sip-amount",
@@ -54,7 +54,7 @@
             "sip-calculator"
         ],
         "q": "What is the minimum amount required to start a SIP in India?",
-        "a": "Most Asset Management Companies (AMCs) in India allow investors to start a SIP with as little as \u20b9500 or \u20b9100 per month. The key to long-term wealth creation is not the starting instalment size, but the discipline of regular contributions and compounding duration."
+        "a": "Most Asset Management Companies (AMCs) in India allow investors to start a SIP with as little as ₹500 or ₹100 per month. The key to long-term wealth creation is not the starting instalment size, but the discipline of regular contributions and compounding duration."
     },
     {
         "id": "basics-direct-vs-regular",
@@ -65,7 +65,7 @@
             "sip-calculator"
         ],
         "q": "What is the difference between Direct Plan and Regular Plan mutual funds?",
-        "a": "Direct Plans are purchased directly from the AMC or digital platforms without distributor commissions, resulting in a lower Total Expense Ratio (TER) and higher NAV. Regular Plans are bought through brokers or distributors who earn an ongoing commission (0.5%\u20131.5% p.a.) deducted from the fund's assets. Direct plans compound into 10%\u201315% more wealth over 20+ years."
+        "a": "Direct Plans are purchased directly from the AMC or digital platforms without distributor commissions, resulting in a lower Total Expense Ratio (TER) and higher NAV. Regular Plans are bought through brokers or distributors who earn an ongoing commission (0.5%–1.5% p.a.) deducted from the fund's assets. Direct plans compound into 10%–15% more wealth over 20+ years."
     },
     {
         "id": "basics-nav-cut-off-time",
@@ -83,8 +83,8 @@
             "swp-calculator",
             "retirement-calculator"
         ],
-        "q": "How much monthly SWP income can I safely withdraw from a \u20b910 Lakh corpus?",
-        "a": "Following the standard 4% safe withdrawal guideline, a safe SWP rate on a \u20b910 Lakh corpus is approximately \u20b940,000 per year (or about \u20b93,333 per month). If you withdraw higher amounts (e.g., \u20b98,000/month or 9.6% p.a.), you face a substantial risk of depleting your capital prematurely during market downturns."
+        "q": "How much monthly SWP income can I safely withdraw from a ₹10 Lakh corpus?",
+        "a": "Following the standard 4% safe withdrawal guideline, a safe SWP rate on a ₹10 Lakh corpus is approximately ₹40,000 per year (or about ₹3,333 per month). If you withdraw higher amounts (e.g., ₹8,000/month or 9.6% p.a.), you face a substantial risk of depleting your capital prematurely during market downturns."
     },
     {
         "id": "basics-sip-and-swp-together",
@@ -120,7 +120,7 @@
             "retirement-calculator"
         ],
         "q": "Why should I set a separate Expected Return Rate for the SWP phase?",
-        "a": "During the accumulation (SIP) phase, investors aggressively target equity growth (expecting 12%\u201315% p.a.). However, during the withdrawal (SWP) phase, capital preservation is vital to avoid sequence-of-returns risk. Wealth advisors recommend moving retirement capital into conservative hybrid, arbitrage, or debt funds returning 7%\u20139% p.a. Setting a lower SWP return rate ensures realistic income projections."
+        "a": "During the accumulation (SIP) phase, investors aggressively target equity growth (expecting 12%–15% p.a.). However, during the withdrawal (SWP) phase, capital preservation is vital to avoid sequence-of-returns risk. Wealth advisors recommend moving retirement capital into conservative hybrid, arbitrage, or debt funds returning 7%–9% p.a. Setting a lower SWP return rate ensures realistic income projections."
     },
     {
         "id": "strategies-immediate-swp",
@@ -144,7 +144,7 @@
             "sip-step-up-calculator"
         ],
         "q": "How do Step-up SIP and Step-up SWP work?",
-        "a": "A Step-Up SIP increases your monthly contribution annually to match rising income. Conversely, a Step-Up SWP increases your monthly income withdrawal annually (e.g., by 6%\u20137%) to protect your purchasing power against lifestyle inflation."
+        "a": "A Step-Up SIP increases your monthly contribution annually to match rising income. Conversely, a Step-Up SWP increases your monthly income withdrawal annually (e.g., by 6%–7%) to protect your purchasing power against lifestyle inflation."
     },
     {
         "id": "strategies-rupee-cost-averaging",
@@ -186,7 +186,7 @@
             "retirement-calculator"
         ],
         "q": "How are SWP withdrawals taxed under current Indian tax laws?",
-        "a": "SWP withdrawals from equity mutual funds are taxed only on the capital gains component of each instalment. Long-Term Capital Gains (LTCG) above \u20b91.25 Lakh per financial year are taxed at 12.5% (for holdings > 12 months). Short-Term Capital Gains (STCG) for holdings <= 12 months are taxed at 20%. For debt funds bought after April 1, 2023, gains are added to taxable income and taxed at your marginal slab rate."
+        "a": "SWP withdrawals from equity mutual funds are taxed only on the capital gains component of each instalment. Long-Term Capital Gains (LTCG) above ₹1.25 Lakh per financial year are taxed at 12.5% (for holdings > 12 months). Short-Term Capital Gains (STCG) for holdings <= 12 months are taxed at 20%. For debt funds bought after April 1, 2023, gains are added to taxable income and taxed at your marginal slab rate."
     },
     {
         "id": "tax-ltcg-exemption-limit",
@@ -196,8 +196,8 @@
             "faq-page",
             "lumpsum-calculator"
         ],
-        "q": "How does the \u20b91.25 Lakh annual LTCG tax exemption work in India?",
-        "a": "Under Section 112A of the Income Tax Act, aggregate long-term capital gains earned from equity shares and equity mutual funds up to \u20b91.25 Lakh in a financial year are completely tax-free. Tax at 12.5% applies only on the net gains exceeding \u20b91.25 Lakh."
+        "q": "How does the ₹1.25 Lakh annual LTCG tax exemption work in India?",
+        "a": "Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A)of the Income Tax Act, aggregate long-term capital gains earned from equity shares and equity mutual funds up to ₹1.25 Lakh in a financial year are tax-exempt. Tax at 12.5% applies only on the net gains exceeding ₹1.25 Lakh."
     },
     {
         "id": "tax-stcg-rate-equity",
@@ -242,7 +242,7 @@
             "faq-page"
         ],
         "q": "Are IDCW (Dividend) payouts from mutual funds taxable in India?",
-        "a": "Yes. Dividend payouts under the IDCW option are added to your total income and taxed at your applicable income tax slab rate. Additionally, AMCs deduct 10% TDS if aggregate dividend payouts exceed \u20b95,000 in a financial year."
+        "a": "Yes. Dividend payouts under the IDCW option are added to your total income and taxed at your applicable income tax slab rate. AMCs also deduct 10% TDS if aggregate dividend payouts exceed ₹5,000 in a financial year."
     },
     {
         "id": "tax-lose-money-sip",
@@ -252,7 +252,7 @@
             "sip-calculator"
         ],
         "q": "Can an investor lose money in mutual fund SIPs?",
-        "a": "In short timeframes (1\u20133 years), equity market fluctuations can temporarily cause negative returns. However, holding diversified equity index or flexi-cap funds over 7\u201310+ years historically reduces the probability of negative returns to near zero."
+        "a": "In short timeframes (1–3 years), equity market fluctuations can temporarily cause negative returns. However, holding diversified equity index or flexi-cap funds over 7–10+ years historically reduces the probability of negative returns to near zero."
     },
     {
         "id": "retirement-4-percent-rule",
@@ -264,7 +264,7 @@
             "retirement-calculator"
         ],
         "q": "What is the 4% Rule and does it work in the Indian context?",
-        "a": "The 4% rule states that withdrawing 4% of your initial retirement portfolio in year one, adjusted annually for inflation, sustains wealth for 30+ years. In India, due to higher inflation (5%\u20136%), advisors recommend a initial withdrawal rate of 3.5%\u20134.0% combined with a hybrid asset allocation (50% equity / 50% debt)."
+        "a": "The 4% rule states that withdrawing 4% of your initial retirement portfolio in year one, adjusted annually for inflation, sustains wealth for 30+ years. In India, due to higher inflation (5%–6%), advisors recommend a initial withdrawal rate of 3.5%–4.0% combined with a hybrid asset allocation (50% equity / 50% debt)."
     },
     {
         "id": "retirement-srr-explanation",
@@ -275,7 +275,7 @@
             "retirement-calculator"
         ],
         "q": "What is Sequence of Returns Risk (SRR) in retirement planning?",
-        "a": "Sequence of Returns Risk is the hazard of experiencing severe market downturns during the initial years of retirement withdrawals. Selling equity units at depressed prices permanently depletes corpus longevity. It is mitigated by keeping 3\u20135 years of withdrawal capital in liquid/debt funds."
+        "a": "Sequence of Returns Risk is the hazard of experiencing severe market downturns during the initial years of retirement withdrawals. Selling equity units at depressed prices permanently depletes corpus longevity. It is mitigated by keeping 3–5 years of withdrawal capital in liquid/debt funds."
     },
     {
         "id": "retirement-swp-vs-annuity",
@@ -306,8 +306,8 @@
             "swp-calculator",
             "retirement-calculator"
         ],
-        "q": "How long will a \u20b91 Crore retirement corpus last with an 8% annual SWP?",
-        "a": "If your portfolio yields 8% p.a. and you withdraw 8% annually without inflation adjustment, the corpus theoretically lasts indefinitely. However, if withdrawals step up by 6% annually for inflation, an 8% initial withdrawal rate will exhaust a \u20b91 Crore corpus in roughly 15\u201318 years."
+        "q": "How long will a ₹1 Crore retirement corpus last with an 8% annual SWP?",
+        "a": "If your portfolio yields 8% p.a. and you withdraw 8% annually without inflation adjustment, the corpus theoretically lasts indefinitely. However, if withdrawals step up by 6% annually for inflation, an 8% initial withdrawal rate will exhaust a ₹1 Crore corpus in roughly 15–18 years."
     },
     {
         "id": "selection-fund-criteria",
@@ -317,7 +317,7 @@
             "sip-calculator"
         ],
         "q": "How do I select the right mutual fund for long-term SIPs?",
-        "a": "Evaluate three critical parameters: (1) Performance Consistency over 5\u201310 years against benchmark indices; (2) Expense Ratio \u2014 prefer Direct Index Funds or low-TER active funds; and (3) Fund Manager stability and scheme AUM size."
+        "a": "Evaluate three critical parameters: (1) Performance Consistency over 5–10 years against benchmark indices; (2) Expense Ratio , prefer Direct Index Funds or low-TER active funds; and (3) Fund Manager stability and scheme AUM size."
     },
     {
         "id": "selection-sip-duration",
@@ -327,7 +327,7 @@
             "sip-calculator"
         ],
         "q": "How long should I stay invested in a SIP for optimal returns?",
-        "a": "The true power of compounding accelerates during the final years of an investment cycle. Staying invested for at least 10 to 15 years allows wealth to grow exponentially while smoothing out short-term market cycles."
+        "a": "Compounding accelerates during the final years of an investment cycle. Staying invested for at least 10 to 15 years allows wealth to grow exponentially while smoothing out short-term market cycles."
     },
     {
         "id": "selection-market-cap-categories",
@@ -383,7 +383,7 @@
             "my-first-crore-calculator"
         ],
         "q": "How much will a Rs 10,000 per month SIP grow in 10 years?",
-        "a": "A Rs 10,000/month SIP for 10 years at 12% annual returns grows to approximately Rs 23 Lakh. Your total investment is Rs 12 Lakh and your wealth gained is approximately Rs 11 Lakh \u2014 nearly doubling your money. Use our SIP calculator above to model your own scenario."
+        "a": "A Rs 10,000/month SIP for 10 years at 12% annual returns grows to approximately Rs 23 Lakh. Your total investment is Rs 12 Lakh and your wealth gained is approximately Rs 11 Lakh , nearly doubling your money. Use our SIP calculator above to model your own scenario."
     },
     {
         "id": "home-sip-swp-combo",
@@ -394,7 +394,7 @@
             "swp-calculator"
         ],
         "q": "Can I combine SIP and SWP in one calculator?",
-        "a": "Yes. Our combined SIP and SWP calculator lets you plan both the accumulation phase (SIP with annual step-up) and the withdrawal phase (SWP with inflation adjustment) in a single tool \u2014 with interactive charts, yearly breakdown tables, and PDF export. No other free tool combines both phases in real time."
+        "a": "Yes. Our combined SIP and SWP calculator lets you plan both the accumulation phase (SIP with annual step-up) and the withdrawal phase (SWP with inflation adjustment) in a single tool , with interactive charts, yearly breakdown tables, and PDF export. No other free tool combines both phases in real time."
     },
     {
         "id": "home-best-swp-plan-india",
@@ -415,7 +415,7 @@
             "retirement-calculator"
         ],
         "q": "How much monthly income can Rs 1 Crore generate via SWP?",
-        "a": "A Rs 1 Crore corpus invested in a Hybrid Fund returning 8% per year can generate approximately Rs 65,000 per month via SWP for 25+ years \u2014 if you apply a 5% annual step-up to beat inflation. Total withdrawn over 25 years: approximately Rs 2.8 Crore. Use our SWP calculator to model your exact scenario."
+        "a": "A Rs 1 Crore corpus invested in a Hybrid Fund returning 8% per year can generate approximately Rs 65,000 per month via SWP for 25+ years , if you apply a 5% annual step-up to beat inflation. Total withdrawn over 25 years: approximately Rs 2.8 Crore. Use our SWP calculator to model your exact scenario."
     },
     {
         "id": "stepup-how-much-percentage",
@@ -426,7 +426,7 @@
             "faq-page"
         ],
         "q": "What is the recommended annual Step-Up percentage for a SIP in India?",
-        "a": "A 5% to 10% annual Step-Up (top-up) is widely recommended for salaried investors in India. This matches standard annual wage increments and lifestyle changes without straining monthly cash flows, while generating 40%\u201370% more wealth compared to a flat SIP over 15\u201320 years."
+        "a": "A 5% to 10% annual Step-Up (top-up) is widely recommended for salaried investors in India. This matches standard annual wage increments and lifestyle changes without straining monthly cash flows, while generating 40%–70% more wealth compared to a flat SIP over 15–20 years."
     },
     {
         "id": "stepup-vs-flat-sip-1cr",
@@ -436,8 +436,8 @@
             "my-first-crore-calculator",
             "faq-page"
         ],
-        "q": "How does a Step-Up SIP help reach \u20b91 Crore faster than a regular SIP?",
-        "a": "A flat \u20b910,000/month SIP at a 12% annualised return takes approximately 19.5 years to reach \u20b91 Crore. With a 10% annual Step-Up, the same \u20b910,000 initial SIP crosses \u20b91 Crore in just ~14.5 years\u2014saving 5 full years of investment duration."
+        "q": "How does a Step-Up SIP help reach ₹1 Crore faster than a regular SIP?",
+        "a": "A flat ₹10,000/month SIP at a 12% annualised return takes approximately 19.5 years to reach ₹1 Crore. With a 10% annual Step-Up, the same ₹10,000 initial SIP crosses ₹1 Crore in just ~14.5 years, saving 5 full years of investment duration."
     },
     {
         "id": "lumpsum-when-to-invest",
@@ -447,7 +447,7 @@
             "faq-page"
         ],
         "q": "When is the best time to invest a lump sum in mutual funds?",
-        "a": "If investing in equity funds during uncertain or volatile market cycles, deploying the lump sum into a Liquid Fund and executing a Systematic Transfer Plan (STP) over 6 to 12 months is optimal. For horizon periods exceeding 7\u201310 years, lumpsum investments capture compounding immediately and historically outperform staggered deployment."
+        "a": "If investing in equity funds during uncertain or volatile market cycles, deploying the lump sum into a Liquid Fund and executing a Systematic Transfer Plan (STP) over 6 to 12 months is optimal. For horizon periods exceeding 7–10 years, lumpsum investments capture compounding immediately and historically outperform staggered deployment."
     },
     {
         "id": "lumpsum-taxation-rules",
@@ -457,7 +457,7 @@
             "faq-page"
         ],
         "q": "How is a lump sum mutual fund investment taxed upon redemption in India?",
-        "a": "For Equity Mutual Funds held over 12 months, Long-Term Capital Gains (LTCG) above \u20b91.25 Lakh per financial year are taxed at 12.5% (effective FY 2024-25 onwards). Redemptions within 12 months incur Short-Term Capital Gains (STCG) at 20%. Debt mutual funds acquired after April 1, 2023 are taxed at marginal income tax slab rates regardless of holding tenure."
+        "a": "For Equity Mutual Funds held over 12 months, Long-Term Capital Gains (LTCG) above ₹1.25 Lakh per financial year are taxed at 12.5% (effective FY 2024-25 onwards). Redemptions within 12 months incur Short-Term Capital Gains (STCG) at 20%. Debt mutual funds acquired after April 1, 2023 are taxed at marginal income tax slab rates regardless of holding tenure."
     },
     {
         "id": "lumpsum-10-lakh-returns",
@@ -466,8 +466,8 @@
             "lumpsum-calculator",
             "faq-page"
         ],
-        "q": "How much will a \u20b910 Lakh lumpsum investment grow in 10 and 20 years?",
-        "a": "At an expected 12% annualised return (CAGR) in diversified equity mutual funds, a one-time \u20b910 Lakh lumpsum investment compounds into ~\u20b931.06 Lakhs in 10 years (over 3x) and ~\u20b996.46 Lakhs (nearly \u20b91 Crore) in 20 years. Under 2026 Section 112A rules, long-term capital gains are taxed at 12.5% on profits exceeding \u20b91.25 Lakh per financial year."
+        "q": "How much will a ₹10 Lakh lumpsum investment grow in 10 and 20 years?",
+        "a": "At an expected 12% annualised return (CAGR) in diversified equity mutual funds, a one-time ₹10 Lakh lumpsum investment compounds into ~₹31.06 Lakhs in 10 years (over 3x) and ~₹96.46 Lakhs (nearly ₹1 Crore) in 20 years. Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), long-term capital gains are taxed at 12.5% on profits exceeding ₹1.25 Lakh per financial year."
     },
     {
         "id": "crore-sip-needed-5-years",
@@ -478,8 +478,8 @@
             "sip-calculator",
             "faq-page"
         ],
-        "q": "How much monthly SIP is needed to reach \u20b91 Crore in 5 years?",
-        "a": "To reach \u20b91 Crore in 5 years at an expected 12% equity CAGR, you need a flat monthly SIP of ~\u20b91,21,232 (investing \u20b972.74 Lakhs with \u20b927.26 Lakhs in compounding gains). If you adopt a 10% annual Step-Up SIP, you can reach \u20b91 Crore starting with an initial monthly SIP of ~\u20b91,02,000."
+        "q": "How much monthly SIP is needed to reach ₹1 Crore in 5 years?",
+        "a": "To reach ₹1 Crore in 5 years at an expected 12% equity CAGR, you need a flat monthly SIP of ~₹1,21,232 (investing ₹72.74 Lakhs with ₹27.26 Lakhs in compounding gains). If you adopt a 10% annual Step-Up SIP, you can reach ₹1 Crore starting with an initial monthly SIP of ~₹1,02,000."
     },
     {
         "id": "crore-sip-needed-10-years",
@@ -489,8 +489,8 @@
             "target-corpus-calculator",
             "faq-page"
         ],
-        "q": "How much monthly SIP is needed to reach \u20b91 Crore in 10 years?",
-        "a": "Assuming an expected 12% annualised return from diversified equity mutual funds, you need a flat SIP of ~\u20b943,000 per month. If you adopt a 10% annual Step-Up SIP, you can reach \u20b91 Crore starting with an initial monthly SIP of only ~\u20b928,500."
+        "q": "How much monthly SIP is needed to reach ₹1 Crore in 10 years?",
+        "a": "Assuming an expected 12% annualised return from diversified equity mutual funds, you need a flat SIP of ~₹43,000 per month. If you adopt a 10% annual Step-Up SIP, you can reach ₹1 Crore starting with an initial monthly SIP of only ~₹28,500."
     },
     {
         "id": "crore-sip-needed-15-years",
@@ -501,8 +501,8 @@
             "sip-calculator",
             "faq-page"
         ],
-        "q": "How much monthly SIP is needed to reach \u20b91 Crore in 15 years?",
-        "a": "At a 12% annualised return, a flat monthly SIP of ~\u20b920,000 reaches \u20b91 Crore in 15 years. With a 10% annual Step-Up strategy, you need to start with only ~\u20b911,500 per month, increasing the instalment each year as your income grows."
+        "q": "How much monthly SIP is needed to reach ₹1 Crore in 15 years?",
+        "a": "At a 12% annualised return, a flat monthly SIP of ~₹20,000 reaches ₹1 Crore in 15 years. With a 10% annual Step-Up strategy, you need to start with only ~₹11,500 per month, increasing the instalment each year as your income grows."
     },
     {
         "id": "crore-sip-needed-20-years",
@@ -512,8 +512,8 @@
             "sip-calculator",
             "faq-page"
         ],
-        "q": "Can I reach \u20b91 Crore in 20 years with a \u20b910,000 monthly SIP?",
-        "a": "Yes. A flat \u20b910,000/month SIP at 12% CAGR accumulates to ~\u20b999.9 Lakhs (~\u20b91 Crore) in 20 years. If you add a modest 5% annual Step-Up, your corpus expands to over \u20b91.54 Crore for the same 20-year period."
+        "q": "Can I reach ₹1 Crore in 20 years with a ₹10,000 monthly SIP?",
+        "a": "Yes. A flat ₹10,000/month SIP at 12% CAGR accumulates to ~₹99.9 Lakhs (~₹1 Crore) in 20 years. If you add a modest 5% annual Step-Up, your corpus expands to over ₹1.54 Crore for the same 20-year period."
     },
     {
         "id": "target-how-to-calculate-sip",
@@ -533,7 +533,7 @@
             "faq-page"
         ],
         "q": "How does inflation affect my target corpus calculation?",
-        "a": "An expense of \u20b950,000/month today will require ~\u20b91.60 Lakh/month in 20 years assuming 6% annual inflation. Financial planning requires setting your target corpus in future-inflated terms so that your accumulated capital retains full purchasing power when reaching the goal date."
+        "a": "An expense of ₹50,000/month today will require ~₹1.60 Lakh/month in 20 years assuming 6% annual inflation. Financial planning requires setting your target corpus in future-inflated terms so that your accumulated capital retains full purchasing power when reaching the goal date."
     },
     {
         "id": "ci-frequency-impact",
@@ -613,7 +613,7 @@
             "inflation-calculator"
         ],
         "q": "How does inflation impact retirement planning?",
-        "a": "At an average Indian consumer inflation rate of 6% p.a., monthly living expenses double every 12 years. A family needing \u20b950,000 per month today will require over \u20b91,60,000 per month in 20 years just to maintain the exact same standard of living."
+        "a": "At an average Indian consumer inflation rate of 6% p.a., monthly living expenses double every 12 years. A family needing ₹50,000 per month today will require over ₹1,60,000 per month in 20 years just to maintain the exact same standard of living."
     },
     {
         "id": "ci-vs-simple-interest",
@@ -682,7 +682,7 @@
             "faq-page",
             "ppf-calculator"
         ],
-        "q": "Is PPF maturity money completely tax-free under Indian income tax laws?",
+        "q": "Is PPF maturity money tax-exempt under Indian income tax laws?",
         "a": "Yes, PPF enjoys sovereign Exempt-Exempt-Exempt (EEE) status. The annual investment qualifies for Section 80C deductions, the annual interest accrues 100% tax-free, and the final maturity amount is completely exempt from income tax under Section 10(11)."
     },
     {
@@ -733,7 +733,7 @@
             "my-first-crore-calculator"
         ],
         "q": "How much time does a 10% annual step-up save in reaching ₹1 Crore?",
-        "a": "On a starting SIP of ₹15,000 per month at 12% CAGR, a flat SIP takes 17.2 years to reach ₹1 Crore. By adding a 10% annual step-up, the milestone is reached in just 11.8 years—saving over 5.4 years of investment time with only a modest gradual increase in outlay."
+        "a": "On a starting SIP of ₹15,000 per month at 12% CAGR, a flat SIP takes 17.2 years to reach ₹1 Crore. By adding a 10% annual step-up, the milestone is reached in just 11.8 years, saving over 5.4 years of investment time with only a modest gradual increase in outlay."
     },
     {
         "id": "goal-5cr-retirement-enough",
@@ -763,7 +763,7 @@
             "sip-5000-per-month"
         ],
         "q": "How much will a ₹5,000 monthly SIP become in 10, 15, and 20 years?",
-        "a": "At an expected 12% CAGR, a ₹5,000 monthly SIP grows to ₹11.62 Lakhs in 10 years (on ₹6.0L invested), ₹25.23 Lakhs in 15 years (on ₹9.0L invested), and reaches ₹49.96 Lakhs—nearly half a crore—in 20 years (on ₹12.0L invested)."
+        "a": "At an expected 12% CAGR, a ₹5,000 monthly SIP grows to ₹11.62 Lakhs in 10 years (on ₹6.0 Lakh invested), ₹25.23 Lakhs in 15 years (on ₹9.0 Lakh invested), and reaches ₹49.96 Lakhs, nearly half a crore, in 20 years (on ₹12.0 Lakh invested)."
     },
     {
         "id": "plan-5k-how-many-funds",
@@ -783,7 +783,7 @@
             "sip-10000-per-month"
         ],
         "q": "How long does it take to reach ₹1 Crore with a ₹10,000 monthly SIP?",
-        "a": "With a flat ₹10,000 monthly SIP at 12% CAGR, you reach ₹1 Crore in 20 years (Month 240). By activating an annual 10% step-up (increasing the monthly investment by ₹1,000 each year), you reach ₹1 Crore in just 15.8 years, shaving over 4 years off your journey."
+        "a": "With a flat ₹10,000 monthly SIP at 12% CAGR, you reach ₹1 Crore in 20 years (Month 240). By activating an annual 10% step-up (increasing the monthly investment by ₹1,000 each year), you reach ₹1 Crore in just 15.8 years, reaching the goal over 4 years sooner."
     },
     {
         "id": "plan-10k-tax-rules",
@@ -793,7 +793,7 @@
             "sip-10000-per-month"
         ],
         "q": "How are capital gains taxed when redeeming a ₹10,000 monthly SIP portfolio?",
-        "a": "Under Section 112A rules (2026 Tax Regime), equity fund units held for over 12 months are subject to 12.5% flat Long-Term Capital Gains (LTCG) tax on profits exceeding ₹1.25 Lakhs per financial year. Redemptions follow the First-In First-Out (FIFO) principle, meaning early accumulated units qualify for long-term treatment."
+        "a": "Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), equity fund units held for over 12 months are subject to 12.5% flat Long-Term Capital Gains (LTCG) tax on profits exceeding ₹1.25 Lakhs per financial year. Redemptions follow the First-In First-Out (FIFO) principle, meaning early accumulated units qualify for long-term treatment."
     },
     {
         "id": "goal-1cr-delay-cost",
@@ -803,7 +803,7 @@
             "my-first-crore-calculator"
         ],
         "q": "What is the financial cost of delaying a ₹1 Crore SIP by just 3 years?",
-        "a": "Delaying your SIP start date significantly hurts wealth creation due to lost compounding. If an 25-year-old invests ₹10,000/month at 12% CAGR for 20 years, they accumulate ₹1.00 Crore. If they delay starting by just 3 years (investing for 17 years), their final corpus drops to ₹64.9 Lakhs—a staggering ₹35.1 Lakh loss in final wealth caused by waiting 36 months."
+        "a": "Delaying your SIP start date significantly hurts wealth creation due to lost compounding. If an 25-year-old invests ₹10,000/month at 12% CAGR for 20 years, they accumulate ₹1.00 Crore. If they delay starting by just 3 years (investing for 17 years), their final corpus drops to ₹64.9 Lakhs, a staggering ₹35.1 Lakh loss in final wealth caused by waiting 36 months."
     },
     {
         "id": "goal-1cr-asset-allocation",
@@ -823,7 +823,7 @@
             "reach-5-crore-via-sip"
         ],
         "q": "What will ₹5 Crores be worth in 20 years after accounting for inflation?",
-        "a": "At an average Indian retail inflation rate of 6% p.a., the purchasing power of money roughly halves every 12 years. In 20 years, a nominal ₹5 Crore corpus will have the real purchasing power of approximately ₹1.56 Crores in today's money. When planning for FIRE, factor in a 6% annual step-up during accumulation to beat lifestyle inflation."
+        "a": "At an average Indian retail inflation rate of 6% p.a., the purchasing power of money roughly halves every 12 years. In 20 years, a nominal ₹5 Crore corpus will have the real purchasing power of approximately ₹1.56 Crores at today's prices. When planning for FIRE, factor in a 6% annual step-up during accumulation to beat lifestyle inflation."
     },
     {
         "id": "goal-5cr-bucket-strategy",
@@ -843,7 +843,7 @@
             "sip-5000-per-month"
         ],
         "q": "How much more wealth does a 10% annual step-up create on a ₹5,000 SIP?",
-        "a": "On a flat ₹5,000 monthly SIP for 25 years at 12% CAGR, you invest ₹15 Lakhs and build a corpus of ₹94.88 Lakhs. With a 10% annual step-up (adding ₹500/month in Year 2 and scaling 10% yearly), your total investment increases to ₹59.01 Lakhs, and your final maturity corpus surges to ₹2.14 Crores—generating an extra ₹1.19 Crores in wealth creation."
+        "a": "On a flat ₹5,000 monthly SIP for 25 years at 12% CAGR, you invest ₹15 Lakhs and build a corpus of ₹94.88 Lakhs. With a 10% annual step-up (adding ₹500/month in Year 2 and scaling 10% yearly), your total investment increases to ₹59.01 Lakhs, and your final maturity corpus surges to ₹2.14 Crores, generating an extra ₹1.19 Crores in wealth creation."
     },
     {
         "id": "plan-5k-direct-vs-regular",
@@ -885,7 +885,7 @@
             "retirement-calculator"
         ],
         "q": "How much monthly income can I safely withdraw from a ₹50 Lakh SWP corpus?",
-        "a": "Following safe withdrawal rate principles for Indian mutual funds, a ₹50 Lakh corpus invested in a Conservative Hybrid or Balanced Advantage fund returning 8.5% can comfortably generate ₹16,667 to ₹20,000 per month (4% to 5% SWR) with a 5% annual inflation step-up for over 30 years. If you prefer a fixed monthly pension without annual step-up, you can safely withdraw up to ₹30,000 per month for over 25 years while keeping Section 112A equity LTCG taxes near zero."
+        "a": "Following safe withdrawal rate principles for Indian mutual funds, a ₹50 Lakh corpus invested in a Conservative Hybrid or Balanced Advantage fund returning 8.5% can comfortably generate ₹16,667 to ₹20,000 per month (4% to 5% SWR) with a 5% annual inflation step-up for over 30 years. If you prefer a fixed monthly pension without annual step-up, you can safely withdraw up to ₹30,000 per month for over 25 years while keeping Section 198 (formerly Section 112A) equity LTCG taxes near zero."
     },
     {
         "id": "swp-sip-transition",
@@ -898,7 +898,7 @@
             "retirement-calculator"
         ],
         "q": "Can I transition from a monthly SIP to an SWP upon retirement?",
-        "a": "Yes, this is the foundational dual-phase retirement blueprint. During your earning career (accumulation phase), you invest monthly via Step-Up SIP into equity mutual funds to build a sizable corpus. At retirement (distribution phase), you transfer the accumulated capital into a low-volatility Conservative Hybrid, Arbitrage, or Debt fund and activate an SWP to receive predictable, automated monthly pension direct to your bank account."
+        "a": "Yes, this is the foundational dual-phase retirement plan. During your earning career (accumulation phase), you invest monthly via Step-Up SIP into equity mutual funds to build a sizable corpus. At retirement (distribution phase), you transfer the accumulated capital into a low-volatility Conservative Hybrid, Arbitrage, or Debt fund and activate an SWP to receive predictable, automated monthly pension direct to your bank account."
     },
     {
         "id": "swp-inflation-impact",
@@ -922,7 +922,7 @@
             "retirement-calculator"
         ],
         "q": "What is the tax impact on mutual fund SWP withdrawals under 2026 rules?",
-        "a": "SWP redemptions from equity mutual funds are governed by Section 112A rules. Each monthly withdrawal is split into principal redemption (tax-free) and capital gains. For equity funds held >12 months, long-term capital gains (LTCG) exceeding ₹1.25 Lakh per financial year are taxed at 12.5%. Because early withdrawals are mostly returned principal, the taxable portion is minimal, making SWPs drastically more tax-efficient than bank FD interest which is taxed at slab rates up to 30%+."
+        "a": "SWP redemptions from equity mutual funds are governed by Section 198 (formerly Section 112A) rules. Each monthly withdrawal is split into principal redemption (tax-free) and capital gains. For equity funds held >12 months, long-term capital gains (LTCG) exceeding ₹1.25 Lakh per financial year are taxed at 12.5%. Because early withdrawals are mostly returned principal, the taxable portion is minimal, making SWPs much more tax-efficient than bank FD interest which is taxed at slab rates up to 30%+."
     },
     {
         "id": "2cr-sip-how-much-monthly",
@@ -955,8 +955,8 @@
             "sip-calculator",
             "faq-page"
         ],
-        "q": "How is a ₹2 Crore mutual fund corpus taxed under Section 112A upon withdrawal?",
-        "a": "Under Section 112A (as amended by Finance Act 2024), long-term capital gains on equity mutual funds held for more than 12 months are taxed at a 12.5% base rate (13.0% effective inclusive of 4% health and education cess) on cumulative gains exceeding ₹1.25 Lakh per financial year. Withdrawing via an SWP spreads profits across financial years to maximise the annual tax-free allowance."
+        "q": "How is a ₹2 Crore mutual fund corpus taxed under Section 198 of the Income-tax Act, 2025 (formerly Section 112A) upon withdrawal?",
+        "a": "Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), long-term capital gains on equity mutual funds held for more than 12 months are taxed at a 12.5% base rate (13.0% effective inclusive of 4% health and education cess) on cumulative gains exceeding ₹1.25 Lakh per financial year. Withdrawing via an SWP spreads profits across financial years to maximise the annual tax-free allowance."
     },
     {
         "id": "1cr-swp-monthly-payout",
@@ -979,7 +979,7 @@
             "faq-page"
         ],
         "q": "Is an SWP from ₹1 Crore better than a Bank Fixed Deposit for retirement income?",
-        "a": "Yes. Bank FD interest on ₹1 Crore is 100% taxable at your highest slab rate (up to 30%+ surcharge), generating approximately ₹40,250/month post-tax at 30% slab. In contrast, an SWP redemptions only tax the capital gains portion under Section 112A (12.5% above ₹1.25L exemption), leaving ₹56,400+ net in-hand cash every month—an extra ₹16,000+ monthly cash flow on the exact same starting corpus."
+        "a": "Yes. Bank FD interest on ₹1 Crore is 100% taxable at your highest slab rate (up to 30%+ surcharge), generating approximately ₹40,250/month post-tax at 30% slab. In contrast, an SWP only taxes the capital gains portion under Section 198 of the Income-tax Act, 2025 (formerly Section 112A) (12.5% above ₹1.25 Lakh exemption), leaving ₹56,400+ net in-hand cash every month, an extra ₹16,000+ monthly cash flow on the exact same starting corpus."
     },
     {
         "id": "1cr-swp-best-funds",
@@ -1024,7 +1024,7 @@
             "faq-page"
         ],
         "q": "What is the tax on a ₹25,000 monthly SIP when redeemed after 10 or 20 years?",
-        "a": "Under Section 112A rules (Finance Act 2024), long-term capital gains on equity mutual funds held over 12 months are taxed at a 12.5% base rate (13.0% effective inclusive of 4% cess) on net gains exceeding ₹1.25 Lakh per financial year. Withdrawing via an SWP during retirement spreads your profits across multiple years to maximise the annual tax-free threshold."
+        "a": "Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), long-term capital gains on equity mutual funds held over 12 months are taxed at a 12.5% base rate (13.0% effective inclusive of 4% cess) on net gains exceeding ₹1.25 Lakh per financial year. Withdrawing via an SWP during retirement spreads your profits across multiple years to maximise the annual tax-free threshold."
     },
     {
         "id": "swp-50l-monthly-payout",
@@ -1047,7 +1047,7 @@
             "faq-page"
         ],
         "q": "Why is a ₹50 Lakh SWP more tax-efficient than a Bank FD for retirement income?",
-        "a": "Bank FD interest on ₹50 Lakh is fully taxable at your income tax slab rate (up to 31.2%), yielding only ~₹20,067/month post-tax at 30% slab. An SWP redemptions only taxes the capital gains portion under Section 112A (12.5% above ₹1.25L exemption), leaving ₹31,250+ net in hand each month—an extra ₹11,180+ monthly cash flow (+55.7%) on the exact same starting capital."
+        "a": "Bank FD interest on ₹50 Lakh is fully taxable at your income tax slab rate (up to 31.2%), yielding only ~₹20,067/month post-tax at 30% slab. An SWP only taxes the capital gains portion under Section 198 of the Income-tax Act, 2025 (formerly Section 112A) (12.5% above ₹1.25 Lakh exemption), leaving ₹31,250+ net in hand each month, an extra ₹11,180+ monthly cash flow (+55.7%) on the exact same starting capital."
     },
     {
         "id": "swp-50l-bucket-strategy",
@@ -1082,7 +1082,7 @@
             "faq-page"
         ],
         "q": "How quickly does a ₹50,000 monthly SIP reach ₹1 Crore and ₹5 Crores?",
-        "a": "At a 12% CAGR, a flat ₹50,000 monthly SIP crosses ₹1 Crore in just 9.2 years. With a 10% annual step-up, it reaches ₹1 Crore in only 7.8 years. To hit ₹5 Crores, a flat SIP takes 20.0 years, while a 10% step-up SIP reaches ₹5 Crores in just 15.8 years—saving more than 4 years."
+        "a": "At a 12% CAGR, a flat ₹50,000 monthly SIP crosses ₹1 Crore in just 9.2 years. With a 10% annual step-up, it reaches ₹1 Crore in only 7.8 years. To hit ₹5 Crores, a flat SIP takes 20.0 years, while a 10% step-up SIP reaches ₹5 Crores in just 15.8 years, saving more than 4 years."
     },
     {
         "id": "sip-50k-portfolio-allocation",
@@ -1115,7 +1115,7 @@
             "faq-page"
         ],
         "q": "How long does it take to reach ₹1 Crore with a ₹15,000 monthly SIP?",
-        "a": "At a 12% CAGR, a flat ₹15,000 monthly SIP reaches ₹1 Crore in approximately 17.5 years. If you add a 10% annual step-up (+₹1,500/month each year to match corporate salary increments), you reach ₹1 Crore in just 13.8 years—saving 3.7 full years!"
+        "a": "At a 12% CAGR, a flat ₹15,000 monthly SIP reaches ₹1 Crore in approximately 17.5 years. If you add a 10% annual step-up (+₹1,500/month each year to match corporate salary increments), you reach ₹1 Crore in just 13.8 years, saving 3.7 full years!"
     },
     {
         "id": "sip-15k-tax-rules",
@@ -1126,7 +1126,7 @@
             "faq-page"
         ],
         "q": "What is the tax on a ₹15,000 monthly SIP when redeemed after 10 or 20 years?",
-        "a": "Under Section 112A rules (Finance Act 2024), long-term capital gains on equity mutual funds held over 12 months are taxed at 12.5% base rate (13.0% effective inclusive of 4% cess) on net gains exceeding ₹1.25 Lakh per financial year. Redeeming via an SWP during retirement spreads gains across financial years to maximise the tax-free exemption."
+        "a": "Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), long-term capital gains on equity mutual funds held over 12 months are taxed at 12.5% base rate (13.0% effective inclusive of 4% cess) on net gains exceeding ₹1.25 Lakh per financial year. Redeeming via an SWP during retirement spreads gains across financial years to maximise the tax-free exemption."
     },
     {
         "id": "sip-20k-returns-10-20-years",
@@ -1194,7 +1194,7 @@
             "faq-page"
         ],
         "q": "How much monthly pension can a ₹3 Crore mutual fund corpus generate in retirement?",
-        "a": "At an expected 8% conservative return in a hybrid portfolio, a ₹3 Crore corpus safely yields ₹1,80,000 to ₹2,00,000 per month indefinitely without eroding the ₹3 Crore principal. Redemptions under an SWP are highly tax-efficient under Section 112A, as only the capital gains portion is taxed at 12.5% above the ₹1.25 Lakh annual exemption."
+        "a": "At an expected 8% conservative return in a hybrid portfolio, a ₹3 Crore corpus safely yields ₹1,80,000 to ₹2,00,000 per month indefinitely without eroding the ₹3 Crore principal. Redemptions under an SWP are highly tax-efficient under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), as only the capital gains portion is taxed at 12.5% above the ₹1.25 Lakh annual exemption."
     },
     {
         "id": "swp-25l-monthly-payout",
@@ -1217,7 +1217,7 @@
             "faq-page"
         ],
         "q": "Why is a ₹25 Lakh SWP more tax-efficient than a Bank FD for retirement income?",
-        "a": "Bank FD interest on ₹25 Lakh is fully taxable at your income tax slab rate (up to 31.2%), yielding only ~₹10,033/month post-tax at 30% slab. An SWP redemptions only taxes the capital gains portion under Section 112A (12.5% above ₹1.25L exemption). Because embedded gains in Year 1 are under ₹1.25 Lakh, your payouts are virtually 100% tax-free, yielding ₹16,250/month in hand—an extra ₹6,200+ monthly (+62%)."
+        "a": "Bank FD interest on ₹25 Lakh is fully taxable at your income tax slab rate (up to 31.2%), yielding only ~₹10,033/month post-tax at 30% slab. An SWP only taxes the capital gains portion under Section 198 of the Income-tax Act, 2025 (formerly Section 112A) (12.5% above ₹1.25 Lakh exemption). Because embedded gains in Year 1 are under ₹1.25 Lakh, your payouts are virtually 100% tax-free, yielding ₹16,250/month in hand, an extra ₹6,200+ monthly (+62%)."
     },
     {
         "id": "swp-25l-bucket-strategy",
@@ -1252,7 +1252,7 @@
             "faq-page"
         ],
         "q": "Why is a ₹2 Crore SWP superior to a Bank Fixed Deposit for HNI retirees?",
-        "a": "Bank FD interest on ₹2 Crore is fully taxable at 31.2% slab, consuming ₹4.37 Lakhs/year in taxes and yielding only ~₹80,267/month in hand. An SWP taxes only capital gains under Section 112A (12.5% above ₹1.25L exemption), leaving ₹1,26,250/month net in hand—saving over ₹3.90 Lakhs annually in taxes and providing +57.3% higher monthly take-home cash."
+        "a": "Bank FD interest on ₹2 Crore is fully taxable at 31.2% slab, consuming ₹4.37 Lakhs/year in taxes and yielding only ~₹80,267/month in hand. An SWP taxes only capital gains under Section 198 of the Income-tax Act, 2025 (formerly Section 112A) (12.5% above ₹1.25 Lakh exemption), leaving ₹1,26,250/month net in hand, saving over ₹3.90 Lakhs annually in taxes and providing +57.3% higher monthly take-home cash."
     },
     {
         "id": "swp-2cr-bucket-strategy",
@@ -1276,7 +1276,7 @@
             "faq-page"
         ],
         "q": "How much monthly pension can I safely withdraw from a ₹75 Lakh mutual fund corpus?",
-        "a": "At an expected conservative 8.0% return in a hybrid portfolio, a ₹75 Lakh corpus generates ₹45,000 to ₹50,000 per month (₹5.40L to ₹6.00L/year) indefinitely without touching your principal. If adjusting for inflation with a 5% annual step-up, a starting withdrawal of ₹30,000/month comfortably survives 30+ years, delivering ₹2.39 Crores in cumulative cash payouts while leaving ₹66.6 Lakhs in residual capital."
+        "a": "At an expected conservative 8.0% return in a hybrid portfolio, a ₹75 Lakh corpus generates ₹45,000 to ₹50,000 per month (₹5.40 Lakh to ₹6.00 Lakh/year) indefinitely without touching your principal. If adjusting for inflation with a 5% annual step-up, a starting withdrawal of ₹30,000/month comfortably survives 30+ years, delivering ₹2.39 Crores in cumulative cash payouts while leaving ₹66.6 Lakhs in residual capital."
     },
     {
         "id": "swp-75l-vs-fd",
@@ -1287,7 +1287,7 @@
             "faq-page"
         ],
         "q": "Why is an SWP on ₹75 Lakh better than a Bank Fixed Deposit for regular pension?",
-        "a": "A Bank FD pays ~7% interest (₹5.25L/yr), which is 100% taxable at your slab rate. At a 30% tax bracket, taxes consume ₹1.64 Lakhs annually, reducing net income to ₹30,100/month. An SWP generates 8% blended returns (₹5.85L/yr at ₹48,750/mo) and taxes only the capital gains component under Section 112A (12.5% above ₹1.25L exemption), leaving ~₹46,800/month net in hand—delivering +₹16,700/month (+55.5%) more take-home cash."
+        "a": "A Bank FD pays ~7% interest (₹5.25 Lakh/yr), which is 100% taxable at your slab rate. At a 30% tax bracket, taxes consume ₹1.64 Lakhs annually, reducing net income to ₹30,100/month. An SWP generates 8% blended returns (₹5.85 Lakh/yr at ₹48,750/mo) and taxes only the capital gains component under Section 198 of the Income-tax Act, 2025 (formerly Section 112A) (12.5% above ₹1.25 Lakh exemption), leaving ~₹46,800/month net in hand, delivering +₹16,700/month (+55.5%) more take-home cash."
     },
     {
         "id": "swp-75l-bucket-strategy",
@@ -1311,7 +1311,7 @@
             "faq-page"
         ],
         "q": "What will be the value of a ₹1 Lakh monthly SIP after 10 years in mutual funds?",
-        "a": "At a standard 12% annualised return, a ₹1 Lakh monthly SIP compounds into ₹2.32 Crores on a flat contribution schedule (₹1.20 Crores invested + ₹1.12 Crores capital gains). If you add a 10% annual step-up to match salary raises, your corpus reaches ₹3.37 Crores (₹1.91 Crores invested + ₹1.46 Crores capital gains)—an additional ₹1.05 Crores in compounding gains."
+        "a": "At a standard 12% annualised return, a ₹1 Lakh monthly SIP compounds into ₹2.32 Crores on a flat contribution schedule (₹1.20 Crores invested + ₹1.12 Crores capital gains). If you add a 10% annual step-up to match salary raises, your corpus reaches ₹3.37 Crores (₹1.91 Crores invested + ₹1.46 Crores capital gains), an additional ₹1.05 Crores in compounding gains."
     },
     {
         "id": "sip-1l-crore-milestones",
@@ -1380,7 +1380,7 @@
             "retirement-calculator"
         ],
         "q": "Is the 60% NPS lump-sum withdrawal tax-free at retirement?",
-        "a": "Yes, under Section 10(12A) of the Income Tax Act, 100% of the 60% lump-sum withdrawal from NPS Tier-1 upon superannuation (age 60) is completely tax-free. The remaining 40% (mandatory minimum) must be used to purchase an annuity, which is exempt at purchase, though the periodic monthly pension received from the annuity is taxable at your applicable income slab rate."
+        "a": "Yes, under Section 10(12A) of the Income Tax Act, 100% of the 60% lump-sum withdrawal from NPS Tier-1 upon superannuation (age 60) is tax-exempt. The remaining 40% (mandatory minimum) must be used to purchase an annuity, which is exempt at purchase, though the periodic monthly pension received from the annuity is taxable at your applicable income slab rate."
     },
     {
         "id": "nps-mandatory-annuity-rule",
@@ -1413,7 +1413,7 @@
             "faq-page"
         ],
         "q": "How does the 3-bucket asset allocation strategy work in Indian retirement planning?",
-        "a": "The 3-bucket strategy divides your retirement nest egg into three distinct time horizons to eliminate Sequence of Returns Risk: (1) Bucket 1 (Cash Buffer, Years 0–3) holds 3 years of living expenses in ultra-safe liquid mutual funds and bank FDs so you never sell equities in a market downturn; (2) Bucket 2 (Income, Years 4–10) holds conservative hybrid funds, senior citizen schemes, and bonds delivering predictable yields to replenish Bucket 1; and (3) Bucket 3 (Long-Term Growth, Years 10+) invests in diversified flexi-cap and large-cap equity index funds to compound ahead of 6% to 7% inflation over a 25+ year lifespan."
+        "a": "The 3-bucket strategy divides your retirement corpus into three distinct time horizons to eliminate Sequence of Returns Risk: (1) Bucket 1 (Cash Buffer, Years 0–3) holds 3 years of living expenses in ultra-safe liquid mutual funds and bank FDs so you never sell equities in a market downturn; (2) Bucket 2 (Income, Years 4–10) holds conservative hybrid funds, senior citizen schemes, and bonds delivering predictable yields to replenish Bucket 1; and (3) Bucket 3 (Long-Term Growth, Years 10+) invests in diversified flexi-cap and large-cap equity index funds to compound ahead of 6% to 7% inflation over a 25+ year lifespan."
     },
     {
         "id": "post-retirement-deficit-swp",
@@ -1478,7 +1478,7 @@
             "tax & rules"
         ],
         "q": "Is mutual fund LTCG tax harvesting legal in India?",
-        "a": "Yes, tax harvesting under Section 112A is completely legal in India. Because Indian tax law has no wash-sale restriction, investors can redeem equity mutual fund units held for more than 12 months to realise up to ₹1,25,000 in LTCG tax-free each financial year and immediately reinvest the proceeds to permanently step up their purchase cost basis."
+        "a": "Yes, tax harvesting under Section 198 of the Income-tax Act, 2025 (formerly Section 112A) is completely legal in India. Because Indian tax law has no wash-sale restriction, investors can redeem equity mutual fund units held for more than 12 months to realise up to ₹1,25,000 in LTCG tax-free each financial year and immediately reinvest the proceeds to permanently step up their purchase cost basis."
     },
     {
         "id": "section-112a-march-april-split",
@@ -1489,7 +1489,7 @@
             "faq-page"
         ],
         "q": "How does splitting a redemption across March 31 and April 1 save LTCG tax?",
-        "a": "Since the ₹1,25,000 Section 112A exemption resets every financial year on April 1, redeeming part of your equity mutual fund portfolio in late March and the remainder on or after April 1 lets you claim two separate ₹1.25 Lakh exemptions (₹2,50,000 total tax-free gains) within days, saving up to ₹16,250 in LTCG tax (at 13% effective rate including 4% cess)."
+        "a": "Since the ₹1,25,000 Section 198 (formerly Section 112A) exemption resets every financial year on April 1, redeeming part of your equity mutual fund portfolio in late March and the remainder on or after April 1 lets you claim two separate ₹1.25 Lakh exemptions (₹2,50,000 total tax-free gains) within days, saving up to ₹16,250 in LTCG tax (at 13% effective rate including 4% cess)."
     },
     {
         "id": "section-112a-grandfathering-2018",
@@ -1510,7 +1510,7 @@
             "faq-page",
             "tax & rules"
         ],
-        "q": "Is ₹12.75 Lakh salary completely tax-free under the FY 2025-26 New Tax Regime?",
+        "q": "Is ₹12.75 Lakh salary tax-exempt under the FY 2025-26 New Tax Regime?",
         "a": "Yes. Under the FY 2025-26 New Tax Regime, salaried individuals receive a ₹75,000 Standard Deduction plus a full Section 87A tax rebate on taxable income up to ₹12,00,000, resulting in zero income tax for gross salaries up to ₹12,75,000."
     },
     {
@@ -1521,7 +1521,7 @@
             "faq-page"
         ],
         "q": "Which Indian cities qualify for 50% HRA exemption under Section 10(13A)?",
-        "a": "Under Income Tax Rules, only Mumbai, Delhi, Kolkata, and Chennai qualify for the 50% of Basic + DA HRA ceiling. All other Indian cities—including Bengaluru, Pune, Hyderabad, Gurugram, Noida, and Ahmedabad—are classified as Non-Metro with a 40% ceiling."
+        "a": "Under Income Tax Rules, only Mumbai, Delhi, Kolkata, and Chennai qualify for the 50% of Basic + DA HRA ceiling. All other Indian cities, including Bengaluru, Pune, Hyderabad, Gurugram, Noida, and Ahmedabad, are classified as Non-Metro with a 40% ceiling."
     },
     {
         "id": "income-tax-old-vs-new-deductions",

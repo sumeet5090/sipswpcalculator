@@ -441,7 +441,7 @@ export class PortfolioCheckupController {
             this.schemes = CasParserEngine.buildSamplePortfolio('pre_retiree_regular');
             this.syncBucketCorpusFromPortfolio();
             this.recomputeAllAndRender();
-            this.setStatusBanner('Reset to sample ₹75L mutual fund portfolio.', 'info');
+            this.setStatusBanner('Reset to sample ₹75 Lakh mutual fund portfolio.', 'info');
         });
 
         fileInput?.addEventListener('change', () => {
@@ -1034,7 +1034,7 @@ export class PortfolioCheckupController {
             'checkup-tax-saved-sub',
             this.taxPlan.recommendedHarvestedGainInr > 0
                 ? `On ${this.formatter.formatExactUnderLakh(this.taxPlan.recommendedHarvestedGainInr)} gain • Sec 198`
-                : '₹1.25L tax-free (Sec 198)'
+                : '₹1.25 Lakh tax-free (Sec 198)'
         );
 
         setTxt('checkup-cushion-val', `${this.threeBucket.monthsSafeCashCushion.toFixed(0)} Months`);
@@ -1273,7 +1273,7 @@ export class PortfolioCheckupController {
         if (upcomingEl) {
             if (this.taxPlan.upcomingLongTermLots.length > 0) {
                 const nextLot = this.taxPlan.upcomingLongTermLots[0];
-                upcomingEl.textContent = `Heads up: "${nextLot.fundName}" has a lot only ${nextLot.daysRemainingToLtcg} days away from crossing 12 months (+${this.formatter.formatExactUnderLakh(nextLot.currentGainInr)} gain becomes eligible for the ₹1.25L tax-free limit).`;
+                upcomingEl.textContent = `Heads up: "${nextLot.fundName}" has a lot only ${nextLot.daysRemainingToLtcg} days away from crossing 12 months (+${this.formatter.formatExactUnderLakh(nextLot.currentGainInr)} gain becomes eligible for the ₹1,25,000 tax-free limit).`;
                 upcomingEl.classList.remove('hidden');
             } else {
                 upcomingEl.classList.add('hidden');
@@ -1411,7 +1411,7 @@ export class PortfolioCheckupController {
 
         setTxt('swp-end-corpus', this.formatter.formatDynamic(res.swpEndingCorpusInr));
         setTxt('swp-survived-yrs', `${res.swpSurvivedYears} yrs payouts covered`);
-        setTxt('swp-total-tax', `Total LTCG Tax Paid (13.0% above ₹1.25L/yr): ${this.formatter.formatDynamic(res.swpTotalTaxPaidInr)}`);
+        setTxt('swp-total-tax', `Total LTCG Tax Paid (13.0% above ₹1,25,000/yr): ${this.formatter.formatDynamic(res.swpTotalTaxPaidInr)}`);
 
         setTxt(
             'fd-swp-verdict',

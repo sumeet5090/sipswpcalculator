@@ -1,6 +1,6 @@
 ---
 title: "The 4% SWP Rule Explained: Make Retirement Money Last (2026)"
-subtitle: "A complete guide to the 4% Safe Withdrawal Rate — its origins, the math behind it, when to use 3.5% instead, and how to stress-test your plan against sequence-of-returns risk"
+subtitle: "A complete guide to the 4% Safe Withdrawal Rate, its origins, the math behind it, when to use 3.5% instead, and how to stress-test your plan against sequence-of-returns risk"
 meta_desc: "Understand the 4% safe withdrawal rate for Indian retirees. Math breakdown, sequence of returns risk, and why 3.5% with step-up SWP works better in India."
 tag: "Strategy"
 tag_color: "indigo"
@@ -50,7 +50,7 @@ date: "February 2026"
     <li><strong>Year 1:</strong> Withdraw exactly 4% of your total corpus. If you have ₹2 crore, withdraw ₹8 lakh (₹66,667/month).</li>
     <li><strong>Year 2:</strong> Take last year's withdrawal and increase it by inflation. If inflation is 6%, withdraw ₹8,48,000 (₹70,667/month).</li>
     <li><strong>Year 3 onwards:</strong> Keep increasing by inflation every year. Your withdrawal grows to maintain purchasing power.</li>
-    <li><strong>Key point:</strong> The 4% applies only to Year 1. After that, you ignore what your portfolio is worth — you simply take "last year's amount + inflation." This prevents the emotional mistake of over-withdrawing during bull markets or panic-cutting during bear markets.</li>
+    <li><strong>Key point:</strong> The 4% applies only to Year 1. After that, you ignore what your portfolio is worth, you simply take "last year's amount + inflation." This prevents the emotional mistake of over-withdrawing during bull markets or panic-cutting during bear markets.</li>
 </ol>
 
 <h3>Worked Example: ₹1.5 Crore Corpus</h3>
@@ -78,7 +78,7 @@ date: "February 2026"
     </table>
 </div>
 
-<p>Notice that your monthly income grows from ₹50,000 to over ₹2.7 lakh over 30 years — maintaining purchasing power despite 6% annual inflation. The corpus remains healthy for 25+ years thanks to the 10% annual return exceeding the withdrawal rate in the early years.</p>
+<p>Notice that your monthly income grows from ₹50,000 to over ₹2.7 lakh over 30 years, maintaining purchasing power despite 6% annual inflation. The corpus remains healthy for 25+ years thanks to the 10% annual return exceeding the withdrawal rate in the early years.</p>
 
 <h2 id="real-yield">The Real Yield Equation: Will Your Plan Survive?</h2>
 
@@ -111,7 +111,7 @@ date: "February 2026"
     </table>
 </div>
 
-<p>The bear/stagflation and crash scenarios are precisely why the <a href="/resource/retirement/swp-retirement-planning">3-Bucket Strategy</a> is essential — it insulates you from drawing equity during years when the Real Yield is negative.</p>
+<p>The bear/stagflation and crash scenarios are precisely why the <a href="/resource/retirement/swp-retirement-planning">3-Bucket Strategy</a> is essential, it insulates you from drawing equity during years when the Real Yield is negative.</p>
 
 <h2 id="why-3-5-percent">Why 3.5% Is Safer for Indian Investors</h2>
 
@@ -127,7 +127,7 @@ date: "February 2026"
 
 <h2 id="beyond-4-percent">Beyond the 4% Rule: Dynamic Withdrawal Strategies</h2>
 
-<p>The original 4% Rule is rigid — you always take the same inflation-adjusted amount regardless of market conditions. Modern financial planning offers more sophisticated alternatives:</p>
+<p>The original 4% Rule is rigid, you always take the same inflation-adjusted amount regardless of market conditions. Modern financial planning offers more sophisticated alternatives:</p>
 
 <h3>Strategy 1: The Guardrails Method</h3>
 <p>Set upper and lower "guardrails" around your withdrawal rate:</p>
@@ -138,16 +138,16 @@ date: "February 2026"
 <p>This dynamic approach extends portfolio survival by 5-10 years compared to rigid 4% withdrawals.</p>
 
 <h3>Strategy 2: The Floor-and-Ceiling Method</h3>
-<p>Set a minimum "floor" of withdrawals (covering essential expenses — rent, food, medical) that never decreases, and a discretionary "ceiling" (travel, dining, gifts) that adjusts to market conditions. In bad years, you cut discretionary spending but never compromise on essentials.</p>
+<p>Set a minimum "floor" of withdrawals (covering essential expenses, rent, food, medical) that never decreases, and a discretionary "ceiling" (travel, dining, gifts) that adjusts to market conditions. In bad years, you cut discretionary spending but never compromise on essentials.</p>
 
 <h3>Strategy 3: The Percentage-of-Portfolio Method</h3>
-<p>Instead of a fixed amount, withdraw a fixed <em>percentage</em> (e.g., 4%) of the current portfolio value each year. In good years, you withdraw more; in bad years, less. This ensures you never deplete the corpus, but your income becomes variable — which some retirees find stressful.</p>
+<p>Instead of a fixed amount, withdraw a fixed <em>percentage</em> (e.g., 4%) of the current portfolio value each year. In good years, you withdraw more; in bad years, less. This ensures you never deplete the corpus, but your income becomes variable, which some retirees find stressful.</p>
 
 <h2 id="fire-movement">The 4% Rule and the FIRE Movement</h2>
 
-<p>The <strong>FIRE (Financial Independence, Retire Early)</strong> movement has adopted the 4% rule as its Bible. FIRE followers aim to accumulate 25x their annual expenses (the inverse of 4%), then retire — sometimes as early as age 35-40.</p>
+<p>The <strong>FIRE (Financial Independence, Retire Early)</strong> movement has adopted the 4% rule as its Bible. FIRE followers aim to accumulate 25x their annual expenses (the inverse of 4%), then retire, sometimes as early as age 35-40.</p>
 
-<p>However, there's a catch: the original research tested 30-year retirements. If you retire at 35, you need your money to last <strong>50-60 years</strong> — far beyond what the Trinity Study validated. For early retirees:</p>
+<p>However, there's a catch: the original research tested 30-year retirements. If you retire at 35, you need your money to last <strong>50-60 years</strong>, far beyond what the Trinity Study validated. For early retirees:</p>
 
 <ul>
     <li>Use a <strong>3.0-3.5% withdrawal rate</strong> instead of 4%</li>
@@ -162,19 +162,19 @@ date: "February 2026"
 <p>For US investors with a 60/40 portfolio, the 4% rule remains well-supported by data spanning 100+ years. However, some researchers argue that today's lower bond yields (compared to historical averages) reduce future expect returns, suggesting <strong>3.3-3.5% may be safer</strong> for new retirees in 2026. For Indian investors, 3.5% has always been the more prudent benchmark due to higher inflation.</p>
 
 <h3>What does "4% of starting corpus" mean exactly?</h3>
-<p>It means 4% of your corpus value <em>on the day you retire</em>, not 4% of the current value each year. If you retire with ₹2 crore, your Year 1 withdrawal is ₹8 lakh. In Year 2, you withdraw ₹8 lakh + inflation (say ₹8.48 lakh) — <em>regardless of what your portfolio is now worth</em>. This fixed-amount approach prevents emotional over-spending in bull markets.</p>
+<p>It means 4% of your corpus value <em>on the day you retire</em>, not 4% of the current value each year. If you retire with ₹2 crore, your Year 1 withdrawal is ₹8 lakh. In Year 2, you withdraw ₹8 lakh + inflation (say ₹8.48 lakh), <em>regardless of what your portfolio is now worth</em>. This fixed-amount approach prevents emotional over-spending in bull markets.</p>
 
 <h3>Can I use the 4% rule with SWP in India?</h3>
 <p>Absolutely. Set up an SWP from your equity/hybrid mutual fund for 4% of your corpus in Year 1, divided into monthly payments. Increase the SWP amount by 5-6% every year (matching inflation). This is the practical implementation of the 4% rule using Indian mutual fund infrastructure. Our <a href="/swp-calculator">SWP Calculator</a> automates this calculation.</p>
 
 <h3>What is the "25x Rule"?</h3>
-<p>The 25x Rule is simply the inverse of the 4% Rule: you need <strong>25 times your annual expenses</strong> to retire safely. Need ₹6 Lakh/year? Accumulate 25 × ₹6L = <strong>₹1.50 Crore</strong>. Need ₹12 Lakh/year? Accumulate 25 × ₹12L = <strong>₹3.00 Crores</strong>. For the safer 3.5% rate, use the "28.6x Rule" (1 ÷ 0.035 = 28.57).</p>
+<p>The 25x Rule is simply the inverse of the 4% Rule: you need <strong>25 times your annual expenses</strong> to retire safely. Need ₹6 Lakh/year? Accumulate 25 × ₹6 Lakh = <strong>₹1.50 Crore</strong>. Need ₹12 Lakh/year? Accumulate 25 × ₹12 Lakh = <strong>₹3.00 Crores</strong>. For the safer 3.5% rate, use the "28.6x Rule" (1 ÷ 0.035 = 28.57).</p>
 
 <h3>What if my portfolio drops 40% in Year 1 of retirement?</h3>
 <p>This is the worst-case scenario (sequence-of-returns risk). If you have the <a href="/resource/retirement/swp-retirement-planning">3-Bucket Strategy</a> in place, your Bucket 1 (liquid/safe assets) covers 2-3 years of expenses without touching equity. You ride out the crash without selling a single equity unit. By the time you need Bucket 2 or 3, markets have historically recovered. If you don't have a bucket strategy, a 40% crash + 4% withdrawal can permanently impair your corpus.</p>
 
 <h3>Does the 4% rule apply to SWP from debt funds?</h3>
-<p>The 4% rule was designed for portfolios containing 50-75% equities. A pure debt fund portfolio (6-7% return) with 6% inflation has a real yield of only 0-1% — the 4% rule would deplete it in approximately 20 years. For debt-heavy portfolios, use a <strong>2-3% withdrawal rate</strong>, or better yet, maintain at least 50% equity allocation to generate the growth needed for 30-year sustainability.</p>
+<p>The 4% rule was designed for portfolios containing 50-75% equities. A pure debt fund portfolio (6-7% return) with 6% inflation has a real yield of only 0-1%, the 4% rule would deplete it in approximately 20 years. For debt-heavy portfolios, use a <strong>2-3% withdrawal rate</strong>, or better yet, maintain at least 50% equity allocation to generate the growth needed for 30-year sustainability.</p>
 
 <div class="mt-12 not-prose rounded-3xl overflow-hidden border border-emerald-200/90 shadow-card bg-gradient-to-br from-emerald-50 via-white to-teal-50/60 p-8 sm:p-10 text-center text-slate-900">
   <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4 border border-emerald-200">

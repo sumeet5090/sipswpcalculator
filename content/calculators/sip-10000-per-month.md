@@ -17,7 +17,7 @@ updated_at: "2026-11-22"
 
 A **₹10,000 per month** Systematic Investment Plan (SIP) represents the premier wealth accumulation benchmark for mid-career professionals, dual-income couples, and tech workers in India. In Indian financial planning, investing ₹10,000 every month is widely regarded as the **gateway to generational financial independence**. 
 
-At an expected annualised return of **12% CAGR** (consistent with the 25-year historical performance of the Nifty 50 TRI index), a ₹10,000 monthly investment accumulates to **₹23.23 Lakhs in 10 years**, crosses **₹50.46 Lakhs in 15 years**, and reaches **₹99.91 Lakhs (~₹1 Crore) in Year 20**. Furthermore, by activating a modest **10% annual step-up** (increasing your investment by ₹1,000/month in Year 2 to reflect salary increments), that exact same starting SIP expands into **₹4.28 Crores over 25 years**!
+At an expected annualised return of **12% CAGR** (consistent with the 25-year historical performance of the Nifty 50 TRI index), a ₹10,000 monthly investment accumulates to **₹23.23 Lakhs in 10 years**, crosses **₹50.46 Lakhs in 15 years**, and reaches **₹99.91 Lakhs (~₹1 Crore) in Year 20**. Also, by activating a modest **10% annual step-up** (increasing your investment by ₹1,000/month in Year 2 to reflect salary increments), that exact same starting SIP expands into **₹4.28 Crores over 25 years**!
 
 This comprehensive planning guide breaks down the mathematics, milestone roadmaps, tax considerations under **Section 198 of the Income-tax Act, 2025** (formerly Section 112A; 12.5% base LTCG rate, **13.0% effective** inclusive of 4% health & education cess above ₹1,25,000 annual exemption), and portfolio allocation architectures for a **₹10,000 per month SIP**. If your investible surplus differs from ₹10,000, use our [Custom SIP Calculator](/sip-calculator) to simulate any arbitrary monthly instalment. Use the interactive calculator above to test your custom tenure, evaluate flat versus stepped contributions, and review inflation-adjusted real purchasing power.
 
@@ -33,7 +33,7 @@ To appreciate the compounding velocity of a ₹10,000 monthly investment, review
 10 Years ──► Invested: ₹12.0 Lakhs  │ Value: ₹ 23.23 Lakhs  (Gains equal total invested capital)
 15 Years ──► Invested: ₹18.0 Lakhs  │ Value: ₹ 50.46 Lakhs  (Crosses half a crore!)
 20 Years ──► Invested: ₹24.0 Lakhs  │ Value: ₹ 99.91 Lakhs  (Reaches the ₹1 Crore milestone!)
-25 Years ──► Invested: ₹30.0 Lakhs  │ Value: ₹189.76 Lakhs  (Nearly ₹2 Crores on ₹30L capital)
+25 Years ──► Invested: ₹30.0 Lakhs  │ Value: ₹189.76 Lakhs  (Nearly ₹2 Crores on ₹30 Lakh capital)
 30 Years ──► Invested: ₹36.0 Lakhs  │ Value: ₹352.99 Lakhs  (Over ₹3.5 Crores generational wealth)
 ```
 
@@ -64,7 +64,7 @@ Equity mutual fund returns naturally fluctuate across market cycles. Below is th
 ### Strategic Milestones:
 1. **The ₹25 Lakh Milestone:** At 12% CAGR, you cross ₹25 Lakhs in **Year 11** (Month 127). At 14% CAGR, you reach it in just **Year 10**!
 2. **The ₹50 Lakh Milestone:** At 12% CAGR, you cross ₹50 Lakhs in **Year 15** (Month 180).
-3. **The ₹1 Crore Milestone:** At 12% CAGR, you cross ₹1 Crore in **Year 20–21** (₹99.91L at Month 240; ₹1.14 Cr by Year 21). At 14% CAGR, you reach ₹1 Crore in **Year 19**!
+3. **The ₹1 Crore Milestone:** At 12% CAGR, you cross ₹1 Crore in **Year 20–21** (₹99.91 Lakh at Month 240; ₹1.14 Cr by Year 21). At 14% CAGR, you reach ₹1 Crore in **Year 19**!
 
 ---
 
@@ -72,7 +72,7 @@ Equity mutual fund returns naturally fluctuate across market cycles. Below is th
 
 A major mistake made by middle-class investors is leaving their monthly SIP static at ₹10,000 for 15 or 20 years while their household income triples. 
 
-By committing to an **Annual Step-Up of 10%** (investing ₹10,000/month in Year 1, ₹11,000/month in Year 2, ₹12,100/month in Year 3, and so on), you dramatically compress milestone timelines and supercharge your final net worth:
+By committing to an **Annual Step-Up of 10%** (investing ₹10,000/month in Year 1, ₹11,000/month in Year 2, ₹12,100/month in Year 3, and so on), you dramatically compress milestone timelines and speed up your final net worth:
 
 ### Flat ₹10,000 SIP vs. 10% Step-Up SIP (@ 12% CAGR)
 
@@ -123,9 +123,9 @@ With a monthly budget of ₹10,000, you have the financial flexibility to constr
 
 ---
 
-## 5. LTCG Capital Gains Tax Treatment (Section 112A): Net Post-Tax Returns on ₹10k SIP
+## 5. LTCG Capital Gains Tax Treatment (Section 198 (formerly Section 112A)): Net Post-Tax Returns on ₹10,000 SIP
 
-Under the revised Section 112A provisions of the Indian Income Tax Act (Finance (No. 2) Act, 2024):
+Under the revised Section 198 (formerly Section 112A) provisions of the Indian Income Tax Act (Finance (No. 2) Act, 2024):
 * **Long-Term Capital Gains (LTCG)** exceeding **₹1,25,000 per financial year** are taxed at a **12.5% base rate** (**13.0% effective** inclusive of 4% Health & Education Cess).
 * **Short-Term Capital Gains (STCG)** on units held for less than 12 months are taxed at **20% flat** (plus cess).
 
@@ -133,7 +133,7 @@ Under the revised Section 112A provisions of the Indian Income Tax Act (Finance 
 * Total Capital Invested (Principal): **₹24,00,000**
 * Gross Portfolio Value at Year 20: **₹99,91,479**
 * Total Long-Term Capital Gains: **₹75,91,479**
-* Less Section 112A Annual Exemption: **-₹1,25,000**
+* Less Section 198 (formerly Section 112A) Annual Exemption: **-₹1,25,000**
 * Taxable Capital Gains: **₹74,66,479**
 * Net LTCG Tax Payable (@ 12.5% base + 4% Cess = 13.0%): **₹9,70,642**
 * **Final Net Take-Home Wealth in Bank:** **₹90,20,837**
@@ -158,7 +158,7 @@ $$ \text{Real Value} = \frac{\text{Nominal Value}}{(1 + 0.06)^n} $$
 | **25 Years** | ₹1,89,76,351 | **₹44,21,520** | Fully self-sustaining retirement corpus |
 
 ### Actionable Takeaway:
-To ensure your future wealth preserves the full purchasing power of a ₹1 Crore corpus today, **always pair your ₹10,000 monthly investment with an 8% to 10% annual step-up**. With a 10% step-up, your 20-year portfolio reaches **₹1.99 Crores** (`₹1,98,88,715`)—preserving ~₹62 Lakhs in today's purchasing power even after two decades of 6% inflation!
+To ensure your future wealth preserves the full purchasing power of a ₹1 Crore corpus today, **always pair your ₹10,000 monthly investment with an 8% to 10% annual step-up**. With a 10% step-up, your 20-year portfolio reaches **₹1.99 Crores** (`₹1,98,88,715`), preserving ~₹62 Lakhs today's purchasing power even after two decades of 6% inflation!
 
 ---
 
@@ -173,13 +173,12 @@ To ensure your future wealth preserves the full purchasing power of a ₹1 Crore
 
 ## Related Calculators & SIP Planning Tools
 
-Accelerate your ₹10,000 monthly SIP wealth journey:
+Accelerate your ₹10,000 monthly SIP wealth timeline:
 
-* [SIP Calculator](/sip-calculator) — Simulate monthly wealth accumulation and step-up compounding for custom investment budgets beyond ₹10,000
-* [₹5,000 Monthly SIP Plan](/sip-5000-per-month) — Starting smaller? See how ₹5,000/month with 10% step-up compounds into serious wealth over 20+ years
-* [1 Crore SIP Calculator](/my-first-crore-calculator) — Calculate your exact timeline to reach ₹1 Crore with your ₹10,000 monthly SIP and annual step-ups
-* [Step-Up SIP Calculator](/sip-step-up-calculator) — Model the dramatic wealth difference between flat ₹10,000 SIPs and 10% annual step-up SIPs
-* [SWP Calculator](/swp-calculator) — Once your SIP corpus matures, plan systematic monthly retirement withdrawals with inflation protection
-* [Retirement Calculator](/retirement-calculator) — Model your complete lifecycle from ₹10,000 monthly SIP accumulation to pension-style SWP income
-* [SIP & SWP Combined Planner](/) — Simulate your full financial journey from ₹10,000 monthly investments to retirement withdrawal planning
-
+* [SIP Calculator](/sip-calculator), Simulate monthly wealth accumulation and step-up compounding for custom investment budgets beyond ₹10,000
+* [₹5,000 Monthly SIP Plan](/sip-5000-per-month), Starting smaller? See how ₹5,000/month with 10% step-up compounds into serious wealth over 20+ years
+* [1 Crore SIP Calculator](/my-first-crore-calculator), Calculate your exact timeline to reach ₹1 Crore with your ₹10,000 monthly SIP and annual step-ups
+* [Step-Up SIP Calculator](/sip-step-up-calculator), Model the dramatic wealth difference between flat ₹10,000 SIPs and 10% annual step-up SIPs
+* [SWP Calculator](/swp-calculator), Once your SIP corpus matures, plan systematic monthly retirement withdrawals with inflation protection
+* [Retirement Calculator](/retirement-calculator), Model your complete lifecycle from ₹10,000 monthly SIP accumulation to pension-style SWP income
+* [SIP & SWP Combined Planner](/), Simulate your full financial timeline from ₹10,000 monthly investments to retirement withdrawal planning

@@ -45,23 +45,23 @@ export class DailyAccrualController {
 
     private getLifestyleEquivalent(dailyInterest: number): string {
         if (dailyInterest >= 10000) {
-            return 'Institutional Passive Tier (₹3.0L+/mo sustained yield)';
+            return '₹3.00 Lakh+/mo sustained interest or gains';
         }
         if (dailyInterest >= 5000) {
-            return 'Primary Housing Coverage (₹1.5L+/mo passive yield)';
+            return '₹1.50 Lakh+/mo passive housing cover';
         }
         if (dailyInterest >= 2000) {
-            return 'Core Household Cashflow Tier (₹60k+/mo passive yield)';
+            return '₹60,000+/mo core household cashflow';
         }
         if (dailyInterest >= 800) {
-            return 'Monthly Utility & Living Offset (₹24k+/mo passive yield)';
+            return '₹24,000+/mo monthly utility cover';
         }
         if (dailyInterest >= 250) {
-            return 'Sustained Daily Accrual (₹7.5k+/mo passive yield)';
+            return '₹7,500+/mo steady daily gains';
         }
         if (dailyInterest > 0) {
-            return 'Early Compounding Accrual Base';
+            return 'Early compounding stage';
         }
-        return 'Daily compounding velocity at maturity';
+        return 'Daily gains at end of tenure';
     }
 }

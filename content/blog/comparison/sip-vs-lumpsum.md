@@ -15,7 +15,7 @@ date: "July 2026"
     <div class="relative z-10">
         <h2 class="text-xl font-extrabold text-amber-900 mb-4 flex items-center gap-2 tracking-tight">
             <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-            TL;DR: SIP vs Lumpsum — The Bottom Line
+            TL;DR: SIP vs Lumpsum, The Bottom Line
         </h2>
         <div class="space-y-3 text-slate-700 text-left leading-relaxed">
             <p><strong>In a Continuous Bull Market:</strong> <a href="/lumpsum-calculator" class="text-emerald-700 hover:underline font-bold">Lumpsum wins</a> because your entire capital earns compound returns from Day 1.</p>
@@ -58,9 +58,9 @@ date: "July 2026"
     <li><strong>Lumpsum Investment:</strong> Deploying a single large sum of money into a mutual fund scheme in a single transaction.</li>
 </ul>
 
-<p>While both methods utilise the power of compounding in equity or debt funds, their performance depends heavily on <strong>market timing</strong>, <strong>volatility</strong>, and your <strong>cash flow structure</strong>.</p>
+<p>Both methods compound your money in equity or debt funds, but results depend on <strong>market timing</strong>, <strong>volatility</strong>, and <strong>how your income arrives</strong>.</p>
 
-<h2 id="sip-deep-dive">2. Deep Dive: Systematic Investment Plan (SIP)</h2>
+<h2 id="sip-deep-dive">2. Systematic Investment Plan (SIP)</h2>
 
 <p>A SIP is a disciplined, recurring investment approach. It allows retail investors to participate in equity markets without having to predict market peaks or troughs.</p>
 
@@ -78,9 +78,9 @@ date: "July 2026"
     <li><strong>Multiple Tax Parcels:</strong> Each monthly SIP instalment is treated as a fresh investment for taxation and lock-in periods (e.g., 3-year lock-in for ELSS tax-saving funds).</li>
 </ul>
 
-<h2 id="lumpsum-deep-dive">3. Deep Dive: Lumpsum Investment</h2>
+<h2 id="lumpsum-deep-dive">3. Lumpsum Investment</h2>
 
-<p>A lumpsum investment involves deploying a bulk sum — such as an annual performance bonus, property sale proceeds, or retirement gratuity — all at once into mutual funds. You can calculate your projected portfolio returns, compounding acceleration, and post-tax maturity value with our dedicated <a href="/lumpsum-calculator" class="text-emerald-700 hover:underline font-bold">Lumpsum Calculator</a>.</p>
+<p>A lumpsum investment means putting a bulk sum (such as a yearly bonus, property sale proceeds, or retirement gratuity) into mutual funds all at once. Check projected returns and after-tax value with our <a href="/lumpsum-calculator" class="text-emerald-700 hover:underline font-bold">Lumpsum Calculator</a>.</p>
 
 <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">Key Advantages of Lumpsum</h3>
 <ul>
@@ -114,8 +114,8 @@ date: "July 2026"
             </tr>
             <tr class="bg-slate-50/50">
                 <td class="px-6 py-4 font-bold text-slate-900">Rupee Cost Averaging</td>
-                <td class="px-6 py-4 text-emerald-700 font-semibold">Yes — Automatically averages NAV cost</td>
-                <td class="px-6 py-4 text-rose-600 font-semibold">No — Exposed to single entry NAV</td>
+                <td class="px-6 py-4 text-emerald-700 font-semibold">Yes, Automatically averages NAV cost</td>
+                <td class="px-6 py-4 text-rose-600 font-semibold">No, Exposed to single entry NAV</td>
             </tr>
             <tr class="bg-white">
                 <td class="px-6 py-4 font-bold text-slate-900">Market Timing Sensitivity</td>
@@ -140,7 +140,7 @@ date: "July 2026"
             <tr class="bg-white">
                 <td class="px-6 py-4 font-bold text-slate-900">ELSS Lock-In Tracking</td>
                 <td class="px-6 py-4">Each instalment locked for 3 years individually</td>
-                <td class="px-6 py-4">Entire sum unlocked after exactly 3 years</td>
+                <td class="px-6 py-4">Entire sum open uped after exactly 3 years</td>
             </tr>
         </tbody>
     </table>
@@ -249,7 +249,7 @@ date: "July 2026"
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <a href="/lumpsum-calculator" class="p-3.5 bg-white/95 rounded-xl border border-slate-200/90 shadow-subtle hover:border-indigo-400 hover:shadow-card-hover transition-all flex flex-col justify-between">
             <span class="font-bold text-slate-900 text-sm text-indigo-700">Lumpsum Calculator &rarr;</span>
-            <span class="text-xs text-slate-500 mt-1">Model ₹1L–₹50L one-time growth</span>
+            <span class="text-xs text-slate-500 mt-1">Model ₹1 Lakh–₹50 Lakh one-time growth</span>
         </a>
         <a href="/sip-calculator" class="p-3.5 bg-white/95 rounded-xl border border-slate-200/90 shadow-subtle hover:border-emerald-400 hover:shadow-card-hover transition-all flex flex-col justify-between">
             <span class="font-bold text-slate-900 text-sm text-emerald-700">SIP Calculator &rarr;</span>

@@ -8,10 +8,10 @@
         "schema_name": "SIP + SWP Calculator Together"
     },
     "about": {
-        "title": "About Us \u2014 Advanced SIP & SWP Calculator",
-        "meta_desc": "Learn about the mission, engineering, and author behind the Advanced SIP & SWP Calculator for Indian investors.",
-        "og_title": "About Us \u2014 Advanced SIP & SWP Calculator",
-        "og_desc": "Learn about the mission, engineering, and author behind the Advanced SIP & SWP Calculator for Indian investors."
+        "title": "About Us — Advanced SIP & SWP Calculator",
+        "meta_desc": "Learn why this free SIP, SWP, and mutual fund tax calculator was built for Indian investors and advisors.",
+        "og_title": "About Us — Advanced SIP & SWP Calculator",
+        "og_desc": "Learn why this free SIP, SWP, and mutual fund tax calculator was built for Indian investors and advisors."
     },
     "faq": {
         "title": "FAQ \u2014 SIP & SWP Calculator & Mutual Fund Questions",
@@ -41,9 +41,9 @@
     },
     "resources": {
         "title": "Financial Planning Resources (2026) — Guides & Tax Rules",
-        "meta_desc": "Explore expert financial guides on SIP compounding, SWP retirement withdrawals, mutual fund taxation in India, and wealth creation strategies.",
+        "meta_desc": "Practical guides on SIP compounding, SWP monthly income, Indian mutual fund taxation, and retirement planning.",
         "og_title": "Financial Planning Resources (2026) — Guides & Tax Rules",
-        "og_desc": "Explore expert financial guides on SIP compounding, SWP retirement withdrawals, mutual fund taxation in India, and wealth creation strategies."
+        "og_desc": "Practical guides on SIP compounding, SWP monthly income, Indian mutual fund taxation, and retirement planning."
     },
     "portfolio_checkup": {
         "title": "Free CAS to Excel & Mutual Fund Check-up (Wi-Fi Off)",

@@ -41,8 +41,8 @@ export class StrategyBlueprintController {
     private readonly blueprints: Record<string, StrategyBlueprintPreset> = {
         first_crore: {
             id: 'first_crore',
-            title: 'First ₹1 Crore Rush',
-            description: '₹25k/mo SIP @ 12% CAGR with 10% annual top-up to cross ₹1 Cr fast.',
+            title: 'First ₹1 Crore Goal',
+            description: '₹25,000/mo SIP @ 12% CAGR with 10% annual step-up to cross ₹1 Crore fast.',
             sip: 25000,
             years: 9,
             rate: 12,
@@ -68,7 +68,7 @@ export class StrategyBlueprintController {
         child_education: {
             id: 'child_education',
             title: 'Child Higher Education',
-            description: '₹15k/mo SIP + ₹1L seed corpus compounding to ₹1.5+ Cr for college fees.',
+            description: '₹15,000/mo SIP + ₹1 Lakh starting corpus growing to ₹1.50+ Crore for college fees.',
             sip: 15000,
             years: 18,
             rate: 12,

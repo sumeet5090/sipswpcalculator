@@ -25,7 +25,7 @@ PPF investments carry the **highest sovereign safety rating** in the Indian fina
 
 ## The "5th of the Month" Rule: The Crucial Compounding Mechanic
 
-The most critical operational rule governing PPF returns—and one frequently misunderstood by retail depositors—is the **5th-of-the-month interest calculation rule**:
+The most critical operational rule governing PPF returns, and one frequently misunderstood by retail depositors, is the **5th-of-the-month interest calculation rule**:
 
 > **Statutory Rule:** Interest in a PPF account is calculated on the **lowest balance in the account between the close of the 5th day and the final day of each calendar month**.
 
@@ -34,7 +34,7 @@ The most critical operational rule governing PPF returns—and one frequently mi
 2. **Depositing on or after the 6th:** If your deposit clears on the 6th or later, that capital **earns zero interest for the entire calendar month**. It only begins generating returns from the following month.
 
 ### The "April 1st to 5th" Wealth Optimisation Hack
-For investors contributing the maximum statutory cap of **₹1,50,000 per financial year**, depositing the entire lump sum between **April 1st and April 5th** unlocks an entire 12 months of compounding interest on that year's contribution.
+For investors contributing the maximum statutory cap of **₹1,50,000 per financial year**, depositing the entire lump sum between **April 1st and April 5th** open ups an entire 12 months of compounding interest on that year's contribution.
 
 #### The Cost of Delay (₹1.5 Lakh Annual Contribution over 15 Years):
 *   **Depositing between April 1–5 every year:** Final 15-year maturity value is approximately **₹40,68,209**.
@@ -70,7 +70,7 @@ The new closing balance then becomes the interest-earning base ($B_{\text{openin
 
 ## Statutory Scheme Rules & Contribution Limits
 
-To optimise a PPF account, investors must navigate specific statutory parameters set by the Government of India:
+To optimise a PPF account, investors must plan through specific statutory parameters set by the Government of India:
 
 | Parameter | Statutory Requirement / Restriction |
 | :--- | :--- |
@@ -107,7 +107,7 @@ Contributions up to ₹1,50,000 per financial year are eligible for deduction fr
 Unlike Bank Fixed Deposits (where interest is taxed annually as per your slab) or Corporate Bonds, PPF interest compounds completely free of income tax. There is **zero TDS (Tax Deducted at Source)**.
 
 ### 3. Exempt on Maturity & Withdrawal
-Upon completing 15 years, the entire accumulated maturity amount—including all accumulated interest—is **100% tax-free** under Section 10(11) of the Income Tax Act. It does not need to be declared as taxable income in your ITR.
+Upon completing 15 years, the entire accumulated maturity amount, including all accumulated interest, is **100% tax-free** under Section 10(11) of the Income Tax Act. It does not need to be declared as taxable income in your ITR.
 
 ---
 
@@ -118,13 +118,13 @@ The table below illustrates the year-by-year compounding progression of a PPF ac
 | Financial Year | Opening Balance | Annual Deposit | Interest Earned (7.1%) | Closing Balance | Milestone Insights |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Year 1** | ₹0 | ₹1,50,000 | ₹10,650 | ₹1,60,650 | Account activated |
-| **Year 2** | ₹1,60,650 | ₹1,50,000 | ₹22,056 | ₹3,32,706 | Interest exceeds ₹20K |
+| **Year 2** | ₹1,60,650 | ₹1,50,000 | ₹22,056 | ₹3,32,706 | Interest exceeds ₹20,000 |
 | **Year 3** | ₹3,32,706 | ₹1,50,000 | ₹34,272 | ₹5,16,978 | Loan facility opens |
 | **Year 4** | ₹5,16,978 | ₹1,50,000 | ₹47,355 | ₹7,14,334 | Crosses ₹7 Lakh |
 | **Year 5** | ₹7,14,334 | ₹1,50,000 | ₹61,368 | ₹9,25,701 | Crosses ₹9 Lakh |
 | **Year 6** | ₹9,25,701 | ₹1,50,000 | ₹76,375 | ₹11,52,076 | Crosses ₹10 Lakh |
 | **Year 7** | ₹11,52,076 | ₹1,50,000 | ₹92,447 | ₹13,94,523 | Partial withdrawal opens |
-| **Year 8** | ₹13,94,524 | ₹1,50,000 | ₹1,09,661 | ₹16,54,185 | Interest exceeds ₹1L/yr |
+| **Year 8** | ₹13,94,524 | ₹1,50,000 | ₹1,09,661 | ₹16,54,185 | Interest exceeds ₹1 Lakh/yr |
 | **Year 9** | ₹16,54,185 | ₹1,50,000 | ₹1,28,097 | ₹19,32,282 | Near ₹20 Lakh |
 | **Year 10** | ₹19,32,282 | ₹1,50,000 | ₹1,47,842 | ₹22,30,124 | Annual interest $\approx$ deposit |
 | **Year 11** | ₹22,30,124 | ₹1,50,000 | ₹1,68,989 | ₹25,49,113 | Interest > Annual deposit |
@@ -191,10 +191,10 @@ Premature closure of a PPF account is permitted strictly under specified emergen
 
 | Investment Scheme | Expected Annual Return | Volatility & Risk | Lock-in Duration | Tax on Investment | Tax on Maturity (2026 Rules) | Sovereign Safety |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PPF** | **7.1% (Guaranteed)** | Zero | 15 Years | Section 80C (up to ₹1.5L) | **100% Tax-Free (EEE)** | ⭐️⭐️⭐️⭐️⭐️ (100% GoI) |
-| **ELSS Equity Funds** | **12.0% – 14.0%** | Moderate/High | **3 Years (Shortest)** | Section 80C (up to ₹1.5L) | 12.5% LTCG above ₹1.25L | ⭐️⭐️ (Market Linked) |
-| **5-Year Tax Saver FD** | **6.5% – 7.5%** | Zero | 5 Years | Section 80C (up to ₹1.5L) | Taxed at marginal income slab | ⭐️⭐️⭐️⭐️ (DICGC ₹5L) |
-| **NPS (Tier 1)** | **9.5% – 11.5%** | Low to Moderate | Till Age 60 | 80C + 80CCD(1B) (₹2L) | 60% Lump sum tax-free, 40% Annuity | ⭐️⭐️⭐️⭐️ (PFRDA Regulated) |
+| **PPF** | **7.1% (Guaranteed)** | Zero | 15 Years | Section 80C (up to ₹1.5 Lakh) | **100% Tax-Free (EEE)** | ⭐️⭐️⭐️⭐️⭐️ (100% GoI) |
+| **ELSS Equity Funds** | **12.0% – 14.0%** | Moderate/High | **3 Years (Shortest)** | Section 80C (up to ₹1.5 Lakh) | 12.5% LTCG above ₹1.25 Lakh | ⭐️⭐️ (Market Linked) |
+| **5-Year Tax Saver FD** | **6.5% – 7.5%** | Zero | 5 Years | Section 80C (up to ₹1.5 Lakh) | Taxed at marginal income slab | ⭐️⭐️⭐️⭐️ (DICGC ₹5 Lakh) |
+| **NPS (Tier 1)** | **9.5% – 11.5%** | Low to Moderate | Till Age 60 | 80C + 80CCD(1B) (₹2 Lakh) | 60% Lump sum tax-free, 40% Annuity | ⭐️⭐️⭐️⭐️ (PFRDA Regulated) |
 
 ### Ideal Allocation Recommendation:
 *   Use **PPF** as your risk-free fixed-income core (debt portion) to protect against market crashes and provide guaranteed, tax-free capital.
@@ -226,10 +226,9 @@ Even in cases of personal insolvency, bankruptcy, or business financial distress
 
 Compare PPF against other investment instruments and build a diversified portfolio:
 
-* [FD Calculator](/fd-calculator) — Compare PPF's tax-free 7.1% against taxable bank FD returns with TDS estimation to see which yields more post-tax wealth
-* [Compound Interest Calculator](/compound-interest-calculator) — Model how PPF's annual compounding compares against monthly or quarterly compounding in other instruments
-* [SIP Calculator](/sip-calculator) — Compare PPF's guaranteed 7.1% return against equity mutual fund SIP projections at 12%–14% CAGR for growth-oriented investors
-* [Inflation Calculator](/inflation-calculator) — Check whether PPF's current interest rate provides a meaningful real return after adjusting for Indian CPI inflation
-* [Retirement Calculator](/retirement-calculator) — Include PPF as the safe debt allocation within a diversified retirement accumulation strategy
-* [SIP & SWP Combined Planner](/) — Build a comprehensive plan that combines safe PPF savings with growth-oriented mutual fund SIP investments
-
+* [FD Calculator](/fd-calculator), Compare PPF's tax-free 7.1% against taxable bank FD returns with TDS estimation to see which yields more post-tax wealth
+* [Compound Interest Calculator](/compound-interest-calculator), Model how PPF's annual compounding compares against monthly or quarterly compounding in other instruments
+* [SIP Calculator](/sip-calculator), Compare PPF's guaranteed 7.1% return against equity mutual fund SIP projections at 12%–14% CAGR for growth-oriented investors
+* [Inflation Calculator](/inflation-calculator), Check whether PPF's current interest rate provides a meaningful real return after adjusting for Indian CPI inflation
+* [Retirement Calculator](/retirement-calculator), Include PPF as the safe debt allocation within a diversified retirement accumulation strategy
+* [SIP & SWP Combined Planner](/), Build a comprehensive plan that combines safe PPF savings with growth-oriented mutual fund SIP investments

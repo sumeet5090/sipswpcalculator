@@ -287,7 +287,7 @@ final class PdfAdvisoryBuilder
         return match ($calcType) {
             'fd' => [
                 ['title' => 'TDS Threshold Check (Sec 194A)', 'detail' => 'Verify Form 15G/15H eligibility and ₹40,000 (₹50,000 senior citizen) bank-wise annual TDS limit.'],
-                ['title' => 'Post-Tax Yield Comparison', 'detail' => 'At 20%–30% tax slabs, compare post-tax FD yield against Arbitrage or Equity SWP (₹1.25L LTCG exempt/yr).'],
+                ['title' => 'Post-Tax Yield Comparison', 'detail' => 'At 20%–30% tax slabs, compare post-tax FD yield against Arbitrage or Equity SWP (₹1,25,000 LTCG exempt/yr).'],
                 ['title' => 'DICGC & Liquidity Ladder', 'detail' => 'Ensure per-bank exposure aligns with ₹5 Lakh DICGC cover and stagger maturities to match cash needs.'],
                 ['title' => 'Nomination & Maturity Review', 'detail' => 'Confirm bank nomination status and set auto-renewal vs. payout preference prior to maturity.'],
             ],
@@ -329,7 +329,7 @@ final class PdfAdvisoryBuilder
             ],
             default => $hasSwp ? [
                 ['title' => 'Sequence-of-Returns Cash Cushion', 'detail' => 'Maintain 24–36 months of upcoming SWP payouts in Liquid/Arbitrage funds to avoid selling equity in crashes.'],
-                ['title' => 'Annual Tax-Efficient SWP Drawdown', 'detail' => 'Leverage ₹1,25,000/yr equity LTCG exemption under Section 198, Income-tax Act, 2025 per PAN.'],
+                ['title' => 'Annual Tax-Efficient SWP Drawdown', 'detail' => 'Use the ₹1,25,000/yr equity LTCG exemption under Section 198, Income-tax Act, 2025 per PAN.'],
                 ['title' => 'Inflation Step-Up & SWR Check', 'detail' => 'Monitor annual withdrawal rate vs. portfolio return during annual review to prevent early depletion.'],
                 ['title' => 'Direct Plan & Nominee Hygiene', 'detail' => 'Verify Direct vs. Regular TER spread, bank mandate, and joint/nominee registration across folios.'],
             ] : [

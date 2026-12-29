@@ -14,7 +14,7 @@ updated_at: "2026-11-23"
 
 ---
 
-> **Direct Answer (BLUF):** A **₹75 Lakh (₹75,00,000)** mutual fund corpus invested at an expected conservative 8.0% return generates a perpetual monthly pension of **₹45,000 to ₹50,000/month** (total cash payouts over 30 years: **₹1.62 to ₹1.80 Crores**) while preserving your underlying principal! If you activate a **5% annual inflation step-up** to preserve living standards, an initial withdrawal of **₹30,000/month** survives for **30+ years**, paying out **₹2.39 Crores** with a residual balance of **₹66.6 Lakhs**. Under Budget 2024 Section 112A rules, SWP redemptions are vastly superior to Bank Fixed Deposits: only the capital gain portion is taxed at **12.5% base rate (13.0% effective with 4% cess)** above the ₹1.25 Lakh annual statutory exemption.
+> **Direct Answer (BLUF):** A **₹75 Lakh (₹75,00,000)** mutual fund corpus invested at an expected conservative 8.0% return generates a perpetual monthly pension of **₹45,000 to ₹50,000/month** (total cash payouts over 30 years: **₹1.62 to ₹1.80 Crores**) while preserving your underlying principal! If you activate a **5% annual inflation step-up** to preserve living standards, an initial withdrawal of **₹30,000/month** survives for **30+ years**, paying out **₹2.39 Crores** with a residual balance of **₹66.6 Lakhs**. Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), SWP redemptions are vastly superior to Bank Fixed Deposits: only the capital gain portion is taxed at **12.5% base rate (13.0% effective with 4% cess)** above the ₹1.25 Lakh annual statutory exemption.
 
 Accumulating a **₹75 Lakh corpus** is the defining financial milestone for upper-middle-class Indian retirees, senior IT and corporate managers, voluntary retirement scheme (VRS) participants, and NRIs relocating to India. Sitting right between the foundational ₹50 Lakh retirement cushion and the executive ₹1 Crore threshold, a ₹75 Lakh corpus provides enough capital to fund comfortable, independent living across Tier-1 and Tier-2 Indian cities without taking excessive investment risks.
 
@@ -99,7 +99,7 @@ Many Indian retirees default to parking ₹75 Lakh in Bank Fixed Deposits (FDs) 
 | **Gross Yield / Return** | 7.00% p.a. | 8.00% p.a. (Blended) | **+1.00% higher compounding** |
 | **Gross Annual Income** | ₹5,25,000 / year | ₹5,85,000 / year (₹48,750/mo) | **+₹60,000 higher cash flow** |
 | **Tax Mechanism** | 100% of interest taxed at slab | Only capital gains portion taxed | **Principal return is 100% tax-free** |
-| **Annual Tax @ 30% Slab** | ₹1,63,800 (including 4% cess) | ~₹18,000 to ₹35,000 (Sec 112A) | **Save ₹1,25,000+ per year in taxes** |
+| **Annual Tax @ 30% Slab** | ₹1,63,800 (including 4% cess) | ~₹18,000 to ₹35,000 (Sec 198) | **Save ₹1,25,000+ per year in taxes** |
 | **Effective Net In-Hand Monthly** | **₹30,100 / month** | **₹46,800 / month** | **+₹16,700 / month (+55.5%)** |
 | **Inflation Protection** | Zero (Fixed principal erodes) | High (Underlying equity component grows) | **Preserves long-term purchasing power** |
 

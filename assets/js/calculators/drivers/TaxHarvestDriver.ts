@@ -33,9 +33,9 @@ export class TaxHarvestDriver implements ISpecializedDriver {
         if (titleInvested) titleInvested.textContent = 'Buy & Hold LTCG Tax';
         if (subInvested) subInvested.textContent = 'Without Harvesting';
         if (titleInterest) titleInterest.textContent = 'Harvested LTCG Tax';
-        if (subInterest) subInterest.textContent = 'After Annual ₹1.25L Reset';
+        if (subInterest) subInterest.textContent = 'After Annual ₹1.25 Lakh Reset';
         if (titleWithdrawn) titleWithdrawn.textContent = 'Cumulative Tax Saved';
-        if (subWithdrawn) subWithdrawn.textContent = 'Section 112A Alpha';
+        if (subWithdrawn) subWithdrawn.textContent = 'Section 198 Exemption';
         if (titleCorpus) titleCorpus.textContent = 'Net Post-Tax Wealth';
         if (subCorpus) subCorpus.textContent = 'Take-Home Corpus';
     }

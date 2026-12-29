@@ -3,7 +3,7 @@ og_image: "/assets/og/og-gratuity-calculator.jpg"
 title: "Gratuity Calculator — Formula & Tax Exemption (Free Excel)"
 h1: "Gratuity Calculator"
 subtitle: "Calculate your statutory gratuity payout, Section 10(10) tax-free exemption, and 5-year vesting under the Payment of Gratuity Act, 1972."
-meta_desc: "Calculate your exact gratuity payout under Payment of Gratuity Act, 1972. Model 15/26 formula, 5-year vesting cliff, Section 10(10) ₹20L exemption & free Excel."
+meta_desc: "Calculate your exact gratuity payout under Payment of Gratuity Act, 1972. Model 15/26 formula, 5-year vesting cliff, Section 10(10) ₹20 Lakh exemption & free Excel."
 keywords: "gratuity calculator, gratuity calculation formula, how to calculate gratuity, gratuity rules in india, gratuity tax exemption section 10 10, payment of gratuity act 1972"
 schema_name: "Gratuity Calculator — Statutory Formula & Section 10(10) Tax Exemption Planner"
 seo_category: "retirement"
@@ -58,8 +58,8 @@ The matrix below illustrates the statutory gratuity payable across common Indian
 | **10 Years** | ₹1,73,077 | ₹2,88,462 | ₹4,32,692 | ₹5,76,923 | ₹8,65,385 | **100% Tax-Free** |
 | **15 Years** | ₹2,59,615 | ₹4,32,692 | ₹6,49,038 | ₹8,65,385 | ₹12,98,077 | **100% Tax-Free** |
 | **20 Years** | ₹3,46,154 | ₹5,76,923 | ₹8,65,385 | ₹11,53,846 | ₹17,30,769 | **100% Tax-Free** |
-| **25 Years** | ₹4,32,692 | ₹7,21,154 | ₹10,81,731 | ₹14,42,308 | **₹20,00,000 (Capped)** | **₹1.65L Taxable** |
-| **30 Years** | ₹5,19,231 | ₹8,65,385 | ₹12,98,077 | ₹17,30,769 | **₹20,00,000 (Capped)** | **₹5.96L Taxable** |
+| **25 Years** | ₹4,32,692 | ₹7,21,154 | ₹10,81,731 | ₹14,42,308 | **₹20,00,000 (Capped)** | **₹1.65 Lakh Taxable** |
+| **30 Years** | ₹5,19,231 | ₹8,65,385 | ₹12,98,077 | ₹17,30,769 | **₹20,00,000 (Capped)** | **₹5.96 Lakh Taxable** |
 
 ---
 
@@ -96,7 +96,7 @@ Under Section 4(1) of the Act, gratuity is payable to an employee upon separatio
 Receiving a ₹5 Lakh to ₹20 Lakh gratuity payout presents an exceptional opportunity to accelerate wealth creation or establish a lifelong retirement income stream:
 - **Build an Emergency & Health Cushion:** Park 6 to 12 months of expenses in a liquid fund or short-term FD.
 - **Fund an Inflation-Protected SWP:** If retiring, invest the tax-free gratuity into our [₹25 Lakh SWP](/25-lakh-swp-calculator) or [₹50 Lakh SWP](/50-lakh-swp-calculator) to generate monthly retirement pension cash flows.
-- **Kickstart a Long-Term SIP:** Reinvest capital into equity mutual funds via our [SIP Calculator](/sip-calculator) or [Lumpsum Calculator](/lumpsum-calculator) to harness compounding over 10 to 20 years.
+- **Kickstart a Long-Term SIP:** Reinvest capital into equity mutual funds via our [SIP Calculator](/sip-calculator) or [Lumpsum Calculator](/lumpsum-calculator) to use compounding over 10 to 20 years.
 
 ---
 

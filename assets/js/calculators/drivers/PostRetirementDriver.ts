@@ -30,7 +30,7 @@ export class PostRetirementDriver implements ISpecializedDriver {
         const titleCorpus = document.getElementById('title-corpus-text');
         const subCorpus = document.getElementById('subtitle-corpus');
 
-        if (titleInvested) titleInvested.textContent = 'Total Initial Nest Egg';
+        if (titleInvested) titleInvested.textContent = 'Starting Corpus';
         if (subInvested) subInvested.textContent = 'Savings + Gratuity + NPS';
         if (titleInterest) titleInterest.textContent = 'Guaranteed Monthly Pension';
         if (subInterest) subInterest.textContent = 'NPS Annuity + Fixed Income';

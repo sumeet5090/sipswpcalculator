@@ -20,7 +20,7 @@ updated_at: "2026-11-22"
 
 **Compound Annual Growth Rate (CAGR)** is the geometric mean annualised growth rate of an investment over a designated holding period longer than one year. It represents the hypothetical constant annual rate at which an investment would have grown if it compounded at a steady, uninterrupted pace from its initial purchase value to its final redemption balance.
 
-In real-world financial markets—especially Indian equities and mutual funds—annual returns are never steady. A fund may surge +35% in one fiscal year, crash -18% the next, and climb +14% the year after. CAGR smooths out this intermediate market volatility, providing investors with a standardized, annualised percentage that allows for an objective, "apples-to-apples" comparison across diverse asset classes like mutual funds, direct stocks, fixed deposits, gold, and real estate.
+In real-world financial markets, especially Indian equities and mutual funds, annual returns are never steady. A fund may surge +35% in one fiscal year, crash -18% the next, and climb +14% the year after. CAGR smooths out this intermediate market volatility, providing investors with a standardized, annualised percentage that allows for an objective, "apples-to-apples" comparison across diverse asset classes like mutual funds, direct stocks, fixed deposits, gold, and real estate.
 
 ---
 
@@ -103,7 +103,7 @@ The arithmetic average implies that you broke even.
 You started with ₹1,00,000 and ended with ₹75,000 over 2 years.
 $$\text{CAGR} = \left(\frac{75,000}{1,00,000}\right)^{\frac{1}{2}} - 1 = \sqrt{0.75} - 1 = 0.866 - 1 = \mathbf{-13.4\%}$$
 
-You suffered an actual annualised loss of **-13.4% per year**. To recover from a -50% drawdown, you do not need a +50% gain—you need a **+100% gain** just to get back to your original ₹1,00,000. 
+You suffered an actual annualised loss of **-13.4% per year**. To recover from a -50% drawdown, you do not need a +50% gain, you need a **+100% gain** just to get back to your original ₹1,00,000. 
 
 Because CAGR measures the geometric mean, it captures this mathematical drag caused by downside volatility. Portfolios with lower volatility and smaller drawdowns compound wealth substantially faster than volatile portfolios with identical arithmetic average returns.
 
@@ -115,8 +115,8 @@ To set realistic return assumptions in your financial planning, examine the hist
 
 | Asset Class | Representative Benchmark | 10-Year CAGR | 20-Year CAGR | Volatility (Std Dev) | Tax Efficiency (2026 Rules) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Indian Large-Cap Equity** | Nifty 50 TRI | **12.5% – 14.0%** | **13.2%** | Moderate (~15%) | 12.5% LTCG above ₹1.25L exemption |
-| **Indian Mid & Small-Cap** | Nifty Midcap 150 TRI | **16.0% – 19.5%** | **16.8%** | High (~21%) | 12.5% LTCG above ₹1.25L exemption |
+| **Indian Large-Cap Equity** | Nifty 50 TRI | **12.5% – 14.0%** | **13.2%** | Moderate (~15%) | 12.5% LTCG above ₹1.25 Lakh exemption |
+| **Indian Mid & Small-Cap** | Nifty Midcap 150 TRI | **16.0% – 19.5%** | **16.8%** | High (~21%) | 12.5% LTCG above ₹1.25 Lakh exemption |
 | **Sovereign Gold (INR)** | Domestic Spot Gold / SGB | **9.5% – 11.5%** | **10.2%** | Moderate (~12%) | 12.5% LTCG (SGB maturity tax-free) |
 | **Commercial Bank FDs** | 1-3 Year State Bank of India FD | **6.5% – 7.5%** | **7.1%** | Negligible | Taxed at marginal income tax slab |
 | **Public Provident Fund (PPF)**| MoF Statutory Rate | **7.1% – 8.0%** | **7.9%** | Zero (Sovereign) | 100% Tax-Free (EEE Status) |
@@ -131,7 +131,7 @@ Over rolling 15-year periods since 1995, the Nifty 50 Total Return Index has **n
 
 While CAGR is far superior to absolute returns, it possesses one dangerous blind spot: **End-Point Bias**.
 
-Because the CAGR formula only examines two dates—the starting date ($V_{\text{begin}}$) and the terminal date ($V_{\text{final}}$)—the resulting return is acutely sensitive to the market conditions on those two specific days:
+Because the CAGR formula only examines two dates, the starting date ($V_{\text{begin}}$) and the terminal date ($V_{\text{final}}$), the resulting return is acutely sensitive to the market conditions on those two specific days:
 *   If you measure CAGR right before an unexpected market crash (e.g., January 2020), your CAGR looks stellar.
 *   If you measure CAGR at the trough of the crash (e.g., March 23, 2020), your 5-year CAGR appears dismal, even though the underlying companies did not fundamentally change.
 
@@ -222,10 +222,9 @@ While CAGR is an indispensable benchmark, sophisticated investors must recognize
 
 Planning your next move after analysing CAGR? These tools complement your annualised return analysis:
 
-* [SIP Calculator](/sip-calculator) — Project future mutual fund returns with monthly step-up compounding and compare against your CAGR benchmark
-* [Lumpsum Calculator](/lumpsum-calculator) — Model one-time capital deployment growth and calculate the CAGR equivalent of your lumpsum investment
-* [Compound Interest Calculator](/compound-interest-calculator) — Compare compounding frequencies (monthly vs quarterly vs annual) and understand how they affect your effective CAGR
-* [Inflation Calculator](/inflation-calculator) — Subtract CPI inflation from your nominal CAGR to reveal the real purchasing power return on your investments
-* [SWP Calculator](/swp-calculator) — After accumulating wealth at your target CAGR, plan systematic monthly retirement withdrawals with inflation protection
-* [SIP & SWP Combined Planner](/) — Simulate your complete accumulation-to-retirement journey with step-up SIP compounding and SWP decumulation
-
+* [SIP Calculator](/sip-calculator), Project future mutual fund returns with monthly step-up compounding and compare against your CAGR benchmark
+* [Lumpsum Calculator](/lumpsum-calculator), Model one-time capital deployment growth and calculate the CAGR equivalent of your lumpsum investment
+* [Compound Interest Calculator](/compound-interest-calculator), Compare compounding frequencies (monthly vs quarterly vs annual) and understand how they affect your effective CAGR
+* [Inflation Calculator](/inflation-calculator), Subtract CPI inflation from your nominal CAGR to reveal the real purchasing power return on your investments
+* [SWP Calculator](/swp-calculator), After accumulating wealth at your target CAGR, plan systematic monthly retirement withdrawals with inflation protection
+* [SIP & SWP Combined Planner](/), Simulate your complete accumulation-to-retirement timeline with step-up SIP compounding and SWP decumulation

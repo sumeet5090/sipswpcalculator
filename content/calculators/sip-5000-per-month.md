@@ -17,9 +17,9 @@ updated_at: "2026-11-22"
 
 Investing **₹5,000 per month** through a Systematic Investment Plan (SIP) is the most widely adopted entry point for salaried professionals, young graduates, and first-time investors in India. While ₹5,000 may seem modest in the context of daily living expenses, disciplined monthly compounding over 10, 15, 20, or 25 years transforms this accessible instalment into substantial personal wealth.
 
-At an annualised return of **12% CAGR** (the historical long-term average of the Nifty 50 TRI index), a ₹5,000 monthly investment accumulates to **₹11.62 Lakhs in 10 years**, **₹49.96 Lakhs in 20 years**, and crosses **₹1.08 Crore in Year 26**. Furthermore, by adding a simple **10% annual step-up** (increasing your monthly investment by ₹500 in year two, ₹550 in year three, and so forth), that same ₹5,000 starting SIP grows to **₹2.14 Crores** (`₹2,13,77,731`) in 25 years!
+At an annualised return of **12% CAGR** (the historical long-term average of the Nifty 50 TRI index), a ₹5,000 monthly investment accumulates to **₹11.62 Lakhs in 10 years**, **₹49.96 Lakhs in 20 years**, and crosses **₹1.08 Crore in Year 26**. Also, by adding a simple **10% annual step-up** (increasing your monthly investment by ₹500 in year two, ₹550 in year three, and so forth), that same ₹5,000 starting SIP grows to **₹2.14 Crores** (`₹2,13,77,731`) in 25 years!
 
-This comprehensive guide analyses the exact math of a **₹5,000 per month SIP**. Looking to invest a different amount? Use our [Custom SIP Calculator](/sip-calculator) to simulate returns for any monthly contribution. Use the interactive calculator above to simulate your customised returns across various tenures, compare flat versus step-up contributions, analyse post-tax net realizations under **Section 198 of the Income-tax Act, 2025** (formerly Section 112A; 12.5% base LTCG rate, **13.0% effective** with 4% cess above ₹1,25,000 annual exemption), and explore optimal portfolio allocations designed specifically for a ₹5,000 monthly budget.
+This practical guide analyses the exact math of a **₹5,000 per month SIP**. Looking to invest a different amount? Use our [Custom SIP Calculator](/sip-calculator) to simulate returns for any monthly contribution. Use the interactive calculator above to simulate your customised returns across various tenures, compare flat versus step-up contributions, analyse post-tax net realizations under **Section 198 of the Income-tax Act, 2025** (formerly Section 112A; 12.5% base LTCG rate, **13.0% effective** with 4% cess above ₹1,25,000 annual exemption), and explore optimal portfolio allocations designed specifically for a ₹5,000 monthly budget.
 
 ---
 
@@ -73,7 +73,7 @@ Mutual fund returns vary across market cycles and asset classes. Below is the co
 
 A static ₹5,000 SIP ignores the reality of career advancement. As your salary grows by 8% to 12% each year, your monthly investment capacity naturally expands.
 
-By enabling an **Annual Step-Up of 10%** (starting with ₹5,000 in Year 1, increasing to ₹5,500 in Year 2, ₹6,050 in Year 3, and so forth), you unlock dramatic wealth acceleration:
+By enabling an **Annual Step-Up of 10%** (starting with ₹5,000 in Year 1, increasing to ₹5,500 in Year 2, ₹6,050 in Year 3, and so forth), you open up dramatic wealth acceleration:
 
 ### Flat ₹5,000 SIP vs. ₹5,000 with 10% Step-Up (@ 12% CAGR)
 
@@ -88,7 +88,7 @@ By enabling an **Annual Step-Up of 10%** (starting with ₹5,000 in Year 1, incr
 ```
 At Year 20:
 Flat ₹5,000 SIP:       ₹ 49.96 Lakhs
-10% Step-Up SIP:       ₹ 99.44 Lakhs (Crosses ₹1 Crore right at Year 21 — 5 years early!)
+10% Step-Up SIP:       ₹ 99.44 Lakhs (Crosses ₹1 Crore right at Year 21, 5 years early!)
 ```
 
 By increasing your monthly contribution by 10% each year, you reach **₹99.44 Lakhs at Year 20** (crossing ₹1 Crore at the start of Year 21 instead of Year 26) and accumulate **₹2.14 Crores by Year 25** (`₹2,13,77,731`)!
@@ -118,9 +118,9 @@ Financial planners recommend a clean, high-conviction **2-Fund Core & Satellite 
 
 ---
 
-## 5. LTCG Capital Gains Tax Treatment (Section 112A) on ₹5,000 SIP Redemptions
+## 5. LTCG Capital Gains Tax Treatment (Section 198 (formerly Section 112A)) on ₹5,000 SIP Redemptions
 
-Under the revised Section 112A provisions of the Indian Income Tax Act (Finance (No. 2) Act, 2024):
+Under the revised Section 198 (formerly Section 112A) provisions of the Indian Income Tax Act (Finance (No. 2) Act, 2024):
 * **Long-Term Capital Gains (LTCG)** on equity mutual funds held for more than 12 months are exempt up to **₹1,25,000 per financial year**.
 * Any gains exceeding ₹1.25 Lakhs in a financial year are taxed at a **12.5% base rate** (**13.0% effective** inclusive of 4% Health & Education Cess).
 * **Short-Term Capital Gains (STCG)** on units held for less than 12 months are taxed at **20% flat** (plus cess).
@@ -129,7 +129,7 @@ Under the revised Section 112A provisions of the Indian Income Tax Act (Finance 
 * Total Capital Invested (Principal): **₹9,00,000**
 * Gross Portfolio Maturity Value: **₹25,22,880**
 * Total Long-Term Capital Gains: **₹16,22,880**
-* Less Section 112A Annual Exemption: **-₹1,25,000**
+* Less Section 198 (formerly Section 112A) Annual Exemption: **-₹1,25,000**
 * Taxable Capital Gains: **₹14,97,880**
 * Net LTCG Tax Payable (@ 12.5% + Cess): **₹1,94,724**
 * **Final Net Take-Home Wealth:** **₹23,28,156**
@@ -170,10 +170,9 @@ To protect your future purchasing power against inflation, always activate an **
 
 Scale your ₹5,000 monthly SIP strategy with these tools:
 
-* [₹10,000 Monthly SIP Plan](/sip-10000-per-month) — Ready to double your investment? See how ₹10,000/month accelerates your wealth with a 3-fund core portfolio
-* [Step-Up SIP Calculator](/sip-step-up-calculator) — Model how increasing your ₹5,000 SIP by 10% annually transforms your corpus over 15 to 25 years
-* [1 Crore SIP Calculator](/my-first-crore-calculator) — Calculate exactly how long your ₹5,000 monthly SIP takes to reach the ₹1 Crore milestone
-* [SIP Calculator](/sip-calculator) — Run detailed projections with custom return rates, step-up percentages, and interactive growth charts
-* [SWP Calculator](/swp-calculator) — Plan how to withdraw from your accumulated SIP corpus as a monthly retirement pension
-* [SIP & SWP Combined Planner](/) — Simulate your complete journey from ₹5,000 monthly investments to retirement income
-
+* [₹10,000 Monthly SIP Plan](/sip-10000-per-month), Ready to double your investment? See how ₹10,000/month accelerates your wealth with a 3-fund core portfolio
+* [Step-Up SIP Calculator](/sip-step-up-calculator), Model how increasing your ₹5,000 SIP by 10% annually transforms your corpus over 15 to 25 years
+* [1 Crore SIP Calculator](/my-first-crore-calculator), Calculate exactly how long your ₹5,000 monthly SIP takes to reach the ₹1 Crore milestone
+* [SIP Calculator](/sip-calculator), Run detailed projections with custom return rates, step-up percentages, and interactive growth charts
+* [SWP Calculator](/swp-calculator), Plan how to withdraw from your accumulated SIP corpus as a monthly retirement pension
+* [SIP & SWP Combined Planner](/), Simulate your complete timeline from ₹5,000 monthly investments to retirement income

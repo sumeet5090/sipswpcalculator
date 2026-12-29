@@ -20,7 +20,7 @@ updated_at: "2026-12-27"
 
 **Compound Interest** is the fundamental mathematical engine driving long-term wealth accumulation. In simple interest arrangements, returns are calculated exclusively on the original deposit (principal) throughout the entire duration. In contrast, compound interest generates **returns on both the initial principal and the accumulated interest from preceding periods**. 
 
-Over multi-year horizons, this recursive feedback loop shifts an investment from linear growth into an exponential trajectory. Albert Einstein famously described compound interest as the *"eighth wonder of the world: he who understands it, earns it; he who doesn't, pays it."*
+Over multi-year horizons, this recursive feedback loop shifts an investment from linear growth into an exponential trajectory. Albert Einstein famously described compound interest as the *"compounding growth: he who understands it, earns it; he who doesn't, pays it."*
 
 In the context of Indian personal finance, understanding compounding mechanics separates passive savers from successful long-term wealth creators. Whether evaluating bank fixed deposits, Public Provident Fund (PPF) accounts, corporate bonds, or equity mutual fund portfolios, compound interest dictates how rapidly your money doubles, triples, and outpaces domestic inflation.
 
@@ -83,7 +83,7 @@ Interest is calculated and credited every 24 hours.
 
 ## Effective Annual Rate (EAR) vs. Stated Nominal Rate
 
-When banks or issuers advertise an annual percentage rate (APR), they state the **nominal rate**. However, because of intra-year compounding, your true economic yield—the **Effective Annual Rate (EAR)**—is always higher than the nominal rate when $n > 1$.
+When banks or issuers advertise an annual percentage rate (APR), they state the **nominal rate**. However, because of intra-year compounding, your true economic yield, the **Effective Annual Rate (EAR)**—is always higher than the nominal rate when $n > 1$.
 
 $$\mathbf{\text{EAR} = \left(1 + \frac{r}{n}\right)^n - 1}$$
 
@@ -179,7 +179,7 @@ Mutual funds do not guarantee a fixed rate of interest; they generate returns th
 
 A crucial insight often overlooked by Indian savers is the corrosive impact of **annual tax drag** on compounding. 
 
-When you invest in a bank Fixed Deposit, the bank issues a TDS certificate and deducts 10% tax under Section 194A if interest exceeds ₹40,000 (or ₹50,000 for senior citizens). Furthermore, you must declare the remaining interest in your annual Income Tax Return (ITR) and pay tax according to your marginal slab (often 30% plus cess = 31.2%). 
+When you invest in a bank Fixed Deposit, the bank issues a TDS certificate and deducts 10% tax under Section 194A if interest exceeds ₹40,000 (or ₹50,000 for senior citizens). Also, you must declare the remaining interest in your annual Income Tax Return (ITR) and pay tax according to your marginal slab (often 30% plus cess = 31.2%). 
 
 Because this tax is extracted annually from your balance or cashflow, that money is removed from the compounding equation forever.
 
@@ -222,7 +222,7 @@ A seemingly minor 1.0% difference between a Direct Plan (e.g., 0.5% TER) and a R
 | **25 Years** | ₹1,52,00,996 | ₹1,21,35,463 | ₹30,65,533 | 20.2% |
 | **30 Years** | ₹2,61,96,701 | ₹1,99,92,572 | **₹62,04,129** | **23.7%** |
 
-Over 30 years, an investor in the regular plan surrenders **over ₹62 Lakh**—nearly a quarter of their potential terminal net worth—solely due to compounding fee drag. Always opt for Direct Growth plans whenever managing investments independently.
+Over 30 years, an investor in the regular plan surrenders **over ₹62 Lakh**—nearly a quarter of their potential terminal net worth, solely due to compounding fee drag. Always opt for Direct Growth plans whenever managing investments independently.
 
 ---
 
@@ -238,7 +238,7 @@ To understand why starting early outweighs investing large sums later:
 *   **Arun's Final Corpus:** ₹23.23 Lakh at age 32 grows to **₹6.58 Crore** (`₹6,57,81,518`) at age 60 *(or ₹5.55 Crore under annual compounding)*.
 *   **Varun's Final Corpus:** Continuous SIP over 28 years reaches **₹2.76 Crore** (`₹2,75,85,847`) at age 60.
 
-Even though Varun invested **nearly three times more capital** (₹33.6L vs ₹12L), Arun accumulated **more than double the retirement corpus** simply because his capital enjoyed an extra decade of compounding. Time in the market reliably beats timing or contribution volume.
+Even though Varun invested **nearly three times more capital** (₹33.6 Lakh vs ₹12 Lakh), Arun accumulated **more than double the retirement corpus** simply because his capital enjoyed an extra decade of compounding. Time in the market reliably beats timing or contribution volume.
 
 ---
 
@@ -266,10 +266,9 @@ Even though Varun invested **nearly three times more capital** (₹33.6L vs ₹1
 
 Explore more ways to model compounding and investment growth:
 
-* [CAGR Calculator](/cagr-calculator) — Calculate the annualised compound growth rate of any investment and compare performance across asset classes
-* [FD Calculator](/fd-calculator) — Calculate bank fixed deposit quarterly compounding returns with TDS estimation and senior citizen rate bonuses
-* [PPF Calculator](/ppf-calculator) — Model tax-free Public Provident Fund compounding over 15 to 35 year horizons with Section 80C deductions
-* [Lumpsum Calculator](/lumpsum-calculator) — Compare one-time mutual fund investment growth against periodic compounding scenarios
-* [SIP Calculator](/sip-calculator) — Project systematic monthly investment returns with annual step-up to see how periodic contributions compound differently than lump sums
-* [SIP & SWP Combined Planner](/) — Simulate your complete wealth accumulation and retirement withdrawal journey with step-up compounding
-
+* [CAGR Calculator](/cagr-calculator), Calculate the annualised compound growth rate of any investment and compare performance across asset classes
+* [FD Calculator](/fd-calculator), Calculate bank fixed deposit quarterly compounding returns with TDS estimation and senior citizen rate bonuses
+* [PPF Calculator](/ppf-calculator), Model tax-free Public Provident Fund compounding over 15 to 35 year horizons with Section 80C deductions
+* [Lumpsum Calculator](/lumpsum-calculator), Compare one-time mutual fund investment growth against periodic compounding scenarios
+* [SIP Calculator](/sip-calculator), Project systematic monthly investment returns with annual step-up to see how periodic contributions compound differently than lump sums
+* [SIP & SWP Combined Planner](/), Simulate your complete wealth accumulation and retirement withdrawal timeline with step-up compounding

@@ -235,7 +235,7 @@
                 "icon": "₹",
                 "prefix": "Statutory Gratuity:",
                 "subtitle": "Payment of Gratuity Act, 1972",
-                "badge": "Sec 10(10) Cap: ₹20L"
+                "badge": "Sec 10(10) Cap: ₹20 Lakh"
             },
             "share_title": "Statutory Gratuity Valuation Plan",
             "duration_field_id": "gratuity_years",
@@ -275,7 +275,7 @@
             "form_header": {
                 "theme": "emerald",
                 "icon": "🌴",
-                "prefix": "Post-Retirement Studio:",
+                "prefix": "Post-Retirement Planner:",
                 "subtitle": "Multi-Stream Asset Drawdown",
                 "badge": "3-Bucket Asset Allocation"
             },
@@ -317,9 +317,9 @@
             "form_header": {
                 "theme": "emerald",
                 "icon": "⚖️",
-                "prefix": "Section 112A Tax Studio:",
-                "subtitle": "LTCG & Harvesting Alpha",
-                "badge": "₹1.25L Tax-Free / FY"
+                "prefix": "Section 198 LTCG Tax:",
+                "subtitle": "Annual Tax Harvesting",
+                "badge": "₹1.25 Lakh Tax-Free / FY"
             },
             "share_title": "LTCG Tax Harvesting Plan",
             "duration_field_id": "tax_holding_years",
@@ -340,7 +340,7 @@
                 "icon": "🧾",
                 "prefix": "FY 2025-26 Income Tax:",
                 "subtitle": "Old vs. New + HRA",
-                "badge": "₹12L 87A Rebate"
+                "badge": "₹12 Lakh 87A Rebate"
             },
             "share_title": "Income Tax & HRA Comparison Plan",
             "duration_field_id": "it_gross_salary",

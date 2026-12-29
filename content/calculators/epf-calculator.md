@@ -2,8 +2,8 @@
 og_image: "/assets/og/og-epf-calculator.jpg"
 title: "EPF & VPF Calculator India — 8.25% EPFO Corpus & Tax Rules"
 h1: "EPF & VPF Calculator (Employees' Provident Fund)"
-subtitle: "Calculate your EPF & VPF retirement corpus at 8.25% EPFO interest with annual salary increments, ₹15,000 EPS wage ceiling split, and ₹2.5L tax-free cap tracking."
-meta_desc: "Calculate your EPF & VPF retirement corpus at 8.25% EPFO interest with annual salary hike, ₹15,000 EPS wage ceiling & ₹2.5L tax-free cap. Free .xlsx export."
+subtitle: "Calculate your EPF & VPF retirement corpus at 8.25% EPFO interest with annual salary increments, ₹15,000 EPS wage ceiling split, and ₹2.5 Lakh tax-free cap tracking."
+meta_desc: "Calculate your EPF & VPF retirement corpus at 8.25% EPFO interest with annual salary hike, ₹15,000 EPS wage ceiling & ₹2.5 Lakh tax-free cap. Free .xlsx export."
 keywords: "epf calculator, vpf calculator, epf calculator india, epfo interest calculator 8.25, provident fund calculator, eps wage ceiling 15000, epf 2.5 lakh tax limit"
 schema_name: "EPF & VPF Calculator India — Employees' Provident Fund Planner"
 seo_category: "retirement"
@@ -41,7 +41,7 @@ Employee Contribution                                           Employer Contrib
 • Mandatory EPF (12%): ₹6,000/mo                                • EPS Pension (Capped): ₹1,250/mo
 • Optional VPF (0%–50%): User Choice                            • Employer EPF Balance: ₹4,750/mo
 ────────────────────────────────────                            ─────────────────────────────────
-Total Tax-Free Limit: ₹2.5L/year                                Employer share NOT counted in ₹2.5L cap
+Total Tax-Free Limit: ₹2.5 Lakh/year                                Employer share NOT counted in ₹2.5 Lakh cap
 ```
 
 ---
@@ -59,4 +59,4 @@ Under Section 10(11) and 10(12) of the Income Tax Act:
 
 EPF provides the sovereign debt foundation of an Indian retirement portfolio. Once you reach superannuation at age 58 or 60:
 - Combine your tax-free EPF lump sum with [Statutory Gratuity](/gratuity-calculator) and [NPS Tier-1 Exit Proceeds](/nps-calculator).
-- Deploy the combined capital inside our [Post-Retirement Asset Allocation Studio](/post-retirement-calculator) to structure a 3-bucket inflation-protected [SWP Pension](/swp-calculator), or compare fixed yields against [PPF Sovereign Compounding](/ppf-calculator).
+- Deploy the combined capital inside our [Post-Retirement Planner](/post-retirement-calculator) to structure a 3-bucket inflation-protected [SWP Pension](/swp-calculator), or compare fixed yields against [PPF Sovereign Compounding](/ppf-calculator).

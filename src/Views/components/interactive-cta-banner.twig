@@ -17,7 +17,7 @@
     {% set target_cta_href = '/sip-step-up-calculator?sip=10000&years=15&rate=12&stepup=10' %}
 {% endif %}
 
-<section class="not-prose mt-12 mb-8" aria-label="Simulate Your Wealth Journey">
+<section class="not-prose mt-12 mb-8" aria-label="Plan Your SIP and SWP Numbers">
     <div class="relative overflow-hidden rounded-3xl bg-white border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all duration-300 p-6 sm:p-8 md:p-10">
         <!-- Ambient Aurora Depth Glow (Pure Light Mode) -->
         <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-emerald-400/12 via-teal-300/8 to-transparent rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none" aria-hidden="true"></div>
@@ -57,11 +57,11 @@
                 </h3>
                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
                     {% if current_cat == 'retirement' %}
-                        Model safe withdrawal rates, inflation-adjusted step-up income, and capital longevity with institutional Section 112A tax waterfall analytics.
+                        Check safe monthly withdrawal rates, inflation step-ups, and Section 198 (formerly Section 112A) equity LTCG tax impact.
                     {% elseif current_cat == 'comparison' %}
-                        Compare post-tax returns, inflation drag, and compounding trajectories under Finance (No. 2) Act, 2024 capital gains rules down to the paisa.
+                        Compare post-tax returns and inflation impact across mutual funds, Bank FDs, and PPF down to the rupee.
                     {% else %}
-                        See how adding a simple 10% annual salary step-up turns modest monthly savings into multi-crore wealth with zero market timing stress.
+                        See how a 10% yearly SIP step-up builds a larger corpus as your salary grows.
                     {% endif %}
                 </p>
             </div>
@@ -84,25 +84,25 @@
                     <div class="flex flex-col sm:items-end">
                         <span class="text-caption font-bold text-slate-500 uppercase tracking-wider">Corpus Longevity</span>
                         <span class="text-base sm:text-lg font-extrabold text-indigo-700 font-financial-mono">32+ Years</span>
-                        <span class="text-caption text-indigo-600 font-bold">Capital Preserved ✨</span>
+                        <span class="text-caption text-indigo-600 font-bold">Capital Preserved</span>
                     </div>
                 {% elseif current_cat == 'comparison' %}
                     <div class="flex flex-col">
                         <span class="text-caption font-bold text-slate-500 uppercase tracking-wider">₹10,000/mo for 10 Yrs</span>
-                        <span class="text-base sm:text-lg font-black text-slate-900 font-financial-mono">₹12.0L Invested</span>
+                        <span class="text-base sm:text-lg font-black text-slate-900 font-financial-mono">₹12.00 Lakh Invested</span>
                         <span class="text-caption text-slate-500">Disciplined capital</span>
                     </div>
                     <div class="flex items-center gap-2 border-y sm:border-y-0 sm:border-x border-slate-200/60 py-2 sm:py-0 sm:px-4">
                         <div class="flex flex-col">
                             <span class="text-caption font-bold text-slate-500 uppercase tracking-wider">Bank FD (Post-Tax)</span>
-                            <span class="text-base sm:text-lg font-black text-slate-700 font-financial-mono">~₹17.4 Lakhs</span>
+                            <span class="text-base sm:text-lg font-black text-slate-700 font-financial-mono">~₹17.40 Lakh</span>
                             <span class="text-caption text-slate-500">30% Tax slab drag</span>
                         </div>
                     </div>
                     <div class="flex flex-col sm:items-end">
                         <span class="text-caption font-bold text-slate-500 uppercase tracking-wider">Equity SIP (12% CAGR)</span>
-                        <span class="text-base sm:text-lg font-extrabold text-emerald-700 font-financial-mono">~₹23.2 Lakhs</span>
-                        <span class="text-caption text-emerald-600 font-bold">+₹5.8 Lakhs Alpha ✨</span>
+                        <span class="text-base sm:text-lg font-extrabold text-emerald-700 font-financial-mono">~₹23.20 Lakh</span>
+                        <span class="text-caption text-emerald-600 font-bold">+₹5.80 Lakh Higher</span>
                     </div>
                 {% else %}
                     <div class="flex flex-col">
@@ -114,13 +114,13 @@
                         <div class="flex flex-col">
                             <span class="text-caption font-bold text-slate-500 uppercase tracking-wider">Tenure &amp; Return</span>
                             <span class="text-base sm:text-lg font-black text-slate-800 font-financial-mono">15 Yrs @ 12%</span>
-                            <span class="text-caption text-slate-500">₹38.13L Total Invested</span>
+                            <span class="text-caption text-slate-500">₹38.13 Lakh Total Invested</span>
                         </div>
                     </div>
                     <div class="flex flex-col sm:items-end">
                         <span class="text-caption font-bold text-slate-500 uppercase tracking-wider">Expected Future Corpus</span>
-                        <span class="text-base sm:text-lg font-extrabold text-emerald-700 font-financial-mono">₹86.84 Lakhs</span>
-                        <span class="text-caption text-emerald-600 font-bold">+₹48.71L Wealth Gain ✨</span>
+                        <span class="text-base sm:text-lg font-extrabold text-emerald-700 font-financial-mono">₹86.84 Lakh</span>
+                        <span class="text-caption text-emerald-600 font-bold">+₹48.71 Lakh Gain</span>
                     </div>
                 {% endif %}
             </div>

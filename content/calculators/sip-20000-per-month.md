@@ -3,7 +3,7 @@ og_image: "/assets/og/og-sip-20000-per-month.jpg"
 title: "₹20,000 Monthly SIP Calculator (with 10% Step-Up & Free Excel)"
 h1: "₹20,000 Monthly SIP Calculator"
 subtitle: "Calculate how a ₹20,000 monthly SIP in Indian mutual funds grows into ₹46.46 Lakhs in 10 years, ₹2.00 Crores in 20 years, and ₹8.55 Crores with a 10% annual step-up."
-meta_desc: "See how a ₹20,000 monthly SIP in mutual funds compounds into ₹46.5L in 10 yrs, ₹2.0 Cr in 20 yrs & ₹8.6 Cr with step-up. Review 2026 LTCG tax with free Excel download."
+meta_desc: "See how a ₹20,000 monthly SIP in mutual funds compounds into ₹46.5 Lakh in 10 yrs, ₹2.0 Cr in 20 yrs & ₹8.6 Cr with step-up. Review 2026 LTCG tax with free Excel download."
 keywords: "20000 sip per month, 20000 monthly sip returns, 20000 sip for 10 years, 20000 sip for 20 years, 20000 sip calculator india, best mutual fund for 20000 per month"
 schema_name: "₹20,000 Monthly SIP Investment Planner"
 seo_category: "growth"
@@ -14,7 +14,7 @@ updated_at: "2026-11-22"
 
 ---
 
-> **Direct Answer (BLUF):** A **₹20,000 monthly SIP** compounding at an expected 12% equity CAGR builds a corpus of **₹16.50 Lakhs in 5 years**, **₹46.46 Lakhs in 10 years**, **₹1.01 Crores in 15 years**, and **₹2.00 Crores in 20 years** on ₹48 Lakhs invested. Activating a **10% annual step-up** (+₹2,000/month in Year 2, scaling annually) dramatically accelerates your capital accumulation to **₹67.49 Lakhs in 10 years**, **₹1.74 Crores in 15 years**, **₹3.98 Crores in 20 years**, and crosses **₹8.55 Crores in 25 years**! Under Section 112A rules, long-term capital gains (>12 months) are taxed at **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding ₹1.25 Lakh/year.
+> **Direct Answer (BLUF):** A **₹20,000 monthly SIP** compounding at an expected 12% equity CAGR builds a corpus of **₹16.50 Lakhs in 5 years**, **₹46.46 Lakhs in 10 years**, **₹1.01 Crores in 15 years**, and **₹2.00 Crores in 20 years** on ₹48 Lakhs invested. Activating a **10% annual step-up** (+₹2,000/month in Year 2, scaling annually) dramatically accelerates your capital accumulation to **₹67.49 Lakhs in 10 years**, **₹1.74 Crores in 15 years**, **₹3.98 Crores in 20 years**, and crosses **₹8.55 Crores in 25 years**! Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), long-term capital gains (>12 months) are taxed at **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding ₹1.25 Lakh/year.
 
 Investing **₹20,000 per month** through a Systematic Investment Plan (SIP) is a formidable wealth-building commitment popular among Indian IT managers, senior consultants, healthcare professionals, and dual-income urban households. At ₹20,000 per month, you are allocating ₹2.40 Lakhs every year into compounding equity assets.
 
@@ -53,7 +53,7 @@ Here is how the cash flows scale over time:
 
 ---
 
-## 3. Milestone Acceleration: How ₹20k/mo Reaches ₹1 Cr, ₹2 Cr & ₹3 Cr
+## 3. Milestone Acceleration: How ₹20,000/mo Reaches ₹1 Cr, ₹2 Cr & ₹3 Cr
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -66,7 +66,7 @@ Here is how the cash flows scale over time:
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-> **FIRE Advantage:** With a 10% annual step-up, an investor starting at age 28 hits **₹2 Crores before age 44** and reaches **₹5 Crores by age 50**, unlocking early retirement options.
+> **FIRE Advantage:** With a 10% annual step-up, an investor starting at age 28 hits **₹2 Crores before age 44** and reaches **₹5 Crores by age 50**, open uping early retirement options.
 
 ---
 
@@ -94,7 +94,7 @@ With ₹20,000 per month, you have sufficient capital depth to build a multi-cap
 
 ---
 
-## 5. Tax Impact Under Budget 2024 Section 112A Rules
+## 5. Tax Impact Under Budget 2024 Section 198 (formerly Section 112A) Rules
 
 Mutual fund redemptions are governed by the statutory capital gains framework updated under the Finance (No. 2) Act, 2024:
 

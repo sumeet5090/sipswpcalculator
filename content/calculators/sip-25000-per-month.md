@@ -3,7 +3,7 @@ og_image: "/assets/og/og-sip-25000-per-month.jpg"
 title: "₹25,000 Monthly SIP Calculator (with 10% Step-Up & Free Excel)"
 h1: "₹25,000 Monthly SIP Calculator"
 subtitle: "Calculate how a ₹25,000 monthly SIP in Indian mutual funds grows into ₹58.08 Lakhs in 10 years, ₹2.50 Crores in 20 years, and ₹10.69 Crores with a 10% annual step-up."
-meta_desc: "See how a ₹25,000 monthly SIP in mutual funds compounds into ₹58L in 10 yrs, ₹2.5 Cr in 20 yrs & ₹10.7 Cr with step-up. Review 2026 LTCG tax with free Excel download."
+meta_desc: "See how a ₹25,000 monthly SIP in mutual funds compounds into ₹58 Lakh in 10 yrs, ₹2.5 Cr in 20 yrs & ₹10.7 Cr with step-up. Review 2026 LTCG tax with free Excel download."
 keywords: "25000 sip per month, 25000 monthly sip returns, 25000 sip for 10 years, 25000 sip for 20 years, 25000 sip calculator india, best mutual fund for 25000 per month"
 schema_name: "₹25,000 Monthly SIP Investment Planner"
 seo_category: "growth"
@@ -14,11 +14,11 @@ updated_at: "2026-11-22"
 
 ---
 
-> **Direct Answer (BLUF):** A **₹25,000 monthly SIP** compounding at an expected 12% equity CAGR builds a corpus of **₹20.62 Lakhs in 5 years**, **₹58.08 Lakhs in 10 years**, **₹1.26 Crores in 15 years**, and **₹2.50 Crores in 20 years** on ₹60 Lakhs invested. Activating a **10% annual step-up** (+₹2,500/month in Year 2, scaling annually) dramatically accelerates your capital accumulation to **₹84.36 Lakhs in 10 years**, **₹2.17 Crores in 15 years**, **₹4.97 Crores in 20 years**, and crosses **₹10.69 Crores in 25 years**! Under Section 112A rules, long-term capital gains (>12 months) are taxed at **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding ₹1.25 Lakh/year.
+> **Direct Answer (BLUF):** A **₹25,000 monthly SIP** compounding at an expected 12% equity CAGR builds a corpus of **₹20.62 Lakhs in 5 years**, **₹58.08 Lakhs in 10 years**, **₹1.26 Crores in 15 years**, and **₹2.50 Crores in 20 years** on ₹60 Lakhs invested. Activating a **10% annual step-up** (+₹2,500/month in Year 2, scaling annually) dramatically accelerates your capital accumulation to **₹84.36 Lakhs in 10 years**, **₹2.17 Crores in 15 years**, **₹4.97 Crores in 20 years**, and crosses **₹10.69 Crores in 25 years**! Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), long-term capital gains (>12 months) are taxed at **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding ₹1.25 Lakh/year.
 
 Investing **₹25,000 per month** through a Systematic Investment Plan (SIP) is the benchmark wealth accumulation strategy for mid-to-senior corporate professionals, software engineers, and dual-income couples in India's major metro cities (Bengaluru, Mumbai, Delhi-NCR, Hyderabad, Pune). A monthly investible surplus of ₹25,000 represents a serious financial commitment that, when compounded patiently across 10 to 25 years, transitions a household firmly into high-net-worth (HNI) generational wealth.
 
-At an annualised return of **12% CAGR** (consistent with the 25-year historical trajectory of the Nifty 50 TRI index), a ₹25,000 monthly contribution crosses the **₹1 Crore mark in Year 13.5** without any top-ups. Furthermore, by pairing this foundation with a disciplined **10% annual step-up** to match corporate salary appraisals, that exact same starting investment hits **₹1 Crore in Year 11**, crosses **₹2 Crores in Year 14.5**, and reaches an astonishing **₹10.69 Crores** (`₹10,68,88,653`) in 25 years!
+At an annualised return of **12% CAGR** (consistent with the 25-year historical trajectory of the Nifty 50 TRI index), a ₹25,000 monthly contribution crosses the **₹1 Crore mark in Year 13.5** without any top-ups. Also, by pairing this foundation with a disciplined **10% annual step-up** to match corporate salary appraisals, that exact same starting investment hits **₹1 Crore in Year 11**, crosses **₹2 Crores in Year 14.5**, and reaches an astonishing **₹10.69 Crores** (`₹10,68,88,653`) in 25 years!
 
 Looking to invest a different monthly amount? Test our [₹10,000 Monthly SIP Plan](/sip-10000-per-month), [₹50,000 Monthly SIP Plan](/sip-50000-per-month), or customise your exact budget on our [Custom SIP Calculator](/sip-calculator).
 
@@ -51,7 +51,7 @@ Here is how the cash flows scale over time:
 - **Year 10:** ₹58,949 / month
 - **Year 15:** ₹94,932 / month
 
-Because your earnings increase naturally with experience, absorbing a 10% annual hike is seamless and prevents lifestyle inflation from swallowing your surplus.
+Because your earnings increase naturally with experience, absorbing a 10% annual hike is smooth and prevents lifestyle inflation from swallowing your surplus.
 
 ---
 
@@ -88,7 +88,7 @@ Planning towards a specific milestone target? Use our [1 Crore SIP Calculator](/
 At an expected 12% CAGR, a flat ₹25,000 monthly SIP crosses ₹1 Crore in **approximately 13.5 years** (on ₹40.5 Lakhs invested). With an annual 10% step-up, you reach ₹1 Crore in **just 11.2 years** (on ₹48.5 Lakhs invested).
 
 ### How is a ₹25,000 monthly SIP taxed under 2026 rules?
-Mutual fund SIP instalments are treated under **First-In, First-Out (FIFO)** rules. Each monthly instalment held for longer than 12 months qualifies for Long-Term Capital Gains (LTCG) treatment under **Section 112A**. Cumulative gains up to ₹1.25 Lakh per financial year are 100% tax-free. Gains above ₹1.25 Lakh are taxed at **12.5% base rate (13.0% effective with 4% cess)**.
+Mutual fund SIP instalments are treated under **First-In, First-Out (FIFO)** rules. Each monthly instalment held for longer than 12 months qualifies for Long-Term Capital Gains (LTCG) treatment under **Section 198 (formerly Section 112A)**. Cumulative gains up to ₹1.25 Lakh per financial year are 100% tax-free. Gains above ₹1.25 Lakh are taxed at **12.5% base rate (13.0% effective with 4% cess)**.
 
 ### Should I divide ₹25,000 across multiple mutual fund schemes?
 Yes. Splitting ₹25,000 across 3 to 4 well-chosen funds (e.g. 1 Large-cap Index, 1 Flexi-cap, 1 Mid-cap, and 1 Small-cap) provides optimal asset diversification across market capitalizations while avoiding portfolio clutter.

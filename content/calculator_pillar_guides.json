@@ -3,7 +3,7 @@
         {
             "href": "/resource/growth/sip-for-beginners",
             "title": "SIP for Beginners 2026: Complete Step-by-Step Guide",
-            "description": "Master Rupee Cost Averaging, power of compounding, and how to start your first equity SIP with ease."
+            "description": "How Rupee Cost Averaging and compounding work, and how to start your first equity SIP."
         },
         {
             "href": "/resource/comparison/sip-vs-fd-vs-ppf",
@@ -25,7 +25,7 @@
         {
             "href": "/resource/retirement/retirement-planning-4-percent-swp-rule",
             "title": "The 4% SWP Rule Explained: Make Money Last",
-            "description": "Learn how the Trinity 4% rule adapts to Indian inflation and discover how to design an immortal retirement cash flow."
+            "description": "See how the 4% withdrawal rule works under Indian inflation and how long your corpus lasts."
         },
         {
             "href": "/resource/comparison/swp-vs-annuity-2026",
@@ -36,8 +36,8 @@
     "sip-step-up-calculator": [
         {
             "href": "/resource/growth/20-year-wealth-blueprint-step-up-sip",
-            "title": "20-Year Step-Up SIP Wealth Blueprint",
-            "description": "Discover how a modest 10% annual top-up doubles your eventual wealth compared to flat investments."
+            "title": "20-Year Step-Up SIP Plan",
+            "description": "See how a 10% yearly step-up doubles your final corpus compared to a flat SIP."
         },
         {
             "href": "/resource/growth/sip-for-beginners",
@@ -71,12 +71,12 @@
         {
             "href": "/resource/retirement/retirement-planning-4-percent-swp-rule",
             "title": "The 4% SWP Rule: Make Retirement Money Last",
-            "description": "Calculate your retirement nest egg requirement using the empirical 4% sustainable withdrawal rate."
+            "description": "Calculate your required retirement corpus using a 4% sustainable withdrawal rate."
         },
         {
             "href": "/resource/retirement/swp-retirement-planning",
-            "title": "Retirement Planning with SWP: The Complete Masterclass",
-            "description": "Master the 3-Bucket Strategy, emergency liquidity reserves, and lifelong pension architecture."
+            "title": "Retirement Planning with SWP: Complete Guide",
+            "description": "How the 3-Bucket Strategy, liquid reserves, and monthly SWP payouts work together."
         },
         {
             "href": "/resource/comparison/swp-vs-fixed-deposit",
@@ -87,13 +87,13 @@
     "my-first-crore-calculator": [
         {
             "href": "/resource/growth/20-year-wealth-blueprint-step-up-sip",
-            "title": "20-Year Step-Up SIP Wealth Blueprint",
-            "description": "Discover how a disciplined step-up cuts your journey to \u20b91 Crore by nearly 5 full years."
+            "title": "20-Year Step-Up SIP Plan",
+            "description": "See how a 10% yearly step-up cuts your time to reach ₹1 Crore by nearly 5 years."
         },
         {
             "href": "/resource/growth/sip-for-beginners",
             "title": "SIP for Beginners 2026: Complete Guide",
-            "description": "Build the foundational habits required to escape compounding friction and reach \u20b91 Crore."
+            "description": "Build the foundational habits required to escape compounding friction and reach ₹1 Crore."
         },
         {
             "href": "/resource/comparison/mf-returns-benchmarks",
@@ -104,8 +104,8 @@
     "target-corpus-calculator": [
         {
             "href": "/resource/growth/20-year-wealth-blueprint-step-up-sip",
-            "title": "20-Year Step-Up SIP Wealth Blueprint",
-            "description": "Reverse-engineer target goals faster by leveraging progressive annual investment top-ups."
+            "title": "20-Year Step-Up SIP Plan",
+            "description": "Reverse-calculate required monthly SIPs faster using yearly step-ups."
         },
         {
             "href": "/resource/growth/sip-for-beginners",
@@ -121,7 +121,7 @@
     "compound-interest-calculator": [
         {
             "href": "/resource/growth/20-year-wealth-blueprint-step-up-sip",
-            "title": "20-Year Step-Up SIP Wealth Blueprint",
+            "title": "20-Year Step-Up SIP Plan",
             "description": "Observe the compounding inflection curve where annual capital gains eclipse your total contributions."
         },
         {
@@ -155,8 +155,8 @@
     "emi-calculator": [
         {
             "href": "/resource/growth/earning-30k-at-25-investment-blueprint",
-            "title": "Earning \u20b930K at Age 25? Investment Blueprint",
-            "description": "Balance debt service obligations and loan EMIs with early automated wealth accumulation."
+            "title": "Earning ₹30,000 at Age 25? Investment Plan",
+            "description": "Balance loan EMIs with an early monthly SIP out of an entry-level salary."
         },
         {
             "href": "/resource/comparison/sip-vs-fd-vs-ppf",
@@ -182,7 +182,7 @@
         },
         {
             "href": "/resource/growth/20-year-wealth-blueprint-step-up-sip",
-            "title": "20-Year Step-Up SIP Wealth Blueprint",
+            "title": "20-Year Step-Up SIP Plan",
             "description": "Combat lifestyle inflation by systematically increasing your monthly SIP allocation."
         }
     ],
@@ -195,7 +195,7 @@
         {
             "href": "/resource/comparison/mutual-fund-tax-2026",
             "title": "Mutual Fund Tax Rules 2026: Complete LTCG Guide",
-            "description": "Understand how the \u20b91.25 Lakh annual equity LTCG exemption balances out PPF tax advantages."
+            "description": "Understand how the ₹1.25 Lakh annual equity LTCG exemption balances out PPF tax advantages."
         },
         {
             "href": "/resource/growth/sip-for-beginners",
@@ -224,51 +224,51 @@
         {
             "href": "/resource/retirement/retirement-planning-4-percent-swp-rule",
             "title": "The 4% SWP Rule: Make Retirement Money Last",
-            "description": "Plan sustainable pension cash flows from your \u20b95 Crore financial freedom portfolio."
+            "description": "Plan sustainable pension cash flows from your ₹5 Crore financial freedom portfolio."
         },
         {
             "href": "/resource/growth/20-year-wealth-blueprint-step-up-sip",
-            "title": "20-Year Step-Up SIP Wealth Blueprint",
+            "title": "20-Year Step-Up SIP Plan",
             "description": "Accelerate your path to multi-crore wealth with disciplined annual increments."
         },
         {
             "href": "/resource/comparison/swp-vs-fixed-deposit",
             "title": "SWP vs Fixed Deposit: Better Post-Retirement Income",
-            "description": "Model post-tax distributions from your \u20b95 Crore corpus to ensure perpetual longevity."
+            "description": "Model post-tax distributions from your ₹5 Crore corpus to ensure perpetual longevity."
         }
     ],
     "sip-5000-per-month": [
         {
             "href": "/resource/growth/sip-for-beginners",
             "title": "SIP for Beginners 2026: Complete Guide",
-            "description": "Step-by-step guidance on automating your \u20b95,000 monthly investment into top-rated mutual funds."
+            "description": "Step-by-step guidance on automating your ₹5,000 monthly investment into top-rated mutual funds."
         },
         {
             "href": "/resource/growth/20-year-wealth-blueprint-step-up-sip",
-            "title": "20-Year Step-Up SIP Wealth Blueprint",
-            "description": "See how stepping up a modest \u20b95,000 monthly commitment can yield over \u20b92 Crores."
+            "title": "20-Year Step-Up SIP Plan",
+            "description": "See how stepping up a ₹5,000 monthly SIP by 10% a year can cross ₹2 Crore."
         },
         {
             "href": "/resource/growth/earning-30k-at-25-investment-blueprint",
-            "title": "Earning \u20b930K at Age 25? Investment Blueprint",
-            "description": "Budgeting and investing \u20b95,000 monthly out of entry-level salaries in urban India."
+            "title": "Earning ₹30,000 at Age 25? Investment Plan",
+            "description": "Budgeting and investing ₹5,000/month out of an entry-level salary in Indian cities."
         }
     ],
     "sip-10000-per-month": [
         {
             "href": "/resource/growth/20-year-wealth-blueprint-step-up-sip",
-            "title": "20-Year Step-Up SIP Wealth Blueprint",
-            "description": "Discover how a \u20b910,000 SIP paired with a 10% annual top-up builds multi-generational wealth."
+            "title": "20-Year Step-Up SIP Plan",
+            "description": "See how a ₹10,000 SIP with a 10% yearly step-up grows over 20 years."
         },
         {
             "href": "/resource/growth/sip-for-beginners",
             "title": "SIP for Beginners 2026: Complete Guide",
-            "description": "Best practices for selecting index, flexi-cap, and balanced advantage funds for a \u20b910,000 monthly allocation."
+            "description": "Best practices for selecting index, flexi-cap, and balanced advantage funds for a ₹10,000 monthly allocation."
         },
         {
             "href": "/resource/growth/earning-30k-at-25-investment-blueprint",
-            "title": "Earning \u20b930K at Age 25? Investment Blueprint",
-            "description": "Scaling your investment contributions from \u20b95,000 to \u20b910,000 as your professional career progresses."
+            "title": "Earning ₹30,000 at Age 25? Investment Plan",
+            "description": "Scaling your investment contributions from ₹5,000 to ₹10,000 as your professional career progresses."
         }
     ]
 }

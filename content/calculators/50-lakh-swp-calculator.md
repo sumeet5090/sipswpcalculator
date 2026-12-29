@@ -14,7 +14,7 @@ updated_at: "2026-11-22"
 
 ---
 
-> **Direct Answer (BLUF):** A **₹50 Lakh (₹5,000,000)** mutual fund corpus invested at an expected conservative 8.0% return generates a perpetual monthly pension of **₹30,000 to ₹33,333/month** (total cash payouts over 30 years: **₹1.08 to ₹1.20 Crores**) while keeping your original capital intact! If you model a **5% annual inflation step-up** to preserve purchasing power, an initial withdrawal of **₹20,000/month** survives for **30+ years**, paying out **₹1.59 Crores** with a residual balance of **₹44.4 Lakhs**. Under Budget 2024 Section 112A rules, SWP redemptions are vastly superior to Bank Fixed Deposits: only the embedded capital gains portion is taxed at **12.5% base rate (13.0% effective with 4% cess)** above the ₹1.25 Lakh annual statutory exemption.
+> **Direct Answer (BLUF):** A **₹50 Lakh (₹5,000,000)** mutual fund corpus invested at an expected conservative 8.0% return generates a perpetual monthly pension of **₹30,000 to ₹33,333/month** (total cash payouts over 30 years: **₹1.08 to ₹1.20 Crores**) while keeping your original capital intact! If you model a **5% annual inflation step-up** to preserve purchasing power, an initial withdrawal of **₹20,000/month** survives for **30+ years**, paying out **₹1.59 Crores** with a residual balance of **₹44.4 Lakhs**. Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), SWP redemptions are vastly superior to Bank Fixed Deposits: only the embedded capital gains portion is taxed at **12.5% base rate (13.0% effective with 4% cess)** above the ₹1.25 Lakh annual statutory exemption.
 
 Accumulating a **₹50 Lakh corpus** is a foundational retirement milestone for Indian investors, government pensioners, voluntary retirement scheme (VRS) recipients, and inheritance beneficiaries. Once ₹50 Lakh is achieved, capital preservation combined with regular cash-flow generation becomes the top priority. The primary planning question is: *"How much monthly pension can ₹50 Lakh reliably provide without running out of money?"*
 
@@ -94,7 +94,7 @@ Compare a **₹50 Lakh FD @ 7.0%** against a **₹50 Lakh Mutual Fund SWP @ 8.0%
 | :--- | :---: | :---: | :---: |
 | **Pre-Tax Annual Cash Flow** | ₹3,50,000 (₹29,167/mo) | ₹3,90,000 (₹32,500/mo) | **+₹40,000 / year** |
 | **Tax Mechanism** | 100% of interest taxed at income slab | Only capital gains portion taxed | **Principal return is 100% tax-free** |
-| **Annual Tax @ 30% Slab** | ₹1,09,200 (including 4% cess) | ~₹7,500 to ₹15,000 (Sec 112A) | **Save ₹94,000+ per year in taxes** |
+| **Annual Tax @ 30% Slab** | ₹1,09,200 (including 4% cess) | ~₹7,500 to ₹15,000 (Sec 198) | **Save ₹94,000+ per year in taxes** |
 | **Effective Net In-Hand Monthly** | **₹20,067 / month** | **₹31,250 / month** | **+₹11,183 / month (+55.7%)** |
 | **Inflation Protection** | Zero (Fixed payout erodes in purchasing power) | High (Underlying equity component grows) | **Preserves long-term purchasing power** |
 
@@ -130,4 +130,4 @@ To ensure steady monthly cash flow without being forced to sell equity units dur
 Withdrawing ₹50,000 per month represents an unsustainable **12.0% annual withdrawal rate**. At that pace, even with an 8% portfolio return, the entire ₹50 Lakh corpus will be completely depleted in approximately **13 years**. For a sustainable pension, keep withdrawals to ₹30,000 to ₹33,000/month, or explore our [₹1 Crore SWP Calculator](/1-crore-swp-calculator) to support higher lifestyle expenses.
 
 ### How does TDS apply to mutual fund SWP payouts?
-For resident Indian individuals, mutual funds do **not** deduct TDS on capital gains from SWP redemptions (unlike Bank FDs where TDS is deducted under Section 194A at 10%). You report your capital gains at the end of the financial year and pay applicable Section 112A taxes via advance tax instalments.
+For resident Indian individuals, mutual funds do **not** deduct TDS on capital gains from SWP redemptions (unlike Bank FDs where TDS is deducted under Section 194A at 10%). You report your capital gains at the end of the financial year and pay applicable Section 198 (formerly Section 112A) taxes via advance tax instalments.

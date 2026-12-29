@@ -14,7 +14,7 @@ updated_at: "2026-11-22"
 
 ---
 
-> **Direct Answer (BLUF):** A **₹2 Crore (₹20,000,000)** mutual fund corpus invested at an expected conservative 8.0% return generates a perpetual monthly pension of **₹1,20,000 to ₹1,33,333/month** (total cash payouts over 30 years: **₹4.32 to ₹4.80 Crores**) while leaving your original capital intact! If you model a **5% annual inflation step-up** to preserve living standards, an initial withdrawal of **₹80,000/month** survives for **30+ years**, paying out **₹6.38 Crores** with a residual balance of **₹1.78 Crores**. Under Budget 2024 Section 112A rules, SWP redemptions are vastly more tax-efficient than Bank FDs: only the embedded capital gains portion is taxed at **12.5% base rate (13.0% effective with 4% cess)** above ₹1.25 Lakh annual exemption, generating massive monthly post-tax savings.
+> **Direct Answer (BLUF):** A **₹2 Crore (₹20,000,000)** mutual fund corpus invested at an expected conservative 8.0% return generates a perpetual monthly pension of **₹1,20,000 to ₹1,33,333/month** (total cash payouts over 30 years: **₹4.32 to ₹4.80 Crores**) while leaving your original capital intact! If you model a **5% annual inflation step-up** to preserve living standards, an initial withdrawal of **₹80,000/month** survives for **30+ years**, paying out **₹6.38 Crores** with a residual balance of **₹1.78 Crores**. Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), SWP redemptions are vastly more tax-efficient than Bank FDs: only the embedded capital gains portion is taxed at **12.5% base rate (13.0% effective with 4% cess)** above ₹1.25 Lakh annual exemption, generating massive monthly post-tax savings.
 
 Reaching **₹2 Crores** in accumulated wealth is the premier financial independence (FIRE) and comfortable retirement benchmark for urban Indian families living in metro cities (Mumbai, Bengaluru, Delhi-NCR, Pune, Hyderabad). Once ₹2 Crores is achieved, an investor's focus transitions completely from capital accumulation to **sustainable, inflation-resilient, tax-advantaged cash-flow distribution**. The central planning question is: *"How much monthly pension can ₹2 Crores safely provide without running out of money?"*
 
@@ -93,7 +93,7 @@ Compare a **₹2 Crore FD @ 7.0%** against a **₹2 Crore Mutual Fund SWP @ 8.0%
 | :--- | :---: | :---: | :---: |
 | **Pre-Tax Annual Cash Flow** | ₹14,00,000 (₹1,16,667/mo) | ₹15,60,000 (₹1,30,000/mo) | **+₹1,60,000 / year** |
 | **Tax Mechanism** | 100% of interest taxed at income slab | Only capital gains portion taxed | **Principal return is 100% tax-free** |
-| **Annual Tax @ 30% Slab** | ₹4,36,800 (including 4% cess) | ~₹25,000 to ₹45,000 (Sec 112A) | **Save ₹3,90,000+ per year in taxes** |
+| **Annual Tax @ 30% Slab** | ₹4,36,800 (including 4% cess) | ~₹25,000 to ₹45,000 (Sec 198) | **Save ₹3,90,000+ per year in taxes** |
 | **Effective Net In-Hand Monthly** | **₹80,267 / month** | **₹1,26,250 / month** | **+₹45,983 / month (+57.3%)** |
 | **Inflation Protection** | Zero (Fixed payout erodes in purchasing power) | High (Underlying equity component grows) | **Preserves long-term purchasing power** |
 

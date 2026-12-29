@@ -33,7 +33,7 @@ final class ArchetypeInjectorTest extends TestCase
     public function testStrategyStarterTwigContainsBlueprintToolbar(): void
     {
         $this->assertStringContainsString('role="toolbar"', $this->strategyStarterTwig);
-        $this->assertStringContainsString('aria-label="Strategy Blueprints"', $this->strategyStarterTwig);
+        $this->assertStringContainsString('aria-label="Goal Presets"', $this->strategyStarterTwig);
         $this->assertStringContainsString('data-persona="first_crore"', $this->strategyStarterTwig);
         $this->assertStringContainsString('data-persona="fire_retirement"', $this->strategyStarterTwig);
         $this->assertStringContainsString('data-persona="child_education"', $this->strategyStarterTwig);

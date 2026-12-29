@@ -3,7 +3,7 @@ og_image: "/assets/og/og-income-tax-calculator.jpg"
 title: "Income Tax Calculator FY 2025-26 — Old vs New Regime & HRA"
 h1: "Income Tax Calculator (Old vs. New Regime & HRA Exemption)"
 subtitle: "Compare Old Tax Regime (Section 10(13A) HRA, 80C, 80D, NPS 80CCD(1B), 24(b)) against FY 2025-26 New Tax Regime slabs with ₹12 Lakh Section 87A rebate."
-meta_desc: "Compare Old vs New Tax Regime (FY 2025-26 slabs with ₹12L 87A rebate), calculate Section 10(13A) HRA exemption, 80C/80D/NPS deductions & export .xlsx."
+meta_desc: "Compare Old vs New Tax Regime (FY 2025-26 slabs with ₹12 Lakh 87A rebate), calculate Section 10(13A) HRA exemption, 80C/80D/NPS deductions & export .xlsx."
 keywords: "income tax calculator, old vs new tax regime calculator, hra exemption calculator, fy 2025-26 income tax slabs, section 87a rebate 12 lakh, section 10 13a hra"
 schema_name: "Income Tax Calculator FY 2025-26 — Old vs. New Regime & HRA Planner"
 seo_category: "retirement"
@@ -15,7 +15,7 @@ updated_at: "2026-11-26"
 
 ---
 
-> **Direct Answer (BLUF):** Under **FY 2025–26 (AY 2026–27) New Tax Regime slabs**, salaried individuals receive a **₹75,000 Standard Deduction** and a **₹12,00,000 Section 87A tax rebate**, making gross salaries up to **₹12,75,000 completely tax-free (₹0 tax)**. On a **₹15,00,000 gross salary**, the New Regime liability is **₹97,500** (including 4% cess), whereas the Old Regime with **₹4.50 Lakhs in deductions** (₹50k standard + ₹1.5L 80C + ₹25k 80D + ₹50k NPS + ₹1.75L HRA) incurs **₹1,32,600**—making the New Regime **₹35,100 cheaper**. Use the calculator above to solve your exact HRA exemption and regime breakeven.
+> **Direct Answer (BLUF):** Under **FY 2025–26 (AY 2026–27) New Tax Regime slabs**, salaried individuals receive a **₹75,000 Standard Deduction** and a **₹12,00,000 Section 87A tax rebate**, making gross salaries up to **₹12,75,000 completely tax-free (₹0 tax)**. On a **₹15,00,000 gross salary**, the New Regime liability is **₹97,500** (including 4% cess), whereas the Old Regime with **₹4.50 Lakhs in deductions** (₹50,000 standard + ₹1.5 Lakh 80C + ₹25,000 80D + ₹50,000 NPS + ₹1.75 Lakh HRA) incurs **₹1,32,600**—making the New Regime **₹35,100 cheaper**. Use the calculator above to solve your exact HRA exemption and regime breakeven.
 
 ---
 
@@ -50,4 +50,4 @@ If you live in rented accommodation and opt for the **Old Tax Regime**, your tax
 
 Once you identify the winning tax regime:
 - Invest your annual tax savings directly into an equity mutual fund via our [Monthly SIP Calculator](/sip-calculator) or [Step-Up SIP Calculator](/sip-step-up-calculator).
-- Structure tax-efficient employer contributions via [EPF & VPF](/epf-calculator) and [NPS Section 80CCD(2)](/nps-calculator), and optimise mutual fund exits with our [Section 112A LTCG Tax-Harvesting Planner](/ltcg-tax-calculator).
+- Structure tax-efficient employer contributions via [EPF & VPF](/epf-calculator) and [NPS Section 80CCD(2)](/nps-calculator), and optimise mutual fund exits with our [Section 198 (formerly Section 112A) LTCG Tax-Harvesting Planner](/ltcg-tax-calculator).

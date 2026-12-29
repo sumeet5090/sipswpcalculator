@@ -197,7 +197,7 @@ final class PortfolioCheckupTest extends TestCase
         $this->assertStringContainsString('components/studio-tools-strip.twig', $homeTwig);
         $this->assertStringContainsString('components/studio-tools-strip.twig', $guideTwig);
         $this->assertStringContainsString('Free CAS PDF &amp; Advisor Tools', $homeTwig);
-        $this->assertStringContainsString('Portfolio Audit &amp; Advisor Suite', $headerTwig);
+        $this->assertStringContainsString('Portfolio Check-up &amp; Advisor Tools', $headerTwig);
 
         $pageTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/pages/portfolio-checkup.twig');
         $heroTwig = (string) file_get_contents(__DIR__ . '/../../src/Views/components/page-hero.twig');

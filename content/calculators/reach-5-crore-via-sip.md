@@ -17,7 +17,7 @@ updated_at: "2026-11-22"
 
 Accumulating a **₹5 Crore (₹50,000,000)** portfolio represents the ultimate milestone of **Complete Financial Independence and Early Retirement (FIRE)** in India. While ₹1 Crore provides security and milestone validation, in modern urban India (Mumbai, Bengaluru, Delhi-NCR, Hyderabad, Pune), a ₹5 Crore corpus provides generational security: it is large enough to fund lifelong comfortable living, absorb medical emergencies, support premium global education for children, and generate inflation-protected monthly pension cash flows indefinitely without ever eroding the underlying capital.
 
-This comprehensive **₹5 Crore SIP Goal Calculator** is engineered to help ambitious Indian investors map out their multi-decade wealth roadmap. By simulating varying monthly SIP outlays, expected equity market returns (10% to 15% CAGR), annual step-up multipliers, and post-tax net realization under **Section 112A** (12.5% base LTCG rate; **13.0% effective** inclusive of 4% cess above ₹1.25 Lakh annual exemption), this guide provides a realistic, mathematics-backed strategy to turn a salaried income into multi-crore generational wealth.
+This comprehensive **₹5 Crore SIP Goal Calculator** is engineered to help ambitious Indian investors map out their multi-decade wealth roadmap. By simulating varying monthly SIP outlays, expected equity market returns (10% to 15% CAGR), annual step-up multipliers, and post-tax net realization under **Section 198 (formerly Section 112A)** (12.5% base LTCG rate; **13.0% effective** inclusive of 4% cess above ₹1.25 Lakh annual exemption), this guide provides a realistic, mathematics-backed strategy to turn a salaried income into multi-crore generational wealth.
 
 ---
 
@@ -96,13 +96,13 @@ Consider an investor deploying a steady **₹50,000 per month** at an expected *
 | **₹4 Cr to ₹5 Crores** | **1.6 Years** | **19.3 Years** | ₹9.6 Lakhs | ₹90.4 Lakhs | 90.4% |
 
 ### Critical Takeaways:
-* **The First ₹1 Crore requires 8.9 years** (nearly 46% of your entire journey).
+* **The First ₹1 Crore requires 8.9 years** (nearly 46% of your entire timeline).
 * **The Final ₹1 Crore (from ₹4 Cr to ₹5 Cr) requires only 1.6 years!**
 * By Year 18, your existing portfolio generates **₹50+ Lakhs in annual returns on its own**—dwarfing your ₹6 Lakh annual fresh SIP contribution.
 
 ---
 
-## 4. The 10% Step-Up Supercharger: Turning a Modest SIP into ₹5 Crores
+## 4. The 10% Step-Up Speed Upr: Turning a Modest SIP into ₹5 Crores
 
 What if you cannot afford ₹50,000 or ₹1,00,000 per month today? This is where the **Step-Up SIP (Annual Top-Up)** becomes essential. 
 
@@ -150,9 +150,9 @@ To build and sustain a ₹5 Crore corpus over a 15 to 20-year horizon, your inve
 
 ---
 
-## 6. Section 112A LTCG Taxation on a ₹5 Crore Corpus
+## 6. Section 198 (formerly Section 112A) LTCG Taxation on a ₹5 Crore Corpus
 
-Under the revised Section 112A provisions of the Indian Income Tax Act (Finance (No. 2) Act, 2024):
+Under the revised Section 198 (formerly Section 112A) provisions of the Indian Income Tax Act (Finance (No. 2) Act, 2024):
 * **Long-Term Capital Gains (LTCG)** exceeding **₹1.25 Lakhs per financial year** are taxed at a **12.5% base rate** (**13.0% effective** inclusive of 4% Health & Education Cess).
 * **Short-Term Capital Gains (STCG)** are taxed at **20% flat** (plus cess).
 
@@ -164,7 +164,7 @@ Gross Portfolio Value at Target:           ₹ 5,00,00,000
 Minus Total Capital Invested (Principal): -₹ 1,20,10,320
 ────────────────────────────────────────────────────────
 Gross Long-Term Capital Gains (LTCG):       ₹ 3,79,89,680
-Minus Annual Section 112A Exemption:       -₹   1,25,000
+Minus Annual Section 198 (formerly Section 112A) Exemption:       -₹   1,25,000
 ────────────────────────────────────────────────────────
 Taxable Long-Term Capital Gains:            ₹ 3,78,64,680
 Net LTCG Tax Payable (@ 12.5% base + 4% Cess = 13.0%): -₹  49,22,408
@@ -213,11 +213,10 @@ While ₹5 Crores in 2046 will purchase what ₹1.56 Crores buys today, **it rem
 
 Build your complete financial independence strategy with these tools:
 
-* [SIP Calculator](/sip-calculator) — Calculate monthly accumulation, interest earned, and maturity value for custom investment budgets
-* [SWP Calculator](/swp-calculator) — After reaching ₹5 Crores, plan sustainable inflation-adjusted monthly withdrawals using the 4% safe withdrawal rate
-* [Retirement Calculator](/retirement-calculator) — Model your full SIP accumulation to SWP retirement income lifecycle with dual-phase simulation
-* [1 Crore SIP Calculator](/my-first-crore-calculator) — Start with your first milestone — calculate the exact monthly SIP needed to reach ₹1 Crore
-* [Step-Up SIP Calculator](/sip-step-up-calculator) — Model how annual 10%–15% SIP top-ups accelerate your ₹5 Crore FIRE timeline by 5–8 years
-* [Inflation Calculator](/inflation-calculator) — Project what ₹5 Crores will actually be worth in purchasing power 20 or 30 years from now
-* [SIP & SWP Combined Planner](/) — Simulate your complete FIRE journey from first SIP instalment to last SWP withdrawal
-
+* [SIP Calculator](/sip-calculator), Calculate monthly accumulation, interest earned, and maturity value for custom investment budgets
+* [SWP Calculator](/swp-calculator), After reaching ₹5 Crores, plan sustainable inflation-adjusted monthly withdrawals using the 4% safe withdrawal rate
+* [Retirement Calculator](/retirement-calculator), Model your full SIP accumulation to SWP retirement income lifecycle with dual-phase simulation
+* [1 Crore SIP Calculator](/my-first-crore-calculator), Start with your first milestone, calculate the exact monthly SIP needed to reach ₹1 Crore
+* [Step-Up SIP Calculator](/sip-step-up-calculator), Model how annual 10%–15% SIP top-ups accelerate your ₹5 Crore FIRE timeline by 5–8 years
+* [Inflation Calculator](/inflation-calculator), Project what ₹5 Crores will actually be worth in purchasing power 20 or 30 years from now
+* [SIP & SWP Combined Planner](/), Simulate your complete FIRE timeline from first SIP instalment to last SWP withdrawal

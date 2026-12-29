@@ -1,7 +1,7 @@
 ---
 title: "Mutual Fund Tax Rules 2026: Complete LTCG & STCG Guide"
-subtitle: "Your definitive guide to mutual fund taxation in India and globally — with worked examples, strategies, and common mistakes to avoid"
-meta_desc: "Master mutual fund tax rules in India for 2026. Understand the ₹1.25L LTCG exemption, 12.5% tax slab, STCG rates, and tax-efficient SWP redemption strategies."
+subtitle: "Plain-English guide to Indian mutual fund LTCG and STCG tax rules, worked examples, and common mistakes"
+meta_desc: "Mutual fund tax rules in India (2026): ₹1,25,000 Section 198 LTCG exemption, 12.5% LTCG, 20% STCG, and tax-efficient SWP payouts."
 tag: "Tax"
 tag_color: "amber"
 featured: false
@@ -13,7 +13,7 @@ date: "January 2026"
 <div id="summary" class="bg-indigo-50 border border-indigo-200 rounded-xl p-6 mb-8 not-prose">
     <h2 class="text-lg font-bold text-indigo-800 mb-3">📋 Quick Answer: How Are Mutual Funds Taxed in 2026?</h2>
     <p class="text-gray-700 text-sm leading-relaxed mb-3">
-        In India (FY 2026-27), <strong>equity mutual fund</strong> gains held over 1 year are taxed at <strong>12.5% (LTCG)</strong> on profits exceeding ₹1.25 lakh per year. Short-term gains (under 1 year) are taxed at <strong>20% (STCG)</strong>. <strong>Debt mutual fund</strong> gains are always taxed at your income slab rate (up to 30%). For SWP withdrawals, only the <em>gain portion</em> is taxable — the principal component is completely tax-free, making SWPs far more tax-efficient than Fixed Deposits.
+        In India (FY 2026-27), <strong>equity mutual fund</strong> gains held over 1 year are taxed at <strong>12.5% (LTCG)</strong> on profits exceeding ₹1.25 lakh per year. Short-term gains (under 1 year) are taxed at <strong>20% (STCG)</strong>. <strong>Debt mutual fund</strong> gains are always taxed at your income slab rate (up to 30%). For SWP withdrawals, only the <em>gain portion</em> is taxable, the principal component is completely tax-free, making SWPs far more tax-efficient than Fixed Deposits.
     </p>
     <div class="mt-3 pt-3 border-t border-indigo-200/50">
         <p class="text-indigo-900 text-sm"><strong>Key Takeaway:</strong> Holding equity funds for over 12 months and using the ₹1.25 lakh annual LTCG exemption can reduce your effective tax rate to nearly zero for most retail investors.</p>
@@ -22,9 +22,9 @@ date: "January 2026"
 
 <h2 id="what-are-capital-gains">What Are Capital Gains? (The Simple Explanation)</h2>
 
-<p>Imagine you buy a toy for ₹100 and sell it later for ₹150. The ₹50 extra you made is called a <strong>"capital gain"</strong> — it's the profit you earned on something you owned. The government says, "Since you made money, you need to share a small part of it as tax."</p>
+<p>Imagine you buy a toy for ₹100 and sell it later for ₹150. The ₹50 extra you made is called a <strong>"capital gain"</strong>, it's the profit you earned on something you owned. The government says, "Since you made money, you need to share a small part of it as tax."</p>
 
-<p>Now, mutual funds work the same way. When you invest money in a mutual fund, the fund manager buys stocks, bonds, or other assets with your money. Over time, the value of your investment grows. When you sell (or "redeem") your mutual fund units, the difference between what you paid (the <strong>purchase price</strong>) and what you received (the <strong>sale price</strong>) is your capital gain — and that's what gets taxed.</p>
+<p>Now, mutual funds work the same way. When you invest money in a mutual fund, the fund manager buys stocks, bonds, or other assets with your money. Over time, the value of your investment grows. When you sell (or "redeem") your mutual fund units, the difference between what you paid (the <strong>purchase price</strong>) and what you received (the <strong>sale price</strong>) is your capital gain, and that's what gets taxed.</p>
 
 <p>There are two types of capital gains:</p>
 <ul>
@@ -98,7 +98,7 @@ date: "January 2026"
 
 <div class="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl p-5 mb-8">
     <p class="text-amber-800 text-sm font-medium leading-relaxed">
-        <strong>⚠️ Important Change (2024):</strong> Prior to the Budget 2024, equity LTCG was taxed at 10% with a ₹1 lakh exemption. The rate increased to 12.5% but the exemption also increased to ₹1.25 lakh. For debt funds purchased after April 1, 2023, indexation benefit has been completely removed — gains are now taxed at your slab rate regardless of holding period.
+        <strong>⚠️ Important Change (2024):</strong> Prior to the Budget 2024, equity LTCG was taxed at 10% with a ₹1 lakh exemption. The rate increased to 12.5% but the exemption also increased to ₹1.25 lakh. For debt funds purchased after April 1, 2023, indexation benefit has been completely removed, gains are now taxed at your slab rate regardless of holding period.
     </p>
 </div>
 
@@ -108,7 +108,7 @@ date: "January 2026"
 
 <h3 id="ltcg-stcg-example">Worked Example: The ₹2 Lakh Tax Difference</h3>
 
-<p>Suppose you invested ₹10 lakh in an equity mutual fund, and it grew to ₹15 lakh — a profit of ₹5 lakh.</p>
+<p>Suppose you invested ₹10 lakh in an equity mutual fund, and it grew to ₹15 lakh, a profit of ₹5 lakh.</p>
 
 <div class="overflow-x-auto border border-slate-200 rounded-xl mb-8 not-prose shadow-sm">
     <table class="min-w-full divide-y divide-slate-200 text-sm border-collapse">
@@ -143,11 +143,11 @@ date: "January 2026"
     </table>
 </div>
 
-<p><strong>By waiting just 2 extra months,</strong> you saved ₹53,125 in taxes. That's a 53% tax reduction simply by being patient. For a ₹50 lakh portfolio, the savings scale to over ₹2.5 lakh — enough for a family vacation.</p>
+<p><strong>By waiting just 2 extra months,</strong> you saved ₹53,125 in taxes. That's a 53% tax reduction simply by being patient. For a ₹50 lakh portfolio, the savings scale to over ₹2.5 lakh, enough for a family vacation.</p>
 
 <h2 id="fifo-method">The FIFO Method: How SIP Redemptions Are Taxed</h2>
 
-<p>If you invest via SIP (Systematic Investment Plan), each monthly instalment is treated as a <strong>separate purchase</strong> with its own 12-month clock. When you redeem, units are sold on a <strong>First-In-First-Out (FIFO)</strong> basis — your oldest units are sold first.</p>
+<p>If you invest via SIP (Systematic Investment Plan), each monthly instalment is treated as a <strong>separate purchase</strong> with its own 12-month clock. When you redeem, units are sold on a <strong>First-In-First-Out (FIFO)</strong> basis, your oldest units are sold first.</p>
 
 <h3 id="fifo-example">Worked Example: SIP FIFO in Action</h3>
 
@@ -187,9 +187,9 @@ date: "January 2026"
 
 <h3 id="swp-vs-fd-tax">The Core Difference</h3>
 
-<p>When you withdraw ₹50,000/month from a Fixed Deposit, the <strong>entire interest component</strong> is taxed at your slab rate. But when you withdraw ₹50,000/month via an SWP from an equity fund, only a <em>tiny portion</em> is considered "gain" — the rest is simply your own money coming back to you.</p>
+<p>When you withdraw ₹50,000/month from a Fixed Deposit, the <strong>entire interest component</strong> is taxed at your slab rate. But when you withdraw ₹50,000/month via an SWP from an equity fund, only a <em>tiny portion</em> is considered "gain", the rest is simply your own money coming back to you.</p>
 
-<h3 id="swp-tax-worked-example">Worked Example: ₹50 Lakh Corpus — Monthly Income Comparison</h3>
+<h3 id="swp-tax-worked-example">Worked Example: ₹50 Lakh Corpus, Monthly Income Comparison</h3>
 
 <div class="overflow-x-auto border border-slate-200 rounded-xl mb-8 not-prose shadow-sm">
     <table class="min-w-full divide-y divide-slate-200 text-sm border-collapse">
@@ -223,7 +223,7 @@ date: "January 2026"
             </tr>
             <tr>
                 <td class="px-5 py-4 font-bold text-slate-600">Annual Tax Paid</td>
-                <td class="px-5 py-4 text-right font-bold text-emerald-600">₹0 (within ₹1.25L exemption)</td>
+                <td class="px-5 py-4 text-right font-bold text-emerald-600">₹0 (within ₹1.25 Lakh exemption)</td>
                 <td class="px-5 py-4 text-right font-bold text-rose-600">₹1,44,000</td>
             </tr>
             <tr class="bg-emerald-50/30">
@@ -235,7 +235,7 @@ date: "January 2026"
     </table>
 </div>
 
-<p><strong>Result:</strong> The SWP investor takes home <strong>₹1,44,000 more per year</strong> than the FD investor — a 43% higher net income — on the exact same corpus. Over a 20-year retirement, that difference compounds to over <strong>₹28 lakh</strong> in additional spending power.</p>
+<p><strong>Result:</strong> The SWP investor takes home <strong>₹1,44,000 more per year</strong> than the FD investor, a 43% higher net income, on the exact same corpus. Over a 20-year retirement, that difference compounds to over <strong>₹28 lakh</strong> in additional spending power.</p>
 
 <h2 id="ltcg-harvesting">Tax-Loss & LTCG Harvesting: The ₹1.25 Lakh Strategy</h2>
 
@@ -255,11 +255,11 @@ date: "January 2026"
 <p>Suppose you invest ₹5 lakh in an equity fund at NAV ₹100 (5,000 units). After 2 years, NAV is ₹140.</p>
 
 <ul>
-    <li><strong>Without harvesting:</strong> Your gains are ₹2 lakh. You'll pay 12.5% on ₹75,000 (₹2L − ₹1.25L exemption) = <strong>₹9,375 tax</strong>.</li>
-    <li><strong>With annual harvesting:</strong> In Year 1, you redeem ₹1.25L of gains (tax-free) and reinvest. Your new cost basis is higher. In Year 2, you repeat. By the time you actually need the money, most of your gains have already been "harvested" — your total tax bill is <strong>₹0</strong>.</li>
+    <li><strong>Without harvesting:</strong> Your gains are ₹2 lakh. You'll pay 12.5% on ₹75,000 (₹2 Lakh − ₹1.25 Lakh exemption) = <strong>₹9,375 tax</strong>.</li>
+    <li><strong>With annual harvesting:</strong> In Year 1, you redeem ₹1.25 Lakh of gains (tax-free) and reinvest. Your new cost basis is higher. In Year 2, you repeat. By the time you actually need the money, most of your gains have already been "harvested", your total tax bill is <strong>₹0</strong>.</li>
 </ul>
 
-<p>Over a 10-year investment, systematic annual harvesting can save you <strong>₹1.5 lakh to ₹3 lakh</strong> in taxes on a ₹25-lakh portfolio. It's free money — all you need is the discipline to do it every March.</p>
+<p>Over a 10-year investment, systematic annual harvesting can save you <strong>₹1.5 lakh to ₹3 lakh</strong> in taxes on a ₹25-lakh portfolio. It's free money, all you need is the discipline to do it every March.</p>
 
 <div class="bg-emerald-50 border-l-4 border-emerald-400 rounded-r-xl p-5 mb-8">
     <p class="text-emerald-800 text-sm font-medium leading-relaxed">
@@ -277,67 +277,15 @@ date: "January 2026"
     <li><strong>Dividend taxation:</strong> Regardless of regime, all mutual fund dividends are added to your income and taxed at your slab rate.</li>
 </ul>
 
-<h2 id="global-tax-context">Global Tax Context: How Other Countries Tax Mutual Funds</h2>
+<h2 id="nri-tax-notes">NRI Mutual Fund Taxation &amp; TDS Rules in India</h2>
 
-<p>If you're an NRI or a global investor, here's how mutual fund taxation compares across major economies:</p>
+<p>If you are an NRI investing in Indian mutual funds via NRE or NRO accounts, AMCs deduct TDS on every redemption (unlike resident investors, who face zero TDS on mutual fund units):</p>
 
-<div class="overflow-x-auto border border-slate-200 rounded-xl mb-8 not-prose shadow-sm">
-    <table class="min-w-full divide-y divide-slate-200 text-sm border-collapse">
-        <thead class="bg-slate-50">
-            <tr>
-                <th class="px-5 py-4 text-left font-extrabold text-slate-800">Country</th>
-                <th class="px-5 py-4 text-left font-extrabold text-slate-800">Short-Term Rate</th>
-                <th class="px-5 py-4 text-left font-extrabold text-slate-800">Long-Term Rate</th>
-                <th class="px-5 py-4 text-left font-extrabold text-slate-800">LTCG Threshold</th>
-                <th class="px-5 py-4 text-left font-extrabold text-slate-800">Key Notes</th>
-            </tr>
-        </thead>
-        <tbody class="bg-white divide-y divide-slate-100">
-            <tr>
-                <td class="px-5 py-4 font-bold">🇮🇳 India</td>
-                <td class="px-5 py-4">20% (equity)</td>
-                <td class="px-5 py-4">12.5%</td>
-                <td class="px-5 py-4">12 months</td>
-                <td class="px-5 py-4">₹1.25L annual exemption on LTCG</td>
-            </tr>
-            <tr class="bg-slate-50/30">
-                <td class="px-5 py-4 font-bold">🇺🇸 United States</td>
-                <td class="px-5 py-4">Ordinary income rate (10-37%)</td>
-                <td class="px-5 py-4">0%, 15%, or 20%</td>
-                <td class="px-5 py-4">12 months</td>
-                <td class="px-5 py-4">401(k)/IRA gains are tax-deferred</td>
-            </tr>
-            <tr>
-                <td class="px-5 py-4 font-bold">🇬🇧 United Kingdom</td>
-                <td class="px-5 py-4">Income tax rate</td>
-                <td class="px-5 py-4">10% or 20%</td>
-                <td class="px-5 py-4">No specific period</td>
-                <td class="px-5 py-4">£3,000 annual CGT allowance (2026). ISA gains are tax-free</td>
-            </tr>
-            <tr class="bg-slate-50/30">
-                <td class="px-5 py-4 font-bold">🇪🇺 Germany</td>
-                <td class="px-5 py-4">26.375% flat</td>
-                <td class="px-5 py-4">26.375% flat</td>
-                <td class="px-5 py-4">N/A</td>
-                <td class="px-5 py-4">€1,000 annual exemption. No holding period benefit</td>
-            </tr>
-            <tr>
-                <td class="px-5 py-4 font-bold">🇸🇬 Singapore</td>
-                <td class="px-5 py-4 font-bold text-emerald-600">0%</td>
-                <td class="px-5 py-4 font-bold text-emerald-600">0%</td>
-                <td class="px-5 py-4">N/A</td>
-                <td class="px-5 py-4">No capital gains tax for individuals</td>
-            </tr>
-            <tr class="bg-slate-50/30">
-                <td class="px-5 py-4 font-bold">🇦🇪 UAE</td>
-                <td class="px-5 py-4 font-bold text-emerald-600">0%</td>
-                <td class="px-5 py-4 font-bold text-emerald-600">0%</td>
-                <td class="px-5 py-4">N/A</td>
-                <td class="px-5 py-4">No personal income tax or capital gains tax</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+<ul>
+    <li><strong>Equity Mutual Funds:</strong> 20% TDS on Short-Term Capital Gains (&lt;12 months) and 12.5% TDS on Long-Term Capital Gains (&gt;12 months). The ₹1,25,000 Section 198 exemption can be claimed when filing your Indian ITR.</li>
+    <li><strong>Debt Mutual Funds:</strong> 30% TDS for NRO accounts regardless of holding period, adjusted against your actual slab rate at filing.</li>
+    <li><strong>DTAA Relief:</strong> Residents of countries with a Double Taxation Avoidance Agreement (such as the UAE or Singapore) can submit a Tax Residency Certificate (TRC) and Form 10F to claim treaty benefits where eligible.</li>
+</ul>
 
 <p><strong>For NRIs:</strong> If you're an Indian citizen residing abroad, you're still liable for Indian capital gains tax on Indian mutual fund investments. However, DTAA (Double Taxation Avoidance Agreement) provisions may allow you to claim credit for taxes paid in India against your tax liability in your country of residence. Consult a cross-border tax advisor for your specific situation.</p>
 
@@ -372,7 +320,7 @@ date: "January 2026"
 <p>Under the New Tax Regime, you <strong>cannot claim the Section 80C deduction</strong> for ELSS investments. However, the capital gains tax treatment remains the same: LTCG at 12.5% (after 12 months) with ₹1.25 lakh exemption, and STCG at 20%. If you're on the New Regime, ELSS offers no tax-saving benefit during the investment phase.</p>
 
 <h3>Is there a surcharge on mutual fund capital gains?</h3>
-<p>Yes, for high-income individuals. If your total income (including capital gains) exceeds ₹50 lakh, a surcharge of 10-37% is applied on top of the base tax rate. Additionally, a 4% Health & Education Cess applies on the total tax + surcharge amount. For most retail investors below ₹50 lakh income, the effective rates are exactly as stated in the tables above.</p>
+<p>Yes, for high-income individuals. If your total income (including capital gains) exceeds ₹50 lakh, a surcharge of 10-37% is applied on top of the base tax rate. Also, a 4% Health & Education Cess applies on the total tax + surcharge amount. For most retail investors below ₹50 lakh income, the effective rates are exactly as stated in the tables above.</p>
 
 <h3>How do I report mutual fund gains in my ITR?</h3>
 <p>Mutual fund capital gains must be reported in your Income Tax Return. Use <strong>ITR-2</strong> (or ITR-3 if you have business income). List each redemption under <strong>Schedule CG (Capital Gains)</strong>. Your mutual fund AMC will provide a <strong>Capital Gains Statement</strong> (usually downloadable from their website or via CAMS/KFintech portals) that shows the exact purchase dates, sale dates, and computed gains for each transaction.</p>
@@ -382,7 +330,7 @@ date: "January 2026"
     ⚡ Live Tax Simulation
   </div>
   <h2 class="text-2xl sm:text-3xl font-extrabold mb-3 tracking-tight text-slate-900">Model Your Post-Tax Retirement Income</h2>
-  <p class="text-slate-600 mb-7 max-w-xl mx-auto text-sm sm:text-base leading-relaxed font-medium">Use our SWP Calculator to see exactly how much you'll take home after Section 112A LTCG tax (2026 Rules) on your withdrawal plan.</p>
+  <p class="text-slate-600 mb-7 max-w-xl mx-auto text-sm sm:text-base leading-relaxed font-medium">Use our SWP Calculator to see how much you take home after Section 198 (formerly Section 112A) LTCG tax on your withdrawal plan.</p>
   <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
     <a href="/swp-calculator"
        class="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-card shadow-emerald-600/20 transition-all duration-200 text-sm sm:text-base cursor-pointer">

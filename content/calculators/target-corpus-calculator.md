@@ -1,8 +1,8 @@
 ---
 og_image: "/assets/og/og-target-corpus-calculator.jpg"
 title: "Goal SIP & Target Corpus Calculator (Free Formula Excel)"
-subtitle: "Find the exact monthly SIP needed to reach ₹25L, ₹50L, ₹1 Cr, or ₹5 Cr with annual step-up and Free Formula Excel (.xlsx)."
-meta_desc: "Find the exact monthly SIP for ₹25L, ₹50L, ₹1 Cr or ₹5 Cr (₹19,819/mo or ₹11,516/mo with 10% step-up). Export Free Formula Excel (.xlsx) & PDF."
+subtitle: "Find the exact monthly SIP needed to reach ₹25 Lakh, ₹50 Lakh, ₹1 Cr, or ₹5 Cr with annual step-up and Free Formula Excel (.xlsx)."
+meta_desc: "Find the exact monthly SIP for ₹25 Lakh, ₹50 Lakh, ₹1 Cr or ₹5 Cr (₹19,819/mo or ₹11,516/mo with 10% step-up). Export Free Formula Excel (.xlsx) & PDF."
 keywords: "target corpus calculator, goal sip calculator, required sip calculator, sip for child education, child education sip calculator, how much sip for target, sip goal planner, financial goal calculator india"
 schema_name: "Target Corpus Calculator — Goal SIP Calculator India"
 seo_category: "growth"
@@ -15,7 +15,7 @@ updated_at: "2026-12-27"
 
 > **Direct Answer (BLUF):** A **Target Corpus Calculator** reverse-engineers the exact monthly SIP required to achieve a future financial milestone (e.g. ₹1 Crore or ₹5 Crores). Using the inverse annuity-due formula at a 12% nominal annual return (1%/month), reaching **₹1 Crore in 15 years requires ₹19,819/month (flat)** or **₹11,516/month with an annual 10% step-up**, cutting your required starting investment by ~42%.
 
-Every major life milestone in India—purchasing a residential apartment, funding overseas undergraduate education, orchestrating a child's wedding, or securing a fully self-sustaining retirement nest egg—demands an explicit **Target Corpus**. Most personal finance tools take an investment amount (e.g., ₹10,000/month) and project an arbitrary future value (such as our [Forward SIP Calculator](/sip-calculator)). However, goal-based financial planning works in reverse: you define the future capital required, the exact target date, and your risk tolerance, and reverse-engineer the precise monthly contribution needed to meet that commitment with mathematical certainty.
+Every major life milestone in India, purchasing a residential apartment, funding overseas undergraduate education, orchestrating a child's wedding, or securing a fully self-sustaining retirement corpus, demands an explicit **Target Corpus**. Most personal finance tools take an investment amount (e.g., ₹10,000/month) and project an arbitrary future value (such as our [Forward SIP Calculator](/sip-calculator)). However, goal-based financial planning works in reverse: you define the future capital required, the exact target date, and your risk tolerance, and reverse-engineer the precise monthly contribution needed to meet that commitment with mathematical certainty.
 
 This **Target Corpus Calculator** operates as a high-precision **Goal-Seek Solver**. By combining the closed-form inverse annuity-due equation with an iterative binary search algorithm for annual top-up (step-up) increments, this engine computes your exact required starting SIP, visualizes the contribution-to-gain ratio, and factors in real-world Indian inflation benchmarks and capital gains tax liabilities.
 
@@ -183,7 +183,7 @@ By committing to increase your monthly investment by 5%, 10%, or 15% each year a
 └───────────────────┴───────────────────┴─────────────────────────────────┘
 ```
 
-Notice the tremendous leverage: with a **10% annual step-up**, your starting requirement drops from **₹21,520/month to ₹14,818/month**—a **31.1% immediate reduction** in cash-flow pressure!
+Notice the tremendous use: with a **10% annual step-up**, your starting requirement drops from **₹21,520/month to ₹14,818/month**—a **31.1% immediate reduction** in cash-flow pressure!
 
 ---
 
@@ -212,7 +212,7 @@ By executing a monthly **Systematic Transfer Plan (STP)** from equity to liquid 
 
 ---
 
-## Factoring Tax Drag into Your Target Corpus (2026 LTCG Rules — Section 112A)
+## Factoring Tax Drag into Your Target Corpus (2026 LTCG Rules, Section 198 (formerly Section 112A))
 
 Under current 2026 capital gains tax rules, long-term capital gains on equity mutual funds are subject to taxation upon redemption. If you need exactly ₹1 Crore in hand for a property purchase or overseas tuition, withdrawing ₹1 Crore from an equity mutual fund will leave you with an unexpected deficit after tax deduction.
 
@@ -228,7 +228,7 @@ $$ FV_{\text{gross}} = FV_{\text{net}} + \text{Estimated Capital Gains Tax} $$
 
 For example, if you accumulate **₹1,00,00,000** over 15 years with a total contribution of **₹36,00,000**:
 * **Gross Capital Gains:** ₹64,00,000
-* **Taxable Gains (After ₹1.25L Exemption):** ₹62,75,000
+* **Taxable Gains (After ₹1.25 Lakh Exemption):** ₹62,75,000
 * **Tax Payable (12.5% + 4% cess):** ₹8,15,750
 * **Actual Cash Received:** ₹91,84,250 (**₹8.15 Lakh Shortfall**)
 
@@ -238,19 +238,19 @@ For example, if you accumulate **₹1,00,00,000** over 15 years with a total con
 
 ## 3 Real-World Goal Planning Case Studies
 
-### Case Study 1: Rohan (Age 28) — Down Payment for a 3BHK in Pune
+### Case Study 1: Rohan (Age 28), Down Payment for a 3BHK in Pune
 * **Goal:** Accumulate a ₹30 Lakh down payment in 6 Years.
 * **Strategy:** Rohan allocates his investment into an aggressive hybrid fund (65% equity, 35% debt) targeting a **10.5% CAGR**.
 * **Calculator Output:** A flat SIP requires **₹29,826/month**. Instead, Rohan chooses an **8% annual step-up**, starting with **₹24,972/month**.
 * **Outcome:** Rohan comfortably manages his initial rent and savings commitments. At Year 6, his portfolio hits **₹30,00,007**, enabling him to secure his home loan at prime lending rates.
 
-### Case Study 2: Dr. Meera (Age 36) — Son's Medical Education Fund
+### Case Study 2: Dr. Meera (Age 36), Son's Medical Education Fund
 * **Goal:** Build an inflated target corpus of ₹85 Lakhs in 11 Years.
 * **Strategy:** With an 11-year runway, Dr. Meera chooses a diversified equity basket (50% Flexi-Cap, 30% Large-Cap, 20% Mid-Cap) targeting a **12.5% CAGR**.
 * **Calculator Output:** Required starting deposit is **₹19,975/month** with a **10% annual step-up**.
 * **Outcome:** At Year 8, Dr. Meera initiates a monthly STP into liquid funds to lock in her gains. By Year 11, the tuition fund reaches **₹85,00,000**, unaffected by minor market corrections.
 
-### Case Study 3: Sandeep & Kavita (Age 42 & 40) — Early Retirement Booster (FIRE)
+### Case Study 3: Sandeep & Kavita (Age 42 & 40), Early Retirement Booster (FIRE)
 * **Goal:** Reach a supplemental ₹2 Crore corpus in 8 Years.
 * **Strategy:** Because both partners earn established senior corporate salaries, they deploy a **₹1,23,819/month** combined SIP at an assumed **12% CAGR**.
 * **Outcome:** Their total lifetime investment of ₹1.19 Crores compounds by an additional ₹81.1 Lakhs in capital gains, reaching **₹2.00 Crores** right as Sandeep turns 50, providing the financial runway to transition to advisory consulting.
@@ -274,8 +274,8 @@ Yes, absolutely. Inflation continuously reduces purchasing power over time. If a
 ### What rate of return should I assume for a 5-year target corpus?
 For a 5-year horizon, assuming an aggressive 14%–15% return is dangerous because equity markets can experience multi-year consolidation phases. A prudent, conservative assumption for a 5-year timeline is **10% to 11% CAGR**, utilising a balanced advantage or large-cap oriented mutual fund portfolio.
 
-### How does Section 112A capital gains tax affect my target corpus?
-Under Section 112A of the Income Tax Act (Finance No. 2 Act, 2024), long-term capital gains on equity mutual funds held for over 12 months are taxed at a **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding **₹1,25,000 per financial year**. To ensure you receive your full target amount in hand after redemption, you should increase your target corpus by approximately 7% to 9% to cover future tax liabilities.
+### How does Section 198 (formerly Section 112A) capital gains tax affect my target corpus?
+Under Section 198 (formerly Section 112A) of the Income Tax Act (Finance No. 2 Act, 2024), long-term capital gains on equity mutual funds held for over 12 months are taxed at a **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding **₹1,25,000 per financial year**. To ensure you receive your full target amount in hand after redemption, you should increase your target corpus by approximately 7% to 9% to cover future tax liabilities.
 
 ### What is the difference between a Target Corpus Calculator and a regular SIP Calculator?
 A regular [SIP Calculator](/sip-calculator) takes your monthly deposit and projects what it will grow to in the future (Forward Simulation). A Target Corpus Calculator takes your final financial goal and tells you how much you need to save each month to get there (Reverse Goal-Seeking).
@@ -286,9 +286,9 @@ You should initiate a **Systematic Transfer Plan (STP)** from equity mutual fund
 ---
 
 ## Related Calculators & Planning Tools
-* [1 Crore SIP Calculator](/my-first-crore-calculator) — Dedicated milestone planner for your first ₹1,00,00,000.
-* [SIP Calculator](/sip-calculator) — Calculate returns and wealth accumulation for fixed monthly investments.
-* [Step-Up SIP Calculator](/sip-step-up-calculator) — Model annual top-ups to accelerate your timeline to financial freedom.
-* [SWP Calculator](/swp-calculator) — Plan sustainable monthly retirement withdrawals and post-corpus decumulation from your accumulated target wealth.
-* [Inflation Calculator](/inflation-calculator) — Calculate the future cost of your goals based on Indian CPI inflation.
-* [Retirement Calculator](/retirement-calculator) — Model your complete lifecycle from accumulation to retirement pension.
+* [1 Crore SIP Calculator](/my-first-crore-calculator), Dedicated milestone planner for your first ₹1,00,00,000.
+* [SIP Calculator](/sip-calculator), Calculate returns and wealth accumulation for fixed monthly investments.
+* [Step-Up SIP Calculator](/sip-step-up-calculator), Model annual top-ups to accelerate your timeline to financial freedom.
+* [SWP Calculator](/swp-calculator), Plan sustainable monthly retirement withdrawals and post-corpus decumulation from your accumulated target wealth.
+* [Inflation Calculator](/inflation-calculator), Calculate the future cost of your goals based on Indian CPI inflation.
+* [Retirement Calculator](/retirement-calculator), Model your complete lifecycle from accumulation to retirement pension.

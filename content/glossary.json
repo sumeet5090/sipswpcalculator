@@ -357,7 +357,7 @@
         "id": "futures-and-options",
         "category": "Market Mechanics",
         "q": "Futures and Options (F&O)",
-        "a": "Derivatives contracts traded on stock exchanges allowing market participants to leverage or hedge underlying stock and index movements."
+        "a": "Derivatives contracts traded on stock exchanges allowing market participants to hedge or increase exposure to underlying stock and index movements."
     },
     {
         "id": "g-sec",
@@ -519,7 +519,7 @@
         "id": "ltcg-exemption",
         "category": "Taxation",
         "q": "LTCG Exemption Limit (₹1.25 Lakh)",
-        "a": "The annual tax-free threshold under Section 112A for long-term equity capital gains earned by resident individuals."
+        "a": "The annual tax-free threshold of ₹1,25,000 under Section 198 of the Income-tax Act, 2025 (formerly Section 112A) for long-term equity capital gains earned by resident individuals."
     },
     {
         "id": "macaulay-duration",
@@ -843,7 +843,7 @@
         "id": "sip",
         "category": "Investment Basics",
         "q": "Systematic Investment Plan (SIP)",
-        "a": "A disciplined investment facility allowing periodic automated contributions into a mutual fund scheme, harnessing compound growth."
+        "a": "A disciplined facility for investing a fixed sum at regular intervals into a mutual fund scheme to build corpus over time."
     },
     {
         "id": "sip-pause",

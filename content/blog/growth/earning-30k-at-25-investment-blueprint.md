@@ -1,8 +1,8 @@
 ---
-title: "Earning ₹30K at Age 25? Investment Blueprint India (2026)"
-subtitle: "A step-by-step financial plan to start investing for long-term compounding. Build a crore-plus corpus using Step-Up SIPs and emergency funds in India."
-meta_desc: "Step-by-step investment blueprint for young professionals earning ₹30,000/month in India. Build a ₹1 Crore+ corpus with emergency funds and Step-Up SIPs."
-tag: "Blueprint"
+title: "Earning ₹30,000 at Age 25? Investment Plan India (2026)"
+subtitle: "A practical plan to start investing early and build a ₹1 Crore+ corpus using Step-Up SIPs and emergency funds in India."
+meta_desc: "Practical investment plan for young professionals earning ₹30,000/month in India. Build a ₹1 Crore+ corpus with emergency funds and Step-Up SIPs."
+tag: "SIP Plan"
 tag_color: "emerald"
 featured: false
 date: "July 2026"
@@ -19,7 +19,7 @@ cta_url: "/sip-step-up-calculator?sip=6000&years=25&rate=12&stepup=10"
             The Age 25 Advantage
         </h2>
         <p class="text-slate-700 leading-relaxed text-left">
-            Starting your career in India with a moderate income of ₹30,000/month is a powerful launchpad. While it may feel small after paying for rent and expenses in major cities, your greatest asset isn't the size of your paycheck—<strong>it is time</strong>. Every single rupee you invest today has 30 to 40 years to compound. This guide provides a direct, mathematically proven blueprint to turn a modest monthly contribution into a <a href="/my-first-crore-calculator" class="text-indigo-600 font-bold hover:underline">crore-plus retirement corpus</a>.
+            Starting your career in India on ₹30,000/month leaves little surplus after city rent and bills. Your biggest advantage is not salary size, <strong>it is time</strong>. Every rupee invested at 25 gets 30 to 40 years to compound. Here is a clear, step-by-step plan to turn a ₹6,000/month saving into a <a href="/my-first-crore-calculator" class="text-indigo-600 font-bold hover:underline">₹1 Crore+ retirement corpus</a>.
         </p>
     </div>
 </div>
@@ -33,7 +33,7 @@ Before you select a mutual fund, you need to know how much you can afford to inv
             <tr>
                 <th class="px-6 py-3 text-left font-bold text-gray-500 uppercase">Category</th>
                 <th class="px-6 py-3 text-right font-bold text-gray-500 uppercase">Percentage</th>
-                <th class="px-6 py-3 text-right font-bold text-gray-500 uppercase">INR Amount (₹30k/mo)</th>
+                <th class="px-6 py-3 text-right font-bold text-gray-500 uppercase">INR Amount (₹30,000/mo)</th>
             </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200 font-medium">
@@ -98,4 +98,3 @@ In your 20s, you have a long investment horizon (20+ years). You should focus on
 *   **Chasing "Hot Tips" or Day Trading:** 90%+ of retail day traders and options traders lose money. Focus on systematic, long-term compounding instead of trying to get rich quick.
 *   **Waiting for a "Better Salary":** Do not wait until you earn more to start. A smaller SIP started at age 25 compounds more than a much larger SIP started at age 35. Start small immediately.
 *   **Not Automating Your Savings:** Set your SIP auto-debit date to the day after your salary arrives. This forces you to invest first and spend what is left, rather than trying to save whatever is left at the end of the month.
-

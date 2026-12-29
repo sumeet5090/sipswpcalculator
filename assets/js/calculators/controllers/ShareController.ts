@@ -321,7 +321,7 @@ export class ShareController {
             try {
                 await navigator.share({
                     title: 'My Wealth Horizon Pass',
-                    text: `Mapped my ${inputs.years}-year wealth blueprint on sipswpcalculator.com`,
+                    text: `Planned my ${inputs.years}-year SIP & SWP numbers on sipswpcalculator.com`,
                     files: [file]
                 });
                 return;

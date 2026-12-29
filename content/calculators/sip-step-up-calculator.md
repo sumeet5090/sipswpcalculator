@@ -15,13 +15,13 @@ og_image: "/assets/og/og-sip-step-up-calculator.jpg"
 
 ## The Definitive Guide to Step-Up (Top-Up) SIPs in India (2026 Edition)
 
-> **Direct Answer (BLUF):** A **Step-Up SIP (Top-Up SIP)** automatically increases your monthly mutual fund investment each year (typically by 10% or a fixed ₹1,000) to match annual salary hikes. Over a 20-year horizon at 12% CAGR, a ₹10,000 monthly SIP with a 10% annual step-up accumulates **₹1.99 Crores** (`₹1,98,88,715`) compared to **₹99.91 Lakhs** for a flat SIP—nearly doubling your final corpus and cutting ~5 years off your timeline to reach ₹1 Crore. Over 25 years, the corpus reaches **₹4.28 Crores** (`₹4,27,55,461`).
+> **Direct Answer (BLUF):** A **Step-Up SIP (Top-Up SIP)** automatically increases your monthly mutual fund investment each year (typically by 10% or a fixed ₹1,000) to match annual salary hikes. Over a 20-year horizon at 12% CAGR, a ₹10,000 monthly SIP with a 10% annual step-up accumulates **₹1.99 Crores** (`₹1,98,88,715`) compared to **₹99.91 Lakhs** for a flat SIP, nearly doubling your final corpus and cutting ~5 years off your timeline to reach ₹1 Crore. Over 25 years, the corpus reaches **₹4.28 Crores** (`₹4,27,55,461`).
 
-A **Step-Up Systematic Investment Plan (SIP)**—frequently designated as a **Top-Up SIP** by Indian Asset Management Companies (AMCs)—is an automated wealth acceleration strategy wherein an investor commits to increasing their periodic mutual fund investment amount at regular intervals (typically once a year) by a predefined percentage or fixed rupee denomination.
+A **Step-Up Systematic Investment Plan (SIP)**—frequently designated as a **Top-Up SIP** by Indian Asset Management Companies (AMCs), is an automated wealth acceleration strategy wherein an investor commits to increasing their periodic mutual fund investment amount at regular intervals (typically once a year) by a predefined percentage or fixed rupee denomination.
 
 While a conventional flat SIP introduces structural savings discipline, it embodies an inherent mathematical flaw: **it treats your investment capacity as static over a multi-decade horizon**. In reality, a salaried professional or business owner experiences recurring annual income increments. Failing to escalate investments alongside earnings leaves substantial surplus cash exposed to lifestyle inflation, discretionary spending, and real purchasing power depreciation.
 
-In 2026, with Indian retail consumer inflation fluctuating between 5% and 6.5%, adopting an automated Step-Up SIP is not merely an optimisation—it is the single most effective mathematical mechanism to compress wealth milestone timelines, achieve early financial independence (FIRE), and outpace inflation.
+In 2026, with Indian retail consumer inflation fluctuating between 5% and 6.5%, adopting an automated Step-Up SIP is not merely an optimisation, it is the single most effective mathematical mechanism to compress wealth milestone timelines, achieve early financial independence (FIRE), and outpace inflation.
 
 ---
 
@@ -108,7 +108,7 @@ The following comprehensive matrix models the terminal corpus and total contribu
 
 ### Critical Analytical Insights from the Data:
 1. **The 20-Year Doubling Effect:** Over a 20-year horizon, a modest **10% annual step-up** almost exactly **doubles your terminal corpus** from ₹99.91 Lakh to **₹1.99 Crore** (`₹1,98,88,715`).
-2. **The 25-Year Exponential Surge:** Over a 25-year career, a 10% step-up produces **₹4.28 Crore**, while an aggressive 15% annual step-up delivers **₹7.26 Crore** (`₹7,25,75,157`)—nearly **4 times** the corpus of a flat SIP (₹1.90 Crore).
+2. **The 25-Year Exponential Surge:** Over a 25-year career, a 10% step-up produces **₹4.28 Crore**, while an aggressive 15% annual step-up delivers **₹7.26 Crore** (`₹7,25,75,157`), nearly **4 times** the corpus of a flat SIP (₹1.90 Crore).
 3. **Manageable Incremental Outflows:** In Year 2 of a 10% step-up on ₹10,000, your instalment rises by merely ₹1,000/month (₹33 per day). This trivial lifestyle sacrifice translates into crores in compound gains decades later.
 
 ---
@@ -142,7 +142,7 @@ Rather than picking an arbitrary step-up percentage, sophisticated financial pla
 
 ## 5. Milestone Acceleration: How Step-Up Compresses Time to Wealth
 
-Time is the ultimate currency of personal finance. The primary utility of a Step-Up SIP is not just accumulating more money—it is **reaching your target wealth milestones years earlier**, granting you the option to retire early or transition to passion projects.
+Time is the ultimate currency of personal finance. The primary utility of a Step-Up SIP is not just accumulating more money, it is **reaching your target wealth milestones years earlier**, granting you the option to retire early or transition to passion projects.
 
 The table below illustrates the exact timeline required to reach landmark financial milestones assuming an initial monthly SIP of ₹15,000 at 12% CAGR:
 
@@ -190,7 +190,7 @@ Because a Step-Up SIP involves escalating instalment sizes every 12 months, unde
 ### FIFO Accounting on Layered Instalments
 When you redeem mutual fund units, the Income Tax Department mandates the **First-In, First-Out (FIFO)** methodology:
 1. Units acquired in Year 1 are liquidated first, followed sequentially by units acquired in Year 2, Year 3, etc.
-2. For **Equity-Oriented Funds (≥65% equity)**, units held for longer than 12 months qualify for **Long-Term Capital Gains (LTCG) at 12.5% base rate (13.0% effective with 4% cess)** under Section 112A.
+2. For **Equity-Oriented Funds (≥65% equity)**, units held for longer than 12 months qualify for **Long-Term Capital Gains (LTCG) at 12.5% base rate (13.0% effective with 4% cess)** under Section 198 (formerly Section 112A).
 3. An annual exemption of up to **₹1.25 Lakh in LTCG** applies per financial year across all equity assets.
 4. Units held for 12 months or less are classified as **Short-Term Capital Gains (STCG)** and taxed at a flat **20%** under Section 111A.
 
@@ -220,7 +220,7 @@ Yes. However, remember that every individual monthly instalment in an ELSS fund 
 No. The entire step-up lifecycle is executed automatically within your existing mutual fund folio and scheme. Your monthly debit simply increases automatically on the anniversary month, and units are credited to your existing account.
 
 ### How does a Step-Up SIP compare to making ad-hoc lump-sum top-ups?
-Ad-hoc lump-sum top-ups depend on human discretion, emotion, and market timing—investors frequently hesitate during market downturns. A Step-Up SIP automates the increment systematically, ensuring discipline regardless of prevailing headlines or market sentiment.
+Ad-hoc lump-sum top-ups depend on human discretion, emotion, and market timing, investors frequently hesitate during market downturns. A Step-Up SIP automates the increment systematically, ensuring discipline regardless of prevailing headlines or market sentiment.
 
 ### Can I set a maximum cap on my step-up amount?
 Yes. Most mutual fund platforms (including Groww, Zerodha Coin, MF Central, and AMC direct websites) allow you to specify a "Maximum Cap Amount" (e.g., start at ₹10,000, step up by 10% yearly, but stop stepping up once monthly contributions reach ₹30,000).
@@ -233,15 +233,15 @@ An annual step-up increases your instalment once every 12 months, matching annua
 <div class="mt-12 bg-slate-50 p-6 rounded-2xl border border-slate-200">
 <h3 class="text-xl font-bold text-slate-800 mb-4">Explore Related Financial Calculators &amp; Guides</h3>
 <ul class="space-y-2 text-sm">
-<li><a href="/sip-calculator" class="text-emerald-700 hover:underline font-semibold">SIP Calculator Guide</a> — Master flat SIP compounding mechanics and Rupee Cost Averaging</li>
-<li><a href="/swp-calculator" class="text-emerald-700 hover:underline font-semibold">SWP Calculator Guide</a> — Plan your step-up withdrawal strategy in retirement</li>
-<li><a href="/my-first-crore-calculator" class="text-emerald-700 hover:underline font-semibold">1 Crore SIP Calculator</a> — Discover how a Step-Up SIP cuts 4+ years off your ₹1 Crore journey</li>
-<li><a href="/target-corpus-calculator" class="text-emerald-700 hover:underline font-semibold">Target Corpus Calculator</a> — Reverse-calculate required monthly SIPs with step-up boosts</li>
-<li><a href="/retirement-calculator" class="text-emerald-700 hover:underline font-semibold">Retirement Calculator</a> — Model your full accumulation-to-income pension lifecycle</li>
-<li><a href="/lumpsum-calculator" class="text-emerald-700 hover:underline font-semibold">Lumpsum Calculator</a> — Compare stepped monthly SIPs against one-time capital growth</li>
-<li><a href="/compound-interest-calculator" class="text-emerald-700 hover:underline font-semibold">Compound Interest Calculator</a> — Visualize exponential growth curves across compounding frequencies</li>
-<li><a href="/resource/growth/20-year-wealth-blueprint-step-up-sip" class="text-emerald-700 hover:underline font-semibold">The 20-Year Wealth Blueprint</a> — Empirical proof why flat SIPs lose in real terms</li>
-<li><a href="/" class="text-emerald-700 hover:underline font-semibold">Dual SIP &amp; SWP Planner</a> — Simulate your complete financial accumulation and withdrawal journey together</li>
+<li><a href="/sip-calculator" class="text-emerald-700 hover:underline font-semibold">SIP Calculator Guide</a>, Master flat SIP compounding mechanics and Rupee Cost Averaging</li>
+<li><a href="/swp-calculator" class="text-emerald-700 hover:underline font-semibold">SWP Calculator Guide</a>, Plan your step-up withdrawal strategy in retirement</li>
+<li><a href="/my-first-crore-calculator" class="text-emerald-700 hover:underline font-semibold">1 Crore SIP Calculator</a>, Discover how a Step-Up SIP cuts 4+ years off your ₹1 Crore timeline</li>
+<li><a href="/target-corpus-calculator" class="text-emerald-700 hover:underline font-semibold">Target Corpus Calculator</a>, Reverse-calculate required monthly SIPs with step-up boosts</li>
+<li><a href="/retirement-calculator" class="text-emerald-700 hover:underline font-semibold">Retirement Calculator</a>, Model your full accumulation-to-income pension lifecycle</li>
+<li><a href="/lumpsum-calculator" class="text-emerald-700 hover:underline font-semibold">Lumpsum Calculator</a>, Compare stepped monthly SIPs against one-time capital growth</li>
+<li><a href="/compound-interest-calculator" class="text-emerald-700 hover:underline font-semibold">Compound Interest Calculator</a>, Visualize exponential growth curves across compounding frequencies</li>
+<li><a href="/resource/growth/20-year-wealth-blueprint-step-up-sip" class="text-emerald-700 hover:underline font-semibold">The 20-Year SIP Plan</a>, Empirical proof why flat SIPs lose in real terms</li>
+<li><a href="/" class="text-emerald-700 hover:underline font-semibold">Dual SIP &amp; SWP Planner</a>, Simulate your complete financial accumulation and withdrawal timeline together</li>
 </ul>
 </div>
 

@@ -68,7 +68,7 @@ const DEFAULT_CONFIG: ModeTableConfig = {
         annualSwp: 'Annual SWP',
         totalWithdrawn: 'Total Withdrawn',
         interest: 'Annual Gain',
-        tax: 'LTCG Tax (§112A)',
+        tax: 'LTCG Tax (Sec 198)',
         endCorpus: 'End Corpus',
     },
     mobileCompact: {
@@ -99,7 +99,7 @@ const DEFAULT_CONFIG: ModeTableConfig = {
             'Annual Withdrawal',
             'Annual Interest / Gains',
             'Closing Balance',
-            'Post-Tax Value (Sec 112A)',
+            'Post-Tax Value (Sec 198)',
         ],
         summary: {
             investedLabel: 'Total Invested / Principal',
@@ -527,7 +527,7 @@ const MODE_TABLE_SCHEMAS: Record<string, ModeTableConfig> = {
             summary: {
                 investedLabel: 'Reset Cost Basis',
                 investedNote: 'Step-up purchase cost basis',
-                gainsLabel: 'Cumulative Section 112A Tax Saved',
+                gainsLabel: 'Cumulative Section 198 Tax Saved',
                 includeWithdrawnRow: false,
                 finalLabel: 'Net Post-Tax Harvested Wealth',
                 allowInflationDiscount: false,

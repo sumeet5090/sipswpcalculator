@@ -51,9 +51,9 @@ NPS offers a unique triple-window tax deduction structure in India:
 
 | Section | Description | Old Tax Regime | New Tax Regime |
 | :--- | :--- | :--- | :--- |
-| **Section 80CCD(1)** | Employee / Self-contribution up to 10% of Basic + DA (or 20% of gross income for self-employed) | Eligible (within overall ₹1.5L Section 80C limit) | Not Available |
-| **Section 80CCD(1B)** | Exclusive additional voluntary deduction for NPS Tier-1 | **Up to ₹50,000** (above ₹1.5L 80C limit) | Not Available |
-| **Section 80CCD(2)** | Employer's contribution up to 10% of Basic + DA (14% for Central/State Govt) | **Eligible** (no upper monetary limit; subject to ₹7.5L overall employer PF+NPS cap) | **Eligible** (retained under New Tax Regime) |
+| **Section 80CCD(1)** | Employee / Self-contribution up to 10% of Basic + DA (or 20% of gross income for self-employed) | Eligible (within overall ₹1.5 Lakh Section 80C limit) | Not Available |
+| **Section 80CCD(1B)** | Exclusive additional voluntary deduction for NPS Tier-1 | **Up to ₹50,000** (above ₹1.5 Lakh 80C limit) | Not Available |
+| **Section 80CCD(2)** | Employer's contribution up to 10% of Basic + DA (14% for Central/State Govt) | **Eligible** (no upper monetary limit; subject to ₹7.5 Lakh overall employer PF+NPS cap) | **Eligible** (retained under New Tax Regime) |
 
 > [!TIP]
 > Under the **New Tax Regime**, **Section 80CCD(2)** (employer contribution up to 10% of salary) remains one of the very few salary-structuring deductions permitted by the Income Tax Department. High earners can significantly lower their tax liability by asking their employers to route up to 10% of Basic pay into NPS.
@@ -84,4 +84,4 @@ Yes, under Section 10(12A) of the Income Tax Act, 100% of the 60% lump-sum withd
 Under PFRDA exit regulations, an NPS Tier-1 subscriber must allocate at least 40% of their accumulated retirement corpus to purchase a life annuity from an IRDAI-registered Annuity Service Provider (ASP). However, if the total accumulated corpus at retirement is ₹5,00,000 (₹5 Lakhs) or less, the subscriber has the option to withdraw 100% of the corpus as a lump sum without purchasing an annuity.
 
 #### What tax deductions can I claim for NPS contributions in India?
-NPS offers three distinct tax deduction windows: Section 80CCD(1) up to 10% of salary within the ₹1.5L 80C limit (Old Regime), Section 80CCD(1B) up to an exclusive ₹50,000 above 80C (Old Regime), and Section 80CCD(2) employer contributions up to 10% of Basic + DA, which is available under both the Old and New Tax Regimes.
+NPS offers three distinct tax deduction windows: Section 80CCD(1) up to 10% of salary within the ₹1.5 Lakh 80C limit (Old Regime), Section 80CCD(1B) up to an exclusive ₹50,000 above 80C (Old Regime), and Section 80CCD(2) employer contributions up to 10% of Basic + DA, which is available under both the Old and New Tax Regimes.

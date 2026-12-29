@@ -100,7 +100,7 @@ final class EditorialReadingErgonomicsTest extends TestCase
             __DIR__ . '/../../src/Views/components/interactive-cta-banner.twig'
         );
 
-        $this->assertStringContainsString('aria-label="Simulate Your Wealth Journey"', $interactiveCta);
+        $this->assertStringContainsString('aria-label="Plan Your SIP and SWP Numbers"', $interactiveCta);
         $this->assertStringContainsString('SEBI / AMFI Formula Certified', $interactiveCta);
         $this->assertStringNotContainsString('100% Client-Side Privacy', $interactiveCta);
         $this->assertStringNotContainsString('Real-Time Instant Math', $interactiveCta);

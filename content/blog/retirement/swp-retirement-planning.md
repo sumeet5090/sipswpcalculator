@@ -1,6 +1,6 @@
 ---
 title: "Retirement Planning with SWP 2026: The Complete Masterclass"
-subtitle: "How to build a sustainable retirement income using Systematic Withdrawal Plans — with the Magic Number formula, 3-Bucket Strategy, and year-by-year worked examples"
+subtitle: "How to build a sustainable retirement income using Systematic Withdrawal Plans, with the Magic Number formula, 3-Bucket Strategy, and year-by-year worked examples"
 meta_desc: "Master retirement planning using Systematic Withdrawal Plans (SWP) in India. Learn the 3-bucket strategy, tax optimisation, and year-by-year cashflow models."
 tag: "Planning"
 tag_color: "indigo"
@@ -16,7 +16,7 @@ date: "March 2026"
         <strong>An SWP is the ultimate cash-flow architecture for retirement.</strong> It allows you to draw fixed monthly income while your remaining corpus continues to compound at 10-12%. To survive 30+ years of retirement, aim for a <strong>3.5% to 4% initial withdrawal rate</strong> with a 5% annual step-up, and use a <strong>3-Bucket Strategy</strong> to protect against market crashes. Your "Magic Number" = <em>Annual Expenses ÷ 0.035</em>.
     </p>
     <div class="mt-3 pt-3 border-t border-indigo-200/50">
-        <p class="text-indigo-900 text-sm"><strong>Example:</strong> If you need ₹5 lakh/year (₹42,000/month), your Magic Number is ₹5L ÷ 0.035 = <strong>₹1.43 Crore</strong>.</p>
+        <p class="text-indigo-900 text-sm"><strong>Example:</strong> If you need ₹5 lakh/year (₹42,000/month), your Magic Number is ₹5 Lakh ÷ 0.035 = <strong>₹1.43 Crore</strong>.</p>
     </div>
 </div>
 
@@ -34,7 +34,7 @@ date: "March 2026"
 
 <h2 id="what-is-swp-retirement">What Is an SWP and Why Is It Perfect for Retirement?</h2>
 
-<p>Think of your retirement corpus as a well. A <strong>Systematic Withdrawal Plan (SWP)</strong> is like installing a tap on that well — you draw a fixed amount of water every month. Meanwhile, rain (investment returns) keeps filling the well. As long as you draw less than what the rain adds, <strong>your well never runs dry</strong>.</p>
+<p>Think of your retirement corpus as a well. A <strong>Systematic Withdrawal Plan (SWP)</strong> is like installing a tap on that well, you draw a fixed amount of water every month. Meanwhile, rain (investment returns) keeps filling the well. As long as you draw less than what the rain adds, <strong>your well never runs dry</strong>.</p>
 
 <p>Technically, an SWP instructs your mutual fund to automatically redeem a fixed amount from your investment every month (or quarter) and deposit it into your bank account. Here's what makes it superior to traditional retirement income methods:</p>
 
@@ -46,7 +46,7 @@ date: "March 2026"
 </ul>
 
 <h3>SWP: The Reverse SIP</h3>
-<p>If you've used a SIP to build wealth over 20-30 years, SWP is simply the reverse process. During accumulation, SIP bought units every month. During distribution, SWP sells units every month. The same rupee-cost-averaging principle works — but in reverse.</p>
+<p>If you've used a SIP to build wealth over 20-30 years, SWP is simply the reverse process. During accumulation, SIP bought units every month. During distribution, SWP sells units every month. The same rupee-cost-averaging principle works, but in reverse.</p>
 
 <h2 id="magic-number">The Magic Number: How Much Do You Actually Need?</h2>
 
@@ -68,10 +68,9 @@ date: "March 2026"
             </tr>
         </thead>
         <tbody class="bg-white divide-y divide-slate-100">
-            <tr><td class="px-5 py-4 font-bold">🇺🇸 US Markets (S&P 500)</td><td class="px-5 py-4 text-right font-bold text-emerald-600">4.0%</td><td class="px-5 py-4">Lower inflation (2-3%), deeper markets, more historical data</td></tr>
-            <tr class="bg-slate-50/30"><td class="px-5 py-4 font-bold">🇮🇳 Indian Markets (Nifty)</td><td class="px-5 py-4 text-right font-bold text-amber-600">3.5%</td><td class="px-5 py-4">Higher inflation (5-6%), emerging market volatility, shorter track record</td></tr>
-            <tr><td class="px-5 py-4 font-bold">🇬🇧 UK Markets (FTSE/Global)</td><td class="px-5 py-4 text-right font-bold text-emerald-600">3.5-4.0%</td><td class="px-5 py-4">Moderate inflation, global diversification via ISA/SIPP</td></tr>
-            <tr class="bg-slate-50/30"><td class="px-5 py-4 font-bold">Ultra-Conservative (any market)</td><td class="px-5 py-4 text-right font-bold text-slate-600">3.0%</td><td class="px-5 py-4">For 40+ year retirements (early retirees at 50) or very risk-averse</td></tr>
+            <tr><td class="px-5 py-4 font-bold">Age 60+ (25-30 Yr Horizon)</td><td class="px-5 py-4 text-right font-bold text-emerald-600">4.0%</td><td class="px-5 py-4">Balanced/Conservative Hybrid with a 3-year liquid cash cushion</td></tr>
+            <tr class="bg-slate-50/30"><td class="px-5 py-4 font-bold">Age 50–55 (30-35 Yr Horizon)</td><td class="px-5 py-4 text-right font-bold text-amber-600">3.5%</td><td class="px-5 py-4">Longer retirement plus 6% Indian CPI inflation requires a lower starting rate</td></tr>
+            <tr><td class="px-5 py-4 font-bold">Early FIRE (40+ Yr Horizon)</td><td class="px-5 py-4 text-right font-bold text-slate-600">3.0%</td><td class="px-5 py-4">Protects capital over 40+ years when retiring at age 40–45</td></tr>
         </tbody>
     </table>
 </div>
@@ -100,7 +99,7 @@ date: "March 2026"
 
 <div class="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl p-5 mb-8">
     <p class="text-amber-800 text-sm font-medium leading-relaxed">
-        <strong>⚠️ Important:</strong> Your "Monthly Expense Need" should be your <em>post-retirement</em> expenses — not your current expenses. Factor out commuting costs and work clothing, but factor in higher medical, leisure, and travel expenses. Most retirees need 70-80% of their pre-retirement expenses.
+        <strong>⚠️ Important:</strong> Your "Monthly Expense Need" should be your <em>post-retirement</em> expenses, not your current expenses. Factor out commuting costs and work clothing, but factor in higher medical, leisure, and travel expenses. Most retirees need 70-80% of their pre-retirement expenses.
     </p>
 </div>
 
@@ -108,7 +107,7 @@ date: "March 2026"
 
 <p>If you understand one thing about retirement withdrawals, let it be this: <strong>the order of market returns matters as much as the average return.</strong></p>
 
-<p>A market crash at age 45 is a buying opportunity. A market crash at age 61 — <em>in the first year of your SWP</em> — can be catastrophic, permanently reducing your remaining corpus and potentially causing you to run out of money 10 years early.</p>
+<p>A market crash at age 45 is a buying opportunity. A market crash at age 61, <em>in the first year of your SWP</em>, can be catastrophic, permanently reducing your remaining corpus and potentially causing you to run out of money 10 years early.</p>
 
 <h3>Why Early Losses Are Devastating</h3>
 
@@ -133,7 +132,7 @@ date: "March 2026"
     </table>
 </div>
 
-<p>Both retirees experienced the <strong>same average return</strong> over 30 years. But the "unlucky" retiree who faced a crash in Years 1-2 <strong>ran out of money 8 years early</strong>. The early losses drained the corpus before the recovery could heal it — because units were being sold at depressed prices to fund withdrawals.</p>
+<p>Both retirees experienced the <strong>same average return</strong> over 30 years. But the "unlucky" retiree who faced a crash in Years 1-2 <strong>ran out of money 8 years early</strong>. The early losses drained the corpus before the recovery could heal it, because units were being sold at depressed prices to fund withdrawals.</p>
 
 <p>This is called <strong>"Sequence-of-Returns Risk"</strong> (SoR Risk), and it is the #1 reason retirees fail financially. The 3-Bucket Strategy below is your defence against it.</p>
 
@@ -181,7 +180,7 @@ date: "March 2026"
     <li><strong>During a crash:</strong> You <em>do nothing</em> with Buckets 2 and 3. Bucket 1 has enough to fund 2-3 years of expenses without selling a single equity unit. By the time Bucket 1 runs low, the market has historically recovered.</li>
 </ol>
 
-<p>This strategy means you <strong>never sell equity during a downturn</strong>. By the time you need Bucket 3's money, it has had 10+ years of compounding — more than enough time to ride out any crash and deliver strong returns.</p>
+<p>This strategy means you <strong>never sell equity during a downturn</strong>. By the time you need Bucket 3's money, it has had 10+ years of compounding, more than enough time to ride out any crash and deliver strong returns.</p>
 
 <h2 id="worked-example">Full Worked Example: ₹2 Crore Corpus at Age 60</h2>
 
@@ -214,7 +213,7 @@ date: "March 2026"
 
 <div class="bg-emerald-50 border-l-4 border-emerald-400 rounded-r-xl p-5 mb-8">
     <p class="text-emerald-800 text-sm font-medium leading-relaxed">
-        <strong>💡 Pro Tip:</strong> Run your plan at 8% return (bear-case) in addition to 10% (base-case). If your corpus survives the bear-case for 30 years, your plan is robust. Use our <a href="/swp-calculator" class="text-emerald-700 underline">SWP Calculator</a> to stress-test multiple scenarios instantly.
+        <strong>💡 Pro Tip:</strong> Run your plan at 8% return (bear-case) in addition to 10% (base-case). If your corpus survives the bear-case for 30 years, your plan is reliable. Use our <a href="/swp-calculator" class="text-emerald-700 underline">SWP Calculator</a> to stress-test multiple scenarios instantly.
     </p>
 </div>
 
@@ -227,7 +226,7 @@ date: "March 2026"
     <li><strong>Age 80:</strong> ₹70,000 buys what ₹21,780 buys today</li>
 </ul>
 
-<p>By age 80, you're effectively living on <strong>one-third of your initial income</strong> — precisely when medical expenses are at their peak. A 5% annual step-up in SWP withdrawals (₹70,000 → ₹73,500 → ₹77,175…) maintains your real purchasing power and ensures dignified living throughout retirement.</p>
+<p>By age 80, you're effectively living on <strong>one-third of your initial income</strong>, precisely when medical expenses are at their peak. A 5% annual step-up in SWP withdrawals (₹70,000 → ₹73,500 → ₹77,175…) maintains your real purchasing power and ensures dignified living throughout retirement.</p>
 
 <h2 id="vs-annuity">SWP vs. Traditional Pensions (Annuities)</h2>
 
@@ -253,14 +252,14 @@ date: "March 2026"
     </table>
 </div>
 
-<p>For a detailed deep-dive into this comparison, read our <a href="/resource/comparison/swp-vs-annuity-2026">SWP vs Annuity 2026 guide</a> which includes a ₹1 crore, 25-year worked example.</p>
+<p>For a detailed deep-look at this comparison, read our <a href="/resource/comparison/swp-vs-annuity-2026">SWP vs Annuity 2026 guide</a> which includes a ₹1 crore, 25-year worked example.</p>
 
 <h2 id="common-mistakes">6 Retirement SWP Mistakes That Destroy Wealth</h2>
 
 <ol>
     <li><strong>Withdrawing too much too early:</strong> Starting with a 7-8% withdrawal rate feels great initially but depletes your corpus within 15 years. Stick to 3.5-4% to ensure 30-year sustainability.</li>
     <li><strong>Going 100% equity in retirement:</strong> Sequence-of-returns risk is lethal for all-equity retirees. A 40% crash in Year 1 combined with 6-8% annual withdrawals can permanently destroy your corpus. Use the Bucket Strategy to buffer your equity exposure.</li>
-    <li><strong>Not stepping up withdrawals:</strong> A flat SWP guarantees declining living standards. Inflation is relentless — step up by 4-5% annually to maintain purchasing power.</li>
+    <li><strong>Not stepping up withdrawals:</strong> A flat SWP guarantees declining living standards. Inflation is relentless, step up by 4-5% annually to maintain purchasing power.</li>
     <li><strong>Panic-selling during a crash:</strong> If markets drop 30%, your Bucket 1 covers 2-3 years of expenses. Do NOT sell equity from Bucket 3 to "save" money. Stay the course. Every historical crash has been followed by a recovery.</li>
     <li><strong>Ignoring medical inflation:</strong> Healthcare costs inflate at 10-14% in India. Your SWP plan should account for increasing medical expenses as you age. Consider a separate "medical corpus" with its own conservative SWP.</li>
     <li><strong>Not rebalancing annually:</strong> After a good equity year, your Bucket 3 may have grown from 50% to 65% of the total corpus. Rebalance by moving profits from Bucket 3 → Bucket 2 → Bucket 1. This locks in gains and restores your defensive buffer.</li>
@@ -278,13 +277,13 @@ date: "March 2026"
 <p>Yes, absolutely. If you've built a corpus through SIP in an equity fund over 20 years, you can start an SWP from the exact same fund. All your units are already LTCG-eligible (held > 12 months), so you benefit from the lower 12.5% tax rate from Day 1 of your SWP. No need to switch funds or create complications.</p>
 
 <h3>What is the ideal age to start SWP?</h3>
-<p>SWP should begin when you stop active income — typically age 58-65 in India. However, there's no minimum age. Early retirees (FIRE movement) start SWPs at 40-50. The key is having accumulated your Magic Number before starting withdrawals. Use a 3% SWR if starting before 55 (longer horizon = more conservative rate).</p>
+<p>SWP should begin when you stop active income, typically age 58-65 in India. However, there's no minimum age. Early retirees (FIRE movement) start SWPs at 40-50. The key is having accumulated your Magic Number before starting withdrawals. Use a 3% SWR if starting before 55 (longer horizon = more conservative rate).</p>
 
 <h3>How is SWP taxed in retirement?</h3>
-<p>Each SWP withdrawal is a partial redemption. Only the <strong>gain portion</strong> is taxed — your principal comes back tax-free. For equity/hybrid funds (held > 12 months): the gain portion is taxed at 12.5% LTCG, with the first ₹1.25 lakh of gains exempt annually. In the early years of SWP, the gain component is small, often falling within the exemption — making SWP <strong>effectively tax-free for several years</strong>. Full details in our <a href="/resource/comparison/mutual-fund-tax-2026">Tax Guide</a>.</p>
+<p>Each SWP withdrawal is a partial redemption. Only the <strong>gain portion</strong> is taxed, your principal comes back tax-free. For equity/hybrid funds (held > 12 months): the gain portion is taxed at 12.5% LTCG, with the first ₹1.25 lakh of gains exempt annually. In the early years of SWP, the gain component is small, often falling within the exemption, making SWP <strong>effectively tax-free for several years</strong>. Full details in our <a href="/resource/comparison/mutual-fund-tax-2026">Tax Guide</a>.</p>
 
 <h3>What if I need a lump sum for a medical emergency?</h3>
-<p>This is where SWP's liquidity advantage shines. Unlike annuities (locked forever) or FDs (early withdrawal penalties), you can withdraw <strong>any additional amount from your mutual fund at any time</strong>. Simply submit a redemption request and receive the money within 1-3 business days. This is why we recommend keeping Bucket 1 in liquid/ultra-short-term funds — even faster settlement (T+1).</p>
+<p>This is where SWP's liquidity advantage shines. Unlike annuities (locked forever) or FDs (early withdrawal penalties), you can withdraw <strong>any additional amount from your mutual fund at any time</strong>. Simply submit a redemption request and receive the money within 1-3 business days. This is why we recommend keeping Bucket 1 in liquid/ultra-short-term funds, even faster settlement (T+1).</p>
 
 <div class="mt-12 not-prose rounded-3xl overflow-hidden border border-emerald-200/90 shadow-card bg-gradient-to-br from-emerald-50 via-white to-teal-50/60 p-8 sm:p-10 text-center text-slate-900">
   <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4 border border-emerald-200">

@@ -80,7 +80,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     {
         id: 'calc-stepup',
         title: 'Step-Up SIP Calculator',
-        description: 'Model exponential wealth gains with annual 5% to 15% investment top-ups.',
+        description: 'See faster corpus growth with annual 5% to 15% SIP step-ups.',
         category: 'Calculator',
         url: '/sip-step-up-calculator',
         icon: '🚀'
@@ -136,7 +136,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     {
         id: 'calc-sip-5k',
         title: '₹5,000 Monthly SIP Calculator',
-        description: 'See the power of compounding and long-term corpus growth with ₹5,000/month.',
+        description: 'See how compounding builds a long-term corpus with ₹5,000/month.',
         category: 'Calculator',
         url: '/sip-5000-per-month',
         icon: '🌱'
@@ -256,7 +256,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     {
         id: 'calc-epf',
         title: 'EPF & VPF Calculator',
-        description: 'Calculate Employees Provident Fund & VPF maturity at 8.25% EPFO interest with ₹15k EPS cap.',
+        description: 'Calculate Employees Provident Fund & VPF maturity at 8.25% EPFO interest with ₹15,000 EPS cap.',
         category: 'Calculator',
         url: '/epf-calculator',
         icon: '🏢'
@@ -264,7 +264,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     {
         id: 'calc-ltcg-tax',
         title: 'LTCG Tax & Harvesting Calculator',
-        description: 'Calculate Section 112A 12.5% LTCG tax, ₹1.25L annual harvesting savings & March–April splits.',
+        description: 'Calculate Section 198 (formerly Section 112A) 12.5% LTCG tax, ₹1,25,000 annual harvesting savings & March–April splits.',
         category: 'Calculator',
         url: '/ltcg-tax-calculator',
         icon: '⚖️'
@@ -272,7 +272,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     {
         id: 'calc-income-tax',
         title: 'Income Tax & HRA Calculator',
-        description: 'Compare Old vs FY 2025-26 New Tax Regime (₹12L 87A rebate) & Section 10(13A) HRA exemption.',
+        description: 'Compare Old vs FY 2025-26 New Tax Regime (₹12 Lakh 87A rebate) & Section 10(13A) HRA exemption.',
         category: 'Calculator',
         url: '/income-tax-calculator',
         icon: '🧾'
@@ -288,7 +288,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     {
         id: 'studio-portfolio-checkup',
         title: 'Portfolio & Fee Check-up',
-        description: 'Analyse CAMS/KFintech CAS PDF to Excel, Multi-PAN ₹1.25L tax-harvest pack, 3-Year Crash Cushion & FD vs SWP.',
+        description: 'Analyse CAMS/KFintech CAS PDF to Excel, Multi-PAN ₹1,25,000 tax-harvest pack, 3-Year Crash Cushion & FD vs SWP.',
         category: 'Tax & Rules',
         url: '/portfolio-checkup',
         icon: '🔎'
@@ -311,8 +311,8 @@ export const COMMAND_ITEMS: CommandItem[] = [
     },
     {
         id: 'tax-ltcg-112a',
-        title: 'Budget 2024 LTCG Section 112A',
-        description: 'Equity mutual fund capital gains rules: ₹1.25 Lakh annual exemption & 12.5% tax rate.',
+        title: 'Equity LTCG Tax (Section 198 / 112A)',
+        description: 'Equity mutual fund capital gains rules: ₹1,25,000 annual exemption & 12.5% tax rate.',
         category: 'Tax & Rules',
         url: '/glossary',
         icon: '⚖️'

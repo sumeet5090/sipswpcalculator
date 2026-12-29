@@ -27,7 +27,7 @@
         {% set card1Title = 'Total Invested' %}
         {% set card1Sub = 'Tier-1 Contribution' %}
     {% elseif calculator_type == 'post_retirement' %}
-        {% set card1Title = 'Total Initial Nest Egg' %}
+        {% set card1Title = 'Starting Corpus' %}
         {% set card1Sub = 'Savings + Gratuity + NPS' %}
     {% elseif calculator_type == 'epf' %}
         {% set card1Title = 'Employee + VPF' %}
@@ -86,7 +86,7 @@
         {% set card3Sub = '8.25% Compounded Annually' %}
     {% elseif calculator_type == 'tax_harvest' %}
         {% set card3Title = 'Cumulative Tax Saved' %}
-        {% set card3Sub = 'Section 112A Alpha' %}
+        {% set card3Sub = 'Sec 198 Tax Saved' %}
     {% elseif calculator_type == 'income_tax' %}
         {% set card3Title = 'New Regime Tax' %}
         {% set card3Sub = 'FY 2025-26 Slabs' %}
@@ -574,10 +574,10 @@
 
                 <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-100/85 border border-slate-200/75 gap-0.5 max-w-full overflow-x-auto no-scrollbar" role="group" aria-label="Analytical Projection Lenses">
                     {% if supports_post_tax_toggle(calculator_type|default('all')) %}
-                    <!-- Lens: Section 112A LTCG Tax -->
+                    <!-- Lens: Section 198 LTCG Tax -->
                     <label id="overlay-chip-post-tax" 
                         class="group relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg cursor-pointer select-none transition-all duration-150 text-ui-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white active:scale-95 border border-transparent has-checked:bg-white has-checked:text-violet-900 has-checked:shadow-flat has-checked:border-violet-200 has-checked:font-bold shrink-0" 
-                        title="Toggle Section 112A Post-Tax Net Returns [Shift+T]">
+                        title="Show after-tax corpus under Section 198 [Shift+T]">
                         <input type="checkbox" id="show_post_tax" class="sr-only peer" aria-label="Show Post-Tax Returns">
                         <span class="w-1.5 h-1.5 rounded-full bg-slate-300 peer-checked:bg-violet-600 transition-colors"></span>
                         <span>Post-Tax</span>

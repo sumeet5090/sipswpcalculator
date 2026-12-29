@@ -19,7 +19,7 @@ updated_at: "2026-11-12"
 
 An **Equated Monthly Instalment (EMI)** is a structured, fixed monthly cash outflow paid by a borrower to a financial institution (commercial bank, housing finance company, or NBFC) on a designated day of each calendar month. The EMI structure is engineered to systematically amortize both the **loan principal** and the **accrued compound interest** over an agreed duration, bringing the outstanding balance to exactly zero upon the final instalment.
 
-In long-tenure borrowings—such as 20 or 30-year Indian Home Loans—the internal composition of an EMI changes dramatically over time. During the initial years of the loan, the vast majority (often 75% to 85%) of each monthly instalment services the accrued interest burden, with only a negligible fraction reducing the actual principal balance. Only in the latter half of the tenure does the principal amortization component aggressively take over.
+In long-tenure borrowings, such as 20 or 30-year Indian Home Loans, the internal composition of an EMI changes dramatically over time. During the initial years of the loan, the vast majority (often 75% to 85%) of each monthly instalment services the accrued interest burden, with only a negligible fraction reducing the actual principal balance. Only in the latter half of the tenure does the principal amortization component aggressively take over.
 
 ---
 
@@ -54,7 +54,7 @@ $$E = P \cdot r \cdot \left[ \frac{(1+r)^n}{(1+r)^n - 1} \right]$$
 
 ## Reducing Balance vs. Flat Interest Rate: The Deceptive Marketing Trap
 
-One of the most expensive traps in Indian retail borrowing—predominantly found in car loans, two-wheeler financing, and consumer durable electronics loans—is the distinction between a **Flat Interest Rate** and a **Reducing Balance Interest Rate**.
+One of the most expensive traps in Indian retail borrowing, predominantly found in car loans, two-wheeler financing, and consumer durable electronics loans, is the distinction between a **Flat Interest Rate** and a **Reducing Balance Interest Rate**.
 
 ### 1. The Flat Rate Method (Deceptive)
 In a flat rate loan, interest is calculated on the **entire original principal amount for the full duration**, completely ignoring the fact that you are repaying principal every month.
@@ -74,7 +74,7 @@ A dealer offers a car loan at a seemingly attractive **"7.5% Flat Rate"**, while
 | **Principal Borrowed ($P$)** | ₹5,00,000 | ₹5,00,000 |
 | **Tenure ($n$)** | 5 Years (60 Months) | 5 Years (60 Months) |
 | **Stated Interest Rate** | 7.50% p.a. | 13.50% p.a. |
-| **Calculation Method** | ₹5L $\times 7.5\% \times 5$ yrs | Amortized Monthly on Remaining Balance |
+| **Calculation Method** | ₹5 Lakh $\times 7.5\% \times 5$ yrs | Amortized Monthly on Remaining Balance |
 | **Monthly EMI** | **₹11,458** | **₹11,502** |
 | **Total Interest Paid** | **₹1,87,500** | **₹1,90,120** |
 | **Effective APR (True Cost)**| **$\approx \mathbf{13.41\%}$** | **$13.50\%$** |
@@ -122,7 +122,7 @@ Because interest is heavily front-loaded, strategic prepayments directly reduce 
 By paying just **one additional monthly EMI every calendar year** (13 payments instead of 12):
 *   On a ₹50 Lakh, 20-year loan at 8.5%:
     *   Original Tenure: 240 months (20.0 years)
-    *   Revised Tenure: **197 months (16.4 years)** — **Saves 3.6 Years!**
+    *   Revised Tenure: **197 months (16.4 years)**, **Saves 3.6 Years!**
     *   Interest Saved: **₹10,54,320 (Over ₹10.5 Lakh saved)**.
 
 ### Strategy 2: The "5% Annual EMI Step-Up" Strategy
@@ -143,12 +143,12 @@ When making a lump sum partial prepayment (e.g., using an annual performance bon
 
 Under the Indian Income Tax Act, home loans provide structured tax deductions, though the benefits differ sharply between tax regimes:
 
-### 1. Section 24(b) — Interest Deduction
+### 1. Section 24(b), Interest Deduction
 *   **Deduction Limit:** Up to **₹2,00,000 per financial year** on interest paid for a self-occupied property.
 *   **Rented Property:** For let-out properties, there is no upper cap on interest deduction, but net loss from house property eligible for set-off against other income heads is capped at ₹2,00,000 per year.
 *   **Applicability:** Available strictly under the **Old Tax Regime**. Disallowed under the New Tax Regime (Section 115BAC) for self-occupied properties.
 
-### 2. Section 80C — Principal Repayment
+### 2. Section 80C, Principal Repayment
 *   **Deduction Limit:** Up to **₹1,50,000 per financial year** on the principal repayment component.
 *   **Stamp Duty & Registration:** Stamp duty and registration charges paid at the time of property purchase can also be claimed under the ₹1.5 Lakh Section 80C umbrella in the year of purchase.
 *   **Lock-in Clause:** The property must not be sold within 5 years of possession; otherwise, all claimed deductions are reversed and added back to taxable income.
@@ -202,10 +202,9 @@ By investing just ₹3,500/month alongside your ₹34,713 EMI, your mutual fund 
 
 Make smarter borrowing and investment decisions with these complementary tools:
 
-* [FD Calculator](/fd-calculator) — Compare your loan interest rate against fixed deposit returns to decide whether to prepay or invest surplus funds
-* [Compound Interest Calculator](/compound-interest-calculator) — Understand how the same compounding mechanics that grow your EMI interest also work in your favour when investing
-* [Lumpsum Calculator](/lumpsum-calculator) — Model one-time capital growth to evaluate whether prepaying your loan or investing the lumpsum yields better net returns
-* [SIP Calculator](/sip-calculator) — Compare systematic monthly SIP investments against EMI payments to plan surplus capital deployment
-* [Inflation Calculator](/inflation-calculator) — Assess how inflation erodes the real cost of your fixed EMI over time, making long-tenure loans cheaper in purchasing power terms
-* [SIP & SWP Combined Planner](/) — Simulate your complete financial lifecycle from wealth building to retirement income planning
-
+* [FD Calculator](/fd-calculator), Compare your loan interest rate against fixed deposit returns to decide whether to prepay or invest surplus funds
+* [Compound Interest Calculator](/compound-interest-calculator), Understand how the same compounding mechanics that grow your EMI interest also work in your favour when investing
+* [Lumpsum Calculator](/lumpsum-calculator), Model one-time capital growth to evaluate whether prepaying your loan or investing the lumpsum yields better net returns
+* [SIP Calculator](/sip-calculator), Compare systematic monthly SIP investments against EMI payments to plan surplus capital deployment
+* [Inflation Calculator](/inflation-calculator), Assess how inflation erodes the real cost of your fixed EMI over time, making long-tenure loans cheaper in purchasing power terms
+* [SIP & SWP Combined Planner](/), Simulate your complete financial lifecycle from wealth building to retirement income planning

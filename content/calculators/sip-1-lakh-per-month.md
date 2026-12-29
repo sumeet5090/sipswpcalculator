@@ -14,15 +14,15 @@ updated_at: "2026-11-23"
 
 ---
 
-> **Direct Answer (BLUF):** Investing a **₹1 Lakh (₹1,00,000) monthly SIP** in diversified equity mutual funds at a historical conservative 12% annual return compounds into **₹82.49 Lakhs in 5 years**, **₹2.32 Crores in 10 years**, **₹5.05 Crores in 15 years**, and **₹9.99 Crores in 20 years** on a flat contribution schedule. If you implement a **10% annual step-up** to match corporate salary increments and profit share, your corpus surges exponentially to **₹3.37 Crores in 10 years**, **₹8.68 Crores in 15 years**, and **₹19.89 Crores in 20 years**! Under Budget 2024 Section 112A rules, long-term equity gains exceeding ₹1.25 Lakh per financial year are taxed at **12.5% (effective 13.0% with 4% cess)**.
+> **Direct Answer (BLUF):** Investing a **₹1 Lakh (₹1,00,000) monthly SIP** in diversified equity mutual funds at a historical conservative 12% annual return compounds into **₹82.49 Lakhs in 5 years**, **₹2.32 Crores in 10 years**, **₹5.05 Crores in 15 years**, and **₹9.99 Crores in 20 years** on a flat contribution schedule. If you implement a **10% annual step-up** to match corporate salary increments and profit share, your corpus surges exponentially to **₹3.37 Crores in 10 years**, **₹8.68 Crores in 15 years**, and **₹19.89 Crores in 20 years**! Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), long-term equity gains exceeding ₹1.25 Lakh per financial year are taxed at **12.5% (effective 13.0% with 4% cess)**.
 
 A **₹1 Lakh monthly SIP** represents an institutional-grade wealth accumulation engine for High Net Worth Individuals (HNIs), senior software architects, corporate executives, medical consultants, and profitable business founders across India. At this scale of monthly capital deployment (₹12 Lakhs per annum), your financial timeline changes completely: achieving **₹1 Crore requires just ~5.5 years**, and **₹5 Crores is within reach in under 15 years** without taking speculative risks.
 
 The central strategic challenge for ₹1 Lakh/month investors is not just saving the money, but ensuring **optimal asset allocation**, avoiding portfolio overlap, managing tax friction under Budget 2024 rules, and leveraging annual top-ups to beat inflation.
 
-This dedicated **₹1 Lakh Monthly SIP Calculator** models compound growth, compares flat vs 10% step-up schedules, calculates post-tax gains, and provides institutional wealth blueprints.
+This dedicated **₹1 Lakh Monthly SIP Calculator** models compound growth, compares flat vs 10% step-up schedules, calculates post-tax gains, and provides institutional SIP plans.
 
-For other investment tiers, explore our [₹50k/mo SIP Accelerator](/sip-50000-per-month), [₹25k/mo SIP Blueprint](/sip-25000-per-month), [2 Crore SIP Plan](/2-crore-sip-calculator), [5 Crore SIP FIRE Planner](/reach-5-crore-via-sip), or design custom goals on our [Custom SIP Calculator](/sip-calculator).
+For other investment tiers, explore our [₹50,000/mo SIP Accelerator](/sip-50000-per-month), [₹25,000/mo SIP Plan](/sip-25000-per-month), [2 Crore SIP Plan](/2-crore-sip-calculator), [5 Crore SIP FIRE Planner](/reach-5-crore-via-sip), or design custom goals on our [Custom SIP Calculator](/sip-calculator).
 
 ---
 
@@ -70,7 +70,7 @@ As your income, bonuses, and business revenue expand, stepping up your monthly c
 └─────────┴───────────────────┴────────────────────┴─────────────────────┘
 ```
 
-By Year 10, your monthly instalment increases to **₹2.36 Lakhs/month**, while your accumulated corpus reaches **₹3.37 Crores** (vs ₹2.32 Crores on a flat schedule)—an incremental wealth bonus of **+₹1.05 Crores**.
+By Year 10, your monthly instalment increases to **₹2.36 Lakhs/month**, while your accumulated corpus reaches **₹3.37 Crores** (vs ₹2.32 Crores on a flat schedule), an incremental wealth bonus of **+₹1.05 Crores**.
 
 ---
 
@@ -81,13 +81,13 @@ Deploying ₹1 Lakh every month across only one or two mutual funds concentrates
 | Fund Category | Allocation | Monthly Amount | Strategic Role & Benchmark |
 | :--- | :---: | :---: | :--- |
 | **Large & Flexi-Cap Funds** | 40% | **₹40,000 / mo** | **Core Anchor:** Nifty 50 Index / Active Flexi-Cap fund providing steady 11%–13% compounding with low drawdown volatility. |
-| **Mid-Cap & Small-Cap Funds** | 35% | **₹35,000 / mo** | **Alpha Engine:** 20% in Mid-Cap 150 and 15% in Small-Cap 250 schemes to harness high-growth Indian manufacturing and consumption. |
+| **Mid-Cap & Small-Cap Funds** | 35% | **₹35,000 / mo** | **Alpha Engine:** 20% in Mid-Cap 150 and 15% in Small-Cap 250 schemes to use high-growth Indian manufacturing and consumption. |
 | **International / Gold ETF** | 15% | **₹15,000 / mo** | **Geographic & Currency Hedge:** US Equity ETF (Nasdaq 100 / S&P 500) and Sovereign Gold Bonds / Gold ETFs for Rupee depreciation hedge. |
 | **Arbitrage / Conservative Hybrid** | 10% | **₹10,000 / mo** | **Liquidity Cushion:** Low-volatility equity taxation funds to fund tactical market dips and rebalancing opportunities. |
 
 ---
 
-## 4. Taxation Under Budget 2024 (Section 112A)
+## 4. Taxation Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A))
 
 Mutual fund redemptions are governed by the Finance (No. 2) Act, 2024:
 

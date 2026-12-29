@@ -39,7 +39,7 @@ Where:
 *   **$t$** = Time horizon in years.
 
 ### 2. Reverse Purchasing Power Parity (Discounting to Present Value)
-To calculate the **real purchasing power** of a future lump sum (e.g., what a ₹1 Crore maturity payout or life insurance death benefit 20 years from now will actually feel like in today's terms):
+To calculate the **real purchasing power** of a future lump sum (e.g., what a ₹1 Crore maturity payout or life insurance death benefit 20 years from now will actually feel like today's terms):
 
 $$\mathbf{PV = \frac{FV}{(1 + i)^t} = FV \cdot (1 + i)^{-t}}$$
 
@@ -98,7 +98,7 @@ Failing to account for sector-specific inflation when planning for children's hi
 
 The following table demonstrates how a comfortable urban monthly household expenditure of **₹1,00,000** escalates across multiple inflation scenarios over a 30-year horizon:
 
-| Horizon | At 5% Inflation | At 6% Inflation (Standard CPI) | At 7% Inflation | At 8% Inflation (Urban Lifestyle) | Real Purchasing Power of ₹1L (at 6%) |
+| Horizon | At 5% Inflation | At 6% Inflation (Standard CPI) | At 7% Inflation | At 8% Inflation (Urban Lifestyle) | Real Purchasing Power of ₹1 Lakh (at 6%) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Current (Year 0)** | ₹1,00,000 | ₹1,00,000 | ₹1,00,000 | ₹1,00,000 | ₹1,00,000 (100%) |
 | **After 5 Years** | ₹1,27,628 | ₹1,33,823 | ₹1,40,255 | ₹1,46,933 | ₹74,726 (74.7%) |
@@ -181,10 +181,9 @@ To beat inflation consistently, capital must be allocated to assets that possess
 
 Use these tools to build an inflation-proof financial plan:
 
-* [SWP Calculator](/swp-calculator) — Plan inflation-adjusted systematic monthly withdrawals from your retirement corpus with annual step-up protection
-* [Retirement Calculator](/retirement-calculator) — Model your complete accumulation-to-withdrawal lifecycle with built-in inflation indexing
-* [CAGR Calculator](/cagr-calculator) — Subtract your inflation rate from investment CAGR to calculate the real purchasing power growth of your portfolio
-* [SIP Calculator](/sip-calculator) — Start monthly SIP investments with annual step-up to ensure your wealth creation outpaces CPI inflation
-* [Target Corpus Calculator](/target-corpus-calculator) — Calculate the inflation-adjusted target amount you need to save for future goals like children's education or retirement
-* [SIP & SWP Combined Planner](/) — Simulate your complete financial journey from inflation-beating SIP accumulation to inflation-protected SWP retirement income
-
+* [SWP Calculator](/swp-calculator), Plan inflation-adjusted systematic monthly withdrawals from your retirement corpus with annual step-up protection
+* [Retirement Calculator](/retirement-calculator), Model your complete accumulation-to-withdrawal lifecycle with built-in inflation indexing
+* [CAGR Calculator](/cagr-calculator), Subtract your inflation rate from investment CAGR to calculate the real purchasing power growth of your portfolio
+* [SIP Calculator](/sip-calculator), Start monthly SIP investments with annual step-up to ensure your wealth creation outpaces CPI inflation
+* [Target Corpus Calculator](/target-corpus-calculator), Calculate the inflation-adjusted target amount you need to save for future goals like children's education or retirement
+* [SIP & SWP Combined Planner](/), Simulate your complete financial timeline from inflation-beating SIP accumulation to inflation-protected SWP retirement income

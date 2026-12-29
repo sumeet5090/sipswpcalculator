@@ -17,9 +17,9 @@ updated_at: "2026-12-27"
 
 > **Direct Answer (BLUF):** A **Bank Fixed Deposit (FD)** is a low-risk term deposit offering contractually guaranteed interest compounded **quarterly** per RBI guidelines ($A = P(1 + r/400)^{4t}$). Each depositor is insured up to **₹5,00,000** per bank by DICGC. While safe, FD interest is taxed at your slab rate (up to 30%+), making the post-tax return of a 7.0% FD only **~4.9%**—which can trail inflation (5.5%–6.0%).
 
-A **Bank Fixed Deposit (FD)**—also commonly termed a Term Deposit—is a premier low-risk financial instrument offered by scheduled commercial banks, small finance banks, and non-banking financial companies (NBFCs) in India. When you place a fixed deposit, you commit a lump sum of capital for a predetermined duration (ranging from 7 days up to 10 years) in exchange for a **contractually guaranteed, fixed interest rate** that remains completely insulated from market volatility.
+A **Bank Fixed Deposit (FD)**—also commonly termed a Term Deposit, is a premier low-risk financial instrument offered by scheduled commercial banks, small finance banks, and non-banking financial companies (NBFCs) in India. When you place a fixed deposit, you commit a lump sum of capital for a predetermined duration (ranging from 7 days up to 10 years) in exchange for a **contractually guaranteed, fixed interest rate** that remains completely insulated from market volatility.
 
-Fixed deposits are widely considered the bedrock of Indian household savings due to their simplicity, guaranteed liquidity, and sovereign protection. Under the **Deposit Insurance and Credit Guarantee Corporation (DICGC)**—a wholly-owned subsidiary of the Reserve Bank of India—every depositor's funds across principal and accrued interest are insured up to a maximum statutory limit of **₹5,00,000 (₹5 Lakh) per bank**, ensuring ultimate capital safety even in the rare event of a bank liquidation.
+Fixed deposits are widely considered the bedrock of Indian household savings due to their simplicity, guaranteed liquidity, and sovereign protection. Under the **Deposit Insurance and Credit Guarantee Corporation (DICGC)**—a wholly-owned subsidiary of the Reserve Bank of India, every depositor's funds across principal and accrued interest are insured up to a maximum statutory limit of **₹5,00,000 (₹5 Lakh) per bank**, ensuring ultimate capital safety even in the rare event of a bank liquidation.
 
 ---
 
@@ -86,7 +86,7 @@ Indian banks offer structured interest rate bonuses for elder depositors to prov
 
 1. **Senior Citizens (Aged 60 to 79 Years):** Eligible for an additional **+0.50% p.a.** over and above the standard card rate across virtually all tenures.
 2. **Super Senior Citizens (Aged 80 Years and Above):** Specialized public and private sector banks (e.g., Punjab National Bank, RBL Bank, Union Bank of India) offer an enhanced bonus of **+0.75% to +0.80% p.a.**
-3. **Special Fixed Deposit Schemes:** Programs like SBI WeCare, HDFC Senior Citizen Care, and ICICI Golden Years offer further promotional spreads (+0.75% to +1.00%) on tenures of 5 to 10 years.
+3. **Special Fixed Deposit Schemes:** Programs like SBI WeCare, HDFC Senior Citizen Care, and ICICI Retirement Years offer further promotional spreads (+0.75% to +1.00%) on tenures of 5 to 10 years.
 
 ### The Financial Advantage of Senior Rates (₹15 Lakh Deposit for 5 Years at 7.0% Base Rate)
 *   **General Depositor (7.00% Rate):** Maturity value = **₹21,22,167** (Interest = ₹6,22,167).
@@ -129,7 +129,7 @@ $$\mathbf{\text{Post-Tax Yield} = \text{Nominal Rate} \times (1 - \text{Marginal
 
 | Income Tax Bracket (Marginal Slab) | Effective Tax Rate (Incl. 4% Cess) | Gross FD Rate | Net Realised Annual Yield | Net Return After 6.0% Inflation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Nil Tax Bracket (Up to ₹7L in New Regime)** | **0.0%** | 7.50% | **7.50%** | **+1.50% (Positive)** |
+| **Nil Tax Bracket (Up to ₹7 Lakh in New Regime)** | **0.0%** | 7.50% | **7.50%** | **+1.50% (Positive)** |
 | **10% Tax Bracket** | **10.4%** | 7.50% | **6.72%** | **+0.72% (Marginal)** |
 | **20% Tax Bracket** | **20.8%** | 7.50% | **5.94%** | **-0.06% (Erosion)** |
 | **30% Tax Bracket** | **31.2%** | 7.50% | **5.16%** | **-0.84% (Severe Loss)** |
@@ -156,11 +156,11 @@ Indian depositors have three primary options for booking fixed deposits, each wi
 | Fixed Deposit Provider | Typical Interest Rate Range | DICGC ₹5 Lakh Insurance? | Credit Risk Profile | Recommended Allocation |
 | :--- | :--- | :--- | :--- | :--- |
 | **Public & Large Private Banks** (SBI, HDFC, ICICI) | **6.50% – 7.25%** | ✅ Yes (Full Cover) | Lowest (Domestic Systemically Important) | Unlimited core holdings |
-| **Small Finance Banks** (AU, Equitas, Ujjivan) | **7.75% – 8.50%** | ✅ Yes (Full Cover) | Low (Insured up to ₹5L per depositor) | Up to ₹5 Lakh per bank entity |
+| **Small Finance Banks** (AU, Equitas, Ujjivan) | **7.75% – 8.50%** | ✅ Yes (Full Cover) | Low (Insured up to ₹5 Lakh per depositor) | Up to ₹5 Lakh per bank entity |
 | **Corporate / NBFC Fixed Deposits** (Bajaj, Shriram) | **8.25% – 9.00%** | ❌ No (Zero Cover) | Moderate (Dependent on CRISIL/ICRA rating) | Max 10%–15% of debt portfolio |
 
 ### The "₹5 Lakh Diversification Hack" for Small Finance Banks:
-Because the DICGC guarantees up to ₹5,00,000 per depositor across principal and interest in each separate licensed bank, an investor can split a ₹20 Lakh corpus across **four different Small Finance Banks (₹4.5L in each)**. This strategy captures high yields (8.0%–8.5%) while ensuring **100% sovereign insurance protection across every single rupee**.
+Because the DICGC guarantees up to ₹5,00,000 per depositor across principal and interest in each separate licensed bank, an investor can split a ₹20 Lakh corpus across **four different Small Finance Banks (₹4.5 Lakh in each)**. This strategy captures high yields (8.0%–8.5%) while ensuring **100% sovereign insurance protection across every single rupee**.
 
 ---
 
@@ -171,7 +171,7 @@ Under 2026 tax rules and Section 50AA provisions, high-bracket taxpayers increas
 | Feature | Bank Fixed Deposit (30% Bracket) | Arbitrage Mutual Fund (Short-to-Medium Horizon) |
 | :--- | :--- | :--- |
 | **Gross Yield** | ~7.25% p.a. | ~7.00% – 7.25% p.a. (Cash-Futures Spread) |
-| **Tax Rate (Held > 1 Year)** | **31.2% (Taxed as regular income)** | **12.5% (Equity LTCG, ₹1.25L exemption)** |
+| **Tax Rate (Held > 1 Year)** | **31.2% (Taxed as regular income)** | **12.5% (Equity LTCG, ₹1.25 Lakh exemption)** |
 | **Tax Rate (Held < 1 Year)** | **31.2%** | **20.0% (Equity STCG under Section 111A)** |
 | **Net Realised Post-Tax Yield (> 1 Yr)**| **~4.99%** | **~6.17% – 6.34%** |
 | **Net Wealth Advantage** | Baseline | **+1.2% to +1.35% higher take-home return** |
@@ -196,11 +196,10 @@ For investors in the 30% tax bracket parking money for 12 to 36 months, Arbitrag
 
 Explore alternatives and complementary investment options alongside fixed deposits:
 
-* [PPF Calculator](/ppf-calculator) — Compare FD returns against tax-free Public Provident Fund compounding with Section 80C deductions
-* [Compound Interest Calculator](/compound-interest-calculator) — Model different compounding frequencies and understand why quarterly FD compounding differs from monthly or annual
-* [SWP Calculator](/swp-calculator) — Compare FD periodic interest payouts against mutual fund SWP monthly withdrawals for superior post-tax retirement income
-* [Bank FD vs. SWP Tax Studio](/portfolio-checkup#buckets) — Run an offline 30%-slab FD tax drag vs. Equity SWP comparison and export a 6-sheet Excel model (see also [SEBI RIA & CA Practice Tools](/for-advisors))
-* [Inflation Calculator](/inflation-calculator) — Check whether your FD interest rate beats CPI inflation to determine if you're earning a positive real return
-* [CAGR Calculator](/cagr-calculator) — Calculate the annualised growth rate of your FD and compare it against equity mutual fund long-term CAGR
-* [SIP & SWP Combined Planner](/) — Plan a diversified strategy combining safe FD allocations with growth-oriented SIP mutual fund investments
-
+* [PPF Calculator](/ppf-calculator), Compare FD returns against tax-free Public Provident Fund compounding with Section 80C deductions
+* [Compound Interest Calculator](/compound-interest-calculator), Model different compounding frequencies and understand why quarterly FD compounding differs from monthly or annual
+* [SWP Calculator](/swp-calculator), Compare FD periodic interest payouts against mutual fund SWP monthly withdrawals for superior post-tax retirement income
+* [Bank FD vs. SWP Tax Calculator](/portfolio-checkup#buckets), Run an offline 30%-slab FD tax drag vs. Equity SWP comparison and export a 6-sheet Excel model (see also [SEBI RIA & CA Practice Tools](/for-advisors))
+* [Inflation Calculator](/inflation-calculator), Check whether your FD interest rate beats CPI inflation to determine if you're earning a positive real return
+* [CAGR Calculator](/cagr-calculator), Calculate the annualised growth rate of your FD and compare it against equity mutual fund long-term CAGR
+* [SIP & SWP Combined Planner](/), Plan a diversified strategy combining safe FD allocations with growth-oriented SIP mutual fund investments

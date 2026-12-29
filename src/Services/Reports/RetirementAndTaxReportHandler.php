@@ -507,7 +507,7 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
             'raw_withdrawn'         => 0.0,
             'multiplier_override'   => sprintf('%.2f%% SWR', $res['initial_swr_percent']),
             'kpi_labels'            => [
-                'invested'   => 'Initial Nest Egg',
+                'invested'   => 'Starting Corpus',
                 'returns'    => 'Guaranteed Pension',
                 'withdrawn'  => 'Net Monthly SWP',
                 'corpus'     => 'Portfolio Longevity',
@@ -515,7 +515,7 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
             ],
             'config_badge'          => '3-Bucket Strategy & Drawdown Parameters',
             'config_rows'           => [
-                ['l1' => 'Initial Nest Egg:', 'v1' => $this->formatMoney($res['total_initial_corpus'], $symbol), 'l2' => 'Year-1 Monthly Expense:', 'v2' => $this->formatMoney($inputs->getMonthlyExpense(), $symbol)],
+                ['l1' => 'Starting Corpus:', 'v1' => $this->formatMoney($res['total_initial_corpus'], $symbol), 'l2' => 'Year-1 Monthly Expense:', 'v2' => $this->formatMoney($inputs->getMonthlyExpense(), $symbol)],
                 ['l1' => 'Return / Inflation:', 'v1' => "{$inputs->getExpectedReturn()}% / {$inputs->getInflationRate()}% p.a.", 'l2' => 'Horizon From Age:', 'v2' => "Age {$inputs->getCurrentAge()} ({$inputs->getPlanningHorizonYears()} Yrs)"],
                 ['l1' => 'Bucket 1 (0–3Y Cash):', 'v1' => $this->formatMoney($res['bucket_1_cash'], $symbol), 'l2' => 'Bucket 2 / 3 Split:', 'v2' => $this->formatMoney($res['bucket_2_income'], $symbol) . ' / ' . $this->formatMoney($res['bucket_3_growth'], $symbol)],
             ],
@@ -579,8 +579,8 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
             'config_badge'          => 'EPFO & VPF Contribution Parameters',
             'config_rows'           => [
                 ['l1' => 'Monthly Basic + DA:', 'v1' => $this->formatMoney($res['basic_salary'], $symbol), 'l2' => 'Voluntary VPF / Hike:', 'v2' => "{$res['vpf_percent']}% / {$res['salary_hike']}% p.a."],
-                ['l1' => 'EPFO Interest Rate:', 'v1' => $res['interest_rate'] . '% p.a.', 'l2' => 'EPS Wage Cap (₹15k):', 'v2' => $res['cap_eps'] ? 'Capped (₹1,250/mo EPS)' : 'Uncapped 8.33% EPS'],
-                ['l1' => 'Total Diverted to EPS:', 'v1' => $this->formatMoney($res['total_eps_diverted'], $symbol), 'l2' => '₹2.5L Tax-Free Check:', 'v2' => $res['exceeds_250k_cap'] ? 'Exceeds ₹2.5L Limit' : 'Within Tax-Free Cap'],
+                ['l1' => 'EPFO Interest Rate:', 'v1' => $res['interest_rate'] . '% p.a.', 'l2' => 'EPS Wage Cap (₹15,000):', 'v2' => $res['cap_eps'] ? 'Capped (₹1,250/mo EPS)' : 'Uncapped 8.33% EPS'],
+                ['l1' => 'Total Diverted to EPS:', 'v1' => $this->formatMoney($res['total_eps_diverted'], $symbol), 'l2' => '₹2.50 Lakh Tax-Free Check:', 'v2' => $res['exceeds_250k_cap'] ? 'Exceeds ₹2.50 Lakh Limit' : 'Within Tax-Free Cap'],
             ],
             'has_inflation_callout' => false,
             'table_html'            => $this->buildHtmlTable($headers, $rows, [
@@ -626,8 +626,8 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
         return [
             'years'                 => $inputs->getHoldingYears(),
             'has_swp'               => true,
-            'doc_title'             => 'Section 112A LTCG Tax Harvesting Report',
-            'doc_subtitle'          => 'Annual ₹1.25 Lakh Cost-Basis Step-Up & Tax Savings Analysis',
+            'doc_title'             => 'Section 198 LTCG Tax Harvesting Report',
+            'doc_subtitle'          => 'Annual ₹1,25,000 Cost-Basis Step-Up & Tax Savings Analysis',
             'proposal_prefix'       => 'LTCG-',
             'summary_invested'      => $this->formatMoney($res['buy_hold_tax'], $symbol),
             'summary_interest'      => $this->formatMoney($res['harvested_tax'], $symbol),
@@ -644,7 +644,7 @@ final class RetirementAndTaxReportHandler extends AbstractSpecializedReportHandl
                 'corpus'     => 'Net Post-Tax Wealth',
                 'multiplier' => 'Effective Tax Rate',
             ],
-            'config_badge'          => 'Capital Gains & Section 112A Parameters',
+            'config_badge'          => 'Capital Gains & Section 198 Parameters',
             'config_rows'           => [
                 ['l1' => 'Portfolio Value:', 'v1' => $this->formatMoney($res['portfolio_value'], $symbol), 'l2' => 'Effective Cost Basis:', 'v2' => $this->formatMoney($res['effective_cost_basis'], $symbol)],
                 ['l1' => 'Expected Return:', 'v1' => "{$res['expected_return']}% CAGR ({$res['holding_years']} Yrs)", 'l2' => 'Mar 31 + Apr 1 Split:', 'v2' => $this->formatMoney($res['march_april_savings'], $symbol)],

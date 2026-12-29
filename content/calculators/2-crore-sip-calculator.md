@@ -14,7 +14,7 @@ updated_at: "2026-11-22"
 
 ---
 
-> **Direct Answer (BLUF):** Building a **₹2 Crore (₹20,000,000)** mutual fund corpus at an expected 12% equity CAGR requires **₹2,42,464/month for 5 years**, **₹86,081/month for 10 years**, **₹39,637/month for 15 years**, or **₹20,017/month for 20 years**. Activating a **10% annual step-up** (+10% monthly increment each year) reduces your required starting investment to **₹59,271/month (10 yrs)**, **₹23,031/month (15 yrs)**, or just **₹10,056/month (20 yrs)**! Under Section 112A rules, long-term capital gains (>12 months) are taxed at **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding ₹1.25 Lakh/year. Use the interactive calculator and downloadable Excel below to simulate custom timeframes and return profiles.
+> **Direct Answer (BLUF):** Building a **₹2 Crore (₹20,000,000)** mutual fund corpus at an expected 12% equity CAGR requires **₹2,42,464/month for 5 years**, **₹86,081/month for 10 years**, **₹39,637/month for 15 years**, or **₹20,017/month for 20 years**. Activating a **10% annual step-up** (+10% monthly increment each year) reduces your required starting investment to **₹59,271/month (10 yrs)**, **₹23,031/month (15 yrs)**, or just **₹10,056/month (20 yrs)**! Under Section 198 of the Income-tax Act, 2025 (formerly Section 198 (formerly Section 112A)), long-term capital gains (>12 months) are taxed at **12.5% base rate (13.0% effective with 4% cess)** on gains exceeding ₹1.25 Lakh/year. Use the interactive calculator and downloadable Excel below to simulate custom timeframes and return profiles.
 
 Accumulating **₹2 Crores** represents the modern financial milestone for urban professionals, tech workers, and dual-income couples across Tier-1 Indian cities (Bengaluru, Mumbai, Delhi-NCR, Pune, Hyderabad). While our [1 Crore SIP Calculator](/my-first-crore-calculator) focuses on escaping compounding gravity, ₹2 Crores provides real, inflation-protected financial freedom. In an economy where lifestyle expenses double every 12 years at 6% retail inflation, a ₹2 Crore corpus generates enough passive cash flow to support early retirement, children's global higher education, or lifelong financial independence (FIRE).
 
@@ -57,7 +57,7 @@ The following canonical benchmark matrix compares the required starting investme
 
 Salaried employees in India receive annual compensation appraisals, performance bonuses, and career promotions. Committing to a flat monthly SIP of ₹86,000 for 10 years might be financially impossible in your early career. 
 
-By activating a **10% Annual Step-Up**, you start with an accessible monthly commitment (e.g., ₹23,031/month for a 15-year target). In Year 2, your monthly SIP rises to ₹25,334 (+₹2,303/mo); in Year 3, it becomes ₹27,867. This seamlessly matches natural salary escalation while keeping your lifestyle creep in check.
+By activating a **10% Annual Step-Up**, you start with an accessible monthly commitment (e.g., ₹23,031/month for a 15-year target). In Year 2, your monthly SIP rises to ₹25,334 (+₹2,303/mo); in Year 3, it becomes ₹27,867. This smoothly matches natural salary escalation while keeping your lifestyle creep in check.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -77,12 +77,12 @@ By activating a **10% Annual Step-Up**, you start with an accessible monthly com
 
 ## 3. Transitioning from Accumulation to Decumulation: The ₹2 Crore SWP
 
-Once your ₹2 Crore milestone is achieved, your investment journey transitions from wealth creation into **sustainable cash-flow distribution**. 
+Once your ₹2 Crore milestone is achieved, your investment timeline transitions from wealth creation into **sustainable cash-flow distribution**. 
 
 Under a post-retirement [Systematic Withdrawal Plan (SWP)](/swp-calculator) or our dedicated [1 Crore SWP Calculator](/1-crore-swp-calculator), a ₹2 Crore corpus invested in a conservative hybrid allocation earning an expected 8% annual return can generate:
 - **₹1,00,000/month** (6.0% initial withdrawal) for **30+ years**, leaving over **₹6.86 Crores** residual corpus at Year 30!
 - **₹1,30,000/month** (7.8% initial withdrawal) with complete safety across 25 years.
-- Outstanding tax efficiency: unlike Bank FD interest taxed at your peak income slab (up to 39%), only the capital gains component of mutual fund redemptions is subject to tax under Section 112A.
+- Outstanding tax efficiency: unlike Bank FD interest taxed at your peak income slab (up to 39%), only the capital gains component of mutual fund redemptions is subject to tax under Section 198 (formerly Section 112A).
 
 Looking for higher wealth targets? Review our [5 Crore SIP Financial Freedom Plan](/reach-5-crore-via-sip) or test lower starting milestones like [₹10,000 Monthly SIP](/sip-10000-per-month).
 
@@ -100,4 +100,4 @@ For a 10 to 15-year horizon, financial planners recommend a disciplined equity p
 - **Mid-Cap / Small-Cap Fund:** 20% (alpha generation and compounding kicker)
 
 ### How is the ₹2 Crore corpus taxed upon withdrawal?
-Equity mutual fund holdings held for longer than 12 months qualify as Long-Term Capital Assets under **Section 112A**. Gains up to ₹1.25 Lakh per financial year are completely tax-exempt. Gains exceeding ₹1.25 Lakh are taxed at **12.5% base rate (13.0% effective inclusive of 4% health & education cess)**. Staggering redemptions via an SWP spreads gains across multiple financial years, maximising tax exemptions.
+Equity mutual fund holdings held for longer than 12 months qualify as Long-Term Capital Assets under **Section 198 (formerly Section 112A)**. Gains up to ₹1.25 Lakh per financial year are completely tax-exempt. Gains exceeding ₹1.25 Lakh are taxed at **12.5% base rate (13.0% effective inclusive of 4% health & education cess)**. Staggering redemptions via an SWP spreads gains across multiple financial years, maximising tax exemptions.

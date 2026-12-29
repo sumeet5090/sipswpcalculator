@@ -182,7 +182,7 @@ class HomeSchemaBuilder
                 "Algorithmic Financial Modeling",
                 "Systematic Investment Plans (SIP)",
                 "Systematic Withdrawal Plans (SWP)",
-                "Indian Mutual Funds Taxation (Section 112A)",
+                "Indian Mutual Funds Taxation (Section 198, Income-tax Act, 2025)",
                 "Compounding Mathematics"
             ],
             "worksFor" => ["@id" => $baseUrl . "/#organization"]
