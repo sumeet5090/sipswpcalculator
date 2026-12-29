@@ -399,5 +399,54 @@ def ga4_realtime_report(
     }
 
 
+@mcp.tool
+def site_insights_summary(
+    range_key: str = "1m",
+    site_url: Optional[str] = None
+) -> Dict[str, Any]:
+    """
+    Fetch live zero-PII operational insights, Checkup Studio funnels, CWV, and subscriber counts
+    from the production /api/admin_insights endpoint.
+
+    Args:
+        range_key: Time window key: '24h', '48h', '72h', '1w', '1m', '6m', or '1y'. Defaults to '1m'.
+        site_url: Optional base site URL. Defaults to SITE_BASE_URL or 'https://sipswpcalculator.com'.
+    """
+    allowed_ranges = {"24h", "48h", "72h", "1w", "1m", "6m", "1y"}
+    if range_key not in allowed_ranges:
+        return {"error": f"Invalid range_key '{range_key}'. Allowed: {sorted(allowed_ranges)}"}
+
+    token = os.environ.get("ADMIN_INSIGHTS_API_TOKEN", "").strip()
+    if not token:
+        return {
+            "error": "ADMIN_INSIGHTS_API_TOKEN is not set in the MCP environment.",
+            "help": "Set ADMIN_INSIGHTS_API_TOKEN in both production .env and your MCP server env, then reload MCP.",
+        }
+
+    base_url = (site_url or os.environ.get("SITE_BASE_URL", "https://sipswpcalculator.com")).rstrip("/")
+    endpoint = f"{base_url}/api/admin_insights"
+
+    try:
+        resp = requests.get(
+            endpoint,
+            params={"range": range_key},
+            headers={
+                "Authorization": f"Bearer {token}",
+                "X-Insights-Token": token,
+                "Accept": "application/json",
+            },
+            timeout=15,
+        )
+        if resp.status_code != 200:
+            return {
+                "error": f"HTTP {resp.status_code} from {endpoint}",
+                "status_code": resp.status_code,
+                "details": resp.text[:300],
+            }
+        return resp.json()
+    except Exception as e:
+        return {"error": f"Request failed: {str(e)}"}
+
+
 if __name__ == "__main__":
     mcp.run()

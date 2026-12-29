@@ -157,6 +157,7 @@ class RouterIntegrityTest extends TestCase
         $ignoredRoutes = [
             '/admin_insights',
             '/admin_insights/migrate',
+            '/api/admin_insights',
             '/log_insight',
             '/sitemap.xml',
             '/resource', // Generic fallback redirect/canonical checks

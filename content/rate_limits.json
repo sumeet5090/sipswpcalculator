@@ -14,5 +14,9 @@
     "email_subscribe": {
         "max_requests": 5,
         "window_seconds": 60
+    },
+    "admin_insights_api": {
+        "max_requests": 30,
+        "window_seconds": 60
     }
 }

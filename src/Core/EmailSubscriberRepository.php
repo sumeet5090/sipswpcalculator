@@ -117,6 +117,86 @@ class EmailSubscriberRepository
         ];
     }
 
+    /**
+     * Return strictly zero-PII subscriber aggregate counts and source breakdowns.
+     *
+     * @return array{
+     *     total: int,
+     *     last30Days: int,
+     *     proPackTotal: int,
+     *     byExportType: array<string, int>,
+     *     bySourcePage: list<array{sourcePage: string, count: int}>
+     * }
+     */
+    public function getAggregateCounts(): array
+    {
+        $empty = [
+            'total' => 0,
+            'last30Days' => 0,
+            'proPackTotal' => 0,
+            'byExportType' => [],
+            'bySourcePage' => [],
+        ];
+
+        $hasTable = $this->pdo->query(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'email_subscribers'"
+        );
+        if ($hasTable === false || $hasTable->fetchColumn() === false) {
+            return $empty;
+        }
+
+        $totalStmt = $this->pdo->query("SELECT COUNT(*) FROM email_subscribers");
+        $total = $totalStmt !== false ? (int) $totalStmt->fetchColumn() : 0;
+
+        $last30Stmt = $this->pdo->query(
+            "SELECT COUNT(*) FROM email_subscribers WHERE created_at >= datetime('now', '-30 days')"
+        );
+        $last30Days = $last30Stmt !== false ? (int) $last30Stmt->fetchColumn() : 0;
+
+        $proPackStmt = $this->pdo->query(
+            "SELECT COUNT(*) FROM email_subscribers WHERE export_type = 'pro_pack'"
+        );
+        $proPackTotal = $proPackStmt !== false ? (int) $proPackStmt->fetchColumn() : 0;
+
+        $byExportType = [];
+        $typeStmt = $this->pdo->query(
+            "SELECT export_type, COUNT(*) AS cnt FROM email_subscribers GROUP BY export_type ORDER BY cnt DESC"
+        );
+        if ($typeStmt !== false) {
+            while ($row = $typeStmt->fetch(PDO::FETCH_ASSOC)) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $key = (string) ($row['export_type'] ?? 'xlsx');
+                $byExportType[$key] = (int) ($row['cnt'] ?? 0);
+            }
+        }
+
+        $bySourcePage = [];
+        $pageStmt = $this->pdo->query(
+            "SELECT source_page, COUNT(*) AS cnt FROM email_subscribers GROUP BY source_page ORDER BY cnt DESC LIMIT 10"
+        );
+        if ($pageStmt !== false) {
+            while ($row = $pageStmt->fetch(PDO::FETCH_ASSOC)) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $bySourcePage[] = [
+                    'sourcePage' => (string) ($row['source_page'] ?? '/'),
+                    'count' => (int) ($row['cnt'] ?? 0),
+                ];
+            }
+        }
+
+        return [
+            'total' => $total,
+            'last30Days' => $last30Days,
+            'proPackTotal' => $proPackTotal,
+            'byExportType' => $byExportType,
+            'bySourcePage' => $bySourcePage,
+        ];
+    }
+
     private function sanitizeSourcePage(string $sourcePage): string
     {
         $trimmed = trim($sourcePage);

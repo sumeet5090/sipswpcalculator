@@ -59,5 +59,27 @@ class EmailSubscriberRepositoryTest extends TestCase
 
         $summary = $repo->getSummary();
         $this->assertSame(['total' => 0, 'last30Days' => 0, 'proPackTotal' => 0, 'recent' => []], $summary);
+        $this->assertSame([
+            'total' => 0,
+            'last30Days' => 0,
+            'proPackTotal' => 0,
+            'byExportType' => [],
+            'bySourcePage' => [],
+        ], $repo->getAggregateCounts());
+    }
+
+    public function testGetAggregateCountsExcludesEmailAddresses(): void
+    {
+        $this->repository->upsertSubscriber('private1@example.in', 'xlsx', '/swp-calculator', 'swp');
+        $this->repository->upsertSubscriber('private2@example.in', 'pro_pack', '/for-advisors', 'for_advisors');
+
+        $counts = $this->repository->getAggregateCounts();
+        $encoded = json_encode($counts, JSON_THROW_ON_ERROR);
+
+        $this->assertSame(2, $counts['total']);
+        $this->assertSame(1, $counts['proPackTotal']);
+        $this->assertSame(['xlsx' => 1, 'pro_pack' => 1], $counts['byExportType']);
+        $this->assertStringNotContainsString('private1@example.in', $encoded);
+        $this->assertStringNotContainsString('private2@example.in', $encoded);
     }
 }

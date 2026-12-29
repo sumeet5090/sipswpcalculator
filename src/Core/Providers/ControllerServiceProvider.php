@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Core\Providers;
 
+use Controllers\AdminInsightsApiAction;
 use Controllers\DownloadCsvAction;
 use Controllers\ErrorController;
 use Controllers\GeneratePdfAction;
@@ -153,6 +154,14 @@ class ControllerServiceProvider implements ServiceProviderInterface
 
         $container->singleton(SubscribeEmailAction::class, function (Container $c) {
             return new SubscribeEmailAction($c->get(EmailSubscriberRepository::class));
+        });
+
+        $container->singleton(AdminInsightsApiAction::class, function (Container $c) {
+            return new AdminInsightsApiAction(
+                $c->get(InsightRepository::class),
+                $c->get(AdminDashboardPresenter::class),
+                $c->get(EmailSubscriberRepository::class)
+            );
         });
 
         $container->singleton(RenderHomeAction::class, function (Container $c) {
