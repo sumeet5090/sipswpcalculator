@@ -21,6 +21,8 @@ class SubscribeEmailActionTest extends TestCase
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $migration = require __DIR__ . '/../../database/migrations/20261227_008_create_email_subscribers_table.php';
         $migration->up($pdo, true);
+        $notesMigration = require __DIR__ . '/../../database/migrations/20261230_009_add_subscriber_notes.php';
+        $notesMigration->up($pdo, true);
 
         $this->repository = new EmailSubscriberRepository($pdo);
         $this->action = new SubscribeEmailAction($this->repository);
@@ -82,5 +84,28 @@ class SubscribeEmailActionTest extends TestCase
 
         $summary = $this->repository->getSummary();
         $this->assertSame(1, $summary['proPackTotal']);
+    }
+
+    public function testStoresWhiteLabelSetupRequestWithFirmNotes(): void
+    {
+        $raw = json_encode([
+            'email' => 'partner@apexmfd.in',
+            'export_type' => 'white_label_5k',
+            'source_page' => '/for-advisors',
+            'calculator_type' => 'white_label_5k',
+            'notes' => 'Apex MFD • apexmfd.in',
+        ], JSON_THROW_ON_ERROR);
+
+        $response = ($this->action)(new Request([], [], ['REQUEST_METHOD' => 'POST'], [], $raw));
+
+        $this->assertSame(200, $response->getStatusCode());
+        $decoded = json_decode($response->getContent(), true);
+        $this->assertIsArray($decoded);
+        $this->assertTrue($decoded['ok']);
+        $this->assertStringContainsString('sample PDF', (string) ($decoded['message'] ?? ''));
+
+        $summary = $this->repository->getSummary();
+        $this->assertSame(1, $summary['whiteLabelTotal']);
+        $this->assertSame('Apex MFD • apexmfd.in', $summary['recent'][0]['notes']);
     }
 }

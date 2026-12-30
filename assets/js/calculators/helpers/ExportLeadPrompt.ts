@@ -3,6 +3,7 @@ import { AnalyticsService } from '../AnalyticsLogger.ts';
 const DONE_STORAGE_KEY = 'sipswp_subscribe_done_v1';
 const DISMISS_STORAGE_KEY = 'sipswp_subscribe_dismissed_v1';
 const PRO_WAITLIST_DONE_KEY = 'sipswp_pro_waitlist_done_v1';
+const WHITE_LABEL_DONE_KEY = 'sipswp_wl_requested_v1';
 
 export interface ExportLeadPromptOptions {
     exportType: 'xlsx' | 'pdf';
@@ -244,6 +245,83 @@ export function bindAdvisorPackWaitlists(): void {
         } catch (err) {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Join Waitlist';
+            statusEl.className = 'text-micro font-semibold text-rose-700';
+            statusEl.textContent = err instanceof Error ? err.message : 'Could not save your email right now.';
+        }
+    });
+}
+
+/**
+ * Binds the ₹5,000 48-hour white-label setup request form on /for-advisors.
+ */
+export function bindWhiteLabelSetupForm(): void {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+        return;
+    }
+
+    const form = document.getElementById('white-label-form') as HTMLFormElement | null;
+    const emailInput = document.getElementById('white-label-email') as HTMLInputElement | null;
+    const notesInput = document.getElementById('white-label-notes') as HTMLInputElement | null;
+    const submitBtn = document.getElementById('white-label-submit') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('white-label-status');
+
+    if (!form || !emailInput || !submitBtn || !statusEl) {
+        return;
+    }
+
+    if (getStorageFlag(window.localStorage, WHITE_LABEL_DONE_KEY)) {
+        form.classList.add('hidden');
+        statusEl.className = 'text-xs font-semibold text-emerald-700';
+        statusEl.textContent = 'Request received. We will email you within 24 hours with a sample PDF branded for your firm.';
+        return;
+    }
+
+    if (form.dataset.bound === '1') {
+        return;
+    }
+    form.dataset.bound = '1';
+
+    form.addEventListener('submit', async (event: Event) => {
+        event.preventDefault();
+        const email = emailInput.value.trim();
+        const notes = notesInput?.value.trim() || '';
+        if (!email) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        statusEl.className = 'text-micro text-slate-600';
+        statusEl.textContent = 'No advance payment needed — we send a sample branded PDF first.';
+
+        try {
+            const response = await fetch('/api/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email,
+                    export_type: 'white_label_5k',
+                    source_page: window.location.pathname || '/for-advisors',
+                    calculator_type: 'white_label_5k',
+                    notes,
+                }),
+            });
+            const data = (await response.json()) as { ok?: boolean; message?: string; error?: string };
+
+            if (!response.ok || !data.ok) {
+                throw new Error(data.error || 'Please enter a valid email address.');
+            }
+
+            setStorageFlag(window.localStorage, WHITE_LABEL_DONE_KEY);
+            form.classList.add('hidden');
+            statusEl.className = 'text-xs font-semibold text-emerald-700';
+            statusEl.textContent = data.message || 'Request received. We will email you within 24 hours with a sample PDF branded for your firm.';
+
+            AnalyticsService.trackGa4Event('white_label_request', {
+                export_source: 'for_advisors',
+                calculator_type: 'white_label_5k',
+            });
+        } catch (err) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Request 48-Hour Setup';
             statusEl.className = 'text-micro font-semibold text-rose-700';
             statusEl.textContent = err instanceof Error ? err.message : 'Could not save your email right now.';
         }

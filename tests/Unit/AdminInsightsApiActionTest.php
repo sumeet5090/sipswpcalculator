@@ -82,6 +82,8 @@ class AdminInsightsApiActionTest extends TestCase
 
         $subMigration = require __DIR__ . '/../../database/migrations/20261227_008_create_email_subscribers_table.php';
         $subMigration->up($this->pdo, true);
+        $notesMigration = require __DIR__ . '/../../database/migrations/20261230_009_add_subscriber_notes.php';
+        $notesMigration->up($this->pdo, true);
 
         $this->pdo->exec("
             INSERT INTO user_calculations (
@@ -99,6 +101,7 @@ class AdminInsightsApiActionTest extends TestCase
         $this->presenter = new AdminDashboardPresenter();
         $this->subscriberRepo = new EmailSubscriberRepository($this->pdo);
         $this->subscriberRepo->upsertSubscriber('secret-user@example.in', 'pro_pack', '/for-advisors', 'for_advisors');
+        $this->subscriberRepo->upsertSubscriber('secret-mfd@example.in', 'white_label_5k', '/for-advisors', 'white_label_5k', 'Secret Firm +91 98000');
     }
 
     public function testRejectsNonGetRequestsWith405(): void
@@ -153,13 +156,16 @@ class AdminInsightsApiActionTest extends TestCase
         $this->assertSame(200, $response->getStatusCode());
         $body = $response->getContent();
         $this->assertStringNotContainsString('secret-user@example.in', $body);
+        $this->assertStringNotContainsString('secret-mfd@example.in', $body);
+        $this->assertStringNotContainsString('Secret Firm', $body);
 
         $decoded = json_decode($body, true);
         $this->assertIsArray($decoded);
         $this->assertTrue($decoded['ok']);
         $this->assertSame(1, $decoded['overview']['totalCalculations']);
-        $this->assertSame(1, $decoded['subscribers']['total']);
+        $this->assertSame(2, $decoded['subscribers']['total']);
         $this->assertSame(1, $decoded['subscribers']['proPackTotal']);
-        $this->assertSame(['pro_pack' => 1], $decoded['subscribers']['byExportType']);
+        $this->assertSame(1, $decoded['subscribers']['whiteLabelTotal']);
+        $this->assertSame(['pro_pack' => 1, 'white_label_5k' => 1], $decoded['subscribers']['byExportType']);
     }
 }

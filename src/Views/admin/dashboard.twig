@@ -495,12 +495,12 @@
 </div>
 
 <!-- Opt-In Post-Export Email Updates List -->
-{% set subSummary = subscriberSummary|default({'total': 0, 'last30Days': 0, 'proPackTotal': 0, 'recent': []}) %}
+{% set subSummary = subscriberSummary|default({'total': 0, 'last30Days': 0, 'proPackTotal': 0, 'whiteLabelTotal': 0, 'recent': []}) %}
 <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-flat mb-4">
     <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
             <h3 class="text-base font-bold text-slate-900">Email Updates List</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Opt-in subscribers from post-export Excel &amp; PDF prompts and Advisor Pack waitlist</p>
+            <p class="text-xs text-slate-500 mt-0.5">Opt-in subscribers from post-export Excel &amp; PDF prompts, Advisor Pack waitlist, and &#8377;5k White-Label requests</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-micro font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
@@ -512,6 +512,9 @@
             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-micro font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
                 Advisor Pack: {{ subSummary.proPackTotal|default(0) }}
             </span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-micro font-bold bg-indigo-50 text-indigo-800 border border-indigo-200/80">
+                White-Label (&#8377;5k): {{ subSummary.whiteLabelTotal|default(0) }}
+            </span>
         </div>
     </div>
     {% if subSummary.recent is not empty %}
@@ -521,6 +524,7 @@
                     <tr class="border-b border-slate-100 text-caption font-bold uppercase tracking-wider text-slate-400">
                         <th class="py-2 pr-3">Email</th>
                         <th class="py-2 px-3">Trigger</th>
+                        <th class="py-2 px-3">Firm / Details</th>
                         <th class="py-2 px-3">Page</th>
                         <th class="py-2 px-3">Mode</th>
                         <th class="py-2 pl-3 text-right">Updated</th>
@@ -531,7 +535,11 @@
                         <tr class="hover:bg-slate-50/80">
                             <td class="py-2.5 pr-3 font-semibold text-slate-900">{{ sub.email }}</td>
                             <td class="py-2.5 px-3">
-                                {% if sub.exportType == 'pro_pack' %}
+                                {% if sub.exportType == 'white_label_5k' %}
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-caption font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200/80">
+                                        White-Label (&#8377;5k)
+                                    </span>
+                                {% elseif sub.exportType == 'pro_pack' %}
                                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-caption font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">
                                         Advisor Pack (&#8377;999)
                                     </span>
@@ -539,6 +547,7 @@
                                     <span class="uppercase font-mono text-slate-600">{{ sub.exportType }}</span>
                                 {% endif %}
                             </td>
+                            <td class="py-2.5 px-3 text-slate-600 max-w-[200px] truncate">{{ sub.notes|default('') ?: '—' }}</td>
                             <td class="py-2.5 px-3 font-mono text-slate-600">{{ sub.sourcePage }}</td>
                             <td class="py-2.5 px-3 text-slate-600">{{ sub.calculatorType ?: '—' }}</td>
                             <td class="py-2.5 pl-3 text-right text-slate-500 whitespace-nowrap">{{ sub.updatedAt }}</td>

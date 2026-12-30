@@ -26,10 +26,15 @@
                 <p class="text-ui-sm sm:text-body text-slate-600 leading-relaxed max-w-2xl font-normal">
                     Analyse CAMS, KFintech, CDSL e-CAS, Zerodha Coin, Groww &amp; Angel One files directly on your device with instant Excel packs and branded client briefs.
                 </p>
-                <div class="flex flex-wrap items-center gap-4 pt-1">
+                <div class="flex flex-wrap items-center gap-3 pt-1">
                     <a href="/portfolio-checkup"
                         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-ui-sm font-bold shadow-flat transition-colors">
                         <span>Open Portfolio Check-up</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="#white-label-setup"
+                        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300/90 text-amber-950 text-ui-sm font-bold transition-colors">
+                        <span>48-Hour White-Label Setup (&#8377;5,000)</span>
                         <span aria-hidden="true">&rarr;</span>
                     </a>
                     <a href="/portfolio-checkup#advisor"
@@ -37,7 +42,6 @@
                         Set Practice Branding
                     </a>
                 </div>
-                {% include 'components/advisor-pack-waitlist.twig' with {waitlist_source: 'for_advisors'} %}
             </div>
 
             <!-- Quiet Right Snapshot Summary -->
@@ -244,6 +248,63 @@
                     </a>
                 </div>
             </article>
+        </div>
+    </section>
+
+    <!-- Section 2.5: 48-Hour White-Label Setup Offer (₹5,000 One-Time) -->
+    <section id="white-label-setup" aria-label="48-Hour White-Label Setup for MFDs and CAs"
+        class="bg-white border border-amber-300/90 border-l-4 border-l-amber-600 rounded-3xl shadow-card p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div class="lg:col-span-7 space-y-3.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-micro font-extrabold uppercase tracking-wider text-amber-900">
+                        Done-For-You Setup
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-micro font-extrabold text-emerald-800">
+                        &#8377;5,000 One-Time
+                    </span>
+                </div>
+                <h2 class="font-heading text-heading-md sm:text-heading-lg font-extrabold text-slate-900 tracking-tight">
+                    White-Label Calculators &amp; Client PDFs on Your Website in 48 Hours
+                </h2>
+                <ul class="space-y-2 text-ui-xs sm:text-ui-sm text-slate-700">
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-700 font-extrabold shrink-0">&#10003;</span>
+                        <span>Interactive SIP, SWP &amp; Section 198 Tax calculators embedded on your domain or WordPress site</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-700 font-extrabold shrink-0">&#10003;</span>
+                        <span>Pre-configured with your firm logo, AMFI ARN / SEBI RIA number, and brand colours</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-700 font-extrabold shrink-0">&#10003;</span>
+                        <span>Client PDFs and Excel exports with zero sipswpcalculator.com branding</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-700 font-extrabold shrink-0">&#10003;</span>
+                        <span>Delivered live within 48 hours after a quick WhatsApp / email review</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 p-5 space-y-3">
+                <div class="text-ui-sm font-extrabold text-slate-900">Get a Sample Branded PDF for Your Firm</div>
+                <form id="white-label-form" class="space-y-2.5">
+                    <input type="email" id="white-label-email" required maxlength="254" autocomplete="email"
+                        placeholder="you@yourfirm.in" aria-label="Work email address"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-body md:text-ui-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-600 focus:outline-none">
+                    <input type="text" id="white-label-notes" maxlength="160"
+                        placeholder="Firm name, website URL, or WhatsApp (optional)" aria-label="Firm name, website URL, or WhatsApp"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-body md:text-ui-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-600 focus:outline-none">
+                    <button type="submit" id="white-label-submit"
+                        class="w-full px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-ui-xs font-extrabold shadow-flat transition-colors cursor-pointer">
+                        Request 48-Hour Setup
+                    </button>
+                </form>
+                <p id="white-label-status" class="text-micro text-slate-600">
+                    No advance payment needed &mdash; we send a sample branded PDF first.
+                </p>
+            </div>
         </div>
     </section>
 

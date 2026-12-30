@@ -51,9 +51,10 @@ class SubscribeEmailAction
         $exportType = is_string($data['export_type'] ?? null) ? trim($data['export_type']) : 'xlsx';
         $sourcePage = is_string($data['source_page'] ?? null) ? trim($data['source_page']) : '/';
         $calculatorType = is_string($data['calculator_type'] ?? null) ? trim($data['calculator_type']) : '';
+        $notes = is_string($data['notes'] ?? null) ? trim($data['notes']) : '';
 
         try {
-            $this->repository->upsertSubscriber($email, $exportType, $sourcePage, $calculatorType);
+            $this->repository->upsertSubscriber($email, $exportType, $sourcePage, $calculatorType, $notes);
         } catch (\Throwable $e) {
             error_log('SubscribeEmailAction Error: ' . $e->getMessage());
             return Response::json([
@@ -62,9 +63,13 @@ class SubscribeEmailAction
             ], 500);
         }
 
-        $message = $exportType === 'pro_pack'
-            ? 'Added to the Advisor Pack waitlist. We will email you first when it opens.'
-            : 'Saved. We will email you only when tax rules or Excel sheets update.';
+        if ($exportType === 'white_label_5k') {
+            $message = 'Request received. We will email you within 24 hours with a sample PDF branded for your firm.';
+        } elseif ($exportType === 'pro_pack') {
+            $message = 'Added to the Advisor Pack waitlist. We will email you first when it opens.';
+        } else {
+            $message = 'Saved. We will email you only when tax rules or Excel sheets update.';
+        }
 
         return Response::json([
             'ok' => true,
