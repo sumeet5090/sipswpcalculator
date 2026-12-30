@@ -47,3 +47,6 @@ __pycache__/
 .phpstan.cache/
 
 url.md
+
+# --- Agent & MCP Secrets ---
+.agents/mcp_config.json
