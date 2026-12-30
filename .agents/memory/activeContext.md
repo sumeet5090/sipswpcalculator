@@ -5,6 +5,13 @@
 ---
 
 ## 1. Active Focus & State
+- **Active Path & Revenue Goals (Chosen 2026-12-30 — Path 1):** `₹20,000/month` in 30 days (`4` MFD/CA white-label setups at `₹5,000`) → `₹1,00,000+/month` in 90 days, paired with passive SEO & in-product email/waitlist capture.
+- **Active Experiment & Bet Log (Review Around Jan 12–15, 2027 via GSC + GA4 + Bing + `site_insights_summary`):**
+  - `2026-12-15` **SEO Sprint 1** (`swp-calculator`, `sip-calculator`, `sip-5000/10000`, `emi`, `ltcg-tax`, `mf-returns-benchmarks` titles + SWP blog bridges) → Check CTR & clicks by `2027-01-05`.
+  - `2026-12-27` **SEO Sprint 2 + `.php` Redirect + IndexNow** (`target-corpus`, `fd`, `compound-interest`, `swp-vs-annuity-2026`, `portfolio-checkup` CTR + `"SWP Calculator"` sidebar/dock anchor recovery + Step-Up blog CTA) → Check Bing `"swp calculator"` recovery & Page 1–2 CTR by `2027-01-12`.
+  - `2026-12-27` **Option C** (`POST /api/subscribe` post-export email capture) → Check email sign-up rate out of `.xlsx`/PDF exports by `2027-01-15`.
+  - `2026-12-28` **Option A** (Advisor Pack `₹999/yr` waitlist across `pdf-modal`, `portfolio-checkup`, `for-advisors`) → Check `proPackTotal` demand signal by `2027-01-15`.
+  - `2026-12-30` **Path 1 Direct B2B Outreach** (15–20 MFD/CA DMs/day pitching `₹5,000` 48-hour white-label setup) → Track replies, demos & closed ₹ by `2027-01-30`.
 - **Permanent Operational Governance Rule (Human-Only Git Commits & Merges):** Under NO circumstances should AI agents execute `git commit`, `git merge`, or `git push` on any branch, or switch/merge branches. The human administrator personally inspects, stages, and commits all changes regularly and merges branches to target branches as needed. AI agents strictly conclude their lifecycle at Tiered Verification and Anti-Drift Documentation, leaving the working tree uncommitted for the human developer.
 - **Current Milestone (2026-12-30 — Zero-PII Admin Insights API & `site_insights_summary` MCP Tool Complete):**
   - **Zero-PII Aggregate Endpoint:** Added `EmailSubscriberRepository::getAggregateCounts()` (strictly excludes email addresses) and `Controllers\AdminInsightsApiAction` (`GET /api/admin_insights?range=...`), fail-closed when `ADMIN_INSIGHTS_API_TOKEN` is unset (`503`) and verified via `hash_equals()` Bearer/`X-Insights-Token` auth (`401` on mismatch), wired with `admin_insights_api` rate limit (`30/60s` in `content/rate_limits.json`, `CoreServiceProvider.php`, `ControllerServiceProvider.php`, `App.php`).

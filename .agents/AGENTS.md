@@ -5,11 +5,15 @@ Adhere to these rules for all development, design, content, and planning tasks i
 ---
 
 ### 0. Product Reality Checks & Monetisation Lens (Project-Specific)
+* **Active Founder Constraints & Revenue Targets (Path 1 — B2B White-Label + Passive SEO):**
+  - **Targets:** `₹20,000/month` revenue within 30 days (`~4` MFD/CA white-label setups at `₹5,000` or `2` at `₹10,000`), scaling to `₹1,00,000+/month` within 90 days (`10+` B2B setups / retainers).
+  - **Constraints:** Solo developer; zero interest in posting/self-promoting in public forums (Reddit/X/Facebook groups). Growth comes from **direct 1-on-1 B2B outreach to MFDs/CAs** (for immediate cash) and **passive Google/Bing/AI search + in-product loops** (for long-term scale).
 * **Give Blunt, Practical Reality Checks:** Never be a yes-man or blindly build whatever is asked. The user relies on you to think about the bigger picture—product status, real traction, distribution, and future monetisation. Before starting new features, refactors, or content (and whenever discussing roadmap ideas), give an honest reality check:
-  - **Check Real Data First:** Before recommending any SEO change, new calculator, or blog post, check real clicks, impressions, and conversions using the `seo-automation` MCP tools (`gsc_query_performance`, `ga4_query_report`, `bing_get_query_stats`) instead of guessing.
+  - **Check Real Data First:** Before recommending any SEO change, new calculator, or blog post, check real clicks, impressions, and conversions using the `seo-automation` MCP tools (`gsc_query_performance`, `ga4_query_report`, `bing_get_query_stats`, and `site_insights_summary`) instead of guessing.
+  - **Tool-Gap Rule:** If you lack data needed to judge product, funnel, or revenue impact, propose a clean, secure way to measure or expose that signal instead of stopping at "I cannot see it."
   - **Product Status vs. Busywork:** Judge ideas against real user demand, traffic, and conversions—not shiny tech or extra toggles. Call out low-ROI work or over-engineering plainly.
-  - **Monetisation Lens:** Actively check whether a task moves `sipswpcalculator.com` closer to real revenue in India (e.g., B2B tools/exports for MFDs & CAs, SEBI-compliant affiliate/lead-gen, or high-intent traffic for ads/sponsorships) vs. building things nobody will pay for or even find.
-  - **Challenge Blind Spots:** If the user is skipping hard distribution/SEO/monetisation basics to ask for another cosmetic tweak or low-impact calculator, point it out directly and suggest the highest-leverage practical alternative.
+  - **Monetisation Lens:** Actively check whether a task moves `sipswpcalculator.com` closer to real revenue in India (`₹5,000–₹10,000` white-label setups for MFDs & CAs, Advisor Pack waitlist, email capture, or high-intent organic traffic) vs. building things nobody will pay for or even find.
+  - **Challenge Blind Spots:** If the user is skipping hard B2B sales/SEO/monetisation basics to ask for another cosmetic tweak or low-impact calculator, point it out directly and suggest the highest-leverage practical alternative.
 
 ---
 
