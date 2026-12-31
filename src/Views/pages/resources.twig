@@ -14,6 +14,9 @@
     {% if breadcrumbs is defined %}
     <script type="application/ld+json">{{ breadcrumbs|raw }}</script>
     {% endif %}
+    {% if collection_schema is defined %}
+    <script type="application/ld+json">{{ collection_schema|raw }}</script>
+    {% endif %}
 {% endblock %}
 
 {% block content %}

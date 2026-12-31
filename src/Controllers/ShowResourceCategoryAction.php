@@ -63,20 +63,33 @@ class ShowResourceCategoryAction
 
         $catMeta = $categories[$category] ?? [];
         $catTitle = !empty($catMeta['title']) ? $catMeta['title'] : ucfirst($category);
+        $catDesc = trim((string) ($catMeta['desc'] ?? ''));
+        $metaDesc = $catDesc !== ''
+            ? "{$catDesc} Guides, tax math & free Excel calculators."
+            : "Practical Indian mutual fund guides, tax math, and free Excel calculators for {$catTitle}.";
+        $pageTitle = "{$catTitle} Resources — SIP & SWP Calculator";
         $pageConfig = $this->metaManager->setDynamicMeta(
-            "{$catTitle} Resources — SIP & SWP Calculator",
-            "Expert financial guides and calculators for {$catTitle}.",
+            $pageTitle,
+            $metaDesc,
             $this->siteConfig->getUrl("/resource/{$category}")
+        );
+        $visiblePosts = !empty($filteredPosts) ? array_values($filteredPosts) : $allPosts;
+        $collectionSchema = $this->schemaHelper->getCollectionPage(
+            $pageTitle,
+            $metaDesc,
+            "/resource/{$category}",
+            $visiblePosts
         );
 
         return Response::html($this->viewRenderer->render('pages/resources', [
             'page_config'       => $pageConfig,
             'active_page'       => 'resources',
-            'all_posts'         => !empty($filteredPosts) ? array_values($filteredPosts) : $allPosts,
+            'all_posts'         => $visiblePosts,
             'posts_by_cat'      => $postsByCat,
             'categories'        => $categories,
             'selected_category' => $category,
             'breadcrumbs'       => $breadcrumbsSchema,
+            'collection_schema' => $collectionSchema,
         ]));
     }
 }

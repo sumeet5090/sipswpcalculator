@@ -46,14 +46,21 @@ class ListResourcesAction
         ]);
 
         $pageConfig = $this->metaManager->getMeta('resources');
+        $collectionSchema = $this->schemaHelper->getCollectionPage(
+            (string) ($pageConfig['title'] ?? 'Financial Planning Resources'),
+            (string) ($pageConfig['meta_desc'] ?? ''),
+            '/resources',
+            $allPosts
+        );
 
         return Response::html($this->viewRenderer->render('pages/resources', [
-            'page_config'  => $pageConfig,
-            'active_page'  => 'resources',
-            'all_posts'    => $allPosts,
-            'posts_by_cat' => $postsByCat,
-            'categories'   => $categories,
-            'breadcrumbs'  => $breadcrumbsSchema,
+            'page_config'       => $pageConfig,
+            'active_page'       => 'resources',
+            'all_posts'         => $allPosts,
+            'posts_by_cat'      => $postsByCat,
+            'categories'        => $categories,
+            'breadcrumbs'       => $breadcrumbsSchema,
+            'collection_schema' => $collectionSchema,
         ]));
     }
 }

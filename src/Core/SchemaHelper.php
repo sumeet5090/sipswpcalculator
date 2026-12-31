@@ -198,4 +198,47 @@ class SchemaHelper
             "step" => $howToSteps,
         ], self::JSON_FLAGS | JSON_THROW_ON_ERROR);
     }
+
+    /**
+     * Generates CollectionPage Schema.org JSON-LD with an embedded ItemList.
+     *
+     * @param array<int, array<string, mixed>> $posts
+     */
+    public function getCollectionPage(
+        string $name,
+        string $description,
+        string $path,
+        array $posts
+    ): string {
+        $listItems = [];
+        $position = 1;
+        foreach ($posts as $post) {
+            $href = (string) ($post['href'] ?? '');
+            $title = (string) ($post['title'] ?? '');
+            if ($href === '' || $title === '') {
+                continue;
+            }
+            $listItems[] = [
+                "@type" => "ListItem",
+                "position" => $position++,
+                "name" => $title,
+                "url" => $this->siteConfig->getUrl($href),
+            ];
+        }
+
+        return json_encode([
+            "@context" => "https://schema.org",
+            "@type" => "CollectionPage",
+            "name" => $name,
+            "description" => $description,
+            "url" => $this->siteConfig->getUrl($path),
+            "inLanguage" => "en-IN",
+            "isPartOf" => ["@id" => rtrim($this->siteConfig->getUrl('/'), '/') . '/#website'],
+            "mainEntity" => [
+                "@type" => "ItemList",
+                "numberOfItems" => count($listItems),
+                "itemListElement" => $listItems,
+            ],
+        ], self::JSON_FLAGS | JSON_THROW_ON_ERROR);
+    }
 }

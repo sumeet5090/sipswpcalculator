@@ -2,7 +2,7 @@
 og_image: "/assets/og/og-ppf-calculator.jpg"
 title: "PPF Calculator India — PPF Interest & Maturity Calculator"
 subtitle: "Calculate Public Provident Fund interest, maturity value, 5th-of-the-month rules, and 15 to 30 year block extension schedules for Indian taxpayers."
-meta_desc: "Calculate Public Provident Fund (PPF) interest, maturity value, and tax-free returns under Section 80C. Model 15 to 30 year extension schedules with free charts."
+meta_desc: "Calculate PPF interest, maturity value & Section 80C tax-free returns. Model 15–30 year extension blocks with live schedules & free charts."
 keywords: "ppf calculator, public provident fund calculator, ppf interest calculator, ppf maturity calculator, ppf 15 year schedule, ppf extension calculator"
 schema_name: "PPF Calculator India — PPF Interest & Maturity Calculator"
 seo_category: "growth"

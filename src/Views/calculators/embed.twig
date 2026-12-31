@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light">
     <title>{{ page_config.title|default('Financial Calculator') }} — Embed</title>
     <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="{{ active_page == 'home' ? site_url ~ '/' : site_url ~ '/' ~ active_page }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
