@@ -31,13 +31,15 @@ When you deploy a single lump sum into an open-ended mutual fund, your capital a
 
 ### The Standard Compounding Equation
 
-$$A = P \times \left(1 + \frac{r}{n}\right)^{n \times t}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  A = P × (1 + r / n)<sup>n×t</sup>
+</div>
 
 Where:
 * **A** = Estimated terminal maturity corpus (Future Portfolio Valuation).
 * **P** = Initial principal investment amount (Initial Lumpsum Capital).
-* **r** = Nominal annual expected rate of return (in decimal, e.g., $12\% = 0.12$).
-* **n** = Compounding frequency per annum ($n = 1$ for annual CAGR, $n = 4$ for quarterly compounding, $n = 12$ for monthly compounding).
+* **r** = Nominal annual expected rate of return (in decimal, e.g., 12% = 0.12).
+* **n** = Compounding frequency per annum (n = 1 for annual CAGR, n = 4 for quarterly compounding, n = 12 for monthly compounding).
 * **t** = Total investment horizon expressed in years.
 
 ### Mutual Funds and Compounding Frequency: The NAV Dynamic
@@ -45,18 +47,24 @@ In traditional banking instruments like Fixed Deposits (FD), interest compounds 
 
 Because mutual fund capital gains compound continuously across operating market cycles, terminal returns over multi-year horizons are evaluated using the **Compound Annual Growth Rate (CAGR)** formula:
 
-$$\text{CAGR} = \left(\frac{A}{P}\right)^{\frac{1}{t}} - 1$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  CAGR = (A / P)<sup>1/t</sup> − 1
+</div>
 
-And conversely, the expected terminal portfolio value given a constant annualised CAGR $r$ compounded annually ($n=1$) is:
+And conversely, the expected terminal portfolio value given a constant annualised CAGR <em>r</em> compounded annually (n = 1) is:
 
-$$A = P \times (1 + r)^t$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  A = P × (1 + r)<sup>t</sup>
+</div>
 
 ### The Continuous Compounding Limit
 For theoretical maximum return modeling across high-frequency equity assets, continuous compounding represents the upper mathematical asymptote:
 
-$$A = P \times e^{r \times t}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  A = P × e<sup>r×t</sup>
+</div>
 
-Where $e$ is Euler's mathematical constant ($\approx 2.71828$). While practical mutual fund returns track daily NAV calculations, the discrete annual CAGR equation ($A = P \times (1 + r)^t$) is the standard benchmark mandated by the **Association of Mutual Funds in India (AMFI)**.
+Where <em>e</em> is Euler's mathematical constant (≈ 2.71828). While practical mutual fund returns track daily NAV calculations, the discrete annual CAGR equation (<code>A = P × (1 + r)<sup>t</sup></code>) is the standard benchmark mandated by the **Association of Mutual Funds in India (AMFI)**.
 
 ---
 

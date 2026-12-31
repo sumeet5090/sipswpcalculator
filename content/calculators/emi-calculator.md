@@ -27,28 +27,36 @@ In long-tenure borrowings, such as 20 or 30-year Indian Home Loans, the internal
 
 All retail banks and housing finance corporations in India (SBI, HDFC Bank, ICICI Bank, LIC Housing Finance) calculate EMIs using the standard reducing-balance loan formula:
 
-$$\mathbf{E = P \cdot r \cdot \frac{(1+r)^n}{(1+r)^n - 1}}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  E = P · r · [ (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> − 1) ]
+</div>
 
 Where:
-*   **$E$** = Equated Monthly Instalment (EMI amount payable each month).
-*   **$P$** = Principal loan amount borrowed.
-*   **$r$** = Monthly periodic interest rate, calculated by dividing the annual nominal interest rate by 12 months and 100:
-    $$r = \frac{\text{Annual Interest Rate (APR)}}{12 \times 100}$$
-    *(For example, an annual interest rate of $8.5\%$ translates to a monthly rate of $r = 8.5 / 1200 \approx 0.0070833$.)*
-*   **$n$** = Total loan tenure expressed in months ($n = \text{Years} \times 12$).
+*   **E** = Equated Monthly Instalment (EMI amount payable each month).
+*   **P** = Principal loan amount borrowed.
+*   **r** = Monthly periodic interest rate, calculated by dividing the annual nominal interest rate by 12 months and 100:
+    <code>r = Annual Interest Rate (APR) / (12 × 100)</code>
+    *(For example, an annual interest rate of 8.5% translates to a monthly rate of r = 8.5 / 1200 ≈ 0.0070833.)*
+*   **n** = Total loan tenure expressed in months (n = Years × 12).
 
 ### Mathematical Proof & Derivation
-The EMI formula is derived from the **present value of an ordinary annuity**. The sum of the present values of all future monthly EMI payments discounted at monthly rate $r$ must equal the original principal borrowed ($P$):
+The EMI formula is derived from the **present value of an ordinary annuity**. The sum of the present values of all future monthly EMI payments discounted at monthly rate <em>r</em> must equal the original principal borrowed (<em>P</em>):
 
-$$P = \sum_{k=1}^{n} \frac{E}{(1+r)^k} = E \left[ \frac{1}{(1+r)} + \frac{1}{(1+r)^2} + \dots + \frac{1}{(1+r)^n} \right]$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  P = ∑<sub>k=1..n</sub> [ E / (1 + r)<sup>k</sup> ] = E × [ 1/(1 + r) + 1/(1 + r)<sup>2</sup> + … + 1/(1 + r)<sup>n</sup> ]
+</div>
 
-Applying the summation formula for a finite geometric progression with ratio $x = \frac{1}{1+r}$:
+Applying the summation formula for a finite geometric progression with ratio x = 1 / (1 + r):
 
-$$P = E \cdot \left[ \frac{1 - (1+r)^{-n}}{r} \right] = E \cdot \left[ \frac{(1+r)^n - 1}{r(1+r)^n} \right]$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  P = E × [ (1 − (1 + r)<sup>−n</sup>) / r ] = E × [ ((1 + r)<sup>n</sup> − 1) / (r × (1 + r)<sup>n</sup>) ]
+</div>
 
-Rearranging the equation to solve directly for $E$ yields the universal loan amortization formula:
+Rearranging the equation to solve directly for <em>E</em> yields the universal loan amortization formula:
 
-$$E = P \cdot r \cdot \left[ \frac{(1+r)^n}{(1+r)^n - 1} \right]$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  E = P · r · [ (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> − 1) ]
+</div>
 
 ---
 
@@ -59,8 +67,10 @@ One of the most expensive traps in Indian retail borrowing, predominantly found 
 ### 1. The Flat Rate Method (Deceptive)
 In a flat rate loan, interest is calculated on the **entire original principal amount for the full duration**, completely ignoring the fact that you are repaying principal every month.
 
-$$\text{Total Flat Interest} = P \times \left(\frac{\text{Annual Rate}}{100}\right) \times \text{Years}$$
-$$\text{Monthly Flat EMI} = \frac{P + \text{Total Flat Interest}}{\text{Tenure in Months}}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Total Flat Interest = P × (Annual Rate / 100) × Years<br>
+  Monthly Flat EMI = (P + Total Flat Interest) / Tenure in Months
+</div>
 
 ### 2. The Reducing Balance Method (Fair / Banking Standard)
 Interest is calculated **strictly on the outstanding balance remaining** at the end of each monthly cycle. As you pay off principal, future interest charges drop proportionally.
@@ -71,22 +81,22 @@ A dealer offers a car loan at a seemingly attractive **"7.5% Flat Rate"**, while
 
 | Parameter | 7.50% Flat Interest Rate | 13.50% Reducing Balance Rate |
 | :--- | :--- | :--- |
-| **Principal Borrowed ($P$)** | ₹5,00,000 | ₹5,00,000 |
-| **Tenure ($n$)** | 5 Years (60 Months) | 5 Years (60 Months) |
+| **Principal Borrowed (P)** | ₹5,00,000 | ₹5,00,000 |
+| **Tenure (n)** | 5 Years (60 Months) | 5 Years (60 Months) |
 | **Stated Interest Rate** | 7.50% p.a. | 13.50% p.a. |
-| **Calculation Method** | ₹5 Lakh $\times 7.5\% \times 5$ yrs | Amortized Monthly on Remaining Balance |
+| **Calculation Method** | ₹5 Lakh × 7.5% × 5 yrs | Amortized Monthly on Remaining Balance |
 | **Monthly EMI** | **₹11,458** | **₹11,502** |
 | **Total Interest Paid** | **₹1,87,500** | **₹1,90,120** |
-| **Effective APR (True Cost)**| **$\approx \mathbf{13.41\%}$** | **$13.50\%$** |
+| **Effective APR (True Cost)**| **≈ 13.41%** | **13.50%** |
 
 #### The Eye-Opening Reality:
-A **7.5% flat interest rate is equivalent to an effective reducing rate of approximately 13.41%**. Flat rate loans make expensive debt sound cheap by disguising the true annual percentage rate. As a rule of thumb, multiply any advertised flat rate by roughly **$1.85\times$ to $1.90\times$** to discover its true reducing balance APR.
+A **7.5% flat interest rate is equivalent to an effective reducing rate of approximately 13.41%**. Flat rate loans make expensive debt sound cheap by disguising the true annual percentage rate. As a rule of thumb, multiply any advertised flat rate by roughly **1.85× to 1.90×** to discover its true reducing balance APR.
 
 ---
 
 ## Anatomy of an Amortization Schedule: The Front-Loaded Interest Burden
 
-To understand why loans take so long to pay off, examine the complete amortization lifecycle of a **₹50,00,000 Home Loan** at **8.50% p.a.** over a standard **20-year tenure** ($n = 240$ months):
+To understand why loans take so long to pay off, examine the complete amortization lifecycle of a **₹50,00,000 Home Loan** at **8.50% p.a.** over a standard **20-year tenure** (n = 240 months):
 
 *   **Monthly EMI:** ₹43,391
 *   **Total Amount Repaid:** ₹1,04,13,878 (₹1.04 Crore)
@@ -176,7 +186,7 @@ In India, home loan interest rates operate under the **External Benchmark Lendin
 
 A powerful financial strategy to neutralize the cost of home loan borrowing is the **10% Parallel SIP Hack**:
 
-Whenever you commit to a home loan EMI, simultaneously start an equity mutual fund SIP equal to **$10\%$ of your monthly EMI**:
+Whenever you commit to a home loan EMI, simultaneously start an equity mutual fund SIP equal to **10% of your monthly EMI**:
 
 *   **Home Loan Borrowed:** ₹40,00,000 at 8.5% for 20 Years.
 *   **Monthly EMI:** ₹34,713.

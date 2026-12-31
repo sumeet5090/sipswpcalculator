@@ -15,7 +15,7 @@ updated_at: "2026-12-27"
 
 ## What is a Bank Fixed Deposit (FD)?
 
-> **Direct Answer (BLUF):** A **Bank Fixed Deposit (FD)** is a low-risk term deposit offering contractually guaranteed interest compounded **quarterly** per RBI guidelines ($A = P(1 + r/400)^{4t}$). Each depositor is insured up to **₹5,00,000** per bank by DICGC. While safe, FD interest is taxed at your slab rate (up to 30%+), making the post-tax return of a 7.0% FD only **~4.9%**—which can trail inflation (5.5%–6.0%).
+> **Direct Answer (BLUF):** A **Bank Fixed Deposit (FD)** is a low-risk term deposit offering contractually guaranteed interest compounded **quarterly** per RBI guidelines (<code>A = P × (1 + r / 400)<sup>4t</sup></code>). Each depositor is insured up to **₹5,00,000** per bank by DICGC. While safe, FD interest is taxed at your slab rate (up to 30%+), making the post-tax return of a 7.0% FD only **~4.9%**—which can trail inflation (5.5%–6.0%).
 
 A **Bank Fixed Deposit (FD)**—also commonly termed a Term Deposit, is a premier low-risk financial instrument offered by scheduled commercial banks, small finance banks, and non-banking financial companies (NBFCs) in India. When you place a fixed deposit, you commit a lump sum of capital for a predetermined duration (ranging from 7 days up to 10 years) in exchange for a **contractually guaranteed, fixed interest rate** that remains completely insulated from market volatility.
 
@@ -30,17 +30,22 @@ Unlike simple interest products, Indian bank fixed deposits with tenures of **6 
 ### 1. Cumulative Fixed Deposit Formula (Reinvestment Mode)
 In a cumulative fixed deposit, interest is compounded every three months (March, June, September, December) and reinvested back into the principal balance. The full accumulated corpus is paid out as a single lump sum upon maturity:
 
-$$\mathbf{A = P \left(1 + \frac{r}{400}\right)^{4t}}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  A = P × (1 + r / 400)<sup>4t</sup>
+</div>
 
 Where:
-*   **$A$** = Total maturity value (Principal + Aggregate Quarterly Compound Interest).
-*   **$P$** = Initial principal deposit amount.
-*   **$r$** = Annual nominal interest rate in percent (e.g., enter $7.0$ for a $7.0\%$ rate).
-*   **$t$** = Deposit duration in years.
-*   **$4t$** = Total number of quarterly compounding periods.
+*   **A** = Total maturity value (Principal + Aggregate Quarterly Compound Interest).
+*   **P** = Initial principal deposit amount.
+*   **r** = Annual nominal interest rate in percent (e.g., enter 7.0 for a 7.0% rate).
+*   **t** = Deposit duration in years.
+*   **4t** = Total number of quarterly compounding periods.
 
 ### Total Aggregate Interest Earned:
-$$\mathbf{\text{Total Interest} = A - P = P \left[ \left(1 + \frac{r}{400}\right)^{4t} - 1 \right]}$$
+
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Total Interest = A − P = P × [ (1 + r / 400)<sup>4t</sup> − 1 ]
+</div>
 
 ---
 
@@ -62,10 +67,10 @@ Interest is not disbursed to your savings account during the deposit tenure. It 
 ### 2. Non-Cumulative Mode (Best for Retirees & Regular Cash Flow)
 Interest is paid out periodically directly into the depositor's linked savings account to meet day-to-day living expenses:
 *   **Quarterly Payout:** The simplest non-cumulative structure. The bank pays simple interest every three months:
-    $$\text{Quarterly Payout} = P \times \left(\frac{r}{400}\right)$$
-*   **Monthly Payout (Discounted Under RBI Rules):** Because interest is paid out before completing a full quarter, RBI mandates a **discounted monthly rate** rather than a simple $r/12$ division. The formula ensures mathematical parity with quarterly compounding:
-    $$\mathbf{\text{Monthly Payout} = P \cdot \left[ \left(1 + \frac{r}{400}\right)^{\frac{1}{3}} - 1 \right]}$$
-*   **Annual Payout:** The bank credits simple annual interest once every 12 months ($P \times r / 100$).
+    <code>Quarterly Payout = P × (r / 400)</code>
+*   **Monthly Payout (Discounted Under RBI Rules):** Because interest is paid out before completing a full quarter, RBI mandates a **discounted monthly rate** rather than a simple r / 12 division. The formula ensures mathematical parity with quarterly compounding:
+    <code>Monthly Payout = P × [ (1 + r / 400)<sup>1/3</sup> − 1 ]</code>
+*   **Annual Payout:** The bank credits simple annual interest once every 12 months (P × r / 100).
 
 ### Comparison: ₹10 Lakh at 7.50% over 5 Years Across Payout Modes
 
@@ -105,7 +110,7 @@ Banks are legally mandated to deduct **Tax Deducted at Source (TDS)** under Sect
 | Depositor Category | Annual TDS Exemption Threshold | TDS Rate (Valid PAN Linked) | TDS Rate (No PAN / Invalid PAN) |
 | :--- | :--- | :--- | :--- |
 | **General Citizens (< 60 Years)** | **₹40,000** | **10.0%** | **20.0%** |
-| **Senior Citizens ($\ge$ 60 Years)** | **₹50,000** | **10.0%** | **20.0%** |
+| **Senior Citizens (≥ 60 Years)** | **₹50,000** | **10.0%** | **20.0%** |
 
 *(Note: In cooperative banks, the general threshold is also ₹40,000, while post office time deposits are currently exempt from TDS, though interest remains fully taxable in your ITR).*
 
@@ -123,7 +128,9 @@ TDS is merely an advance withholding tax of 10%. If you are in the **30% tax bra
 
 When evaluating fixed deposit returns, you must calculate the **Net Post-Tax Yield**:
 
-$$\mathbf{\text{Post-Tax Yield} = \text{Nominal Rate} \times (1 - \text{Marginal Tax Rate})}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Post-Tax Yield = Nominal Rate × (1 − Marginal Tax Rate)
+</div>
 
 ### Net Return Matrix on a 7.50% Fixed Deposit Across Tax Brackets
 

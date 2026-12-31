@@ -1,27 +1,27 @@
 ---
 og_image: "/assets/og/og-income-tax-calculator.jpg"
-title: "Income Tax Calculator FY 2025-26 — Old vs New Regime & HRA"
+title: "Income Tax Calculator FY 2026-27 — Old vs New Regime & HRA"
 h1: "Income Tax Calculator (Old vs. New Regime & HRA Exemption)"
-subtitle: "Compare Old Tax Regime (Section 10(13A) HRA, 80C, 80D, NPS 80CCD(1B), 24(b)) against FY 2025-26 New Tax Regime slabs with ₹12 Lakh Section 87A rebate."
-meta_desc: "Compare Old vs New Tax Regime (FY 2025-26 slabs with ₹12 Lakh 87A rebate), calculate Section 10(13A) HRA exemption, 80C/80D/NPS deductions & export .xlsx."
-keywords: "income tax calculator, old vs new tax regime calculator, hra exemption calculator, fy 2025-26 income tax slabs, section 87a rebate 12 lakh, section 10 13a hra"
-schema_name: "Income Tax Calculator FY 2025-26 — Old vs. New Regime & HRA Planner"
+subtitle: "Compare Old Tax Regime (Section 10(13A) HRA, 80C, 80D, NPS 80CCD(1B), 24(b)) against FY 2026-27 New Tax Regime slabs with ₹12 Lakh Section 87A rebate."
+meta_desc: "Compare Old vs New Tax Regime (FY 2026-27 slabs, ₹12 Lakh 87A rebate), calculate Section 10(13A) HRA exemption, 80C/80D/NPS deductions & export .xlsx."
+keywords: "income tax calculator, old vs new tax regime calculator, hra exemption calculator, fy 2026-27 income tax slabs, section 87a rebate 12 lakh, section 10 13a hra"
+schema_name: "Income Tax Calculator FY 2026-27 — Old vs. New Regime & HRA Planner"
 seo_category: "retirement"
 type: "calculator"
 calculator_type: "income_tax"
 date: "2026-11-26"
-updated_at: "2026-11-26"
+updated_at: "2026-12-31"
 ---
 
 ---
 
-> **Direct Answer (BLUF):** Under **FY 2025–26 (AY 2026–27) New Tax Regime slabs**, salaried individuals receive a **₹75,000 Standard Deduction** and a **₹12,00,000 Section 87A tax rebate**, making gross salaries up to **₹12,75,000 completely tax-free (₹0 tax)**. On a **₹15,00,000 gross salary**, the New Regime liability is **₹97,500** (including 4% cess), whereas the Old Regime with **₹4.50 Lakhs in deductions** (₹50,000 standard + ₹1.5 Lakh 80C + ₹25,000 80D + ₹50,000 NPS + ₹1.75 Lakh HRA) incurs **₹1,32,600**—making the New Regime **₹35,100 cheaper**. Use the calculator above to solve your exact HRA exemption and regime breakeven.
+> **Direct Answer (BLUF):** Under **FY 2026–27 (AY 2027–28) New Tax Regime slabs**, salaried individuals receive a **₹75,000 Standard Deduction** and a **₹12,00,000 Section 87A tax rebate**, making gross salaries up to **₹12,75,000 completely tax-free (₹0 tax)**. On a **₹15,00,000 gross salary**, the New Regime liability is **₹97,500** (including 4% cess), whereas the Old Regime with **₹4.50 Lakhs in deductions** (₹50,000 standard + ₹1.5 Lakh 80C + ₹25,000 80D + ₹50,000 NPS + ₹1.75 Lakh HRA) incurs **₹1,32,600**—making the New Regime **₹35,100 cheaper**. Use the calculator above to solve your exact HRA exemption and regime breakeven.
 
 ---
 
-### FY 2025–26 Tax Slab Comparison: New Regime vs. Old Regime
+### FY 2026–27 Tax Slab Comparison: New Regime vs. Old Regime
 
-| Taxable Income Slab | New Tax Regime (FY 2025–26) | Old Tax Regime (< 60 Yrs) |
+| Taxable Income Slab | New Tax Regime (FY 2026–27) | Old Tax Regime (< 60 Yrs) |
 | :--- | :--- | :--- |
 | **Up to ₹2,50,000** | 0% | 0% |
 | **₹2,50,001 – ₹4,00,000** | 0% | 5% |
@@ -41,7 +41,7 @@ updated_at: "2026-11-26"
 If you live in rented accommodation and opt for the **Old Tax Regime**, your tax-exempt House Rent Allowance (HRA) is the **minimum** of three statutory thresholds:
 
 1. **Actual HRA Received** from your employer.
-2. **Excess Rent Over 10% of Basic + DA:** $\max(0, \text{Annual Rent Paid} - 0.10 \times \text{Basic + DA})$.
+2. **Excess Rent Over 10% of Basic + DA:** <code>max(0, Annual Rent Paid − 0.10 × (Basic + DA))</code>.
 3. **City Classification Ceiling:** **50% of Basic + DA** for Metro cities (Mumbai, Delhi, Kolkata, Chennai) or **40% of Basic + DA** for Non-Metro cities (including Bengaluru, Pune, Hyderabad, and Ahmedabad).
 
 ---

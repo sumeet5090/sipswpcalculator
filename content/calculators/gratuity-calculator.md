@@ -15,7 +15,7 @@ updated_at: "2026-11-23"
 
 ---
 
-> **Direct Answer (BLUF):** Under the **Payment of Gratuity Act, 1972**, your gratuity is calculated using the statutory 15/26 formula: **$\text{Gratuity} = \frac{15 \times \text{Last Drawn (Basic + DA)} \times \text{Tenure}}{26}$**. For an employee earning a **₹50,000 monthly Basic + DA**, completing **5 continuous years** yields **₹1,44,231**, **10 years** yields **₹2,88,462**, and **20 years** yields **₹5,76,923**! Under Section 10(10) of the Income Tax Act, gratuity received by private sector employees is **100% tax-free up to ₹20,00,000 (₹20 Lakhs)**. Service exceeding 6 months in your final year is rounded up to the next full year. You must complete at least **5 years of continuous service** to become legally eligible for gratuity.
+> **Direct Answer (BLUF):** Under the **Payment of Gratuity Act, 1972**, your gratuity is calculated using the statutory 15/26 formula: **Gratuity = (15 × Last Drawn (Basic + DA) × Tenure) / 26**. For an employee earning a **₹50,000 monthly Basic + DA**, completing **5 continuous years** yields **₹1,44,231**, **10 years** yields **₹2,88,462**, and **20 years** yields **₹5,76,923**! Under Section 10(10) of the Income Tax Act, gratuity received by private sector employees is **100% tax-free up to ₹20,00,000 (₹20 Lakhs)**. Service exceeding 6 months in your final year is rounded up to the next full year. You must complete at least **5 years of continuous service** to become legally eligible for gratuity.
 
 Gratuity is a statutory monetary benefit mandated by the Government of India under the **Payment of Gratuity Act, 1972**. It serves as an employer-funded retirement and separation lump-sum acknowledging an employee's long-term loyalty and continuous service. 
 
@@ -30,18 +30,22 @@ The statutory formula depends on whether your organization is covered under the 
 ### A. Employees Covered under the Act (Most Private & Public Sector Companies)
 Any factory, mine, oilfield, plantation, port, railway company, shop, or commercial establishment employing **10 or more individuals** on any day of the preceding 12 months is legally covered under the Act.
 
-$$ \text{Gross Gratuity} = \frac{15 \times \text{Last Drawn Monthly Salary} \times \text{Effective Tenure (Years)}}{26} $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Gross Gratuity = (15 × Last Drawn Monthly Salary × Effective Tenure in Years) / 26
+</div>
 
 Where:
 - **Last Drawn Monthly Salary:** Basic Pay + Dearness Allowance (DA). HRA, conveyance, performance bonuses, and special allowances are strictly excluded.
 - **26 Working Days:** The Act defines a working month as 26 days (30 calendar days minus 4 weekly Sundays).
-- **15 Days Wages:** 15 days of salary per completed year of service ($\frac{15}{26} \approx 57.69\%$ of monthly pay per year served).
-- **The 6-Month Rounding Rule:** If service in your final year exceeds 6 months ($> 6\text{ months}$), the tenure is rounded **UP** to the next full integer year. (For example, 7 years 7 months rounds up to 8 years; 7 years 5 months rounds down to 7 years).
+- **15 Days Wages:** 15 days of salary per completed year of service (15 / 26 ≈ 57.69% of monthly pay per year served).
+- **The 6-Month Rounding Rule:** If service in your final year exceeds 6 months (> 6 months), the tenure is rounded **UP** to the next full integer year. (For example, 7 years 7 months rounds up to 8 years; 7 years 5 months rounds down to 7 years).
 
 ### B. Employees Not Covered under the Act
 For establishments with fewer than 10 employees not covered under the statute:
 
-$$ \text{Gross Gratuity} = \frac{15 \times \text{Average Monthly Salary (Last 10 Months)} \times \text{Completed Years of Service}}{30} $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Gross Gratuity = (15 × Average Monthly Salary of Last 10 Months × Completed Years) / 30
+</div>
 
 Where a month is counted as 30 days, and only completed full years are counted without fractional rounding.
 
@@ -73,10 +77,10 @@ How your gratuity payout is taxed depends strictly on your employment category:
    - Under Section 10(10)(ii), the least of the following three amounts is completely exempt from income tax:
      1. Actual gratuity amount received from the employer.
      2. Statutory maximum ceiling: **₹20,00,000 (₹20 Lakhs)**.
-     3. Statutory formula amount: $\frac{15}{26} \times \text{Last Drawn Salary} \times \text{Tenure}$.
+     3. Statutory formula amount: (15 / 26) × Last Drawn Salary × Tenure.
    - Any gratuity received in excess of ₹20,00,000 is added to your taxable income under the head *"Income from Salaries"* and taxed at your marginal slab rate.
 3. **Non-Government Employees Not Covered under the Act:**
-   - Tax-exempt up to the least of: actual gratuity, ₹20 Lakhs statutory limit, or $\frac{\text{Half Month's Average Salary}}{30} \times \text{Completed Years}$.
+   - Tax-exempt up to the least of: actual gratuity, ₹20 Lakhs statutory limit, or (Half Month's Average Salary / 30) × Completed Years.
 
 ---
 

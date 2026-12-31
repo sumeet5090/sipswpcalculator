@@ -43,18 +43,22 @@ Phase 1: Wealth Accumulation (SIP)          Phase 2: Wealth Decumulation (SWP)
 ### Phase 1: Wealth Accumulation (SIP Phase)
 During your working years, monthly equity SIPs compound faster when you add an **Annual Step-Up** (raising contributions by 5% to 10% each year with appraisals):
 
-$$ FV_{\text{accum}} = \sum_{y=1}^{Y} \left[ P_y \times \sum_{m=1}^{12} (1 + r_{\text{acc}})^{12(Y - y) + (13 - m)} \right] $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV<sub>accum</sub> = ∑<sub>y=1..Y</sub> [ P<sub>y</sub> × ∑<sub>m=1..12</sub> (1 + r<sub>acc</sub>)<sup>12(Y − y) + (13 − m)</sup> ]
+</div>
 
-Where $P_y$ is the stepped-up monthly investment in year $y$, $r_{\text{acc}}$ is the monthly accumulation return (typically 12% p.a. for equity portfolios), and $Y$ is total accumulation years.
+Where P<sub>y</sub> is the stepped-up monthly investment in year <em>y</em>, r<sub>acc</sub> is the monthly accumulation return (typically 12% p.a. for equity portfolios), and <em>Y</em> is total accumulation years.
 
 ### Phase 2: Wealth Decumulation (SWP Drawdown Phase)
 Upon retirement, your salary ceases, but household living costs continue to rise. Instead of locking your entire corpus into low-yielding, heavily taxed traditional bank fixed deposits or annuities, your wealth remains invested in a balanced, conservative growth portfolio (hybrid and debt funds yielding 7% to 9% p.a.). 
 
 You set up a **Systematic Withdrawal Plan (SWP)** that automatically deposits a fixed amount into your bank account on the 1st of every month, while the remaining balance continues to compound:
 
-$$ B_t = B_{t-1} \times (1 + r_{\text{ret}}) - W_t $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  B<sub>t</sub> = B<sub>t−1</sub> × (1 + r<sub>ret</sub>) − W<sub>t</sub>
+</div>
 
-Where $B_t$ is the closing corpus at month $t$, $r_{\text{ret}}$ is the monthly portfolio return during retirement, and $W_t$ is the monthly withdrawal amount, adjusted annually for inflation ($W_y = W_1 \times (1 + i)^{y-1}$).
+Where B<sub>t</sub> is the closing corpus at month <em>t</em>, r<sub>ret</sub> is the monthly portfolio return during retirement, and W<sub>t</sub> is the monthly withdrawal amount, adjusted annually for inflation (W<sub>y</sub> = W<sub>1</sub> × (1 + i)<sup>y−1</sup>).
 
 ---
 
@@ -62,22 +66,26 @@ Where $B_t$ is the closing corpus at month $t$, $r_{\text{ret}}$ is the monthly 
 
 How much money do you actually need to retire in India? To avoid outliving your savings, your retirement corpus must support your monthly living expenses across a 30-year post-retirement horizon while compounding against persistent inflation.
 
-### The Real Rate of Return ($r_{\text{real}}$)
+### The Real Rate of Return (r<sub>real</sub>)
 Because your corpus generates investment returns while inflation simultaneously increases your living expenses, calculations must utilise the **Fisher Real Rate of Return**:
 
-$$ r_{\text{real}} = \frac{1 + r}{1 + i} - 1 $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  r<sub>real</sub> = (1 + r) / (1 + i) − 1
+</div>
 
 Where:
-* **$r$**: Nominal annual portfolio return in retirement (typically 8.0% p.a. in a 50:50 debt/equity hybrid allocation).
-* **$i$**: Expected annual inflation rate (typically 6.0% p.a. for Indian retirees).
-* **$r_{\text{real}}$**: $\frac{1 + 0.08}{1 + 0.06} - 1 = \frac{1.08}{1.06} - 1 \approx 1.8868\% \text{ per year}$.
+* **r**: Nominal annual portfolio return in retirement (typically 8.0% p.a. in a 50:50 debt/equity hybrid allocation).
+* **i**: Expected annual inflation rate (typically 6.0% p.a. for Indian retirees).
+* **r<sub>real</sub>**: (1 + 0.08) / (1 + 0.06) − 1 = 1.08 / 1.06 − 1 ≈ 1.8868% per year.
 
 ### Required Corpus Formula (Present Value of Growing Annuity Due)
-The total retirement corpus ($C_{\text{ret}}$) required at the date of retirement to sustain an annual expense ($E_1$) increasing by inflation rate $i$ for $N$ years is:
+The total retirement corpus (C<sub>ret</sub>) required at the date of retirement to sustain an annual expense (E<sub>1</sub>) increasing by inflation rate <em>i</em> for <em>N</em> years is:
 
-$$ C_{\text{ret}} = E_1 \times \left[ \frac{1 - \left( \frac{1 + i}{1 + r} \right)^N}{r - i} \right] \times (1 + r_{\text{ret\_monthly}}) $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  C<sub>ret</sub> = E<sub>1</sub> × [ (1 − ((1 + i) / (1 + r))<sup>N</sup>) / (r − i) ] × (1 + r<sub>ret_monthly</sub>)
+</div>
 
-When $r > i$, this ensures that your corpus balance gracefully covers three decades of withdrawals with an adequate terminal buffer.
+When r > i, this ensures that your corpus balance gracefully covers three decades of withdrawals with an adequate terminal buffer.
 
 ---
 

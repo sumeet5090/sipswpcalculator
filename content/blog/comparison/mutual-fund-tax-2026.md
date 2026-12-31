@@ -1,7 +1,7 @@
 ---
 title: "Mutual Fund Tax Rules 2026: Complete LTCG & STCG Guide"
 subtitle: "Plain-English guide to Indian mutual fund LTCG and STCG tax rules, worked examples, and common mistakes"
-meta_desc: "Mutual fund tax rules in India (2026): ₹1,25,000 LTCG exemption (Sec 198 / 112A), 12.5% LTCG, 20% STCG & tax-saving SWP payouts."
+meta_desc: "Mutual fund tax rules in India (2026): ₹1,25,000 equity LTCG exemption (Section 198, formerly 112A), 12.5% LTCG, 20% STCG, Gold ETF & SWP payouts."
 tag: "Tax"
 tag_color: "amber"
 featured: false
@@ -12,7 +12,7 @@ date: "January 2026"
 
 <div id="summary" class="bg-indigo-50 border border-indigo-200 rounded-xl p-6 mb-8 not-prose">
     <h2 class="text-lg font-bold text-indigo-800 mb-3">📋 Quick Answer: How Are Mutual Funds Taxed in 2026?</h2>
-    <p class="text-gray-700 text-sm leading-relaxed mb-3">
+    <p class="text-slate-700 text-sm leading-relaxed mb-3">
         In India (FY 2026-27), <strong>equity mutual fund</strong> gains held over 1 year are taxed at <strong>12.5% (LTCG)</strong> on profits exceeding ₹1.25 lakh per year. Short-term gains (under 1 year) are taxed at <strong>20% (STCG)</strong>. <strong>Debt mutual fund</strong> gains are always taxed at your income slab rate (up to 30%). For SWP withdrawals, only the <em>gain portion</em> is taxable, the principal component is completely tax-free, making SWPs far more tax-efficient than Fixed Deposits.
     </p>
     <div class="mt-3 pt-3 border-t border-indigo-200/50">
@@ -86,11 +86,18 @@ date: "January 2026"
                 <td class="px-5 py-4 text-right text-slate-500">None</td>
             </tr>
             <tr class="bg-slate-50/30">
-                <td class="px-5 py-4 font-bold text-slate-800">Gold Funds / Gold ETFs</td>
-                <td class="px-5 py-4 text-slate-500">> 24 months</td>
+                <td class="px-5 py-4 font-bold text-slate-800">Gold ETFs (Listed)</td>
+                <td class="px-5 py-4 text-slate-500">&gt; 12 months</td>
                 <td class="px-5 py-4 text-right font-bold text-emerald-600">12.5%</td>
                 <td class="px-5 py-4 text-right font-bold text-rose-600">Slab Rate</td>
-                <td class="px-5 py-4 text-right font-bold text-indigo-600">₹1.25 lakh/year</td>
+                <td class="px-5 py-4 text-right text-slate-500">None</td>
+            </tr>
+            <tr>
+                <td class="px-5 py-4 font-bold text-slate-800">Gold Mutual Funds / FoFs</td>
+                <td class="px-5 py-4 text-slate-500">&gt; 24 months</td>
+                <td class="px-5 py-4 text-right font-bold text-emerald-600">12.5%</td>
+                <td class="px-5 py-4 text-right font-bold text-rose-600">Slab Rate</td>
+                <td class="px-5 py-4 text-right text-slate-500">None</td>
             </tr>
         </tbody>
     </table>

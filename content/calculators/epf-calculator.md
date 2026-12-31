@@ -23,12 +23,12 @@ updated_at: "2026-11-25"
 
 Unlike standard mutual fund SIPs that compound continuously on daily NAVs, the **Employees' Provident Fund Organisation (EPFO)** uses a specialized statutory ledger mechanic:
 
-1. **Monthly Running-Balance Accrual:** Every month, interest is calculated on your closing running balance at $r_m = \frac{8.25\%}{12}$.
+1. **Monthly Running-Balance Accrual:** Every month, interest is calculated on your closing running balance at r<sub>m</sub> = 8.25% / 12.
 2. **Annual Financial-Year Crediting:** That accumulated monthly interest is credited to your EPF passbook **once per year on March 31**, meaning intra-year interest does not earn interest until the new financial year begins.
 3. **12% Employee + 12% Employer Split:**
    - **Employee Share (12% of Basic + DA):** Goes 100% into your EPF account (eligible for Section 80C deduction under Old Regime).
    - **Employer Share (12% of Basic + DA):** Split between **EPS (Employees' Pension Scheme)** at **8.33%** and **Employer EPF** at **3.67%**.
-   - **₹15,000 Wage Ceiling Rule:** Under statutory EPFO rules, the 8.33% EPS diversion is **capped at ₹1,250/month** ($8.33\%$ of ₹15,000). Any remaining employer contribution above ₹1,250 automatically flows into your interest-bearing EPF corpus!
+   - **₹15,000 Wage Ceiling Rule:** Under statutory EPFO rules, the 8.33% EPS diversion is **capped at ₹1,250/month** (8.33% of ₹15,000). Any remaining employer contribution above ₹1,250 automatically flows into your interest-bearing EPF corpus!
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐

@@ -32,24 +32,30 @@ A standard flat SIP models a simple geometric progression with uniform cash inst
 ### The Discrete Step-Up Formula
 
 Let:
-* $P_1$ = Initial monthly instalment in Year 1 (e.g., ₹10,000).
-* $g$ = Annual step-up growth rate (e.g., $10\% = 0.10$).
-* $r$ = Annual expected nominal rate of return (e.g., $12\% = 0.12$).
-* $i = \frac{r}{12}$ = Monthly compounding interest rate ($0.01$).
-* $Y$ = Total investment horizon in years.
-* $n = 12 \times Y$ = Total number of monthly instalments.
+* P<sub>1</sub> = Initial monthly instalment in Year 1 (e.g., ₹10,000).
+* <em>g</em> = Annual step-up growth rate (e.g., 10% = 0.10).
+* <em>r</em> = Annual expected nominal rate of return (e.g., 12% = 0.12).
+* <em>i</em> = r / 12 = Monthly compounding interest rate (0.01).
+* <em>Y</em> = Total investment horizon in years.
+* <em>n</em> = 12 × Y = Total number of monthly instalments.
 
-In any given year $y$ (where $y \in \{1, 2, \dots, Y\}$), the monthly instalment amount $P_y$ deployed during that 12-month period is:
+In any given year <em>y</em> (from 1 to Y), the monthly instalment amount P<sub>y</sub> deployed during that 12-month period is:
 
-$$P_y = P_1 \times (1 + g)^{y - 1}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  P<sub>y</sub> = P<sub>1</sub> × (1 + g)<sup>y − 1</sup>
+</div>
 
-Each monthly instalment $m$ (from month $1$ to month $n$) is invested for a remaining duration of $(n - m + 1)$ months. The terminal Future Value ($FV$) of the entire Step-Up SIP is the aggregated summation of all individual instalments compounded to the end of the investment horizon:
+Each monthly instalment <em>m</em> (from month 1 to month <em>n</em>) is invested for a remaining duration of (n − m + 1) months. The terminal Future Value (FV) of the entire Step-Up SIP is the aggregated summation of all individual instalments compounded to the end of the investment horizon:
 
-$$FV = \sum_{m=1}^{n} P_{\lceil m/12 \rceil} \times (1 + i)^{n - m + 1}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV = ∑<sub>m=1..n</sub> P<sub>⌈m/12⌉</sub> × (1 + i)<sup>n − m + 1</sup>
+</div>
 
 Expanding this into discrete annual tranches illustrates the compounding dynamic:
 
-$$FV = \sum_{y=1}^{Y} \left[ P_1 (1 + g)^{y - 1} \times (1 + i) \times \left( \frac{(1 + i)^{12} - 1}{i} \right) \times (1 + i)^{12(Y - y)} \right]$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV = ∑<sub>y=1..Y</sub> [ P<sub>1</sub> × (1 + g)<sup>y − 1</sup> × (1 + i) × (((1 + i)<sup>12</sup> − 1) / i) × (1 + i)<sup>12(Y − y)</sup> ]
+</div>
 
 ### Computational Precision: Why Month-by-Month Iteration Wins
 Many oversimplified online calculators use continuous annual approximations that underestimate or overestimate future values by ₹50,000 to ₹3,00,000 over 20-year periods. Our engine simulates each individual month's cash flow sequentially, mirroring the exact unit allotment ledger used by Indian mutual fund registrars (CAMS and KFintech).

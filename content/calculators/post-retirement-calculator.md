@@ -45,7 +45,7 @@ Day-1 Separation Inflows                                            Monthly Cash
 To safeguard against **Sequence of Returns Risk (SRR)**—the danger of suffering a market crash early in retirement, our engine dynamically organizes your investable retirement corpus into three disciplined operational buckets:
 
 1. **Bucket 1: Immediate Cash Buffer (0 to 3 Years):**
-   - **Capital Allocation:** Exactly 3 years of net monthly SWP drawdowns ($\min(\text{Corpus}, 36 \times W_1)$).
+   - **Capital Allocation:** Exactly 3 years of net monthly SWP drawdowns (min(Corpus, 36 × W<sub>1</sub>)).
    - **Instruments:** Liquid Mutual Funds, Ultra Short-Duration Funds, and Bank Fixed Deposits.
    - **Purpose:** Shields your immediate living expenses from equity market volatility. You never sell equities during a market downturn to buy groceries.
 
@@ -65,9 +65,11 @@ To safeguard against **Sequence of Returns Risk (SRR)**—the danger of sufferin
 
 A common mistake in retirement planning is calculating systematic withdrawals against total household expenditure without offsetting guaranteed pensions. In our model:
 
-$$\text{Net Monthly SWP } (W_m) = \max(0, E_m - P_{\text{guaranteed}})$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Net Monthly SWP (W<sub>m</sub>) = max(0, E<sub>m</sub> − P<sub>guaranteed</sub>)
+</div>
 
-Where $E_m$ is your monthly living expense (escalating annually by inflation $g$) and $P_{\text{guaranteed}}$ is your fixed monthly pension from NPS annuity or employer pension. Because the pension remains steady, your net portfolio drawdown increases over time only to bridge the inflation-adjusted gap, significantly extending your portfolio longevity compared to traditional flat withdrawal models.
+Where E<sub>m</sub> is your monthly living expense (escalating annually by inflation <em>g</em>) and P<sub>guaranteed</sub> is your fixed monthly pension from NPS annuity or employer pension. Because the pension remains steady, your net portfolio drawdown increases over time only to bridge the inflation-adjusted gap, significantly extending your portfolio longevity compared to traditional flat withdrawal models.
 
 ---
 

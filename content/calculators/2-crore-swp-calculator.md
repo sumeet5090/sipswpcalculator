@@ -26,18 +26,20 @@ For different corpus sizes, test our [50 Lakh SWP Calculator](/50-lakh-swp-calcu
 
 ## The Mathematics of Capital Longevity: Withdrawal Rate vs. Compounding Velocity
 
-The survival of a retirement corpus depends on the balance between your **Monthly Withdrawal Rate ($W$)**, your **Portfolio Growth Rate ($r$)**, and your **Annual Inflation Hike ($s$)**:
+The survival of a retirement corpus depends on the balance between your **Monthly Withdrawal Rate (<em>W</em>)**, your **Portfolio Growth Rate (<em>r</em>)**, and your **Annual Inflation Hike (<em>s</em>)**:
 
-$$ B_{m} = B_{m-1} \times (1 + r_m) - W_m $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  B<sub>m</sub> = B<sub>m−1</sub> × (1 + r<sub>m</sub>) − W<sub>m</sub>
+</div>
 
 Where:
-- **$B_m$** = Portfolio balance at the end of month $m$
-- **$r_m$** = Monthly portfolio compounding return ($\text{Annual Return} \div 12$)
-- **$W_m$** = Monthly cash payout withdrawn at month $m$
+- **B<sub>m</sub>** = Portfolio balance at the end of month *m*
+- **r<sub>m</sub>** = Monthly portfolio compounding return (Annual Return ÷ 12)
+- **W<sub>m</sub>** = Monthly cash payout withdrawn at month *m*
 
 ### The Golden Rule of Perpetual SWP
-If your annualised withdrawal rate is equal to or less than your portfolio's net compounding return ($W_{\text{annual}} \le r$), **your principal corpus never depletes**. At an 8% expected portfolio return on ₹2 Crores:
-- $8\% \times \text{₹2,00,00,000} = \text{₹16,00,000 / year} = \text{₹1,33,333 / month}$.
+If your annualised withdrawal rate is equal to or less than your portfolio's net compounding return (W<sub>annual</sub> ≤ r), **your principal corpus never depletes**. At an 8% expected portfolio return on ₹2 Crores:
+- 8% × ₹2,00,00,000 = ₹16,00,000 / year = ₹1,33,333 / month.
 - Withdrawing ₹1,20,000 to ₹1,33,333 per month allows you to withdraw cash indefinitely without touching the original ₹2 Crore principal!
 
 ---

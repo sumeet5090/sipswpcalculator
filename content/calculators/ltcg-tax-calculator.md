@@ -39,7 +39,7 @@ up to ₹1,25,000 in LTCG profit     into the same or target fund        permane
 1. **The March 31 + April 1 Split Strategy:** If you need to withdraw a lump sum (or rebalance an SWP corpus) near the financial year-end, redeeming half on **March 30–31** and half on **April 1–2** uses two separate financial-year limits (`₹1,25,000 + ₹1,25,000 = ₹2,50,000` tax-free), saving up to **₹16,250** in tax.
 2. **Immediate Reinvestment Allowed in India:** Indian tax law has no wash-sale bar on mutual funds, so you can redeem equity units to book up to ₹1,25,000 tax-free gain and immediately buy back the same scheme (or switch to a Direct plan) to step up your purchase cost.
 3. **Jan 31, 2018 Grandfathering Clause:** For equity mutual funds acquired prior to February 1, 2018, your cost of acquisition is protected at:
-   $$\text{Cost}_{\text{eff}} = \max\left(\text{Actual Cost},\ \min\left(\text{FMV}_{31\text{-Jan-}2018},\ \text{Sale Value}\right)\right)$$
+   <code>Cost<sub>eff</sub> = max(Actual Cost, min(FMV<sub>31-Jan-2018</sub>, Sale Value))</code>
 
 ---
 

@@ -197,7 +197,7 @@
             "lumpsum-calculator"
         ],
         "q": "How does the ₹1.25 Lakh annual LTCG tax exemption work in India?",
-        "a": "Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A)of the Income Tax Act, aggregate long-term capital gains earned from equity shares and equity mutual funds up to ₹1.25 Lakh in a financial year are tax-exempt. Tax at 12.5% applies only on the net gains exceeding ₹1.25 Lakh."
+        "a": "Under Section 198 of the Income-tax Act, 2025 (formerly Section 112A), aggregate long-term capital gains earned from equity shares and equity mutual funds up to ₹1.25 Lakh in a financial year are tax-exempt. Tax at 12.5% applies only on the net gains exceeding ₹1.25 Lakh."
     },
     {
         "id": "tax-stcg-rate-equity",
@@ -1510,8 +1510,8 @@
             "faq-page",
             "tax & rules"
         ],
-        "q": "Is ₹12.75 Lakh salary tax-exempt under the FY 2025-26 New Tax Regime?",
-        "a": "Yes. Under the FY 2025-26 New Tax Regime, salaried individuals receive a ₹75,000 Standard Deduction plus a full Section 87A tax rebate on taxable income up to ₹12,00,000, resulting in zero income tax for gross salaries up to ₹12,75,000."
+        "q": "Is ₹12.75 Lakh salary tax-exempt under the FY 2026-27 New Tax Regime?",
+        "a": "Yes. Under the FY 2026-27 New Tax Regime, salaried individuals receive a ₹75,000 Standard Deduction plus a full Section 87A tax rebate on taxable income up to ₹12,00,000, resulting in zero income tax for gross salaries up to ₹12,75,000."
     },
     {
         "id": "income-tax-hra-metro-rule",

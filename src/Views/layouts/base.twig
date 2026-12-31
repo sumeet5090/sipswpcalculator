@@ -64,7 +64,11 @@
             "and": [
               { "href_matches": "/*" },
               { "not": { "href_matches": "/admin/*" } },
-              { "not": { "href_matches": "/api/*" } }
+              { "not": { "href_matches": "/admin_insights" } },
+              { "not": { "href_matches": "/log_insight" } },
+              { "not": { "href_matches": "/api/*" } },
+              { "not": { "href_matches": "/download-csv" } },
+              { "not": { "href_matches": "/generate-pdf" } }
             ]
           },
           "eagerness": "moderate"

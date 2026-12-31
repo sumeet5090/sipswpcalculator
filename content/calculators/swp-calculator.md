@@ -32,7 +32,9 @@ An SWP from a diversified mutual fund fixes both issues: only the gain portion o
 
 Most oversimplified retirement calculators available on banking websites employ the classic **Present Value of an Ordinary Annuity** formula:
 
-$$PV = W \times \left[ \frac{1 - (1 + i)^{-n}}{i} \right]$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  PV = W × [ (1 − (1 + i)<sup>−n</sup>) / i ]
+</div>
 
 While mathematically elegant, this textbook formula fails catastrophically when applied to real-world Indian retirement planning because:
 1. It assumes a static, flat monthly withdrawal amount throughout the entire 25 to 30-year horizon, completely ignoring cost-of-living inflation.
@@ -60,24 +62,28 @@ Our advanced SWP computational engine utilises a sequential **month-by-month alg
 
 ### The Governing Equations
 
-For any month $m$ (where $m \in \{1, 2, \dots, n\}$):
-* Let $B_{m-1}$ = Remaining invested corpus at the end of the previous month ($B_0 = \text{Initial Principal Corpus}$).
-* Let $r$ = Annualised expected rate of return on the SWP portfolio (in decimal, e.g., $8\% = 0.08$).
-* Let $i = \frac{r}{12}$ = Monthly periodic rate of return.
-* Let $W_m$ = Withdrawal amount scheduled for month $m$.
+For any month <em>m</em> (from 1 to <em>n</em>):
+* Let B<sub>m−1</sub> = Remaining invested corpus at the end of the previous month (B<sub>0</sub> = Initial Principal Corpus).
+* Let <em>r</em> = Annualised expected rate of return on the SWP portfolio (in decimal, e.g., 8% = 0.08).
+* Let <em>i</em> = r / 12 = Monthly periodic rate of return.
+* Let W<sub>m</sub> = Withdrawal amount scheduled for month *m*.
 
-The net corpus balance at the conclusion of month $m$ is:
+The net corpus balance at the conclusion of month <em>m</em> is:
 
-$$B_m = \left[ B_{m-1} \times \left(1 + \frac{r}{12}\right) \right] - W_m$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  B<sub>m</sub> = [ B<sub>m−1</sub> × (1 + r / 12) ] − W<sub>m</sub>
+</div>
 
 ### The Step-Up Withdrawal Expansion
-To counteract the corrosive impact of lifestyle and medical inflation, a retiree must increase their monthly withdrawal annually. If an annual step-up rate $g$ (e.g., $5\% = 0.05$) is applied:
+To counteract the corrosive impact of lifestyle and medical inflation, a retiree must increase their monthly withdrawal annually. If an annual step-up rate <em>g</em> (e.g., 5% = 0.05) is applied:
 
-$$W_m = W_1 \times (1 + g)^{\lfloor (m - 1) / 12 \rfloor}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  W<sub>m</sub> = W<sub>1</sub> × (1 + g)<sup>⌊(m − 1) / 12⌋</sup>
+</div>
 
 Where:
-* $W_1$ = Initial monthly withdrawal amount during Year 1.
-* $\lfloor (m - 1) / 12 \rfloor$ = Floor integer representing the completed years of retirement.
+* W<sub>1</sub> = Initial monthly withdrawal amount during Year 1.
+* ⌊(m − 1) / 12⌋ = Floor integer representing the completed years of retirement.
 
 This dynamic simulation provides an exact, zero-approximation ledger tracking the precise date of corpus depletion or the terminal generational surplus remaining after 30 years.
 
@@ -305,17 +311,17 @@ In contrast, when you withdraw ₹50,000 from a mutual fund via SWP, you are **r
 ### Mathematical Proof of SWP Tax Arbitrage
 Assume a retiree holds ₹1 Crore in an equity-oriented hybrid fund where the average purchase NAV was ₹100, and current NAV has grown to ₹140. The investor withdraws **₹50,000** via monthly SWP.
 
-1. **Units Redeemed:** ₹50,000 $\div$ ₹140 = **357.14 units**
-2. **Original Principal Cost of Redeemed Units:** 357.14 units $\times$ ₹100 = **₹35,714 (Zero Tax)**
-3. **Total Capital Gain Realised:** ₹50,000 $-$ ₹35,714 = **₹14,286**
+1. **Units Redeemed:** ₹50,000 ÷ ₹140 = **357.14 units**
+2. **Original Principal Cost of Redeemed Units:** 357.14 units × ₹100 = **₹35,714 (Zero Tax)**
+3. **Total Capital Gain Realised:** ₹50,000 − ₹35,714 = **₹14,286**
 4. **Tax Calculation (Section 198 LTCG @ 12.5%, formerly Section 112A):**
    * First ₹1.25 Lakh of annual LTCG across all equity holdings is **100% Tax-Free**.
    * Even assuming the ₹1.25 Lakh exemption has been utilised elsewhere, the tax on ₹14,286 is:
-     $$\text{LTCG Tax} = ₹14,286 \times 12.5\% = \mathbf{₹1,786}$$
+     <code>LTCG Tax = ₹14,286 × 12.5% = ₹1,786</code>
    * Add 4% Health & Education Cess = **₹1,857**
-5. **Net Cash Flow Received:** ₹50,000 $-$ ₹1,857 = **₹48,143**
+5. **Net Cash Flow Received:** ₹50,000 − ₹1,857 = **₹48,143**
 6. **Effective Tax Rate on Full ₹50,000 Withdrawal:**
-   $$\text{Effective Tax} = \frac{₹1,857}{₹50,000} = \mathbf{3.71\%}$$
+   <code>Effective Tax = ₹1,857 / ₹50,000 = 3.71%</code>
 
 > **The Bottom Line:** On a ₹50,000 monthly income, an FD investor pays **₹15,600/month** in tax, while the SWP investor pays just **₹1,857/month**. Over 20 years of retirement, this tax arbitrage saves the retiree **over ₹33 Lakh in cash**!
 

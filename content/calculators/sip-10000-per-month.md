@@ -147,7 +147,9 @@ By utilising **Tax Loss Harvesting** and redeeming up to ₹1.25 Lakhs of capita
 
 Assuming India's structural Consumer Price Index (CPI) inflation averages **6.0% annually**, what will your accumulated corpus actually purchase in future years?
 
-$$ \text{Real Value} = \frac{\text{Nominal Value}}{(1 + 0.06)^n} $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Real Value = Nominal Value / (1 + 0.06)<sup>n</sup>
+</div>
 
 | Horizon | Nominal Portfolio (at 12% CAGR) | Real Purchasing Power (at 6% Inflation) | Purchasing Power Equivalent Today |
 |:---:|:---:|:---:|:---:|

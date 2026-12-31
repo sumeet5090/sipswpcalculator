@@ -50,13 +50,15 @@ Building a ₹5 Crore portfolio requires either substantial monthly cash commitm
 
 The mathematical formula governing monthly SIP accumulation is:
 
-$$ FV = P \times \frac{(1 + r)^n - 1}{r} \times (1 + r) $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV = P × [ ((1 + r)<sup>n</sup> − 1) / r ] × (1 + r)
+</div>
 
 Where:
-* $FV$ = Future Target Corpus (₹5,00,00,000)
-* $P$ = Required Monthly SIP Outlay
-* $r$ = Monthly Return Rate $\left(\frac{\text{Annual Rate}}{12 \times 100}\right)$
-* $n$ = Total Investment Months ($\text{Years} \times 12$)
+* **FV** = Future Target Corpus (₹5,00,00,000)
+* **P** = Required Monthly SIP Outlay
+* **r** = Monthly Return Rate (Annual Rate ÷ 12 ÷ 100)
+* **n** = Total Investment Months (Years × 12)
 
 Below is the definitive matrix detailing the required monthly SIP to accumulate **₹5 Crores** across various timeframes and return profiles without any annual step-up:
 
@@ -184,7 +186,9 @@ Never redeem a ₹5 Crore mutual fund portfolio in a single lump sum. Instead:
 
 Assuming India's structural Consumer Price Index (CPI) inflation averages **6.0% annually**, what will ₹5 Crores actually purchase in 15 to 25 years?
 
-$$ \text{Real Value} = \frac{\text{Nominal Value}}{(1 + 0.06)^n} $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Real Value = Nominal Value / (1 + 0.06)<sup>n</sup>
+</div>
 
 | Horizon | Nominal Corpus | Real Purchasing Power (at 6% Inflation) | Living Standard Equivalent Today |
 |:---:|:---:|:---:|:---:|

@@ -24,17 +24,19 @@ This **2 Crore SIP Calculator** is built as a zero-latency **Goal-Seek Engine**.
 
 ## The Mathematics of Reaching ₹2 Crores: Compounding Mechanics
 
-To calculate the required monthly instalment ($P$) to achieve a future value ($FV = \text{₹2,00,00,000}$), financial engineers solve the standard future value annuity equation via inverse iteration:
+To calculate the required monthly instalment (<em>P</em>) to achieve a future value (<em>FV</em> = ₹2,00,00,000), financial engineers solve the standard future value annuity equation via inverse iteration:
 
-$$ FV = P \times \left[ \frac{(1 + r)^n - 1}{r} \right] \times (1 + r) $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV = P × [ ((1 + r)<sup>n</sup> − 1) / r ] × (1 + r)
+</div>
 
 Where:
-- **$FV$** = Target Corpus ($\text{₹2,00,00,000}$)
-- **$P$** = Monthly SIP instalment
-- **$r$** = Monthly expected rate of return ($\text{Annual CAGR} \div 12$)
-- **$n$** = Total number of compounding months ($\text{Years} \times 12$)
+- **FV** = Target Corpus (₹2,00,00,000)
+- **P** = Monthly SIP instalment
+- **r** = Monthly expected rate of return (Annual CAGR ÷ 12)
+- **n** = Total number of compounding months (Years × 12)
 
-When annual step-up compounding is enabled, each 12-month block escalates by your chosen increment percentage ($s$, typically 10%), transforming the cash-flow series into an expanding arithmetic-geometric progression that significantly reduces starting capital requirements.
+When annual step-up compounding is enabled, each 12-month block escalates by your chosen increment percentage (<em>s</em>, typically 10%), transforming the cash-flow series into an expanding arithmetic-geometric progression that significantly reduces starting capital requirements.
 
 ---
 

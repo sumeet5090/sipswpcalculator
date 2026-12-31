@@ -9,58 +9,58 @@
 ### 1.1 SIP Compounding Mechanics (Month-by-Month Simulation)
 Most legacy calculators employ an oversimplified geometric annuity formula. In our engine, compounding occurs sequentially month-by-month to match actual Indian Mutual Fund asset management company (AMC) accounting:
 
-$$B_m = \left( B_{m-1} + C_m \right) \times \left(1 + \frac{r}{12}\right)$$
+`Bₘ = (Bₘ₋₁ + Cₘ) × (1 + r / 12)`
 
 Where:
-- $B_m$ = Invested corpus balance at the end of month $m$ ($B_0 = \text{Initial Lumpsum}$)
-- $C_m$ = Monthly SIP installment contributed at the beginning of month $m$
-- $r$ = Nominal annualized expected rate of return (decimal form, e.g. 12% = 0.12)
-- Monthly periodic rate = $r / 12$ (Indian mutual fund standard, not geometric $(1+r)^{1/12}-1$)
+- `Bₘ` = Invested corpus balance at the end of month `m` (`B₀` = Initial Lumpsum)
+- `Cₘ` = Monthly SIP installment contributed at the beginning of month `m`
+- `r` = Nominal annualized expected rate of return (decimal form, e.g. 12% = 0.12)
+- Monthly periodic rate = `r / 12` (Indian mutual fund standard, not geometric `(1 + r)^(1/12) − 1`)
 
 ### 1.2 Annual Step-Up (Top-Up) Compounding Expansion
-To model career salary increments and lifestyle wealth acceleration, monthly SIP installments increase annually by a fixed step-up rate $s$ (e.g., 10% = 0.10):
+To model career salary increments and lifestyle wealth acceleration, monthly SIP installments increase annually by a fixed step-up rate `s` (e.g., 10% = 0.10):
 
-$$C_m = C_1 \times (1 + s)^{\lfloor (m - 1) / 12 \rfloor}$$
+`Cₘ = C₁ × (1 + s)^⌊(m − 1) / 12⌋`
 
 Where:
-- $C_1$ = Initial monthly SIP in Year 1
-- $\lfloor (m - 1) / 12 \rfloor$ = Floor integer representing completed years of investment
+- `C₁` = Initial monthly SIP in Year 1
+- `⌊(m − 1) / 12⌋` = Floor integer representing completed years of investment
 
 ### 1.3 SWP Decumulation Mechanics (Reverse Rupee Cost Averaging)
 In the retirement decumulation phase, capital undergoes systematic redemption:
 
-$$B_m = \left[ B_{m-1} \times \left(1 + \frac{r}{12}\right) \right] - W_m$$
+`Bₘ = [Bₘ₋₁ × (1 + r / 12)] − Wₘ`
 
 Where:
-- $W_m$ = Monthly cash withdrawal redeemed in month $m$
+- `Wₘ` = Monthly cash withdrawal redeemed in month `m`
 - Compounding return accrues on the remaining balance prior to withdrawal deduction
 
 ### 1.4 Inflation-Adjusted Step-Up SWP
-To protect purchasing power against 5.5%–6.5% Indian CPI inflation, monthly withdrawals increase annually by inflation rate $g$:
+To protect purchasing power against 5.5%–6.5% Indian CPI inflation, monthly withdrawals increase annually by inflation rate `g`:
 
-$$W_m = W_1 \times (1 + g)^{\lfloor (m - 1) / 12 \rfloor}$$
+`Wₘ = W₁ × (1 + g)^⌊(m − 1) / 12⌋`
 
 ---
 
 ## 2. Indian Capital Gains Tax Modeling (Union Budget 2024 Amendments)
 
-Our calculation models incorporate the latest Indian tax regime under Sections 111A and 112A of the Income Tax Act:
+Our calculation models incorporate the latest Indian tax regime under the Income-tax Act, 2025 (equity LTCG under Section 198, formerly Section 112A; STCG formerly Section 111A):
 
 ### 2.1 Equity-Oriented Mutual Funds (>65% Indian Equities)
 - **Holding Period Threshold:** 12 Months
-- **Short-Term Capital Gains (STCG, $\le$ 12 Months):** Flat 20.0% (plus applicable surcharge & 4% Health & Education Cess)
-- **Long-Term Capital Gains (LTCG, > 12 Months):** Flat 12.5% on aggregate net long-term gains exceeding the annual statutory exemption limit of ₹1,25,000 (Section 112A)
+- **Short-Term Capital Gains (STCG, ≤ 12 Months):** Flat 20.0% (plus applicable surcharge & 4% Health & Education Cess)
+- **Long-Term Capital Gains (LTCG, > 12 Months):** Flat 12.5% on aggregate net long-term gains exceeding the annual statutory exemption limit of ₹1,25,000 (Section 198, formerly Section 112A)
 - **First-In, First-Out (FIFO) Rule:** Units redeemed via SWP are strictly liquidated in the chronological sequence they were purchased.
 
 ### 2.2 Debt Mutual Funds (Purchased After April 1, 2023)
-- Under Section 50AA, all gains from specified mutual funds (investing $\le$ 35% in domestic equities) are treated as short-term capital gains and taxed at the investor's marginal income tax slab rate (up to 39% including maximum surcharge).
+- Under Section 50AA, all gains from specified mutual funds (investing ≤ 35% in domestic equities) are treated as short-term capital gains and taxed at the investor's marginal income tax slab rate (up to 39% including maximum surcharge).
 
 ---
 
 ## 3. Directory of Specialized Calculators
 
 1. **Combined SIP & SWP Calculator (`https://sipswpcalculator.com/`)**
-   - Dual-phase financial modeling: Plan wealth accumulation via Step-Up SIP and subsequent retirement decumulation via SWP in a single unified studio.
+   - Dual-phase financial modeling: Plan wealth accumulation via Step-Up SIP and subsequent retirement decumulation via SWP in a single unified calculator.
    - Outputs: Year-by-year cashflow schedule, interactive donut distribution, timeline growth chart, PDF report download.
 
 2. **SWP Calculator (`https://sipswpcalculator.com/swp-calculator`)**
@@ -77,7 +77,7 @@ Our calculation models incorporate the latest Indian tax regime under Sections 1
 
 6. **CAGR Calculator (`https://sipswpcalculator.com/cagr-calculator`)**
    - Computes Compound Annual Growth Rate, absolute percentage return, and wealth multiplier between initial investment and final maturity value:
-   $$\text{CAGR} = \left( \frac{\text{Final Value}}{\text{Initial Investment}} \right)^{\frac{1}{n}} - 1$$
+   `CAGR = (Final Value / Initial Investment)^(1 / n) − 1`
 
 7. **Inflation Calculator (`https://sipswpcalculator.com/inflation-calculator`)**
    - Projects future purchasing power erosion and future cost of living based on Indian Consumer Price Index (CPI) inflation rates.
@@ -107,13 +107,13 @@ Our calculation models incorporate the latest Indian tax regime under Sections 1
     - Structured milestones, asset allocation strategies, and multi-decade wealth roadmaps.
 
 16. **1 Crore, 75 Lakh, 50 Lakh, 25 Lakh & 2 Crore SWP Calculators (`https://sipswpcalculator.com/1-crore-swp-calculator`, `/75-lakh-swp-calculator`, `/50-lakh-swp-calculator`, `/25-lakh-swp-calculator` & `/2-crore-swp-calculator`)**
-    - Month-by-month capital longevity, inflation-adjusted step-up withdrawals, and Section 112A tax arbitrage for retirement corpora.
+    - Month-by-month capital longevity, inflation-adjusted step-up withdrawals, and Section 198 (formerly Section 112A) tax arbitrage for retirement corpora.
 
 17. **2 Crore SIP Calculator (`https://sipswpcalculator.com/2-crore-sip-calculator`)**
     - Goal-seek inverse monthly SIP calculation and 10% annual step-up compounding to accumulate a ₹2 Crore portfolio.
 
 18. **₹25,000 & ₹50,000 Monthly SIP Calculators (`https://sipswpcalculator.com/sip-25000-per-month` & `/sip-50000-per-month`)**
-    - High-earner wealth accumulation accelerators, milestone roadmaps (₹1 Cr, ₹2 Cr, ₹5 Cr), and Section 112A post-tax modeling.
+    - High-earner wealth accumulation accelerators, milestone roadmaps (₹1 Cr, ₹2 Cr, ₹5 Cr), and Section 198 (formerly Section 112A) post-tax modeling.
 
 19. **₹15,000 & ₹20,000 Monthly SIP Calculators (`https://sipswpcalculator.com/sip-15000-per-month` & `/sip-20000-per-month`)**
     - Mid-career wealth creation models, annual step-up compounding matrices, and 3-to-4 fund core portfolio blueprints.
@@ -128,10 +128,10 @@ Our calculation models incorporate the latest Indian tax regime under Sections 1
     - Ultra-HNI wealth accumulation models, multi-decade compounding schedules (₹2.32 Cr flat / ₹3.37 Cr step-up in 10 yrs), and 4-fund asset allocation blueprints.
 
 22. **Gratuity Calculator (`https://sipswpcalculator.com/gratuity-calculator`)**
-    - Computes statutory gratuity payout under the Payment of Gratuity Act, 1972: $(15 \times \text{Salary} \times \text{Tenure}) / 26$ for covered establishments with >6 months tenure rounding and 5-year vesting cliff. Models Section 10(10) ₹20 Lakh statutory tax exemption ceiling and taxable income slab additions.
+    - Computes statutory gratuity payout under the Payment of Gratuity Act, 1972: `(15 × Salary × Tenure) / 26` for covered establishments with >6 months tenure rounding and 5-year vesting cliff. Models Section 10(10) ₹20 Lakh statutory tax exemption ceiling and taxable income slab additions.
 
 23. **NPS Calculator (`https://sipswpcalculator.com/nps-calculator`)**
-    - Computes National Pension System Tier-1 wealth accumulation via monthly annuity due compounding: $C \times \frac{(1+r_m)[(1+r_m)^n - 1]}{r_m}$. Models PFRDA superannuation exit rules: mandatory $\ge 40\%$ annuity purchase for lifelong monthly pension, Section 10(12A) $60\%$ tax-free lump-sum withdrawal, and $\le ₹5\text{ Lakh}$ small corpus complete withdrawal exemption.
+    - Computes National Pension System Tier-1 wealth accumulation via monthly annuity due compounding: `C × (1 + rₘ) × [((1 + rₘ)^n − 1) / rₘ]`. Models PFRDA superannuation exit rules: mandatory ≥ 40% annuity purchase for lifelong monthly pension, Section 10(12A) 60% tax-free lump-sum withdrawal, and ≤ ₹5 Lakh small corpus complete withdrawal exemption.
 
 24. **Post-Retirement Calculator (`https://sipswpcalculator.com/post-retirement-calculator`)**
     - Multi-stream post-retirement drawdown and portfolio longevity engine. Synthesizes Day-1 separation lump sums (personal savings + Section 10(10) Gratuity + Section 10(12A) NPS lump sum) with guaranteed pensions and monthly deficit-only SWP drawdowns. Features dynamic 3-Bucket asset allocation (Bucket 1: Cash Buffer 0-3Y, Bucket 2: Income Preservation 4-10Y, Bucket 3: Long-Term Growth 10Y+).
@@ -140,22 +140,22 @@ Our calculation models incorporate the latest Indian tax regime under Sections 1
     - Models Employees' Provident Fund (EPF) and Voluntary Provident Fund (VPF) retirement accumulation using authentic EPFO monthly running-balance interest accrual with annual financial-year crediting (8.25% p.a.). Incorporates statutory 12% employee + 12% employer contributions, 8.33% EPS diversion capped at ₹1,250/mo on the ₹15,000 wage ceiling, annual Basic + DA increments, and Finance Act 2021 ₹2.5 Lakh tax-exempt interest threshold detection.
 
 26. **LTCG Tax & Harvesting Calculator (`https://sipswpcalculator.com/ltcg-tax-calculator`)**
-    - Simulates Section 112A mutual fund LTCG taxation (12.5% base + 4% cess = 13.0% effective above ₹1,25,000/FY) comparing Buy & Hold vs. Annual ₹1.25L Tax-Free Cost-Basis Resetting. Includes March 31 + April 1 FY split savings and Jan 31, 2018 grandfathering FMV cost protection.
+    - Simulates Section 198 (formerly Section 112A) mutual fund LTCG taxation (12.5% base + 4% cess = 13.0% effective above ₹1,25,000/FY) comparing Buy & Hold vs. Annual ₹1.25L Tax-Free Cost-Basis Resetting. Includes March 31 + April 1 FY split savings and Jan 31, 2018 grandfathering FMV cost protection.
 
 27. **Income Tax & HRA Calculator (`https://sipswpcalculator.com/income-tax-calculator`)**
-    - Compares Old Tax Regime (Section 10(13A) HRA exemption with 50% Metro vs 40% Non-Metro rules, 80C, 80D, 80CCD(1B), 24(b), ₹50k standard deduction) against FY 2025-26 New Tax Regime (₹75k standard deduction, 0%-30% slabs up to ₹24L, ₹12L Section 87A rebate with marginal relief, surcharge, and 4% cess).
+    - Compares Old Tax Regime (Section 10(13A) HRA exemption with 50% Metro vs 40% Non-Metro rules, 80C, 80D, 80CCD(1B), 24(b), ₹50k standard deduction) against FY 2026-27 New Tax Regime (₹75k standard deduction, 0%-30% slabs up to ₹24L, ₹12L Section 87A rebate with marginal relief, surcharge, and 4% cess).
 
 ---
 
 ## 4. Key Financial Heuristics & Rules of Thumb for India
 
 - **Safe Withdrawal Rate (SWR) in India:** Due to higher historical inflation (5.5%–6.5%), the American Trinity Study's 4% rule requires calibration. An initial withdrawal rate of 3.5% to 4.0% combined with a 50% equity / 50% debt asset allocation ensures 30+ year portfolio survival.
-- **Rule of 72:** Years to double wealth $\approx 72 / r$. At 12% equity mutual fund returns, capital doubles approximately every 6 years.
+- **Rule of 72:** Years to double wealth ≈ 72 / r. At 12% equity mutual fund returns, capital doubles approximately every 6 years.
 - **Sequence of Returns Risk (SRR):** Liquidating equity units during bear market troughs creates permanent capital destruction. Retirees should maintain 3–5 years of living expenses in liquid or arbitrage funds.
 
 ---
 
-## 5. Offline Checkup Studio & Practice Tools for CAs, SEBI RIAs & MFDs
+## 5. Offline Portfolio Checkup & Practice Tools for CAs, SEBI RIAs & MFDs
 
-- **Portfolio & Fee Checkup Studio (`https://sipswpcalculator.com/portfolio-checkup`):** Zero-upload browser-only CAMS/KFintech/MFCentral CAS PDF parser (`pdfjs-dist` + Web Worker). Decrypts password-protected PDFs locally in browser RAM ("Works With Wi-Fi Off"), flags Regular-plan trail commission drag vs. Direct funds, computes FIFO Oldest-Shares-First lots, and exports a 6-sheet CA-ready `.xlsx` workbook (`Summary`, `Fund Fee Checkup`, `Tax-Free Switch Plan`, `Oldest Shares First Lots`, `3-Year Crash Safety Plan`, `FD vs SWP Post-Tax`).
+- **Portfolio & Fee Checkup (`https://sipswpcalculator.com/portfolio-checkup`):** Zero-upload browser-only CAMS/KFintech/MFCentral CAS PDF parser (`pdfjs-dist` + Web Worker). Decrypts password-protected PDFs locally in browser RAM ("Works With Wi-Fi Off"), flags Regular-plan trail commission drag vs. Direct funds, computes FIFO Oldest-Shares-First lots, and exports a 6-sheet CA-ready `.xlsx` workbook (`Summary`, `Fund Fee Checkup`, `Tax-Free Switch Plan`, `Oldest Shares First Lots`, `3-Year Crash Safety Plan`, `FD vs SWP Post-Tax`).
 - **For Advisors, SEBI RIAs & CAs (`https://sipswpcalculator.com/for-advisors`):** Dedicated practitioner toolkit highlighting DPDP Act 2023 client privacy compliance, Multi-PAN household CAS merging (`Self`, `Spouse`, `Parent`, `HUF` with separate ₹1,25,000 annual LTCG limits under Section 198 of the Income-tax Act, 2025 / formerly Section 112A), Bank FD (10/20/30% slab + 4% cess) vs. Equity SWP post-tax comparison, white-label client PDFs saved via `localStorage['advisor_profile_v1']` (SEBI INA / AMFI ARN & logo), and free responsive website calculator iframes.

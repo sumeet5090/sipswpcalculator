@@ -6,6 +6,8 @@ Disallow: /src/
 Disallow: /generate-pdf
 Disallow: /admin_insights
 Disallow: /log_insight
+Disallow: /api/
+Disallow: /download-csv
 
 User-agent: GPTBot
 Allow: /

@@ -25,28 +25,34 @@ This **Target Corpus Calculator** operates as a high-precision **Goal-Seek Solve
 
 To understand how our engine reverse-engineers your required monthly investment, consider the standard future value formula for an annuity due (where investments occur at the beginning of each monthly compounding period):
 
-$$ FV = P \times \frac{(1 + r)^n - 1}{r} \times (1 + r) $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV = P × [ ((1 + r)<sup>n</sup> − 1) / r ] × (1 + r)
+</div>
 
 Where:
-* **$FV$**: Target Corpus (the desired maturity sum).
-* **$P$**: Monthly SIP instalment required.
-* **$r$**: Effective monthly rate of return, calculated as $\frac{\text{Annual Rate (in \%)}}{12 \times 100}$.
-* **$n$**: Total number of monthly compounding periods ($\text{Tenure in Years} \times 12$).
+* **FV**: Target Corpus (the desired maturity sum).
+* **P**: Monthly SIP instalment required.
+* **r**: Effective monthly rate of return, calculated as Annual Rate (in %) ÷ (12 × 100).
+* **n**: Total number of monthly compounding periods (Tenure in Years × 12).
 
-### Algebraic Inversion for Required Monthly SIP ($P$)
+### Algebraic Inversion for Required Monthly SIP (P)
 
-By isolating the instalment term $P$, we obtain the closed-form inverse equation:
+By isolating the instalment term <em>P</em>, we obtain the closed-form inverse equation:
 
-$$ P = \frac{FV \times r}{(1 + r) \times \left[ (1 + r)^n - 1 \right]} $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  P = (FV × r) / [ (1 + r) × ((1 + r)<sup>n</sup> − 1) ]
+</div>
 
 ### The Step-Up Challenge: Solving Non-Linear Iterations via Binary Search
 When an investor introduces an **Annual Step-Up (Top-Up)** percentage (e.g., increasing monthly contributions by 10% every 12 months), the closed-form algebraic formula breaks down into a piecewise geometric series:
 
-$$ FV = \sum_{y=1}^{Y} \left[ P_y \times \sum_{m=1}^{12} (1 + r)^{12(Y - y) + (13 - m)} \right] $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV = ∑<sub>y=1..Y</sub> [ P<sub>y</sub> × ∑<sub>m=1..12</sub> (1 + r)<sup>12(Y − y) + (13 − m)</sup> ]
+</div>
 
-Where $P_y = P_1 \times (1 + s)^{y-1}$ and $s$ is the annual step-up rate. 
+Where P<sub>y</sub> = P<sub>1</sub> × (1 + s)<sup>y−1</sup> and <em>s</em> is the annual step-up rate.
 
-Because solving for the starting instalment $P_1$ cannot be expressed as a simple single-variable fraction, our calculation engine employs a **Binary Search Convergence Protocol**. The algorithm establishes bounds $[P_{\min} = 1, P_{\max} = FV]$, iteratively calculating projected returns with floating-point precision until the difference between the modeled future value and your target corpus is less than **₹0.01 (1 paisa)**. This zero-latency computation happens entirely in your local browser runtime.
+Because solving for the starting instalment P<sub>1</sub> cannot be expressed as a simple single-variable fraction, our calculation engine employs a **Binary Search Convergence Protocol**. The algorithm establishes bounds [P<sub>min</sub> = 1, P<sub>max</sub> = FV], iteratively calculating projected returns with floating-point precision until the difference between the modeled future value and your target corpus is less than **₹0.01 (1 paisa)**. This zero-latency computation happens entirely in your local browser runtime.
 
 ---
 
@@ -122,13 +128,15 @@ The single biggest error in goal planning is fixing a target corpus in **nominal
 
 To determine your actual required future corpus, apply the Future Value inflation equation:
 
-$$ FV_{\text{inflated}} = PV \times (1 + i)^t $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV<sub>inflated</sub> = PV × (1 + i)<sup>t</sup>
+</div>
 
-Where $PV$ is the cost if paid today, $i$ is sector inflation, and $t$ is the number of years until the goal arrives.
+Where <em>PV</em> is the cost if paid today, <em>i</em> is sector inflation, and <em>t</em> is the number of years until the goal arrives.
 
 ### Inflation Multipliers Across Indian Life Goals
 
-| Goal Type | Baseline Cost Today ($PV$) | Specific Inflation Rate ($i$) | Time Horizon ($t$) | Actual Inflated Target Needed ($FV$) | What Happens If You Ignore Inflation |
+| Goal Type | Baseline Cost Today (PV) | Specific Inflation Rate (i) | Time Horizon (t) | Actual Inflated Target Needed (FV) | What Happens If You Ignore Inflation |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Child Higher Education (India)** | ₹20,00,000 | **10.0% p.a.** | 12 Years | **₹62,76,857** | **68% Shortfall** (Short by ₹42.7 Lakhs) |
 | **Overseas Master's Degree (US/UK)** | ₹50,00,000 | **11.0% p.a.** (Incl. Forex) | 10 Years | **₹1,41,97,105** | **65% Shortfall** (Short by ₹92.0 Lakhs) |
@@ -222,9 +230,11 @@ Under current 2026 capital gains tax rules, long-term capital gains on equity mu
 * **Tax Rate on Excess Gains:** **12.5%** + 4% Health & Education Cess = **13.0% effective tax**.
 
 ### Gross Target Adjustment Formula
-To ensure your post-tax take-home amount precisely equals your target milestone ($FV_{\text{net}}$), gross up your target using your portfolio's estimated gain ratio:
+To ensure your post-tax take-home amount precisely equals your target milestone (FV<sub>net</sub>), gross up your target using your portfolio's estimated gain ratio:
 
-$$ FV_{\text{gross}} = FV_{\text{net}} + \text{Estimated Capital Gains Tax} $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV<sub>gross</sub> = FV<sub>net</sub> + Estimated Capital Gains Tax
+</div>
 
 For example, if you accumulate **₹1,00,00,000** over 15 years with a total contribution of **₹36,00,000**:
 * **Gross Capital Gains:** ₹64,00,000

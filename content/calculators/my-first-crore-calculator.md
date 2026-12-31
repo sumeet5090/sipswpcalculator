@@ -24,11 +24,13 @@ This **1 Crore SIP Calculator** is engineered as a zero-latency **Goal-Seek Engi
 
 ## The Mathematics of the First ₹1 Crore: Compounding Friction vs. Velocity
 
-To understand why the first ₹1 Crore is so revered, examine how compounding operates across three sequential ₹1 Crore wealth milestones ($0 \to 1\text{ Cr}$, $1 \to 2\text{ Cr}$, and $2 \to 3\text{ Cr}$) assuming a steady monthly investment of **₹25,000** at an expected **12% CAGR**:
+To understand why the first ₹1 Crore is so revered, examine how compounding operates across three sequential ₹1 Crore wealth milestones (0 → 1 Cr, 1 → 2 Cr, and 2 → 3 Cr) assuming a steady monthly investment of **₹25,000** at an expected **12% CAGR**:
 
-$$ \text{Future Value} = P \times \frac{(1 + r)^n - 1}{r} \times (1 + r) $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Future Value = P × [ ((1 + r)<sup>n</sup> − 1) / r ] × (1 + r)
+</div>
 
-Where $P$ is the monthly contribution (₹25,000), $r$ is the monthly compounding rate ($\frac{12\%}{12} = 0.01$), and $n$ is the total elapsed months.
+Where <em>P</em> is the monthly contribution (₹25,000), <em>r</em> is the monthly compounding rate (12% / 12 = 0.01), and <em>n</em> is the total elapsed months.
 
 | Milestone Phase | Portfolio Growth | Elapsed Time | Total Investor Contribution | Capital Gains Component | Share of Gains |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -50,9 +52,11 @@ Notice the staggering asymmetry:
 
 The exact monthly deposit needed to reach ₹1,00,00,000 depends fundamentally on two variables: your **time horizon** and your portfolio's **expected annualised rate of return (CAGR)**. 
 
-The formula used by our calculator to reverse-solve the required monthly instalment ($P$) is derived from the annuity-due equation:
+The formula used by our calculator to reverse-solve the required monthly instalment (<em>P</em>) is derived from the annuity-due equation:
 
-$$ P = \frac{\text{Target Corpus} \times r}{(1 + r) \times \left[ (1 + r)^n - 1 \right]} $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  P = (Target Corpus × r) / [ (1 + r) × ((1 + r)<sup>n</sup> − 1) ]
+</div>
 
 Below is the definitive reference matrix showing the exact monthly SIP required across varying horizons and market return assumptions:
 
@@ -83,9 +87,11 @@ While reaching ₹1,00,00,000 is a monumental milestone, failing to factor in in
 
 To calculate what future ₹1 Crore will be worth today's money (Present Value, or Real Purchasing Power), we apply the inflation discounting formula:
 
-$$ \text{Real Purchasing Power} = \frac{\text{Nominal Target}}{(1 + i)^t} $$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Real Purchasing Power = Nominal Target / (1 + i)<sup>t</sup>
+</div>
 
-Where $i$ is the average annual Indian inflation rate (historically 6.0% for urban households) and $t$ is the time horizon in years.
+Where <em>i</em> is the average annual Indian inflation rate (historically 6.0% for urban households) and <em>t</em> is the time horizon in years.
 
 ### Real Purchasing Power of ₹1 Crore at 6.0% Inflation
 

@@ -16,7 +16,7 @@ updated_at: "2026-11-22"
 
 ## What is CAGR (Compound Annual Growth Rate)?
 
-> **Direct Answer (BLUF):** **CAGR (Compound Annual Growth Rate)** measures the mean annual growth rate of an investment over multiple years, smoothing out market volatility: $\text{CAGR} = (V_{\text{final}} / V_{\text{begin}})^{1/t} - 1$. For example, ₹10 Lakhs growing into ₹25 Lakhs over 8 years yields a **12.14% CAGR**, aligning closely with India's equity benchmark (Nifty 50 TRI ~12.5%). Use the interactive calculator and downloadable Excel below to compute exact annualised returns, wealth multipliers, and inflation-discounted gains.
+> **Direct Answer (BLUF):** **CAGR (Compound Annual Growth Rate)** measures the mean annual growth rate of an investment over multiple years, smoothing out market volatility: <code>CAGR = (V<sub>final</sub> / V<sub>begin</sub>)<sup>1/t</sup> − 1</code>. For example, ₹10 Lakhs growing into ₹25 Lakhs over 8 years yields a **12.14% CAGR**, aligning closely with India's equity benchmark (Nifty 50 TRI ~12.5%). Use the interactive calculator and downloadable Excel below to compute exact annualised returns, wealth multipliers, and inflation-discounted gains.
 
 **Compound Annual Growth Rate (CAGR)** is the geometric mean annualised growth rate of an investment over a designated holding period longer than one year. It represents the hypothetical constant annual rate at which an investment would have grown if it compounded at a steady, uninterrupted pace from its initial purchase value to its final redemption balance.
 
@@ -28,32 +28,44 @@ In real-world financial markets, especially Indian equities and mutual funds, an
 
 CAGR is calculated mathematically using the following standard equation:
 
-$$\mathbf{\text{CAGR} = \left(\frac{V_{\text{final}}}{V_{\text{begin}}}\right)^{\frac{1}{t}} - 1}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  CAGR = (V<sub>final</sub> / V<sub>begin</sub>)<sup>1/t</sup> − 1
+</div>
 
 Where:
-*   **$V_{\text{final}}$** = Final investment value (the terminal balance, current portfolio value, or redemption proceeds).
-*   **$V_{\text{begin}}$** = Initial investment amount (the starting principal or original purchase cost).
-*   **$t$** = Total holding tenure in years.
+*   **V<sub>final</sub>** = Final investment value (the terminal balance, current portfolio value, or redemption proceeds).
+*   **V<sub>begin</sub>** = Initial investment amount (the starting principal or original purchase cost).
+*   **t** = Total holding tenure in years.
 
-To express the result as a standard percentage, multiply the resulting decimal value by $100$:
+To express the result as a standard percentage, multiply the resulting decimal value by 100:
 
-$$\mathbf{\text{CAGR (\%)} = \left[ \left(\frac{V_{\text{final}}}{V_{\text{begin}}}\right)^{\frac{1}{t}} - 1 \right] \times 100}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  CAGR (%) = [ (V<sub>final</sub> / V<sub>begin</sub>)<sup>1/t</sup> − 1 ] × 100
+</div>
 
 ### Handling Fractional Years (Exact Days Calculation)
-In real life, investments rarely start and end on exact calendar anniversaries. When calculating CAGR across exact calendar days, compute the fractional year value by dividing the total number of holding days by $365.25$ (accounting for leap years):
+In real life, investments rarely start and end on exact calendar anniversaries. When calculating CAGR across exact calendar days, compute the fractional year value by dividing the total number of holding days by 365.25 (accounting for leap years):
 
-$$t = \frac{\text{Number of Calendar Days Held}}{365.25}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  t = Number of Calendar Days Held / 365.25
+</div>
 
 For example, if you invested ₹2,00,000 on June 15, 2021, and redeemed ₹3,50,000 on October 20, 2024 (a span of 1,223 days):
 
-$$t = \frac{1223}{365.25} \approx 3.3484\text{ years}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  t = 1223 / 365.25 ≈ 3.3484 years
+</div>
 
-$$\text{CAGR} = \left(\frac{3,50,000}{2,00,000}\right)^{\frac{1}{3.3484}} - 1 = (1.75)^{0.29865} - 1 \approx \mathbf{18.23\%}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  CAGR = (3,50,000 / 2,00,000)<sup>1/3.3484</sup> − 1 = (1.75)<sup>0.29865</sup> − 1 ≈ 18.23%
+</div>
 
 ### Reverse Engineering: Finding Future Value from CAGR
 If you anticipate an asset will compound at a specific CAGR, you can solve for the projected future corpus:
 
-$$\mathbf{V_{\text{final}} = V_{\text{begin}} \times (1 + \text{CAGR})^t}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  V<sub>final</sub> = V<sub>begin</sub> × (1 + CAGR)<sup>t</sup>
+</div>
 
 ---
 
@@ -71,15 +83,17 @@ Investors frequently confuse various return metrics reported on mutual fund fact
 ### 1. Absolute Return
 Absolute return measures the simple percentage gain or loss between your entry and exit prices without any consideration of how long it took to achieve that gain:
 
-$$\text{Absolute Return (\%)} = \left(\frac{V_{\text{final}} - V_{\text{begin}}}{V_{\text{begin}}}\right) \times 100$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Absolute Return (%) = [ (V<sub>final</sub> − V<sub>begin</sub>) / V<sub>begin</sub> ] × 100
+</div>
 
 #### The Trap of Absolute Return:
 A **100% absolute return** sounds impressive. However, its true wealth-building power depends entirely on the holding period:
-*   **100% gain over 1 year:** $\text{CAGR} = \mathbf{100.0\%}$ (Exceptional)
-*   **100% gain over 3 years:** $\text{CAGR} = \mathbf{25.99\%}$ (Excellent small-cap equity run)
-*   **100% gain over 7 years:** $\text{CAGR} = \mathbf{10.41\%}$ (Standard large-cap equity return)
-*   **100% gain over 12 years:** $\text{CAGR} = \mathbf{5.95\%}$ (Barely matches inflation; underperforms bank fixed deposits)
-*   **100% gain over 20 years:** $\text{CAGR} = \mathbf{3.53\%}$ (Massive loss of real purchasing power)
+*   **100% gain over 1 year:** CAGR = **100.0%** (Exceptional)
+*   **100% gain over 3 years:** CAGR = **25.99%** (Excellent small-cap equity run)
+*   **100% gain over 7 years:** CAGR = **10.41%** (Standard large-cap equity return)
+*   **100% gain over 12 years:** CAGR = **5.95%** (Barely matches inflation; underperforms bank fixed deposits)
+*   **100% gain over 20 years:** CAGR = **3.53%** (Massive loss of real purchasing power)
 
 ### 2. XIRR (Extended Internal Rate of Return)
 CAGR only works for a **single point-to-point transaction** (one deposit in, one redemption out). If you invest via a monthly SIP, receive annual dividends, or execute partial redemptions (SWP), CAGR is mathematically invalid. For multi-date transactions, **XIRR** is the required standard because it calculates an annualised discount rate that equates the net present value of all inflows and outflows to zero.
@@ -96,12 +110,16 @@ Suppose you invest **₹1,00,000** in a high-beta stock:
 *   **Year 2:** The stock falls **-50%**. Your balance drops by half to **₹75,000**.
 
 #### What does the Arithmetic Average say?
-$$\text{Average Return} = \frac{+50\% + (-50\%)}{2} = \mathbf{0.0\%}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Average Return = (+50% + (−50%)) / 2 = 0.0%
+</div>
 The arithmetic average implies that you broke even.
 
 #### What does CAGR reveal?
 You started with ₹1,00,000 and ended with ₹75,000 over 2 years.
-$$\text{CAGR} = \left(\frac{75,000}{1,00,000}\right)^{\frac{1}{2}} - 1 = \sqrt{0.75} - 1 = 0.866 - 1 = \mathbf{-13.4\%}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  CAGR = (75,000 / 1,00,000)<sup>1/2</sup> − 1 = √0.75 − 1 = 0.866 − 1 = −13.4%
+</div>
 
 You suffered an actual annualised loss of **-13.4% per year**. To recover from a -50% drawdown, you do not need a +50% gain, you need a **+100% gain** just to get back to your original ₹1,00,000. 
 
@@ -131,7 +149,7 @@ Over rolling 15-year periods since 1995, the Nifty 50 Total Return Index has **n
 
 While CAGR is far superior to absolute returns, it possesses one dangerous blind spot: **End-Point Bias**.
 
-Because the CAGR formula only examines two dates, the starting date ($V_{\text{begin}}$) and the terminal date ($V_{\text{final}}$), the resulting return is acutely sensitive to the market conditions on those two specific days:
+Because the CAGR formula only examines two dates, the starting date (V<sub>begin</sub>) and the terminal date (V<sub>final</sub>), the resulting return is acutely sensitive to the market conditions on those two specific days:
 *   If you measure CAGR right before an unexpected market crash (e.g., January 2020), your CAGR looks stellar.
 *   If you measure CAGR at the trough of the crash (e.g., March 23, 2020), your 5-year CAGR appears dismal, even though the underlying companies did not fundamentally change.
 
@@ -154,20 +172,24 @@ By averaging hundreds of overlapping CAGR data points, rolling returns eliminate
 ### Case Study 1: Real Estate Investment in Gurugram
 *   **Initial Purchase (March 2014):** ₹65,00,000 (including stamp duty and registration).
 *   **Sale Price (March 2024):** ₹1,45,00,000 (after brokerage).
-*   **Duration ($t$):** 10.0 years.
+*   **Duration (<em>t</em>):** 10.0 years.
 
 #### Calculation:
-$$\text{CAGR} = \left(\frac{1,45,00,000}{65,00,000}\right)^{\frac{1}{10}} - 1 = (2.2307)^{0.10} - 1 = 1.0835 - 1 = \mathbf{8.35\%}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  CAGR = (1,45,00,000 / 65,00,000)<sup>1/10</sup> − 1 = (2.2307)<sup>0.10</sup> − 1 = 1.0835 − 1 = 8.35%
+</div>
 
 **Analysis:** While doubling money from ₹65 Lakh to ₹1.45 Crore sounds lucrative in social conversations, the true compound rate was **8.35% p.a.** When you deduct annual property taxes, maintenance society fees, and the new 12.5% capital gains tax without indexation, the net realised yield drops to ~7.1%—equivalent to a passive Public Provident Fund.
 
 ### Case Study 2: Nifty 50 Index Fund Lumpsum Investment
 *   **Initial Investment (October 2017):** ₹5,00,000.
 *   **Portfolio Value (April 2024):** ₹11,80,000.
-*   **Duration:** 6.5 years ($t = 6.5$).
+*   **Duration:** 6.5 years (<em>t</em> = 6.5).
 
 #### Calculation:
-$$\text{CAGR} = \left(\frac{11,80,000}{5,00,000}\right)^{\frac{1}{6.5}} - 1 = (2.36)^{0.15385} - 1 = 1.1412 - 1 = \mathbf{14.12\%}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  CAGR = (11,80,000 / 5,00,000)<sup>1/6.5</sup> − 1 = (2.36)<sup>0.15385</sup> − 1 = 1.1412 − 1 = 14.12%
+</div>
 
 **Analysis:** A 14.12% CAGR over 6.5 years represents excellent equity compounding, turning ₹5 Lakh into nearly ₹12 Lakh and comfortably exceeding the historical corporate inflation baseline.
 
@@ -185,14 +207,20 @@ Under the updated 2026 capital gains tax code:
 ### Step 2: Apply the Fisher Equation for Inflation
 To find the inflation-adjusted real CAGR, use the exact Fisher relationship:
 
-$$\mathbf{1 + \text{Real CAGR} = \frac{1 + \text{Nominal Post-Tax CAGR}}{1 + \text{Inflation Rate}}}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  1 + Real CAGR = (1 + Nominal Post-Tax CAGR) / (1 + Inflation Rate)
+</div>
 
-$$\mathbf{\text{Real CAGR} = \frac{1 + r_{\text{post-tax}}}{1 + i} - 1}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Real CAGR = (1 + r<sub>post-tax</sub>) / (1 + i) − 1
+</div>
 
 #### Example:
 If an investor earns a **12.0% nominal CAGR** in an equity fund, pays effective 1.2% tax (net return = **10.8%**), and Indian CPI inflation averages **5.5%**:
 
-$$\text{Real CAGR} = \frac{1 + 0.108}{1 + 0.055} - 1 = \frac{1.108}{1.055} - 1 = 1.0502 - 1 = \mathbf{5.02\%}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Real CAGR = (1 + 0.108) / (1 + 0.055) − 1 = 1.108 / 1.055 − 1 = 1.0502 − 1 = 5.02%
+</div>
 
 Your actual lifestyle purchasing power expanded at **5.02% per annum**. Always evaluate financial goals using real, inflation-adjusted return metrics.
 
@@ -211,10 +239,10 @@ While CAGR is an indispensable benchmark, sophisticated investors must recognize
 
 ## How to Use This CAGR Calculator
 
-1. **Initial Investment ($V_{\text{begin}}$):** Enter the original purchase cost or starting balance.
-2. **Final Value ($V_{\text{final}}$):** Enter the current portfolio balance, redemption value, or expected target corpus.
+1. **Initial Investment (V<sub>begin</sub>):** Enter the original purchase cost or starting balance.
+2. **Final Value (V<sub>final</sub>):** Enter the current portfolio balance, redemption value, or expected target corpus.
 3. **Duration (Years):** Enter the total holding period in years. You can use decimals for fractional periods (e.g., enter `3.5` for 3 years and 6 months).
-4. **Review Results:** The calculator instantly outputs the exact **CAGR percentage**, the total **Absolute Return (%)**, and the overall **Wealth Multiplier ($N\times$)**.
+4. **Review Results:** The calculator instantly outputs the exact **CAGR percentage**, the total **Absolute Return (%)**, and the overall **Wealth Multiplier (<em>N</em>×)**.
 
 ---
 

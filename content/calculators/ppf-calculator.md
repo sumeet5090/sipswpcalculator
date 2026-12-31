@@ -48,23 +48,29 @@ For investors contributing the maximum statutory cap of **₹1,50,000 per financ
 Under Ministry of Finance regulations, PPF interest is calculated monthly but **compounded and credited once annually on March 31st** (at the close of the financial year).
 
 ### 1. Monthly Interest Accrual Formula
-For any given calendar month $m$:
+For any given calendar month <em>m</em>:
 
-$$\mathbf{I_m = B_{\text{min}} \times \left( \frac{r}{12 \times 100} \right)}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  I<sub>m</sub> = B<sub>min</sub> × [ r / (12 × 100) ]
+</div>
 
 Where:
-*   **$I_m$** = Interest accrued for month $m$.
-*   **$B_{\text{min}}$** = Minimum eligible balance maintained between the 5th and the last day of month $m$.
-*   **$r$** = Prevailing annual statutory PPF interest rate (currently **$7.1\%$ p.a.**).
+*   **I<sub>m</sub>** = Interest accrued for month *m*.
+*   **B<sub>min</sub>** = Minimum eligible balance maintained between the 5th and the last day of month *m*.
+*   **r** = Prevailing annual statutory PPF interest rate (currently **7.1% p.a.**).
 
 ### 2. Annual Compounding Credit Formula
 At the end of the financial year (March 31st), all 12 monthly interest accruals are aggregated and added to the principal balance:
 
-$$\mathbf{\text{Annual Interest Credited} = \sum_{m=1}^{12} I_m}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  Annual Interest Credited = ∑<sub>m=1..12</sub> I<sub>m</sub>
+</div>
 
-$$\mathbf{B_{\text{closing}} = B_{\text{opening}} + \text{Annual Deposits} + \text{Annual Interest Credited}}$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  B<sub>closing</sub> = B<sub>opening</sub> + Annual Deposits + Annual Interest Credited
+</div>
 
-The new closing balance then becomes the interest-earning base ($B_{\text{opening}}$) for the subsequent financial year.
+The new closing balance then becomes the interest-earning base (B<sub>opening</sub>) for the subsequent financial year.
 
 ---
 
@@ -126,7 +132,7 @@ The table below illustrates the year-by-year compounding progression of a PPF ac
 | **Year 7** | ₹11,52,076 | ₹1,50,000 | ₹92,447 | ₹13,94,523 | Partial withdrawal opens |
 | **Year 8** | ₹13,94,524 | ₹1,50,000 | ₹1,09,661 | ₹16,54,185 | Interest exceeds ₹1 Lakh/yr |
 | **Year 9** | ₹16,54,185 | ₹1,50,000 | ₹1,28,097 | ₹19,32,282 | Near ₹20 Lakh |
-| **Year 10** | ₹19,32,282 | ₹1,50,000 | ₹1,47,842 | ₹22,30,124 | Annual interest $\approx$ deposit |
+| **Year 10** | ₹19,32,282 | ₹1,50,000 | ₹1,47,842 | ₹22,30,124 | Annual interest ≈ deposit |
 | **Year 11** | ₹22,30,124 | ₹1,50,000 | ₹1,68,989 | ₹25,49,113 | Interest > Annual deposit |
 | **Year 12** | ₹25,49,113 | ₹1,50,000 | ₹1,91,637 | ₹28,90,750 | Crosses ₹28 Lakh |
 | **Year 13** | ₹28,90,750 | ₹1,50,000 | ₹2,15,893 | ₹32,56,643 | Over ₹32 Lakh |
@@ -154,10 +160,10 @@ If you do not wish to commit fresh funds, you can leave the maturity balance in 
 
 | Extension Horizon | Total Capital Deposited | Cumulative Tax-Free Interest | Total Accumulated Corpus | Wealth Multiplier |
 | :--- | :--- | :--- | :--- | :--- |
-| **15 Years (Base)** | ₹22,50,000 | ₹18,18,209 | **₹40,68,209** | **$1.81\times$** |
-| **20 Years (1 Block)** | ₹30,00,000 | ₹36,58,288 | **₹66,58,288** | **$2.22\times$** |
-| **25 Years (2 Blocks)**| ₹37,50,000 | ₹65,58,015 | **₹1,03,08,015 (₹1.03 Cr)** | **$2.75\times$** |
-| **30 Years (3 Blocks)**| ₹45,00,000 | ₹1,09,50,911 | **₹1,54,50,911 (₹1.55 Cr)** | **$3.43\times$** |
+| **15 Years (Base)** | ₹22,50,000 | ₹18,18,209 | **₹40,68,209** | **1.81×** |
+| **20 Years (1 Block)** | ₹30,00,000 | ₹36,58,288 | **₹66,58,288** | **2.22×** |
+| **25 Years (2 Blocks)**| ₹37,50,000 | ₹65,58,015 | **₹1,03,08,015 (₹1.03 Cr)** | **2.75×** |
+| **30 Years (3 Blocks)**| ₹45,00,000 | ₹1,09,50,911 | **₹1,54,50,911 (₹1.55 Cr)** | **3.43×** |
 
 By extending a PPF account for 25 to 30 years (matching a typical career span from age 25 to 55), an investor builds a **100% tax-free sovereign retirement corpus of over ₹1.54 Crore**, with over ₹1.09 Crore generated solely from compounding interest.
 
@@ -170,7 +176,7 @@ While PPF is designed as a long-term lock-in vehicle, statutory provisions provi
 ### 1. Loan Against PPF (3rd to 6th Financial Year)
 *   **Eligibility:** Available from the 3rd financial year up to the end of the 6th financial year.
 *   **Loan Amount:** Up to **25% of the balance** at the end of the second preceding financial year.
-*   **Interest Rate:** Charged at **1.0% above the prevailing PPF rate** (e.g., $7.1\% + 1.0\% = 8.1\%$ p.a.).
+*   **Interest Rate:** Charged at **1.0% above the prevailing PPF rate** (e.g., 7.1% + 1.0% = 8.1% p.a.).
 *   **Repayment:** Principal must be repaid within 36 months; if not repaid in time, interest jumps to 6% above PPF rate.
 
 ### 2. Partial Withdrawals (7th Financial Year Onward)

@@ -127,15 +127,7 @@ class HomeSchemaBuilder
             "datePublished" => "2024-12-01",
             "dateModified" => $siteModified,
             "copyrightYear" => 2026,
-            "copyrightHolder" => ["@id" => $baseUrl . "/#author"],
-            "potentialAction" => [
-                "@type" => "SearchAction",
-                "target" => [
-                    "@type" => "EntryPoint",
-                    "urlTemplate" => $baseUrl . "/glossary?q={search_term_string}"
-                ],
-                "query-input" => "required name=search_term_string"
-            ]
+            "copyrightHolder" => ["@id" => $baseUrl . "/#author"]
         ], SchemaHelper::JSON_FLAGS | JSON_THROW_ON_ERROR);
 
         // 4. Organization Schema

@@ -31,22 +31,24 @@ To extract maximum utility from a SIP calculator, investors must understand the 
 
 The terminal maturity value of a periodic SIP is computed using the following compounding equation:
 
-$$FV = P \times \left[ \frac{(1 + i)^n - 1}{i} \right] \times (1 + i)$$
+<div class="font-financial-mono text-sm sm:text-base font-bold bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-slate-900 my-4 overflow-x-auto">
+  FV = P × [ ((1 + i)<sup>n</sup> − 1) / i ] × (1 + i)
+</div>
 
 Where:
 * **FV** = Future Value (the terminal maturity corpus at the end of the investment tenure).
 * **P** = Fixed investment instalment deposited at each interval (e.g., ₹10,000 per month).
 * **i** = Periodic rate of return, calculated as:
-  $$i = \frac{\text{Annual Expected Return Rate (in decimal)}}{12}$$
-  *(For instance, an expected annual CAGR of 12% equates to $i = \frac{0.12}{12} = 0.01$ per month).*
+  <code>i = Annual Expected Return Rate (in decimal) / 12</code>
+  *(For instance, an expected annual CAGR of 12% equates to i = 0.12 / 12 = 0.01 per month).*
 * **n** = Total number of instalments deployed over the tenure:
-  $$n = \text{Tenure in Years} \times 12$$
+  <code>n = Tenure in Years × 12</code>
 
-### The Annuity Due Multiplier: Why $\times (1 + i)$ Matters
+### The Annuity Due Multiplier: Why × (1 + i) Matters
 
-Standard financial literature often presents the basic annuity formula without the trailing $(1 + i)$ factor. However, because SIP instalments in Indian mutual funds are deducted and allocated into units on the SIP transaction date (at the beginning of each monthly cycle), each instalment compounds for that immediate month before the subsequent instalment is debited. 
+Standard financial literature often presents the basic annuity formula without the trailing (1 + i) factor. However, because SIP instalments in Indian mutual funds are deducted and allocated into units on the SIP transaction date (at the beginning of each monthly cycle), each instalment compounds for that immediate month before the subsequent instalment is debited. 
 
-The factor $(1 + i)$ credits this initial monthly compounding window, ensuring complete computational parity with the official calculation standards published by the **Association of Mutual Funds in India (AMFI)**.
+The factor (1 + i) credits this initial monthly compounding window, ensuring complete computational parity with the official calculation standards published by the **Association of Mutual Funds in India (AMFI)**.
 
 ```
 Monthly Instalment (P)
@@ -86,10 +88,10 @@ Consider an investor deploying ₹10,000 per month across a 6-month market corre
 | **Month 6** | Return to Peak | ₹100.00 | 100.00 | **696.62** | ₹60,000 |
 
 ### The Mathematical Outcome
-* **Simple Average Market NAV:** $(100 + 85 + 70 + 80 + 90 + 100) \div 6 = \mathbf{₹87.50}$
-* **Average Cost Per Unit Paid by SIP Investor:** ₹60,000 Total Invested $\div$ 696.62 Units = $\mathbf{₹86.13}$
-* **Portfolio Value at Month 6:** 696.62 units $\times$ ₹100.00 = $\mathbf{₹69,662}$
-* **Net Absolute Gain:** $+₹9,662$ (**+16.10%** return), even though the index simply ended exactly where it started!
+* **Simple Average Market NAV:** (100 + 85 + 70 + 80 + 90 + 100) ÷ 6 = **₹87.50**
+* **Average Cost Per Unit Paid by SIP Investor:** ₹60,000 Total Invested ÷ 696.62 Units = **₹86.13**
+* **Portfolio Value at Month 6:** 696.62 units × ₹100.00 = **₹69,662**
+* **Net Absolute Gain:** +₹9,662 (**+16.10%** return), even though the index simply ended exactly where it started!
 
 This mathematical reality proves that market drawdowns are not risks for a SIP investor; they are **unit-accumulation engines** that speed up long-term terminal wealth.
 
