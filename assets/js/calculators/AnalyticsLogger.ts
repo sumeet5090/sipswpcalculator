@@ -292,11 +292,25 @@ export class AnalyticsService {
         if (typeof window === 'undefined' || typeof window.PerformanceObserver === 'undefined') return;
 
         try {
-            // LCP Observer
+            // LCP Observer (stop after first user input or hidden tab, matching Web Vitals spec)
+            let lcpFinalized = document.visibilityState === 'hidden';
+            const stopLcp = () => {
+                lcpFinalized = true;
+            };
+            ['pointerdown', 'keydown', 'click'].forEach((evt) => {
+                window.addEventListener(evt, stopLcp, { once: true, passive: true, capture: true });
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') {
+                    lcpFinalized = true;
+                }
+            }, { passive: true });
+
             const lcpObserver = new PerformanceObserver((entryList) => {
+                if (lcpFinalized) return;
                 const entries = entryList.getEntries();
                 const lastEntry = entries[entries.length - 1];
-                if (lastEntry) {
+                if (lastEntry && lastEntry.startTime > 0 && lastEntry.startTime <= 60000) {
                     this.cwvLcpMs = Math.round(lastEntry.startTime);
                 }
             });

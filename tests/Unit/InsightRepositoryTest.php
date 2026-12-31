@@ -280,4 +280,35 @@ class InsightRepositoryTest extends TestCase
         $this->assertSame('/swp-calculator', $data['topLandingPaths'][0]['path']);
         $this->assertSame(1, (int) $data['topLandingPaths'][0]['exports']);
     }
+
+    public function testNormalizesLegacyLogInsightPathFormatsTimeIstAndFiltersLcpOutliers(): void
+    {
+        $this->pdo->exec("
+            INSERT INTO user_calculations (
+                calc_type, amount, duration, landing_path, cwv_lcp_ms, created_at
+            ) VALUES
+            ('SWP', 50000, 20, '/log_insight', 1200, datetime('now', '-1 hour')),
+            ('SWP', 60000, 20, '/', 1800, datetime('now', '-2 hours')),
+            ('SIP', 10000, 10, '/sip-calculator', 3600000, datetime('now', '-3 hours'))
+        ");
+
+        $range = [
+            'label' => '24 Hours',
+            'interval' => '-1 day',
+            'unit' => 'hour',
+            'cte_start' => '-23 hours',
+        ];
+
+        $data = $this->repository->getDashboardData($range);
+
+        $this->assertSame('/', $data['topLandingPaths'][0]['path']);
+        $this->assertSame(2, (int) $data['topLandingPaths'][0]['cnt']);
+        $this->assertSame('/', $data['recentActivity'][0]['landing_path']);
+        $this->assertMatchesRegularExpression(
+            '/^\d{2} [A-Z][a-z]{2}, \d{2}:\d{2}$/',
+            (string) $data['recentActivity'][0]['time_ist']
+        );
+        $this->assertSame(1500, $data['cwvLcpMs']);
+        $this->assertSame(2, $data['cwvSamples']);
+    }
 }

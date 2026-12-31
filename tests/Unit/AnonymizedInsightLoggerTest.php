@@ -265,4 +265,41 @@ class AnonymizedInsightLoggerTest extends TestCase
         $this->assertSame('4g', $row['connection_speed']);
         $this->assertSame('desktop', $row['viewport_bucket']);
     }
+
+    public function testHomepageLandingPathIsNeverOverwrittenWithLogInsightEndpoint(): void
+    {
+        $this->pdo->exec("
+            CREATE TABLE studio_funnel_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_name TEXT NOT NULL,
+                landing_path TEXT DEFAULT '/',
+                referrer_category TEXT DEFAULT 'direct',
+                device_type TEXT DEFAULT 'desktop',
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+
+        $request = new Request([], [], [
+            'REQUEST_URI' => '/log_insight',
+            'HTTP_REFERER' => 'https://sipswpcalculator.com/',
+        ]);
+
+        $payload = InsightPayload::fromArray([
+            'calc_type' => 'SWP',
+            'amount' => 50000,
+            'duration' => 25,
+            'landing_path' => '/',
+        ]);
+        $this->logger->logCalculation($payload, $request);
+
+        $this->logger->logFunnelEvent('checkup_open', ['landing_path' => '/'], $request);
+
+        $calcPath = $this->pdo->query("SELECT landing_path FROM user_calculations LIMIT 1");
+        $this->assertInstanceOf(\PDOStatement::class, $calcPath);
+        $this->assertSame('/', $calcPath->fetchColumn());
+
+        $funnelPath = $this->pdo->query("SELECT landing_path FROM studio_funnel_events LIMIT 1");
+        $this->assertInstanceOf(\PDOStatement::class, $funnelPath);
+        $this->assertSame('/', $funnelPath->fetchColumn());
+    }
 }

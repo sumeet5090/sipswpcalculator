@@ -205,19 +205,23 @@ class AnonymizedInsightLogger
 
     private function resolveLandingPath(string $providedPath, ?Http\Request $request): string
     {
-        if ($providedPath !== '/' || !$request) {
-            return mb_substr($providedPath, 0, 128, 'UTF-8');
+        $trimmed = trim($providedPath);
+        if ($trimmed !== '' && $trimmed !== '/log_insight') {
+            return mb_substr($trimmed, 0, 128, 'UTF-8');
         }
 
-        $uri = $request->server('REQUEST_URI');
-        if (!is_string($uri) || $uri === '') {
-            return '/';
+        if ($request !== null) {
+            $uri = $request->server('REQUEST_URI');
+            if (is_string($uri) && $uri !== '') {
+                $parsedPath = parse_url($uri, PHP_URL_PATH);
+                $cleanPath = is_string($parsedPath) && $parsedPath !== '' ? $parsedPath : '';
+                if ($cleanPath !== '' && $cleanPath !== '/log_insight') {
+                    return mb_substr($cleanPath, 0, 128, 'UTF-8');
+                }
+            }
         }
 
-        $parsedPath = parse_url($uri, PHP_URL_PATH);
-        $cleanPath = is_string($parsedPath) && $parsedPath !== '' ? $parsedPath : $uri;
-
-        return mb_substr($cleanPath, 0, 128, 'UTF-8');
+        return '/';
     }
 
     private function resolveReferrerCategory(string $initialCategory, ?string $referrer): string

@@ -244,7 +244,10 @@ final class InsightBreakdownQueries
     {
         $stmt = $this->pdo->prepare("
             SELECT
-                COALESCE(NULLIF(TRIM(landing_path), ''), '/') AS path,
+                CASE
+                    WHEN landing_path IS NULL OR TRIM(landing_path) IN ('', '/log_insight') THEN '/'
+                    ELSE TRIM(landing_path)
+                END AS path,
                 COUNT(*) AS cnt,
                 COALESCE(SUM(CASE WHEN pdf_downloaded = 1 OR exit_action = 'excel_download' OR csv_exported = 1 OR exit_action = 'csv_download' THEN 1 ELSE 0 END), 0) AS exports
             FROM user_calculations
@@ -258,10 +261,12 @@ final class InsightBreakdownQueries
 
         $recentCalcStmt = $this->pdo->prepare("
             SELECT
-                strftime('%d %b, %H:%M', created_at, '+5 hours', '+30 minutes') AS time_ist,
                 created_at,
                 calc_type AS event_label,
-                COALESCE(NULLIF(TRIM(landing_path), ''), '/') AS landing_path,
+                CASE
+                    WHEN landing_path IS NULL OR TRIM(landing_path) IN ('', '/log_insight') THEN '/'
+                    ELSE TRIM(landing_path)
+                END AS landing_path,
                 COALESCE(device_type, 'desktop') AS device_type,
                 COALESCE(referrer_category, 'direct') AS referrer_category,
                 CASE
@@ -286,10 +291,12 @@ final class InsightBreakdownQueries
         if ($tableExists !== false && $tableExists->fetchColumn() !== false) {
             $funnelStmt = $this->pdo->prepare("
                 SELECT
-                    strftime('%d %b, %H:%M', created_at, '+5 hours', '+30 minutes') AS time_ist,
                     created_at,
                     event_name AS event_label,
-                    COALESCE(NULLIF(TRIM(landing_path), ''), '/') AS landing_path,
+                    CASE
+                        WHEN landing_path IS NULL OR TRIM(landing_path) IN ('', '/log_insight') THEN '/'
+                        ELSE TRIM(landing_path)
+                    END AS landing_path,
                     COALESCE(device_type, 'desktop') AS device_type,
                     COALESCE(referrer_category, 'direct') AS referrer_category,
                     'Funnel Step' AS outcome,
@@ -310,6 +317,11 @@ final class InsightBreakdownQueries
             }
         }
 
+        foreach ($recentEvents as &$eventRow) {
+            $eventRow['time_ist'] = $this->formatTimeIst((string) ($eventRow['created_at'] ?? ''));
+        }
+        unset($eventRow);
+
         return [
             'topLandingPaths' => $topLandingPaths,
             'recentActivity' => $recentEvents,
@@ -326,5 +338,20 @@ final class InsightBreakdownQueries
                 'quickAnswer' => (int) ($scalars['quick_answer_count'] ?? 0),
             ],
         ];
+    }
+
+    private function formatTimeIst(string $utcTimestamp): string
+    {
+        $raw = trim($utcTimestamp);
+        if ($raw === '') {
+            return '';
+        }
+
+        try {
+            $dt = new \DateTimeImmutable($raw, new \DateTimeZone('UTC'));
+            return $dt->setTimezone(new \DateTimeZone('Asia/Kolkata'))->format('d M, H:i');
+        } catch (\Throwable) {
+            return '';
+        }
     }
 }
