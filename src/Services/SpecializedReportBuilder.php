@@ -7,9 +7,10 @@ namespace Services;
 use Core\CurrencyFormatterInterface;
 use Core\CurrencyHelper;
 use Services\Reports\LoanAndInflationReportHandler;
-use Services\Reports\RetirementAndTaxReportHandler;
+use Services\Reports\RetirementReportHandler;
 use Services\Reports\SavingsAndLoanReportHandler;
 use Services\Reports\SpecializedReportHandlerInterface;
+use Services\Reports\TaxAndEpfReportHandler;
 
 /**
  * SpecializedReportBuilder
@@ -31,7 +32,8 @@ class SpecializedReportBuilder
         $handlerList = $handlers ?? [
             new SavingsAndLoanReportHandler($formatter),
             new LoanAndInflationReportHandler($formatter),
-            new RetirementAndTaxReportHandler($formatter),
+            new RetirementReportHandler($formatter),
+            new TaxAndEpfReportHandler($formatter),
         ];
 
         foreach ($handlerList as $handler) {

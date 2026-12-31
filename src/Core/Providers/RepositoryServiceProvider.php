@@ -8,6 +8,7 @@ use Core\AnonymizedInsightLogger;
 use Core\BlogRepository;
 use Core\Container;
 use Core\ContentManager;
+use Core\EmailSubscriberRepository;
 use Core\Env;
 use Core\Factories\HomeSchemaBuilder;
 use Core\Factories\SchemaFactory;
@@ -67,6 +68,10 @@ class RepositoryServiceProvider implements ServiceProviderInterface
             $configService = $c->get(ConfigService::class);
             $bucketConfig = $configService->getJsonConfig('content/dashboard_buckets.json');
             return new InsightRepository($c->get(PDO::class), $bucketConfig);
+        });
+
+        $container->singleton(EmailSubscriberRepository::class, function (Container $c) {
+            return new EmailSubscriberRepository($c->get(PDO::class));
         });
 
         $container->singleton(TelemetryPruningService::class, function (Container $c) {

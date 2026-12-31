@@ -21,8 +21,9 @@ use Services\GuideRenderer;
 use Services\GuideSsrHydrationBuilder;
 use Services\GuideViewModelBuilder;
 use Services\Reports\LoanAndInflationReportHandler;
-use Services\Reports\RetirementAndTaxReportHandler;
+use Services\Reports\RetirementReportHandler;
 use Services\Reports\SavingsAndLoanReportHandler;
+use Services\Reports\TaxAndEpfReportHandler;
 use Services\SpecializedReportBuilder;
 
 class DomainServiceProvider implements ServiceProviderInterface
@@ -72,8 +73,12 @@ class DomainServiceProvider implements ServiceProviderInterface
             return new LoanAndInflationReportHandler($c->get(CurrencyFormatterInterface::class));
         });
 
-        $container->singleton(RetirementAndTaxReportHandler::class, function (Container $c) {
-            return new RetirementAndTaxReportHandler($c->get(CurrencyFormatterInterface::class));
+        $container->singleton(RetirementReportHandler::class, function (Container $c) {
+            return new RetirementReportHandler($c->get(CurrencyFormatterInterface::class));
+        });
+
+        $container->singleton(TaxAndEpfReportHandler::class, function (Container $c) {
+            return new TaxAndEpfReportHandler($c->get(CurrencyFormatterInterface::class));
         });
 
         $container->singleton(SpecializedReportBuilder::class, function (Container $c) {
@@ -82,7 +87,8 @@ class DomainServiceProvider implements ServiceProviderInterface
                 [
                     $c->get(SavingsAndLoanReportHandler::class),
                     $c->get(LoanAndInflationReportHandler::class),
-                    $c->get(RetirementAndTaxReportHandler::class),
+                    $c->get(RetirementReportHandler::class),
+                    $c->get(TaxAndEpfReportHandler::class),
                 ]
             );
         });

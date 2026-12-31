@@ -1,9 +1,7 @@
-import { loadExcelJS } from '../helpers/ExcelWorkbookDesigner.ts';
 import type {
     AssetCategory,
     BrokerSource,
     CasTransaction,
-    HoldingLot,
     ParsedFundScheme,
     PlanKind,
 } from './CheckupTypes.ts';
@@ -18,6 +16,17 @@ import {
     parseIndianNumberToken,
 } from './CasParserHelpers.ts';
 import { XirrEngine } from './XirrEngine.ts';
+import {
+    isLegacyBinaryXlsFile,
+    parseCsvMatrix,
+    readBrokerXlsxBuffer,
+} from './broker/BrokerCsvXlsxReader.ts';
+import {
+    mergeTradebookIntoHoldings,
+    type TradebookMergeSummary,
+} from './broker/BrokerTradebookMerger.ts';
+
+export type { TradebookMergeSummary };
 
 export type BrokerParseKind =
     | 'holdings'
@@ -42,13 +51,6 @@ export interface BrokerParseResult {
     sheetUsed?: string;
     capitalGainsSummary?: CapitalGainsSummary;
     errorMessage?: string;
-}
-
-export interface TradebookMergeSummary {
-    schemes: ParsedFundScheme[];
-    matchedSchemesCount: number;
-    partialEarlierSchemesCount: number;
-    unmatchedTradebookSchemesCount: number;
 }
 
 export interface ParseTabularOptions {
@@ -191,46 +193,6 @@ function buildSchemeRecord(params: {
     };
 }
 
-function unwrapExcelCellValue(rawVal: unknown): string {
-    if (rawVal === null || rawVal === undefined) return '';
-    if (rawVal instanceof Date) {
-        return Number.isNaN(rawVal.getTime()) ? '' : rawVal.toISOString().slice(0, 10);
-    }
-    if (typeof rawVal === 'string' || typeof rawVal === 'number' || typeof rawVal === 'boolean') {
-        return String(rawVal).trim();
-    }
-    if (typeof rawVal === 'object') {
-        const obj = rawVal as Record<string, unknown>;
-        if ('result' in obj && obj.result !== undefined) {
-            return unwrapExcelCellValue(obj.result);
-        }
-        if (Array.isArray(obj.richText)) {
-            return obj.richText
-                .map((part) => (part && typeof part === 'object' && 'text' in part ? String((part as { text?: unknown }).text ?? '') : ''))
-                .join('')
-                .trim();
-        }
-        if ('text' in obj && typeof obj.text === 'string') {
-            return obj.text.trim();
-        }
-    }
-    return '';
-}
-
-function scoreWorksheetName(sheetName: string): number {
-    const lower = sheetName.toLowerCase();
-    let score = 0;
-    if (/mutual\s*fund|\bmf\b/.test(lower)) score += 100;
-    if (/holding|portfolio/.test(lower)) score += 40;
-    if (/tradebook|transactions?/.test(lower)) score += 30;
-    if (/capital\s*gain|realis|realiz/.test(lower)) score += 20;
-    if (/\b(equity|equities|stock|stocks|fno|f&o|commodity|currency|summary|overview)\b/.test(lower)
-        && !/mutual|mf|hybrid/.test(lower)) {
-        score -= 100;
-    }
-    return score;
-}
-
 function findHeaderRowIndex(rows: ReadonlyArray<ReadonlyArray<string>>): number {
     const limit = Math.min(35, rows.length);
     for (let i = 0; i < limit; i++) {
@@ -274,164 +236,18 @@ function findHeaderRowIndex(rows: ReadonlyArray<ReadonlyArray<string>>): number 
 
 export class BrokerReportParser {
     public static isLegacyBinaryXlsFile(fileName: string): boolean {
-        return /\.xls$/i.test(fileName.trim());
+        return isLegacyBinaryXlsFile(fileName);
     }
 
-    /**
-     * Strict RFC-4180 CSV/TSV parser supporting quoted commas, escaped quotes (""), BOM, and multiline strings.
-     */
     public static parseCsvMatrix(rawText: string): string[][] {
-        const text = rawText.replace(/^\uFEFF/, '');
-        if (!text.trim()) return [];
-
-        const firstLineEnd = text.search(/\r?\n/);
-        const firstLine = firstLineEnd === -1 ? text : text.slice(0, firstLineEnd);
-        const delimiter = firstLine.includes('\t') && !firstLine.includes(',') ? '\t' : ',';
-
-        const rows: string[][] = [];
-        let row: string[] = [];
-        let cell = '';
-        let inQuotes = false;
-
-        for (let i = 0; i < text.length; i++) {
-            const ch = text[i];
-
-            if (inQuotes) {
-                if (ch === '"') {
-                    if (text[i + 1] === '"') {
-                        cell += '"';
-                        i++;
-                    } else {
-                        inQuotes = false;
-                    }
-                } else {
-                    cell += ch;
-                }
-                continue;
-            }
-
-            if (ch === '"') {
-                inQuotes = true;
-            } else if (ch === delimiter) {
-                row.push(cell.trim());
-                cell = '';
-            } else if (ch === '\r') {
-                if (text[i + 1] === '\n') {
-                    i++;
-                }
-                row.push(cell.trim());
-                if (row.some((c) => c !== '')) rows.push(row);
-                row = [];
-                cell = '';
-            } else if (ch === '\n') {
-                row.push(cell.trim());
-                if (row.some((c) => c !== '')) rows.push(row);
-                row = [];
-                cell = '';
-            } else {
-                cell += ch;
-            }
-        }
-
-        if (cell.length > 0 || row.length > 0) {
-            row.push(cell.trim());
-            if (row.some((c) => c !== '')) rows.push(row);
-        }
-
-        return rows;
+        return parseCsvMatrix(rawText);
     }
 
     public static async readXlsxBuffer(
         buffer: ArrayBuffer,
         options: ParseTabularOptions = {}
     ): Promise<BrokerParseResult> {
-        const ExcelJSRef = await loadExcelJS();
-        const workbook = new ExcelJSRef.Workbook();
-        await workbook.xlsx.load(buffer);
-
-        const rankedSheets = workbook.worksheets
-            .map((ws) => ({ ws, score: scoreWorksheetName(ws.name) }))
-            .sort((a, b) => b.score - a.score);
-
-        const mfHoldingsSchemes: ParsedFundScheme[] = [];
-        let totalSkippedNonMf = 0;
-        let usedSheets: string[] = [];
-        let detectedDialect = '';
-        let hasAnyDates = false;
-        let firstCapitalGainsResult: BrokerParseResult | null = null;
-        let firstTradebookResult: BrokerParseResult | null = null;
-
-        for (const entry of rankedSheets) {
-            const rows: string[][] = [];
-            entry.ws.eachRow({ includeEmpty: false }, (row) => {
-                const rawVals = Array.isArray(row.values) ? row.values : [];
-                const dense: string[] = [];
-                for (let c = 1; c < rawVals.length; c++) {
-                    dense.push(unwrapExcelCellValue(rawVals[c]));
-                }
-                if (dense.some((v) => v !== '')) {
-                    rows.push(dense);
-                }
-            });
-
-            if (rows.length < 2) continue;
-
-            const parsed = BrokerReportParser.parseBrokerRows(rows, options);
-            if (parsed.kind === 'capital_gains_only') {
-                if (!firstCapitalGainsResult) {
-                    firstCapitalGainsResult = { ...parsed, sheetUsed: entry.ws.name };
-                }
-                continue;
-            }
-
-            if (parsed.kind === 'tradebook' && parsed.schemes.length > 0) {
-                if (!firstTradebookResult) {
-                    firstTradebookResult = { ...parsed, sheetUsed: entry.ws.name };
-                }
-                continue;
-            }
-
-            if (parsed.kind === 'holdings' && parsed.schemes.length > 0) {
-                mfHoldingsSchemes.push(...parsed.schemes);
-                totalSkippedNonMf += parsed.skippedNonMfCount;
-                usedSheets.push(entry.ws.name);
-                if (!detectedDialect) detectedDialect = parsed.detectedDialect;
-                if (parsed.hasPurchaseDates) hasAnyDates = true;
-            } else if (parsed.skippedNonMfCount > 0) {
-                totalSkippedNonMf += parsed.skippedNonMfCount;
-            }
-        }
-
-        if (mfHoldingsSchemes.length > 0) {
-            return {
-                kind: 'holdings',
-                detectedDialect: detectedDialect || 'Broker Excel Holdings',
-                schemes: mfHoldingsSchemes,
-                skippedNonMfCount: totalSkippedNonMf,
-                hasPurchaseDates: hasAnyDates,
-                sheetUsed: usedSheets.join(', '),
-            };
-        }
-
-        if (firstTradebookResult) {
-            return {
-                ...firstTradebookResult,
-                skippedNonMfCount: firstTradebookResult.skippedNonMfCount + totalSkippedNonMf,
-            };
-        }
-
-        if (firstCapitalGainsResult) {
-            return firstCapitalGainsResult;
-        }
-
-        return {
-            kind: 'empty',
-            detectedDialect: 'Unrecognised Excel Workbook',
-            schemes: [],
-            skippedNonMfCount: totalSkippedNonMf,
-            hasPurchaseDates: false,
-            errorMessage: 'Could not find Mutual Fund holdings columns across the sheets in this .xlsx workbook. Export Mutual Fund Holdings as .xlsx or .csv, or load a CAS PDF.',
-        };
+        return readBrokerXlsxBuffer(buffer, options, BrokerReportParser.parseBrokerRows);
     }
 
     public static parseBrokerCsvText(
@@ -889,139 +705,11 @@ export class BrokerReportParser {
         return schemes;
     }
 
-    /**
-     * Reconciles Zerodha Console Tradebook FIFO buy/sell dates onto existing Console Holdings schemes
-     * without ever overwriting authoritative Holdings quantity or live valuation.
-     * Any unmatched units from before a partial Tradebook start date are placed in an explicit undated residual lot.
-     */
     public static mergeTradebookIntoHoldings(
         holdings: ReadonlyArray<ParsedFundScheme>,
         tradebookSchemes: ReadonlyArray<ParsedFundScheme>,
         asOfDateIso: string = new Date().toISOString().slice(0, 10)
     ): TradebookMergeSummary {
-        const tbByIsin = new Map<string, ParsedFundScheme>();
-        const tbByName = new Map<string, ParsedFundScheme>();
-
-        for (const tb of tradebookSchemes) {
-            if (tb.isin) tbByIsin.set(tb.isin.toUpperCase(), tb);
-            const norm = normalizeSchemeMatchKey(tb.fundName);
-            if (norm) tbByName.set(norm, tb);
-        }
-
-        const matchedTbIds = new Set<string>();
-        let matchedSchemesCount = 0;
-        let partialEarlierSchemesCount = 0;
-
-        const merged = holdings.map((holding) => {
-            const match = (holding.isin ? tbByIsin.get(holding.isin.toUpperCase()) : undefined)
-                || tbByName.get(normalizeSchemeMatchKey(holding.fundName));
-            if (!match || match.lots.length === 0) {
-                return holding;
-            }
-
-            matchedTbIds.add(match.id);
-            matchedSchemesCount++;
-
-            // Reconcile FIFO lots chronologically without ever exceeding holding.closingUnits
-            const sortedLots = [...match.lots].sort((a, b) => a.purchaseDate.localeCompare(b.purchaseDate));
-            const targetUnits = holding.closingUnits > 0 ? holding.closingUnits : match.closingUnits;
-            const liveNav = holding.currentNav > 0
-                ? holding.currentNav
-                : (targetUnits > 0 ? holding.currentValue / targetUnits : match.currentNav);
-
-            // If Tradebook holds MORE units than current Holdings (e.g. off-market transfer out / partial redemptions),
-            // trim from oldest FIFO lots so remaining lots match authoritative current Holdings balance cleanly.
-            const tbTotalUnits = sortedLots.reduce((sum, l) => sum + l.units, 0);
-            let excessUnitsToDrop = Math.max(0, tbTotalUnits - targetUnits);
-            const reconciledDatedLots: HoldingLot[] = [];
-
-            for (const tbLot of sortedLots) {
-                if (tbLot.units <= 0.0001) continue;
-                let keptUnits = tbLot.units;
-                if (excessUnitsToDrop > 0.0001) {
-                    if (keptUnits <= excessUnitsToDrop + 0.0001) {
-                        excessUnitsToDrop -= keptUnits;
-                        continue;
-                    }
-                    keptUnits -= excessUnitsToDrop;
-                    excessUnitsToDrop = 0;
-                }
-                keptUnits = Math.round(keptUnits * 1000) / 1000;
-                if (keptUnits <= 0.0001) continue;
-
-                const costValue = Math.round(keptUnits * tbLot.buyNav);
-                const currentValue = Math.round(keptUnits * liveNav);
-                reconciledDatedLots.push({
-                    ...tbLot,
-                    id: `${holding.id}-lot-${reconciledDatedLots.length + 1}`,
-                    ownerLabel: holding.ownerLabel ?? tbLot.ownerLabel,
-                    fundName: holding.fundName,
-                    folio: holding.folio,
-                    category: holding.category,
-                    units: keptUnits,
-                    currentNav: Math.round(liveNav * 100) / 100,
-                    costValue,
-                    currentValue,
-                    gainInr: currentValue - costValue,
-                });
-            }
-
-            const matchedUnits = reconciledDatedLots.reduce((sum, l) => sum + l.units, 0);
-            const unmatchedUnits = Math.round((targetUnits - matchedUnits) * 1000) / 1000;
-            const finalLots: HoldingLot[] = [...reconciledDatedLots];
-
-            let hasPartialEarlierBalance = false;
-            if (unmatchedUnits > 0.01) {
-                hasPartialEarlierBalance = true;
-                partialEarlierSchemesCount++;
-
-                const matchedCost = reconciledDatedLots.reduce((sum, l) => sum + l.costValue, 0);
-                const matchedCurVal = reconciledDatedLots.reduce((sum, l) => sum + l.currentValue, 0);
-                const residualCost = Math.max(0, Math.round(holding.investedCost - matchedCost));
-                const residualCurVal = Math.max(0, Math.round(holding.currentValue - matchedCurVal));
-                const residualBuyNav = unmatchedUnits > 0 ? Math.round((residualCost / unmatchedUnits) * 100) / 100 : 0;
-
-                finalLots.push({
-                    id: `${holding.id}-earlier-balance`,
-                    ownerLabel: holding.ownerLabel,
-                    fundName: holding.fundName,
-                    folio: 'Earlier Balance (Pre-Tradebook)',
-                    category: holding.category,
-                    purchaseDate: 'Undated (Prior)',
-                    units: unmatchedUnits,
-                    buyNav: residualBuyNav,
-                    currentNav: Math.round(liveNav * 100) / 100,
-                    costValue: residualCost,
-                    currentValue: residualCurVal,
-                    gainInr: residualCurVal - residualCost,
-                    holdingDays: 0,
-                    isLongTerm: false,
-                    taxCategory: 'stcg',
-                    isUndatedLot: true,
-                });
-            }
-
-            // Never invent opening cashflows for XIRR when pre-tradebook units are missing from the Tradebook range
-            const exactXirr = !hasPartialEarlierBalance && match.transactions.length > 0
-                ? XirrEngine.calculateForScheme(match.transactions, holding.currentValue, asOfDateIso)
-                : null;
-
-            return {
-                ...holding,
-                lots: finalLots,
-                transactions: match.transactions,
-                hasPurchaseDates: reconciledDatedLots.length > 0,
-                xirrPct: exactXirr,
-            };
-        });
-
-        const unmatchedTradebookSchemesCount = tradebookSchemes.filter((tb) => !matchedTbIds.has(tb.id)).length;
-
-        return {
-            schemes: merged,
-            matchedSchemesCount,
-            partialEarlierSchemesCount,
-            unmatchedTradebookSchemesCount,
-        };
+        return mergeTradebookIntoHoldings(holdings, tradebookSchemes, asOfDateIso);
     }
 }

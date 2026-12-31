@@ -19,6 +19,12 @@ import {
 import { BrokerReportParser } from './BrokerReportParser.ts';
 
 export { parseIndianCasDate, detectPlanKind, detectAssetCategory };
+import { buildCasSamplePortfolio } from './cas/CasSamplePortfolios.ts';
+import {
+    assignCasOwnerLabel,
+    summarizeCasPortfolio,
+    toggleCasSchemePlan,
+} from './cas/CasPortfolioSummarizer.ts';
 
 export type CasPdfParseStatus =
     | 'ok'
@@ -301,27 +307,11 @@ export class CasParserEngine {
         ownerLabel: string,
         prefixId: string = 'member'
     ): ParsedFundScheme[] {
-        const cleanOwner = ownerLabel.trim() || 'Primary Holder';
-        return schemes.map((s, idx) => ({
-            ...s,
-            id: `${prefixId}-${idx + 1}-${s.id}`,
-            ownerLabel: cleanOwner,
-            lots: s.lots.map((l) => ({
-                ...l,
-                ownerLabel: cleanOwner,
-            })),
-        }));
+        return assignCasOwnerLabel(schemes, ownerLabel, prefixId);
     }
 
     public static toggleSchemePlan(scheme: ParsedFundScheme, nextPlan: PlanKind): ParsedFundScheme {
-        const erGap = nextPlan === 'regular' ? REGULAR_ER_GAP_BY_CATEGORY[scheme.category] : 0;
-        return {
-            ...scheme,
-            plan: nextPlan,
-            regularErGapPct: erGap,
-            annualExtraFeeInr: nextPlan === 'regular' ? Math.round(scheme.currentValue * (erGap / 100)) : 0,
-            horizonExtraFeeInr: CasParserEngine.computeCompoundedFeeDrag(scheme.currentValue, erGap, 10, 11),
-        };
+        return toggleCasSchemePlan(scheme, nextPlan);
     }
 
     public static computeCompoundedFeeDrag(
@@ -670,153 +660,13 @@ export class CasParserEngine {
     }
 
     public static buildSamplePortfolio(sampleKey: 'pre_retiree_regular' | 'ltcg_harvester' | 'nri_rnor_swp'): ParsedFundScheme[] {
-        const twoHalfYrsAgo = new Date(Date.now() - 920 * MS_PER_DAY).toISOString().slice(0, 10);
-        const eighteenMonthsAgo = new Date(Date.now() - 560 * MS_PER_DAY).toISOString().slice(0, 10);
-        const fiveMonthsAgo = new Date(Date.now() - 150 * MS_PER_DAY).toISOString().slice(0, 10);
-
-        if (sampleKey === 'ltcg_harvester') {
-            return CasParserEngine.fromManualRows([
-                {
-                    fundName: 'Nifty 50 Index Fund - Direct Growth',
-                    plan: 'direct',
-                    category: 'equity',
-                    investedCost: 1950000,
-                    currentValue: 3200000,
-                    purchaseDate: twoHalfYrsAgo,
-                },
-                {
-                    fundName: 'Flexi Cap Equity Fund - Direct Growth',
-                    plan: 'direct',
-                    category: 'equity',
-                    investedCost: 1250000,
-                    currentValue: 1800000,
-                    purchaseDate: eighteenMonthsAgo,
-                },
-            ]);
-        }
-
-        if (sampleKey === 'nri_rnor_swp') {
-            return CasParserEngine.fromManualRows([
-                {
-                    fundName: 'Large & Mid Cap Fund - Regular Plan Growth',
-                    plan: 'regular',
-                    category: 'equity',
-                    investedCost: 6800000,
-                    currentValue: 10500000,
-                    purchaseDate: twoHalfYrsAgo,
-                },
-                {
-                    fundName: 'Balanced Advantage Fund - Regular Plan Growth',
-                    plan: 'regular',
-                    category: 'hybrid',
-                    investedCost: 4200000,
-                    currentValue: 5500000,
-                    purchaseDate: eighteenMonthsAgo,
-                },
-                {
-                    fundName: 'Arbitrage Fund - Direct Plan Growth',
-                    plan: 'direct',
-                    category: 'debt',
-                    investedCost: 3750000,
-                    currentValue: 4000000,
-                    purchaseDate: fiveMonthsAgo,
-                },
-            ]);
-        }
-
-        // Default: pre_retiree_regular (₹75L Realistic Portfolio)
-        return CasParserEngine.fromManualRows([
-            {
-                fundName: 'Flexi Cap Equity Fund - Regular Plan Growth',
-                plan: 'regular',
-                category: 'equity',
-                investedCost: 2650000,
-                currentValue: 4200000,
-                purchaseDate: twoHalfYrsAgo,
-            },
-            {
-                fundName: 'Equity & Debt Hybrid Fund - Regular Plan Growth',
-                plan: 'regular',
-                category: 'hybrid',
-                investedCost: 1450000,
-                currentValue: 2050000,
-                purchaseDate: eighteenMonthsAgo,
-            },
-            {
-                fundName: 'Liquid / Arbitrage Cushion - Direct Growth',
-                plan: 'direct',
-                category: 'debt',
-                investedCost: 1120000,
-                currentValue: 1250000,
-                purchaseDate: eighteenMonthsAgo,
-            },
-        ]);
+        return buildCasSamplePortfolio(sampleKey, CasParserEngine.fromManualRows);
     }
 
     public static summarizePortfolio(
         schemes: ReadonlyArray<ParsedFundScheme>,
         asOfDateIso: string = new Date().toISOString().slice(0, 10)
     ): PortfolioFeeSummary {
-        let totalCorpusInr = 0;
-        let totalInvestedInr = 0;
-        let regularCorpusInr = 0;
-        let directCorpusInr = 0;
-        let annualExtraFeeInr = 0;
-        let tenYearFeeImpactInr = 0;
-        let twentyYearFeeImpactInr = 0;
-        let regularSchemeCount = 0;
-        let hasUndatedHoldings = false;
-        const combinedCashflows: Array<{ date: string; amount: number }> = [];
-
-        for (const s of schemes) {
-            totalCorpusInr += s.currentValue;
-            totalInvestedInr += s.investedCost;
-            if (s.hasPurchaseDates === false || s.lots.some((l) => l.isUndatedLot === true)) {
-                hasUndatedHoldings = true;
-            }
-            if (s.plan === 'regular') {
-                regularCorpusInr += s.currentValue;
-                regularSchemeCount++;
-                annualExtraFeeInr += s.annualExtraFeeInr;
-                tenYearFeeImpactInr += CasParserEngine.computeCompoundedFeeDrag(s.currentValue, s.regularErGapPct, 10, 11);
-                twentyYearFeeImpactInr += CasParserEngine.computeCompoundedFeeDrag(s.currentValue, s.regularErGapPct, 20, 11);
-            } else {
-                directCorpusInr += s.currentValue;
-            }
-            if (s.hasPurchaseDates !== false) {
-                for (const tx of s.transactions) {
-                    combinedCashflows.push({
-                        date: tx.date,
-                        amount: tx.type === 'buy' ? -Math.abs(tx.amountInr) : Math.abs(tx.amountInr),
-                    });
-                }
-            }
-        }
-
-        const portfolioXirrPct = (!hasUndatedHoldings && totalCorpusInr > 0 && combinedCashflows.length > 0)
-            ? (() => {
-                combinedCashflows.push({
-                    date: asOfDateIso,
-                    amount: totalCorpusInr,
-                });
-                return XirrEngine.calculate(combinedCashflows);
-            })()
-            : null;
-
-        return {
-            totalCorpusInr: Math.round(totalCorpusInr),
-            totalInvestedInr: Math.round(totalInvestedInr),
-            totalProfitInr: Math.round(totalCorpusInr - totalInvestedInr),
-            regularCorpusInr: Math.round(regularCorpusInr),
-            directCorpusInr: Math.round(directCorpusInr),
-            regularSharePct: totalCorpusInr > 0 ? Math.round((regularCorpusInr / totalCorpusInr) * 1000) / 10 : 0,
-            annualExtraFeeInr: Math.round(annualExtraFeeInr),
-            tenYearFeeImpactInr: Math.round(tenYearFeeImpactInr),
-            twentyYearFeeImpactInr: Math.round(twentyYearFeeImpactInr),
-            portfolioXirrPct,
-            schemeCount: schemes.length,
-            regularSchemeCount,
-            hasUndatedHoldings,
-        };
+        return summarizeCasPortfolio(schemes, asOfDateIso);
     }
 }

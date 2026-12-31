@@ -147,10 +147,6 @@ class CoreServiceProvider implements ServiceProviderInterface
             return new DatabaseMigrator($c->get(PDO::class));
         });
 
-        $container->singleton(\Core\EmailSubscriberRepository::class, function (Container $c) {
-            return new \Core\EmailSubscriberRepository($c->get(PDO::class));
-        });
-
         $container->singleton(AdminAuthService::class, function (Container $c) {
             return new AdminAuthService(
                 $c->get(SessionManager::class),
