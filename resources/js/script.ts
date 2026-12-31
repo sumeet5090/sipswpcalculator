@@ -8,6 +8,10 @@ import { CalculatorApp } from '../../assets/js/calculators/CalculatorApp';
 import { CurrencyFormatter } from '../../assets/js/calculators/CurrencyHelper';
 import { SidebarController } from '../../assets/js/calculators/controllers/SidebarController';
 import { AnalyticsService } from '../../assets/js/calculators/AnalyticsLogger';
+import { DOMAdapter } from '../../assets/js/adapters/DOMAdapter';
+import { CommandPaletteController } from '../../assets/js/calculators/controllers/CommandPaletteController';
+import { ModalScrollLockHelper } from '../../assets/js/calculators/helpers/ModalScrollLockHelper';
+import { bindPassiveSeoClickListeners } from '../../assets/js/calculators/helpers/PassiveTelemetryHelper';
 import { WebHapticEngine } from '../../assets/js/calculators/helpers/WebHapticEngine';
 import { bindAdvisorPackWaitlists, bindWhiteLabelSetupForm } from '../../assets/js/calculators/helpers/ExportLeadPrompt';
 
@@ -116,8 +120,17 @@ export function initReadingProgress(): void {
 
 document.addEventListener('DOMContentLoaded', () => {
     new SidebarController().init();
-    const app = new CalculatorApp();
-    app.init();
+    const hasCalculator = Boolean(
+        document.getElementById('calculator-app') || document.querySelector('[data-js="calculator-app"]')
+    );
+    if (hasCalculator) {
+        const app = new CalculatorApp();
+        app.init();
+    } else {
+        new CommandPaletteController(new DOMAdapter()).init();
+        ModalScrollLockHelper.initGlobalDialogs();
+        bindPassiveSeoClickListeners(new AnalyticsService());
+    }
     hydrateDynamicAmounts();
     initReadingProgress();
     bindAdvisorPackWaitlists();

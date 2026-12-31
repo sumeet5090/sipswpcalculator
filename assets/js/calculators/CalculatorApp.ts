@@ -457,7 +457,10 @@ export class CalculatorApp {
      */
     init(): void {
         const appEl = this.dom.getElement('calculator-app') || document.querySelector<HTMLElement>('[data-js="calculator-app"]');
-        const mode = appEl?.dataset?.mode || 'combo';
+        if (!appEl) {
+            return;
+        }
+        const mode = appEl.dataset?.mode || 'combo';
 
         // Bind view switcher (line/donut) and benchmark chips across all calculators
         this.chartManager.initControls();

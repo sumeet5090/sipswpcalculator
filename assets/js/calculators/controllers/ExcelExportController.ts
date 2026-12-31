@@ -2,14 +2,12 @@ import { DOMAdapter } from '../../adapters/DOMAdapter.ts';
 import { AnalyticsService } from '../AnalyticsLogger.ts';
 import { MathEngine } from '../MathEngine.ts';
 import type { InvestmentInputs, YearResult } from '../../types';
-import { buildCalculatorWorkbook } from '../helpers/CalculatorExcelBuilder.ts';
-import { downloadWorkbookBlob } from '../helpers/ExcelWorkbookDesigner.ts';
 import { showExportLeadPrompt } from '../helpers/ExportLeadPrompt.ts';
 
 /**
  * ExcelExportController.ts
  * Single Responsibility controller managing client-side native .xlsx workbook generation.
- * Dynamically imports ExcelJS ('exceljs') on user click for zero initial bundle overhead.
+ * Dynamically imports workbook builders and ExcelJS ('exceljs') on user click for zero initial bundle overhead.
  */
 export class ExcelExportController {
     private dom: DOMAdapter;
@@ -52,6 +50,14 @@ export class ExcelExportController {
                 const rawResults = this.getLatestResults();
                 const results = rawResults.length > 0 ? rawResults : MathEngine.calculate(inputs);
                 const calcType = String(payload.calculator_type ?? 'combo');
+
+                const [
+                    { buildCalculatorWorkbook },
+                    { downloadWorkbookBlob },
+                ] = await Promise.all([
+                    import('../helpers/CalculatorExcelBuilder.ts'),
+                    import('../helpers/ExcelWorkbookDesigner.ts'),
+                ]);
 
                 const wb = await buildCalculatorWorkbook({
                     calcType,

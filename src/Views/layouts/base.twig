@@ -473,10 +473,12 @@
     </script>
 
     {% include 'components/command-palette.twig' %}
-    {% include 'components/tax-waterfall-modal.twig' %}
-    {% include 'components/goal-commitment-modal.twig' %}
-    {% include 'components/qr-share-modal.twig' %}
-    {% include 'components/sebibenchmark-modal.twig' %}
+    {% if is_calculator_route %}
+        {% include 'components/tax-waterfall-modal.twig' %}
+        {% include 'components/goal-commitment-modal.twig' %}
+        {% include 'components/qr-share-modal.twig' %}
+        {% include 'components/sebibenchmark-modal.twig' %}
+    {% endif %}
     <script>
         if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
             var isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.endsWith('.local');

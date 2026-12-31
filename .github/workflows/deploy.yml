@@ -57,7 +57,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.5"
+          php-version: "8.3"
           tools: composer:v2
 
       - name: Validate composer.json
@@ -69,7 +69,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
+          cache: npm
 
       - name: Install Node Dependencies
         run: npm ci
@@ -142,6 +143,16 @@ jobs:
             # Create cache directory for Twig in the release
             mkdir -p "releases/$LATEST_RELEASE/var/cache/twig"
 
+            # Warn if persistent SQLite storage is not configured in shared/ or .env
+            if [ ! -f "shared/database.sqlite" ] && ! grep -qE '^DB_PATH=.+' .env; then
+              echo "WARNING: Neither shared/database.sqlite nor DB_PATH in .env was found; verify persistent SQLite storage."
+            fi
+
+            # Run database migrations before swapping live traffic
+            if [ -f "releases/$LATEST_RELEASE/bin/migrate" ]; then
+              (cd "releases/$LATEST_RELEASE" && php bin/migrate) || exit 1
+            fi
+
             # First time setup: if public_html is a directory and NOT a symlink
             if [ -d "public_html" ] && [ ! -L "public_html" ]; then
               echo "Transitioning public_html from directory to symlink..."
@@ -153,13 +164,6 @@ jobs:
               mv -Tf public_html_new public_html
             fi
             
-            # Run database migrations
-            cd public_html || exit 1
-            if [ -f "bin/migrate" ]; then
-              php bin/migrate
-            fi
-            cd ..
-            
             # Clean up old releases (keep latest 3)
             ls -1dt releases/* | tail -n +4 | xargs -I {} rm -rf "{}" || true
           EOF
@@ -169,7 +173,7 @@ jobs:
         run: |
           set -euo pipefail
           BASE_URL="https://sipswpcalculator.com"
-          for path in / /sip-calculator /swp-calculator /epf-calculator /ltcg-tax-calculator /income-tax-calculator /about /resources /glossary /embed/sip-calculator; do
+          for path in / /sip-calculator /swp-calculator /epf-calculator /ltcg-tax-calculator /income-tax-calculator /portfolio-checkup /for-advisors /about /resources /glossary /embed/sip-calculator; do
             code=$(curl -sS -o /dev/null -w "%{http_code}" "${BASE_URL}${path}")
             echo "GET ${path} -> ${code}"
             if [ "$code" != "200" ]; then
@@ -177,6 +181,13 @@ jobs:
               exit 1
             fi
           done
+
+          api_code=$(curl -sS -o /dev/null -w "%{http_code}" "${BASE_URL}/api/admin_insights")
+          echo "GET /api/admin_insights -> ${api_code}"
+          if [ "$api_code" != "401" ] && [ "$api_code" != "503" ]; then
+            echo "Smoke check failed for /api/admin_insights (expected 401/503, got HTTP ${api_code})"
+            exit 1
+          fi
 
           sitemap_xml=$(curl -fsS "${BASE_URL}/sitemap.xml")
           grep -q "<urlset" <<< "$sitemap_xml"

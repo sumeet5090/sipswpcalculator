@@ -6,7 +6,7 @@
  * enabling offline calculations for mobile and desktop users.
  */
 
-const CACHE_NAME = 'sipswp-cache-v5';
+const CACHE_NAME = 'sipswp-cache-v6';
 const PRECACHE_ASSETS = [
     '/',
     '/manifest.json',
@@ -56,7 +56,7 @@ self.addEventListener('fetch', (event) => {
     }
 
     // Skip admin or API routes
-    if (url.pathname.startsWith('/admin_insights') || url.pathname.startsWith('/log_insight')) {
+    if (url.pathname.startsWith('/admin_insights') || url.pathname.startsWith('/log_insight') || url.pathname.startsWith('/api/')) {
         return;
     }
 
